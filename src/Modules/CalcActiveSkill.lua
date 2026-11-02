@@ -569,6 +569,16 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		if skillFlags.attack then
 			skillFlags.bothWeaponAttack = skillFlags.weapon1Attack and skillFlags.weapon2Attack
 		end
+		-- e.g. Cyclone: "Requires Dual Swords or Single Two Hand Sword"
+		if activeGrantedEffect.requireDualWieldOrTwoHand and weapon1Info and weapon1Info.oneHand and not skillFlags.bothWeaponAttack and not activeSkill.summonSkill then
+			skillFlags.disable = true
+			activeSkill.disableReason = activeSkill.disableReason or "Requires dual wielding or a Two Handed weapon"
+		end
+	end
+	-- Stat sets that only exist while in a stance (e.g. Cyclone's Sand Disks need Sand Stance)
+	if activeStatSet and activeStatSet.requireCondition and not env.modDB:Flag(nil, "Condition:" .. activeStatSet.requireCondition) then
+		skillFlags.disable = true
+		activeSkill.disableReason = activeSkill.disableReason or (activeStatSet.requireConditionLabel or activeStatSet.requireCondition) .. " required (set it in the Configuration tab)"
 	end
 
 	-- Apply stat-map flagged skill flags.

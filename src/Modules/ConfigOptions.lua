@@ -657,6 +657,10 @@ local configSettings = {
 			modList:NewMod("Condition:SandStance", "FLAG", true, "Config")
 		end
 	end },
+	{ label = "Blood Loss:", ifSkill = { "Rending Dash", "Herald of Blood" } },
+	{ var = "enemyBloodLoss", type = "count", label = "Enemy's accumulated Blood Loss:", ifSkill = { "Rending Dash", "Herald of Blood" }, tooltip = "Total Life the enemy has lost to Bleeding.\nHerald of Blood's explosion deals a percentage of it as unscalable Physical damage,\nand Rending Dash consumes it to make the enemy lose 70% of it as Life.", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Multiplier:BloodLoss", "BASE", val, "Config")
+	end },
 	{ var = "changedStance", type = "check", label = "Changed Stance recently?", ifCond = "ChangedStanceRecently", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ChangedStanceRecently", "FLAG", true, "Config")
 	end },

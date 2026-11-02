@@ -20,6 +20,10 @@ describe("TestPreviewSwordSkills", function()
 		build.mainSocketGroup = #build.skillsTab.socketGroupList
 		if statSetIndex then
 			group.gemList[1].statSet = { [grantedEffectId] = statSetIndex }
+			-- Stance-only stat sets need the matching stance configured
+			local requireCondition = data.skills[grantedEffectId].statSets[statSetIndex].requireCondition
+			build.configTab.input.bloodSandStance = ({ SandStance = "SAND", BloodStance = "BLOOD" })[requireCondition] or "NONE"
+			build.configTab:BuildModList()
 		end
 		build.buildFlag = true
 		runCallback("OnFrame")
@@ -76,13 +80,13 @@ describe("TestPreviewSwordSkills", function()
 	end)
 
 	it("hits every 0.15s with Cyclone sand disks", function()
-		equip("New Item\nShortsword\nQuality: 0")
+		equip("New Item\nIron Greatsword\nQuality: 0")
 		local output = mainSkillWithStatSet("Cyclone 13/0  1", "CyclonePlayer", 2)
 		assert.are.near(0.15, output.HitTime, 0.0001)
 	end)
 
 	it("sends Cyclone blood waves every 0.62s, scaled by attack speed modifiers", function()
-		equip("New Item\nShortsword\nQuality: 0")
+		equip("New Item\nIron Greatsword\nQuality: 0")
 		local output = mainSkillWithStatSet("Cyclone 13/0  1", "CyclonePlayer", 3)
 		assert.are.near(3.1 / 5, output.HitTime, 0.001)
 		assert.are.equals(100, output.MainHand.BleedChanceOnHit)
@@ -110,6 +114,46 @@ describe("TestPreviewSwordSkills", function()
 		assert.is_true(modDB:Flag(nil, "Condition:BloodStance"))
 		assert.is_true(modDB:Flag(nil, "Condition:ReadyStance"))
 		assert.is_falsy(modDB:Flag(nil, "Condition:SandStance"))
+	end)
+
+	it("requires dual swords or a two hand sword for Cyclone", function()
+		equip("New Item\nShortsword\nQuality: 0")
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nSplintered Tower Shield\nQuality: 0")
+		build.itemsTab:AddDisplayItem()
+		build.itemsTab.slots["Weapon 2"]:SetSelItemId(build.itemsTab.items[2].id)
+		mainSkillWithStatSet("Cyclone 13/0  1", "CyclonePlayer", 1)
+		local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+		assert.are.equals("Requires dual wielding or a Two Handed weapon", mainSkill.disableReason)
+		-- Other sword skills still work with a shield
+		mainSkillWithStatSet("Charged Slash 13/0  1")
+		assert.is_nil(build.calcsTab.mainEnv.player.mainSkill.disableReason)
+	end)
+
+	it("only allows the Sand Disk and Blood Wave stat sets in their stance", function()
+		equip("New Item\nIron Greatsword\nQuality: 0")
+		mainSkillWithStatSet("Cyclone 13/0  1", "CyclonePlayer", 2)
+		assert.is_nil(build.calcsTab.mainEnv.player.mainSkill.disableReason)
+		build.configTab.input.bloodSandStance = "BLOOD"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+		assert.are.equals("Sand Stance required (set it in the Configuration tab)", mainSkill.disableReason)
+	end)
+
+	it("adds Blood Loss damage to Rending Dash and Herald of Blood", function()
+		equip("New Item\nShortsword\nQuality: 0")
+		build.configTab.input.enemyBloodLoss = 1000
+		build.configTab:BuildModList()
+		local output = mainSkillWithStatSet("Rending Dash 13/0  1")
+		-- Cooldown skills are shown as DPS, so the consumed Blood Loss is per second of cooldown-limited use
+		assert.are.near(700 * output.Speed, output.BloodLossDamage, 0.001)
+		assert.are.near(output.TotalDPS + output.BloodLossDamage, output.CombinedDPS, 0.01)
+
+		-- Herald of Blood's explosion: 15% of Blood Loss at level 13
+		local heraldId = "HeraldOfBloodPlayer"
+		local output = mainSkillWithStatSet("Herald of Blood 13/0  1", heraldId, 2)
+		assert.are.near(150, output.BloodLossDamage, 0.001)
 	end)
 
 	it("renders gem tooltips for every preview gem", function()
@@ -144,7 +188,12 @@ describe("TestPreviewSwordSkills", function()
 				for statSetIndex in ipairs(gemData.grantedEffect.statSets) do
 					local output = mainSkillWithStatSet(gemName .. " 20/0  1", gemData.grantedEffectId, statSetIndex)
 					local label = gemName .. " #" .. statSetIndex .. " with " .. #loadout .. " weapon(s) " .. loadout[1]
-					assert.is_true(output.TotalDPS > 0 or output.AverageDamage > 0, label)
+					if gemName == "Cyclone" and #loadout == 1 and loadout[1]:find("Shortsword") then
+						assert.is_not_nil(build.calcsTab.mainEnv.player.mainSkill.disableReason, label)
+					else
+						assert.is_nil(build.calcsTab.mainEnv.player.mainSkill.disableReason, label)
+						assert.is_true(output.TotalDPS > 0 or output.AverageDamage > 0, label)
+					end
 				end
 			end
 			-- The default attack follows the equipped swords

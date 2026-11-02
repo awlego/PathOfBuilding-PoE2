@@ -6369,6 +6369,32 @@ function calcs.offence(env, actor, activeSkill)
 	local baseDPS = output[(skillData.showAverage and "AverageDamage") or "TotalDPS"]
 	output.CombinedDPS = baseDPS
 	output.CombinedAvg = baseDPS
+
+	-- Unscalable damage or Life loss based on the enemy's accumulated Blood Loss
+	-- (Herald of Blood explosion, Rending Dash consuming Blood Loss)
+	if skillData.bloodLossDamagePercent then
+		local bloodLoss = enemyDB:Sum("BASE", nil, "Multiplier:BloodLoss")
+		if bloodLoss > 0 then
+			output.BloodLossDamage = bloodLoss * skillData.bloodLossDamagePercent / 100
+			if skillData.showAverage then
+				output.CombinedAvg = output.CombinedAvg + output.BloodLossDamage
+				output.CombinedDPS = output.CombinedDPS + output.BloodLossDamage
+			else
+				output.BloodLossDamage = output.BloodLossDamage * (output.HitSpeed or output.Speed or 0)
+				output.CombinedDPS = output.CombinedDPS + output.BloodLossDamage
+			end
+			if breakdown then
+				breakdown.BloodLossDamage = {
+					s_format("%d ^8(enemy's accumulated Blood Loss)", bloodLoss),
+					s_format("x %d%% ^8(of Blood Loss, unscalable)", skillData.bloodLossDamagePercent),
+				}
+				if not skillData.showAverage then
+					t_insert(breakdown.BloodLossDamage, s_format("x %.2f ^8(uses per second)", output.HitSpeed or output.Speed or 0))
+				end
+				t_insert(breakdown.BloodLossDamage, s_format("= %.1f", output.BloodLossDamage))
+			end
+		end
+	end
 	if skillFlags.dot then
 		output.WithDotDPS = baseDPS + (output.TotalDot or 0)
 	end

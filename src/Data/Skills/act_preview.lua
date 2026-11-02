@@ -170,6 +170,8 @@ skills["CyclonePlayer"] = {
 	baseTypeName = "Cyclone",
 	color = 1,
 	description = "Channel to spin rapidly, damaging targets around you and moving forward. Overlapping an Elemental Ground Surface takes on that Element, applying the Elemental Ground Surface's Debuff to enemies Hit. Using this Skill from Blood or Sand Stances causes blood waves or sand disks to fly out for the first few seconds of Channelling.",
+	-- "Requires Dual Swords or Single Two Hand Sword"
+	requireDualWieldOrTwoHand = true,
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Channel] = true, [SkillType.Sustained] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.InteractsWithElementalGround] = true, [SkillType.UsableWhileMoving] = true, },
 	weaponTypes = swordWeaponTypes,
 	castTime = 1,
@@ -211,6 +213,9 @@ skills["CyclonePlayer"] = {
 		},
 		[2] = {
 			label = "Sand Disks (Sand Stance)",
+			-- Blood and Sand enhancements last for the first 8 seconds of Channelling
+			requireCondition = "SandStance",
+			requireConditionLabel = "Sand Stance",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
@@ -233,6 +238,8 @@ skills["CyclonePlayer"] = {
 		},
 		[3] = {
 			label = "Blood Waves (Blood Stance)",
+			requireCondition = "BloodStance",
+			requireConditionLabel = "Blood Stance",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
@@ -312,8 +319,14 @@ skills["RendingDashPlayer"] = {
 				melee = true,
 				area = true,
 			},
+			statMap = {
+				["rending_dash_consume_blood_loss_to_lose_life_equal_to_%"] = {
+					skill("bloodLossDamagePercent", nil),
+				},
+			},
 			constantStats = {
-				-- Wind Blades activated by this skill deal 50% more damage; Blood Loss consumed is lost as Life at 70%
+				-- Wind Blades activated by this skill deal 50% more damage (Wind Blades are not modelled)
+				{ "rending_dash_consume_blood_loss_to_lose_life_equal_to_%", 70 },
 			},
 			stats = {
 				"is_area_damage",
