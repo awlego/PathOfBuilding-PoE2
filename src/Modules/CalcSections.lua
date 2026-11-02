@@ -695,6 +695,7 @@ return {
 	}, },
 	{ label = "Impale DPS", flag = "notAverage", { format = "{1:output:ImpaleDPS}", { breakdown = "ImpaleDPS" }, }, },
 	{ label = "Blood Loss Damage", haveOutput = "BloodLossDamage", { format = "{1:output:BloodLossDamage}", { breakdown = "BloodLossDamage" }, }, },
+	{ label = "Ruptured Bleeding/Hit", haveOutput = "RupturedBleeding", { format = "{1:output:RupturedBleeding}", { breakdown = "RupturedBleeding" }, }, },
 	{ label = "Impale Damage", flag = "showAverage", { format = "{1:output:ImpaleDPS}", { breakdown = "ImpaleDPS" }, }, },
 } }
 } },

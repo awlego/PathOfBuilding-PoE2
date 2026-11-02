@@ -646,8 +646,8 @@ local configSettings = {
 	{ var = "configMistRavenCount", type = "count", label = "# of Active Mist Ravens:", ifSkill = "Spiraling Conspiracy", tooltip = "Sets the number of active Spiraling Conspiracy.\nThe maximum number of Spiraling Conspiracy is 30.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:MistRavenCount", "BASE", m_min(val, 30), "Config")
 	end },
-	{ label = "Sword Stances:", ifSkill = { "Sword Slash", "Engage", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit" } },
-	{ var = "bloodSandStance", type = "list", label = "Stance:", ifSkill = { "Sword Slash", "Engage", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit" }, tooltip = "Sword Skills held down after use put you in a Channelled Ready Stance.\nBlood Stance and Sand Stance count as Ready Stance and enhance specific Skills.", list = {{val="NONE",label="None"},{val="READY",label="Ready Stance"},{val="BLOOD",label="Blood Stance"},{val="SAND",label="Sand Stance"}}, apply = function(val, modList, enemyModList)
+	{ label = "Sword Stances:", ifSkill = { "Sword Slash", "Engage", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit", "Bloodied Blade" } },
+	{ var = "bloodSandStance", type = "list", label = "Stance:", ifSkill = { "Sword Slash", "Engage", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit", "Bloodied Blade" }, tooltip = "Sword Skills held down after use put you in a Channelled Ready Stance.\nBlood Stance and Sand Stance count as Ready Stance and enhance specific Skills.", list = {{val="NONE",label="None"},{val="READY",label="Ready Stance"},{val="BLOOD",label="Blood Stance"},{val="SAND",label="Sand Stance"}}, apply = function(val, modList, enemyModList)
 		if val ~= "NONE" then
 			modList:NewMod("Condition:ReadyStance", "FLAG", true, "Config")
 		end
@@ -656,6 +656,14 @@ local configSettings = {
 		elseif val == "SAND" then
 			modList:NewMod("Condition:SandStance", "FLAG", true, "Config")
 		end
+	end },
+	{ var = "swordEnemyParried", type = "check", label = "Is the enemy Parried?", ifSkill = { "Engage", "Bloodied Blade" }, tooltip = "Parry leaves enemies off balance with the Parried Debuff.\nEngage Consumes it to explode and grant a Frenzy Charge; Bloodied Blade Bleeds Parried enemies.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:EnemyParried", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+		enemyModList:NewMod("Condition:Parried", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+	end },
+	{ var = "swordEnemyOnShockedGround", type = "check", label = "Is the enemy on Blade Conduit's Shocked Ground?", ifSkill = { "Blade Conduit" }, tooltip = "Blade Conduit leaves 3 metre Shocked Ground for 4 seconds.\nThis also implies that the enemy is Shocked.", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Condition:Shocked", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+		enemyModList:NewMod("Condition:OnShockedGround", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
 	{ label = "Blood Loss:", ifSkill = { "Rending Dash", "Herald of Blood" } },
 	{ var = "enemyBloodLoss", type = "count", label = "Enemy's accumulated Blood Loss:", ifSkill = { "Rending Dash", "Herald of Blood" }, tooltip = "Total Life the enemy has lost to Bleeding.\nHerald of Blood's explosion deals a percentage of it as unscalable Physical damage,\nand Rending Dash consumes it to make the enemy lose 70% of it as Life.", apply = function(val, modList, enemyModList)

@@ -55,6 +55,7 @@ return {
 	["Metadata/Items/Gems/SkillGemPlayerDefault2HSword"] = defaultSwordGem("PlayerDefault2HSword", "MeleeTwoHandSwordPlayer", "Two Hand Sword"),
 	["Metadata/Items/Gems/SkillGemPlayerDefaultSwordSword"] = defaultSwordGem("PlayerDefaultSwordSword", "MeleeSwordSwordPlayer", "One Hand Sword, Two Hand Sword"),
 	["Metadata/Items/Gems/SkillGemEngage"] = swordGem("Engage", "Engage", "EngagePlayer", { "area", "melee", "strike" }, "AoE, Melee, Strike"),
+	["Metadata/Items/Gems/SkillGemBloodiedBlade"] = swordGem("Bloodied Blade", "BloodiedBlade", "BloodiedBladePlayer", { "area", "melee", "physical", "channelling" }, "AoE, Melee, Physical, Channelling"),
 	["Metadata/Items/Gems/SkillGemCyclone"] = swordGem("Cyclone", "Cyclone", "CyclonePlayer", { "area", "melee", "strike", "sustained", "channelling" }, "AoE, Melee, Strike, Sustained, Channelling"),
 	["Metadata/Items/Gems/SkillGemHaemorrhage"] = swordGem("Haemorrhage", "Haemorrhage", "HaemorrhagePlayer", { "area", "melee", "strike", "physical", "payoff" }, "AoE, Melee, Strike, Physical, Payoff"),
 	["Metadata/Items/Gems/SkillGemRendingDash"] = swordGem("Rending Dash", "RendingDash", "RendingDashPlayer", { "area", "melee", "physical", "travel", "payoff" }, "AoE, Melee, Physical, Travel, Payoff"),

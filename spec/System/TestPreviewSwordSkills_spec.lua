@@ -23,6 +23,7 @@ describe("TestPreviewSwordSkills", function()
 			-- Stance-only stat sets need the matching stance configured
 			local requireCondition = data.skills[grantedEffectId].statSets[statSetIndex].requireCondition
 			build.configTab.input.bloodSandStance = ({ SandStance = "SAND", BloodStance = "BLOOD" })[requireCondition] or "NONE"
+			build.configTab.input.swordEnemyParried = requireCondition == "EnemyParried"
 			build.configTab:BuildModList()
 		end
 		build.buildFlag = true
@@ -156,6 +157,54 @@ describe("TestPreviewSwordSkills", function()
 		assert.are.near(150, output.BloodLossDamage, 0.001)
 	end)
 
+	it("explodes Engage and Bleeds with Bloodied Blade only against Parried enemies", function()
+		equip("New Item\nShortsword\nQuality: 0")
+		mainSkillWithStatSet("Engage 13/0  1", "EngagePlayer", 2)
+		assert.is_nil(build.calcsTab.mainEnv.player.mainSkill.disableReason)
+		build.configTab.input.swordEnemyParried = false
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals("A Parried enemy required (set it in the Configuration tab)", build.calcsTab.mainEnv.player.mainSkill.disableReason)
+
+		local output = mainSkillWithStatSet("Bloodied Blade 13/0  1")
+		assert.are.equals(0, output.MainHand.BleedChanceOnHit or 0)
+		build.configTab.input.swordEnemyParried = true
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(100, build.calcsTab.mainOutput.MainHand.BleedChanceOnHit)
+		assert.are.equals(48, data.skills.BloodiedBladePlayer.levels[13].cost.Mana)
+	end)
+
+	it("treats the enemy as Shocked on Blade Conduit's Shocked Ground", function()
+		equip("New Item\nShortsword\nQuality: 0")
+		mainSkillWithStatSet("Blade Conduit 13/0  1")
+		build.configTab.input.swordEnemyOnShockedGround = true
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local enemyDB = build.calcsTab.mainEnv.enemyDB
+		assert.is_true(enemyDB:Flag(nil, "Condition:Shocked"))
+		assert.is_true(enemyDB:Flag(nil, "Condition:OnShockedGround"))
+	end)
+
+	it("reports Haemorrhage's Ruptured Bleeding as 200% of its Physical Hit damage", function()
+		equip("New Item\nShortsword\nQuality: 0")
+		build.configTab.input.customMods = "100% chance to inflict Bleeding on Hit"
+		build.configTab:BuildModList()
+		local output = mainSkillWithStatSet("Haemorrhage 13/0  1")
+		assert.is_true(output.BleedDamage > 0)
+		local expected = math.min(output.MainHand.PhysicalHitAverage * 2, output.BleedDamage)
+		assert.are.near(expected, output.RupturedBleeding, 0.001)
+		-- No Bleeding, nothing to Rupture
+		build.configTab.input.customMods = ""
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_nil(build.calcsTab.mainOutput.RupturedBleeding)
+	end)
+
 	it("renders gem tooltips for every preview gem", function()
 		for gemId, gem in pairs(LoadModule("Data/GemsPreview")) do
 			local tooltip = new("Tooltip"):Tooltip()
@@ -174,7 +223,7 @@ describe("TestPreviewSwordSkills", function()
 			{ "New Item\nIron Greatsword\nQuality: 0" },
 			{ "New Item\nShortsword\nQuality: 0", "New Item\nShortsword\nQuality: 0" },
 		}
-		local gems = { "Engage", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit" }
+		local gems = { "Engage", "Bloodied Blade", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit" }
 		for _, loadout in ipairs(loadouts) do
 			newBuild()
 			for slotIndex, raw in ipairs(loadout) do

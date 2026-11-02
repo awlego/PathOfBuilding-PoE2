@@ -143,6 +143,9 @@ skills["EngagePlayer"] = {
 		},
 		[2] = {
 			label = "Explosion",
+			-- Only happens when Engage hits a Parried enemy
+			requireCondition = "EnemyParried",
+			requireConditionLabel = "A Parried enemy",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
@@ -161,6 +164,42 @@ skills["EngagePlayer"] = {
 				"base_skill_show_average_damage_instead_of_dps",
 			},
 			levels = statSetLevels(2.49),
+		},
+	},
+}
+
+skills["BloodiedBladePlayer"] = {
+	name = "Bloodied Blade",
+	baseTypeName = "Bloodied Blade",
+	color = 1,
+	-- PREVIEW: only the skill bar tooltip (cost 48 Mana at level 13, attack time 1.01s with the demo's swords)
+	-- was shown. Attack Damage and Attack Speed were not, so this assumes 100% of base for both.
+	description = "Whirl and slash to Bleed Parried enemies, and Channel to put yourself in Ready Stance. (Preview: Attack Damage and Attack Speed were not shown in the demo; 100% assumed.)",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.AttackInPlace] = true, },
+	weaponTypes = swordWeaponTypes,
+	castTime = 1,
+	qualityStats = { },
+	altQualityStats = { },
+	levels = gemLevels({ damage = 1, mana = 48 }),
+	statSets = {
+		[1] = {
+			label = "Bloodied Blade",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+				attack = true,
+				melee = true,
+				area = true,
+			},
+			baseMods = {
+				mod("BleedChance", "BASE", 100, ModFlag.Attack, 0, { type = "Condition", var = "EnemyParried" }),
+			},
+			constantStats = {
+			},
+			stats = {
+				"is_area_damage",
+			},
+			levels = statSetLevels(),
 		},
 	},
 }
@@ -275,6 +314,34 @@ skills["HaemorrhagePlayer"] = {
 	qualityStats = { },
 	altQualityStats = { },
 	levels = gemLevels({ damage = 0.89, mana = 17, attackSpeed = 25 }),
+	-- "Hitting a Bleeding target Ruptures Bleeding equal to 200% of Physical Hit damage dealt":
+	-- that much of the Bleeding's remaining damage is dealt over 0.1 seconds instead of its duration.
+	-- Total Bleeding damage is unchanged, so this is reported, not added to DPS.
+	preDotFunc = function(activeSkill, output, breakdown)
+		local rupturePercent = activeSkill.skillData.ruptureBleedingPercentOfPhysicalHit
+		local bleedDamage = output.BleedDamage or 0
+		if not rupturePercent or bleedDamage <= 0 then
+			return
+		end
+		local physicalHit = 0
+		local hands = 0
+		for _, hand in ipairs({ output.MainHand, output.OffHand }) do
+			if hand and hand.PhysicalHitAverage then
+				physicalHit = physicalHit + hand.PhysicalHitAverage
+				hands = hands + 1
+			end
+		end
+		physicalHit = hands > 0 and physicalHit / hands or (output.PhysicalHitAverage or 0)
+		output.RupturedBleeding = math.min(physicalHit * rupturePercent / 100, bleedDamage)
+		if breakdown then
+			breakdown.RupturedBleeding = {
+				string.format("%.1f ^8(average Physical Hit damage)", physicalHit),
+				string.format("x %d%% ^8(Ruptured per Hit on a Bleeding target)", rupturePercent),
+				string.format("capped at %.1f ^8(total damage of the Bleeding)", bleedDamage),
+				string.format("= %.1f ^8(dealt over 0.1 seconds instead of the Bleeding's duration)", output.RupturedBleeding),
+			}
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Normal Strikes",
@@ -284,6 +351,9 @@ skills["HaemorrhagePlayer"] = {
 				attack = true,
 				melee = true,
 				area = true,
+			},
+			baseMods = {
+				skill("ruptureBleedingPercentOfPhysicalHit", 200),
 			},
 			constantStats = {
 				-- Rupturing deals 200% of physical hit damage worth of Bleeding faster; total Bleeding damage is unchanged
