@@ -13,6 +13,7 @@ local t_insert = table.insert
 local t_concat = table.concat
 
 local skillTypes = {
+	"act_preview", -- hand-built preview skills; load first so exported data replaces them
 	"act_str",
 	"act_dex",
 	"act_int",
@@ -1029,6 +1030,18 @@ end
 
 -- Load gems
 data.gems = LoadModule("Data/Gems")
+-- Preview gems (not from game data) only fill in skills the export doesn't have yet
+do
+	local gemNames = { }
+	for _, gem in pairs(data.gems) do
+		gemNames[gem.name] = true
+	end
+	for gemId, gem in pairs(LoadModule("Data/GemsPreview")) do
+		if not data.gems[gemId] and (not gemNames[gem.name] or gem.grantedEffectId:match("^Melee")) and data.skills[gem.grantedEffectId] then
+			data.gems[gemId] = gem
+		end
+	end
+end
 data.characterMeleeSkills = LoadModule("Data/CharacterMeleeSkills")
 data.assets = LoadModule("Data/Assets")
 data.skillAssets = LoadModule("Data/Skills/SkillAssets")

@@ -1,0 +1,156 @@
+-- Hand-built preview sword skills (Data/Skills/act_preview.lua + Data/GemsPreview.lua).
+-- Level 13 values must reproduce the Gamescom Duelist demo tooltips.
+local gemTooltip = require("Classes.GemTooltip")
+
+describe("TestPreviewSwordSkills", function()
+	before_each(function()
+		newBuild()
+	end)
+
+	local function equip(raw)
+		build.itemsTab:CreateDisplayItemFromRaw(raw)
+		build.itemsTab:AddDisplayItem()
+		runCallback("OnFrame")
+	end
+
+	local function mainSkillWithStatSet(skillLine, grantedEffectId, statSetIndex)
+		build.skillsTab:PasteSocketGroup(skillLine)
+		runCallback("OnFrame")
+		local group = build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList]
+		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		if statSetIndex then
+			group.gemList[1].statSet = { [grantedEffectId] = statSetIndex }
+		end
+		build.buildFlag = true
+		runCallback("OnFrame")
+		return build.calcsTab.mainOutput
+	end
+
+	it("reproduces the level 13 tooltip numbers", function()
+		local expected = {
+			EngagePlayer = { baseMultiplier = 1.44, mana = 38 },
+			HaemorrhagePlayer = { baseMultiplier = 0.89, mana = 17, attackSpeedMultiplier = 25 },
+			RendingDashPlayer = { baseMultiplier = 1.41, mana = 44, attackSpeedMultiplier = -10, cooldown = 4.5 },
+			ChargedSlashPlayer = { baseMultiplier = 1.33, mana = 18, attackSpeedMultiplier = 15 },
+			EarthrendPlayer = { baseMultiplier = 0.66, mana = 19, attackSpeedMultiplier = 10 },
+			BladeConduitPlayer = { baseMultiplier = 2.88, mana = 54, attackSpeedMultiplier = -35, cooldown = 6 },
+			CyclonePlayer = { baseMultiplier = 0.78, attackSpeedMultiplier = 230 },
+		}
+		for skillId, values in pairs(expected) do
+			local level = data.skills[skillId].levels[13]
+			assert.are.equals(52, level.levelRequirement)
+			assert.are.equals(values.baseMultiplier, level.baseMultiplier)
+			assert.are.equals(values.mana, level.cost.Mana)
+			assert.are.equals(values.attackSpeedMultiplier, level.attackSpeedMultiplier)
+			assert.are.equals(values.cooldown, level.cooldown)
+		end
+		assert.are.equals(1500, data.skills.CyclonePlayer.levels[13].cost.ManaPerMinute)
+		assert.are.equals(2.49, data.skills.EngagePlayer.statSets[2].levels[13].baseMultiplier)
+		assert.are.equals(0.55, data.skills.CyclonePlayer.statSets[2].levels[13].baseMultiplier)
+		-- Level 1 of the default attack is 100%, like every other default attack
+		assert.are.equals(1, data.skills.MeleeOneHandSwordPlayer.levels[1].baseMultiplier)
+		assert.are.equals("CyclonePlayer", data.gems["Metadata/Items/Gems/SkillGemCyclone"].grantedEffectId)
+		assert.are.equals(50, data.gems["Metadata/Items/Gems/SkillGemCyclone"].reqStr)
+	end)
+
+	it("grants Sword Slash as the default attack for swords", function()
+		assert.are.equals("Sword Slash", data.characterMeleeSkills["One Hand Sword"]["Unarmed"][1].name)
+		assert.are.equals("Sword Slash", data.characterMeleeSkills["Two Hand Sword"]["Unarmed"][1].name)
+		assert.are.equals("MeleeSwordSwordPlayer", data.characterMeleeSkills["One Hand Sword"]["One Hand Sword"][1].grantedEffectId)
+	end)
+
+	it("converts 75% of Charged Slash physical damage to lightning", function()
+		equip("New Item\nShortsword\nQuality: 0")
+		local output = mainSkillWithStatSet("Charged Slash 13/0  1")
+		assert.is_true(output.MainHand.LightningHitAverage > 0)
+		local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+		assert.are.equals(75, mainSkill.skillModList:Sum("BASE", mainSkill.skillCfg, "SkillPhysicalDamageConvertToLightning"))
+		assert.are.near(4.25, mainSkill.skillModList:More(mainSkill.skillCfg, "EnemyShockChance"), 0.0001)
+	end)
+
+	it("converts all of Blade Conduit's physical damage to lightning", function()
+		equip("New Item\nShortsword\nQuality: 0")
+		local output = mainSkillWithStatSet("Blade Conduit 13/0  1")
+		assert.is_true(output.MainHand.LightningHitAverage > 0)
+		assert.are.equals(0, output.MainHand.PhysicalHitAverage)
+	end)
+
+	it("hits every 0.15s with Cyclone sand disks", function()
+		equip("New Item\nShortsword\nQuality: 0")
+		local output = mainSkillWithStatSet("Cyclone 13/0  1", "CyclonePlayer", 2)
+		assert.are.near(0.15, output.HitTime, 0.0001)
+	end)
+
+	it("sends Cyclone blood waves every 0.62s, scaled by attack speed modifiers", function()
+		equip("New Item\nShortsword\nQuality: 0")
+		local output = mainSkillWithStatSet("Cyclone 13/0  1", "CyclonePlayer", 3)
+		assert.are.near(3.1 / 5, output.HitTime, 0.001)
+		assert.are.equals(100, output.MainHand.BleedChanceOnHit)
+		assert.is_true(output.BleedDPS > 0)
+
+		build.configTab.input.customMods = "50% increased attack speed"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.near(3.1 / 5 / 1.5, build.calcsTab.mainOutput.HitTime, 0.001)
+	end)
+
+	it("puts you in no stance by default and sets stance conditions from config", function()
+		equip("New Item\nShortsword\nQuality: 0")
+		mainSkillWithStatSet("Engage 13/0  1")
+		local modDB = build.calcsTab.mainEnv.player.modDB
+		assert.is_falsy(modDB:Flag(nil, "Condition:BloodStance"))
+		assert.is_falsy(modDB:Flag(nil, "Condition:ReadyStance"))
+
+		build.configTab.input.bloodSandStance = "BLOOD"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		modDB = build.calcsTab.mainEnv.player.modDB
+		assert.is_true(modDB:Flag(nil, "Condition:BloodStance"))
+		assert.is_true(modDB:Flag(nil, "Condition:ReadyStance"))
+		assert.is_falsy(modDB:Flag(nil, "Condition:SandStance"))
+	end)
+
+	it("renders gem tooltips for every preview gem", function()
+		for gemId, gem in pairs(LoadModule("Data/GemsPreview")) do
+			local tooltip = new("Tooltip"):Tooltip()
+			gemTooltip.AddGemTooltip(tooltip, build, { gemData = data.gems[gemId], level = 13, quality = 20 })
+			local text = { }
+			for _, line in ipairs(tooltip.lines) do
+				table.insert(text, line.text or "")
+			end
+			assert.is_truthy(table.concat(text, " "):find(gem.name, 1, true), gemId)
+		end
+	end)
+
+	it("calculates every preview skill and stat set with one hand, two hand and dual swords", function()
+		local loadouts = {
+			{ "New Item\nShortsword\nQuality: 0" },
+			{ "New Item\nIron Greatsword\nQuality: 0" },
+			{ "New Item\nShortsword\nQuality: 0", "New Item\nShortsword\nQuality: 0" },
+		}
+		local gems = { "Engage", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit" }
+		for _, loadout in ipairs(loadouts) do
+			newBuild()
+			for slotIndex, raw in ipairs(loadout) do
+				build.itemsTab:CreateDisplayItemFromRaw(raw)
+				build.itemsTab:AddDisplayItem()
+				build.itemsTab.slots["Weapon " .. slotIndex]:SetSelItemId(build.itemsTab.items[slotIndex].id)
+			end
+			runCallback("OnFrame")
+			for _, gemName in ipairs(gems) do
+				local gemData = data.gems[data.gemForBaseName[gemName:lower()]]
+				for statSetIndex in ipairs(gemData.grantedEffect.statSets) do
+					local output = mainSkillWithStatSet(gemName .. " 20/0  1", gemData.grantedEffectId, statSetIndex)
+					local label = gemName .. " #" .. statSetIndex .. " with " .. #loadout .. " weapon(s) " .. loadout[1]
+					assert.is_true(output.TotalDPS > 0 or output.AverageDamage > 0, label)
+				end
+			end
+			-- The default attack follows the equipped swords
+			local defaultGroup = build.skillsTab.socketGroupList[1]
+			assert.are.equals("Default Attack", defaultGroup.source)
+			assert.are.equals("Sword Slash", defaultGroup.gemList[1].gemData.name)
+		end
+	end)
+end)
