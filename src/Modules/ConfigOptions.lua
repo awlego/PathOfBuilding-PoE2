@@ -646,8 +646,8 @@ local configSettings = {
 	{ var = "configMistRavenCount", type = "count", label = "# of Active Mist Ravens:", ifSkill = "Spiraling Conspiracy", tooltip = "Sets the number of active Spiraling Conspiracy.\nThe maximum number of Spiraling Conspiracy is 30.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:MistRavenCount", "BASE", m_min(val, 30), "Config")
 	end },
-	{ label = "Sword Stances:", ifSkill = { "Sword Slash", "Engage", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit", "Bloodied Blade" } },
-	{ var = "bloodSandStance", type = "list", label = "Stance:", ifSkill = { "Sword Slash", "Engage", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit", "Bloodied Blade" }, tooltip = "Sword Skills held down after use put you in a Channelled Ready Stance.\nBlood Stance and Sand Stance count as Ready Stance and enhance specific Skills.", list = {{val="NONE",label="None"},{val="READY",label="Ready Stance"},{val="BLOOD",label="Blood Stance"},{val="SAND",label="Sand Stance"}}, apply = function(val, modList, enemyModList)
+	{ label = "Sword Stances:", ifSkill = { "Sword Slash", "Engage", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit", "Bloodied Blade", "Perforate", "World Cutter" } },
+	{ var = "bloodSandStance", type = "list", label = "Stance:", ifSkill = { "Sword Slash", "Engage", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit", "Bloodied Blade", "Perforate", "World Cutter" }, tooltip = "Sword Skills held down after use put you in a Channelled Ready Stance.\nBlood Stance and Sand Stance count as Ready Stance and enhance specific Skills.", list = {{val="NONE",label="None"},{val="READY",label="Ready Stance"},{val="BLOOD",label="Blood Stance"},{val="SAND",label="Sand Stance"}}, apply = function(val, modList, enemyModList)
 		if val ~= "NONE" then
 			modList:NewMod("Condition:ReadyStance", "FLAG", true, "Config")
 		end

@@ -580,6 +580,11 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		skillFlags.disable = true
 		activeSkill.disableReason = activeSkill.disableReason or (activeStatSet.requireConditionLabel or activeStatSet.requireCondition) .. " required (set it in the Configuration tab)"
 	end
+	-- Preview data: the part is known to exist but its numbers have not been revealed yet
+	if activeStatSet and activeStatSet.previewUnknown then
+		skillFlags.disable = true
+		activeSkill.disableReason = activeSkill.disableReason or "Preview: " .. (activeStatSet.label or "this part") .. " numbers were not shown yet, so it can't be calculated"
+	end
 
 	-- Apply stat-map flagged skill flags.
 	for stat, statValue in pairs(calcLib.buildSkillInstanceStats(activeEffect, activeGrantedEffect, activeStatSet, env.useAltGemQualityStats)) do

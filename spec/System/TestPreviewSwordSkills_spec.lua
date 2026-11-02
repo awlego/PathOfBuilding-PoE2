@@ -22,7 +22,7 @@ describe("TestPreviewSwordSkills", function()
 			group.gemList[1].statSet = { [grantedEffectId] = statSetIndex }
 			-- Stance-only stat sets need the matching stance configured
 			local requireCondition = data.skills[grantedEffectId].statSets[statSetIndex].requireCondition
-			build.configTab.input.bloodSandStance = ({ SandStance = "SAND", BloodStance = "BLOOD" })[requireCondition] or "NONE"
+			build.configTab.input.bloodSandStance = ({ SandStance = "SAND", BloodStance = "BLOOD", ReadyStance = "READY" })[requireCondition] or "NONE"
 			build.configTab.input.swordEnemyParried = requireCondition == "EnemyParried"
 			build.configTab:BuildModList()
 		end
@@ -205,6 +205,18 @@ describe("TestPreviewSwordSkills", function()
 		assert.is_nil(build.calcsTab.mainOutput.RupturedBleeding)
 	end)
 
+	it("lists parts the demo showed without numbers but refuses to calculate them", function()
+		equip("New Item\nShortsword\nQuality: 0")
+		mainSkillWithStatSet("Charged Slash 13/0  1", "ChargedSlashPlayer", 2)
+		assert.are.equals("Preview: Readied Spin (Ready Stance) numbers were not shown yet, so it can't be calculated", build.calcsTab.mainEnv.player.mainSkill.disableReason)
+		mainSkillWithStatSet("Perforate 13/0  1")
+		assert.are.equals("Preview: Perforate numbers were not shown yet, so it can't be calculated", build.calcsTab.mainEnv.player.mainSkill.disableReason)
+		assert.are.equals("Readied Spin (Ready Stance)", data.skills.ChargedSlashPlayer.statSets[2].label)
+		assert.are.equals(3, #data.skills.EarthrendPlayer.statSets)
+		assert.are.equals(3, #data.skills.HaemorrhagePlayer.statSets)
+		assert.are.equals(2, #data.skills.MeleeOneHandSwordPlayer.statSets)
+	end)
+
 	it("renders gem tooltips for every preview gem", function()
 		for gemId, gem in pairs(LoadModule("Data/GemsPreview")) do
 			local tooltip = new("Tooltip"):Tooltip()
@@ -223,7 +235,7 @@ describe("TestPreviewSwordSkills", function()
 			{ "New Item\nIron Greatsword\nQuality: 0" },
 			{ "New Item\nShortsword\nQuality: 0", "New Item\nShortsword\nQuality: 0" },
 		}
-		local gems = { "Engage", "Bloodied Blade", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit" }
+		local gems = { "Engage", "Bloodied Blade", "Perforate", "World Cutter", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit" }
 		for _, loadout in ipairs(loadouts) do
 			newBuild()
 			for slotIndex, raw in ipairs(loadout) do
@@ -237,7 +249,9 @@ describe("TestPreviewSwordSkills", function()
 				for statSetIndex in ipairs(gemData.grantedEffect.statSets) do
 					local output = mainSkillWithStatSet(gemName .. " 20/0  1", gemData.grantedEffectId, statSetIndex)
 					local label = gemName .. " #" .. statSetIndex .. " with " .. #loadout .. " weapon(s) " .. loadout[1]
-					if gemName == "Cyclone" and #loadout == 1 and loadout[1]:find("Shortsword") then
+					if gemData.grantedEffect.statSets[statSetIndex].previewUnknown then
+						assert.is_truthy(build.calcsTab.mainEnv.player.mainSkill.disableReason:find("^Preview: "), label)
+					elseif gemName == "Cyclone" and #loadout == 1 and loadout[1]:find("Shortsword") then
 						assert.is_not_nil(build.calcsTab.mainEnv.player.mainSkill.disableReason, label)
 					else
 						assert.is_nil(build.calcsTab.mainEnv.player.mainSkill.disableReason, label)

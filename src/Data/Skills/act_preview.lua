@@ -61,6 +61,23 @@ local function statSetLevels(damage)
 	return levels
 end
 
+-- A part of a skill the demo showed (a tooltip tab or a described mechanic) without any numbers.
+-- It is listed so the skill's structure is complete, but calculating it is disabled until real data exists.
+local function unknownStatSet(label, baseFlags, requireCondition, requireConditionLabel)
+	return {
+		label = label,
+		previewUnknown = true,
+		requireCondition = requireCondition,
+		requireConditionLabel = requireConditionLabel,
+		incrementalEffectiveness = 0.054999999701977,
+		statDescriptionScope = "skill_stat_descriptions",
+		baseFlags = baseFlags,
+		constantStats = { },
+		stats = { },
+		levels = statSetLevels(),
+	}
+end
+
 local swordWeaponTypes = {
 	["One Hand Sword"] = true,
 	["Two Hand Sword"] = true,
@@ -102,6 +119,8 @@ local function swordSlash(id, description, oneHandOnly, twoHandOnly, dualWield)
 				stats = stats,
 				levels = statSetLevels(),
 			},
+			-- "fire shockwaves from Ready Stance"
+			[2] = unknownStatSet("Shockwaves (Ready Stance)", { attack = true, area = true }, "ReadyStance", "Ready Stance"),
 		},
 	}
 end
@@ -201,6 +220,41 @@ skills["BloodiedBladePlayer"] = {
 			},
 			levels = statSetLevels(),
 		},
+	},
+}
+
+-- Seen in the demo without a tooltip (Skills panel: Weapon Set I, 852 DPS at level 13 with three supports)
+skills["PerforatePlayer"] = {
+	name = "Perforate",
+	baseTypeName = "Perforate",
+	color = 1,
+	description = "(Preview, from the demo commentary: its tooltip was not shown) Thrust forward, sending a very narrow line of damage out in front of you.",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, },
+	weaponTypes = swordWeaponTypes,
+	castTime = 1,
+	qualityStats = { },
+	altQualityStats = { },
+	levels = gemLevels({ }),
+	statSets = {
+		[1] = unknownStatSet("Perforate", { attack = true, melee = true, area = true }),
+	},
+}
+
+-- Described in the demo commentary but not in the demo build
+skills["WorldCutterPlayer"] = {
+	name = "World Cutter",
+	baseTypeName = "World Cutter",
+	color = 1,
+	description = "(Preview, from the demo commentary: not in the demo build) Channel for about 3 seconds while your sword grows to about three times its size, then slam it down. Used from Sand Stance, it leaves a lasting aftereffect.",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Slam] = true, [SkillType.Channel] = true, },
+	weaponTypes = swordWeaponTypes,
+	castTime = 1,
+	qualityStats = { },
+	altQualityStats = { },
+	levels = gemLevels({ }),
+	statSets = {
+		[1] = unknownStatSet("Slam", { attack = true, melee = true, area = true }),
+		[2] = unknownStatSet("Aftereffect (Sand Stance)", { attack = true, area = true, duration = true }, "SandStance", "Sand Stance"),
 	},
 }
 
@@ -365,6 +419,10 @@ skills["HaemorrhagePlayer"] = {
 			},
 			levels = statSetLevels(),
 		},
+		-- Tooltip tabs shown but not opened: the Final Strike has longer range, Ruptures more Bleeding,
+		-- and is performed immediately from Ready Stance; hitting a Bleeding target explodes in gore
+		[2] = unknownStatSet("Final Strike", { attack = true, melee = true, area = true }),
+		[3] = unknownStatSet("Explosion", { attack = true, area = true }),
 	},
 }
 
@@ -439,6 +497,8 @@ skills["ChargedSlashPlayer"] = {
 			},
 			levels = statSetLevels(),
 		},
+		-- "Readied" tab: a spinning slash that creates Chaining Projectiles of electricity
+		[2] = unknownStatSet("Readied Spin (Ready Stance)", { attack = true, area = true, projectile = true }, "ReadyStance", "Ready Stance"),
 	},
 }
 
@@ -470,6 +530,10 @@ skills["EarthrendPlayer"] = {
 			},
 			levels = statSetLevels(),
 		},
+		-- The Fissure Triggers a Buried Blade at its end (a row of them from Ready Stance). The triggered blade
+		-- costs 0 Mana; Charged Blades (charged by Charged Slash) persist and fire Lightning beams at nearby targets.
+		[2] = unknownStatSet("Buried Blade: Eruption", { attack = true, area = true }),
+		[3] = unknownStatSet("Buried Blade: Charged Blades", { attack = true, area = true, duration = true }),
 	},
 }
 
