@@ -223,6 +223,24 @@ skills["BloodiedBladePlayer"] = {
 	},
 }
 
+-- The demo's Parry sat on the sword Weapon Set (skill bar: attack time 0.66s, "Parry incoming Hits and leave the
+-- enemy off balance"). PoB's exported Parry needs a Buckler, so this is a separate preview gem.
+skills["SwordParryPlayer"] = {
+	name = "Sword Parry",
+	baseTypeName = "Sword Parry",
+	color = 1,
+	description = "(Preview: the Duelist demo's Parry, used with Swords) Parry incoming Hits and leave the enemy off balance.",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Melee] = true, [SkillType.Physical] = true, [SkillType.Channel] = true, [SkillType.Duration] = true, [SkillType.ActiveBlock] = true, [SkillType.UsableWhileMoving] = true, },
+	weaponTypes = swordWeaponTypes,
+	castTime = 1,
+	qualityStats = { },
+	altQualityStats = { },
+	levels = gemLevels({ }),
+	statSets = {
+		[1] = unknownStatSet("Parry", { attack = true, melee = true, area = true }),
+	},
+}
+
 -- Seen in the demo without a tooltip (Skills panel: Weapon Set I, 852 DPS at level 13 with three supports)
 skills["PerforatePlayer"] = {
 	name = "Perforate",
@@ -462,6 +480,13 @@ skills["RendingDashPlayer"] = {
 			},
 			levels = statSetLevels(),
 		},
+		-- "Wind Blades on targets Hit immediately activate, dealing 50% more damage". Wind Blades come from
+		-- another (unrevealed) source, so only the 50% more is known.
+		[2] = (function()
+			local statSet = unknownStatSet("Activated Wind Blades", { attack = true, area = true })
+			statSet.baseMods = { mod("Damage", "MORE", 50, 0, 0) }
+			return statSet
+		end)(),
 	},
 }
 

@@ -215,6 +215,9 @@ describe("TestPreviewSwordSkills", function()
 		assert.are.equals(3, #data.skills.EarthrendPlayer.statSets)
 		assert.are.equals(3, #data.skills.HaemorrhagePlayer.statSets)
 		assert.are.equals(2, #data.skills.MeleeOneHandSwordPlayer.statSets)
+		assert.are.equals("Activated Wind Blades", data.skills.RendingDashPlayer.statSets[2].label)
+		assert.are.equals(50, data.skills.RendingDashPlayer.statSets[2].baseMods[1].value)
+		assert.are.equals("SwordParryPlayer", data.gems["Metadata/Items/Gems/SkillGemSwordParry"].grantedEffectId)
 	end)
 
 	it("renders gem tooltips for every preview gem", function()
@@ -235,7 +238,7 @@ describe("TestPreviewSwordSkills", function()
 			{ "New Item\nIron Greatsword\nQuality: 0" },
 			{ "New Item\nShortsword\nQuality: 0", "New Item\nShortsword\nQuality: 0" },
 		}
-		local gems = { "Engage", "Bloodied Blade", "Perforate", "World Cutter", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit" }
+		local gems = { "Engage", "Sword Parry", "Bloodied Blade", "Perforate", "World Cutter", "Cyclone", "Haemorrhage", "Rending Dash", "Charged Slash", "Earthrend", "Blade Conduit" }
 		for _, loadout in ipairs(loadouts) do
 			newBuild()
 			for slotIndex, raw in ipairs(loadout) do
