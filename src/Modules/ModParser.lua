@@ -2192,6 +2192,14 @@ local function flag(name, ...)
 	return mod(name, "FLAG", true, ...)
 end
 
+-- "Gain X% of maximum Energy Shield as <threshold>"; the predicted 1.0 keystone Indomitable Will grants these from Mana instead
+local function thresholdFromEnergyShield(name, num)
+	return {
+		mod(name, "BASE", 1, { type = "PercentStat", stat = "EnergyShield", percent = num }, { type = "Condition", var = "ThresholdsFromManaInsteadOfEnergyShield", neg = true }),
+		mod(name, "BASE", 1, { type = "PercentStat", stat = "Mana", percent = num }, { type = "Condition", var = "ThresholdsFromManaInsteadOfEnergyShield" }),
+	}
+end
+
 local gems = {}
 for id in pairs(data.gems) do
     table.insert(gems, id)
@@ -2624,6 +2632,21 @@ local specialModList = {
 	["you can wield two%-handed axes, maces and swords in one hand"] = { flag("GiantsBlood") },
 	["you can equip a focus while wielding a staff"] = { flag("InstrumentsOfPower") },
 	["you can equip a non%-unique sceptre while wielding a talisman"] = { flag("LordOfTheWilds") },
+	-- Predicted 1.0 keystones (TreeData/1_0)
+	["you can wield a wand in your off hand while wielding a bow"] = { flag("ArcaneArchery") },
+	["you deal no damage over time"] = { mod("Damage", "MORE", -100, nil, ModFlag.Dot) },
+	-- PoB's Withered already raises all Chaos Damage taken (hits and damage over time), so this only marks the line as handled
+	["withered you inflict also increases chaos hit damage taken"] = { flag("WitherAffectsChaosHits") },
+	["stun and ailment threshold from energy shield is instead granted from mana"] = { flag("Condition:ThresholdsFromManaInsteadOfEnergyShield") },
+	["impales inflicted on targets pinned by you have (%d+)%% increased magnitude"] = function(num) return {
+		mod("ImpaleEffect", "INC", num, { type = "ActorCondition", actor = "enemy", var = "Pinned" }),
+	} end,
+	["recover (%d+)%% of maximum life on killing a bleeding enemy"] = function(num) return {
+		mod("LifeOnKill", "BASE", 1, { type = "PercentStat", stat = "Life", percent = num }, { type = "ActorCondition", actor = "enemy", var = "Bleeding" }),
+	} end,
+	["gain %d+ rage when you kill a bleeding enemy"] = {
+		flag("Condition:CanGainRage", { type = "ActorCondition", actor = "enemy", var = "Bleeding" }),
+	},
 	["gain armour equal to (%d+)%% of total strength requirements of equipped boots, gloves and helmet"] = function(num) return {
 		mod("Armour", "BASE", 1, { type = "PercentStat", stat = "StrRequirementsOnBoots", percent = num }),
 		mod("Armour", "BASE", 1, { type = "PercentStat", stat = "StrRequirementsOnGloves", percent = num }),
@@ -5371,10 +5394,10 @@ local specialModList = {
 		return { flag(firstToUpper(ailment) .. "Immune", {type = "Condition", var = "Majority" .. firstToUpper(color) .. "SocketedSupports"})}
 	end,
 	["gain (%d+)%% of maximum energy shield as additional (%a+) threshold"] = function(num, _, statType)
-		return { mod(firstToUpper(statType) .. "Threshold", "BASE", 1, { type = "PercentStat", stat = "EnergyShield", percent = num }) }
+		return thresholdFromEnergyShield(firstToUpper(statType) .. "Threshold", num)
 	end,
 	["gain additional (%a+) threshold equal to (%d+)%% of maximum energy shield"] = function(_, statType, num)
-		return { mod(firstToUpper(statType) .. "Threshold", "BASE", 1, { type = "PercentStat", stat = "EnergyShield", percent = num }) }
+		return thresholdFromEnergyShield(firstToUpper(statType) .. "Threshold", num)
 	end,
 	["(%d+)%% increased maximum life, mana and energy shield"] = function(num) return {
 		mod("Life", "INC", num),

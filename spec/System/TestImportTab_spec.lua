@@ -45,6 +45,7 @@ describe("ImportTab", function()
 	end)
 
 	it("imports Split Personality alternate class start from character JSON", function()
+		build.treeTab:ConvertToVersion(liveTreeVersion, true) -- imports land on the live tree
 		local spec = build.spec
 		-- path to the socket from the Witch start the character is imported with, so the tree stays connected
 		spec:SelectClass(spec.tree.classNameMap.Witch)

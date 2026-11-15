@@ -330,9 +330,14 @@ function ItemsTabClass:ItemsTab(build)
 
 	self.sockets = { }
 	local socketOrder = { }
-	for _, node in pairs(build.latestTree.nodes) do
-		if node.type == "Socket" or node.containJewelSocket then
-			t_insert(socketOrder, node)
+	local seenSockets = { }
+	-- The live tree can place sockets where the latest (predicted) tree has none, and imported characters use it
+	for _, tree in ipairs({ build.latestTree, liveTreeVersion ~= latestTreeVersion and main:LoadTree(liveTreeVersion) or nil }) do
+		for _, node in pairs(tree.nodes) do
+			if (node.type == "Socket" or node.containJewelSocket) and not seenSockets[node.id] then
+				seenSockets[node.id] = true
+				t_insert(socketOrder, node)
+			end
 		end
 	end
 	table.sort(socketOrder, function(a, b)
@@ -2703,18 +2708,20 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 		local weapon1Sel = itemSet[slotName == "Weapon 2" and "Weapon 1" or "Weapon 1 Swap"].selItemId or 0
 		local weapon1Base = self.items[weapon1Sel] and self.items[weapon1Sel].base or "Unarmed"
 		-- Calcs tab isn't loaded yet when the items tab gets loaded, so assume we have Giant's Blood until proven wrong
-		local giantsBlood, instrumentsOfPower, lordOfTheWilds = true, true, true
+		local giantsBlood, instrumentsOfPower, lordOfTheWilds, arcaneArchery = true, true, true, true
 		if flagState then
 			giantsBlood = flagState.giantsBlood
 			instrumentsOfPower = flagState.instrumentsOfPower
 			lordOfTheWilds = flagState.lordOfTheWilds
+			arcaneArchery = flagState.arcaneArchery
 		elseif self.build.calcsTab and self.build.calcsTab.mainEnv then
 			giantsBlood = self.build.calcsTab.mainEnv.modDB:Flag(nil, "GiantsBlood")
 			instrumentsOfPower = self.build.calcsTab.mainEnv.modDB:Flag(nil, "InstrumentsOfPower")
 			lordOfTheWilds = self.build.calcsTab.mainEnv.modDB:Flag(nil, "LordOfTheWilds")
+			arcaneArchery = self.build.calcsTab.mainEnv.modDB:Flag(nil, "ArcaneArchery")
 		end
 		if weapon1Base.type == "Bow" then
-			return item.type == "Quiver"
+			return item.type == "Quiver" or (arcaneArchery and item.type == "Wand")
 		elseif weapon1Base.type == "Talisman" and lordOfTheWilds then
 			return item.type == "Sceptre" and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC"
 		elseif weapon1Base.type == "Staff" and instrumentsOfPower then

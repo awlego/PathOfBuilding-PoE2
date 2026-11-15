@@ -8,9 +8,11 @@ liveTargetVersion = "0_1"
 -- Skill tree versions
 ---Added for convenient indexing of skill tree versions.
 ---@type string[]
-treeVersionList = { "0_1", "0_2", "0_3", "0_4", "0_5" }
+treeVersionList = { "0_1", "0_2", "0_3", "0_4", "0_5", "1_0" }
 --- Always points to the latest skill tree version.
 latestTreeVersion = treeVersionList[#treeVersionList]
+---Tree version of the live game. Character import uses it, since latestTreeVersion is the predicted 1.0 tree on this branch.
+liveTreeVersion = "0_5"
 ---Tree version where multiple skill trees per build were introduced to PoBC.
 defaultTreeVersion = treeVersionList[1]
 ---Display, comparison and export data for all supported skill tree versions.
@@ -35,5 +37,11 @@ treeVersions = {
 	["0_5"] = {
 		display = "0_5",
 		num = 0.5,
+	},
+	-- Predicted 1.0 tree built from ExileCon 2026 footage (src/Export/Predictions); reuses the 0_5 images.
+	["1_0"] = {
+		display = "1_0 (predicted)",
+		num = 1.0,
+		assetsFrom = "0_5",
 	},
 }

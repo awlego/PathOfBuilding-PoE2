@@ -1686,6 +1686,7 @@ describe("TestSkills", function()
 	end)
 
 	it("uses the main skill's weapon set for non-skill sidebar values", function()
+		build.treeTab:ConvertToVersion(liveTreeVersion, true) -- node 61472 is a live-tree Strength passive
 		build.skillsTab:PasteSocketGroup("Spark 20/0  1")
 		local group = build.skillsTab.socketGroupList[1]
 		assignWeaponSet(group, 1)

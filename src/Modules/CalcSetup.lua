@@ -1165,6 +1165,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		giantsBlood = nodesModsList:Flag(nil, "GiantsBlood") or modDB:Flag(nil, "GiantsBlood") or false,
 		instrumentsOfPower = nodesModsList:Flag(nil, "InstrumentsOfPower") or modDB:Flag(nil, "InstrumentsOfPower") or false,
 		lordOfTheWilds = nodesModsList:Flag(nil, "LordOfTheWilds") or modDB:Flag(nil, "LordOfTheWilds") or false,
+		arcaneArchery = nodesModsList:Flag(nil, "ArcaneArchery") or modDB:Flag(nil, "ArcaneArchery") or false,
 	}
 	-- Only mutate equipped items in the real build pass; calculator overrides (e.g. node power) are transient.
 	if mode == "MAIN" then
@@ -1172,10 +1173,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 		local losingGiantsBlood = cache and cache.giantsBlood and not weaponFlagState.giantsBlood
 		local losingInstrumentsOfPower = cache and cache.instrumentsOfPower and not weaponFlagState.instrumentsOfPower
 		local losingLordOfTheWilds = cache and cache.lordOfTheWilds and not weaponFlagState.lordOfTheWilds
-		if losingGiantsBlood or losingInstrumentsOfPower or losingLordOfTheWilds then -- Only validate socket when losing Keystone / Ascendancy
+		local losingArcaneArchery = cache and cache.arcaneArchery and not weaponFlagState.arcaneArchery
+		if losingGiantsBlood or losingInstrumentsOfPower or losingLordOfTheWilds or losingArcaneArchery then -- Only validate socket when losing Keystone / Ascendancy
 			build.itemsTab:ValidateWeaponSlots(weaponFlagState)
 		end
-		build.itemsTab.lastWeaponFlagState = { giantsBlood = weaponFlagState.giantsBlood, instrumentsOfPower = weaponFlagState.instrumentsOfPower, lordOfTheWilds = weaponFlagState.lordOfTheWilds }
+		build.itemsTab.lastWeaponFlagState = { giantsBlood = weaponFlagState.giantsBlood, instrumentsOfPower = weaponFlagState.instrumentsOfPower, lordOfTheWilds = weaponFlagState.lordOfTheWilds, arcaneArchery = weaponFlagState.arcaneArchery }
 	end
 
 	-- Build and merge item modifiers, and create list of radius jewels
@@ -1211,6 +1213,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		local giantsBlood = weaponFlagState.giantsBlood
 		local instrumentsOfPower = weaponFlagState.instrumentsOfPower
 		local lordOfTheWilds = weaponFlagState.lordOfTheWilds
+		local arcaneArchery = weaponFlagState.arcaneArchery
 		for _, slot in pairs(build.itemsTab.orderedSlots) do
 			local slotName = slot.slotName
 			-- ignore item in Ring 3 if The Unseen Hand is not allocated
@@ -1232,7 +1235,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 				local allowInstrumentsOfPower = instrumentsOfPower and override.repItem.base.type == "Staff" and item and item.base.type == "Focus"
 				local allowGiantsBlood = giantsBlood and item and item.type ~= "Quiver" and (override.repItem.base.type == "Two Hand Sword" or override.repItem.base.type == "Two Hand Axe" or override.repItem.base.type == "Two Hand Mace")
 				local allowQuiver = (override.repItem.base.type == "Bow" and item and item.base.type == "Quiver")
-				local allowOffHand = allowLordOfTheWilds or allowInstrumentsOfPower or allowGiantsBlood or allowQuiver
+				local allowArcaneArchery = arcaneArchery and override.repItem.base.type == "Bow" and item and item.base.type == "Wand"
+				local allowOffHand = allowLordOfTheWilds or allowInstrumentsOfPower or allowGiantsBlood or allowQuiver or allowArcaneArchery
 				if not allowOffHand then
 					goto continue
 				end

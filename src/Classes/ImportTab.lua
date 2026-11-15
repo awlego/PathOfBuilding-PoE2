@@ -131,7 +131,7 @@ function ImportTabClass:ImportTab(build)
 	self.controls.charImportItemsIgnoreWeaponSwap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.charImportItems, "RIGHT" }, { 380, 0, 18 }, "Ignore weapon swap:", nil, "Ignore items and skills in weapon swap.", false)
 
 	-- Undying Hate / Heroic Tragedy survey: fetch the character, log the jewel's hidden value for its socket, say where to move it next
-	self.survey = new("UndyingHateSurvey"):UndyingHateSurvey(build.latestTree, (main.userPath or "").."UndyingHateSurvey.csv")
+	self.survey = new("UndyingHateSurvey"):UndyingHateSurvey(main:LoadTree(liveTreeVersion), (main.userPath or "").."UndyingHateSurvey.csv")
 	self.surveyStatus = "^7Pick your character on the left, socket the jewel at 12 o'clock, log out, Fetch."
 	self.controls.sectionSurvey = new("SectionControl"):SectionControl({ "TOPLEFT", self.controls.sectionCharImport, "TOPRIGHT" }, { 10, 0, 600, 272 }, "Undying Hate / Heroic Tragedy Survey")
 	self.controls.surveyIntro = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.sectionSurvey, "TOPLEFT" }, { 6, 14, 0, 14 }, "^7Logs the hidden value the game rolls for an Undying Hate or Heroic Tragedy per socket.")
@@ -831,7 +831,7 @@ function ImportTabClass:BuildCharacterList(league)
 
 			classColor = colorCodes.DEFAULT
 			if charClass ~= "?" then
-				local tree = main:LoadTree(latestTreeVersion)
+				local tree = main:LoadTree(liveTreeVersion)
 				local ascendClass = tree and tree.ascendNameMap[charClass]
 				local baseClassName = ascendClass and ascendClass.class.name
 				classColor = colorCodes[charClass:upper()] or (baseClassName and colorCodes[baseClassName:upper()]) or "^7"
@@ -1104,10 +1104,10 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 		end
 	end
 
-	self.build.spec:ImportFromNodeList(charData.class, nil, nil, charPassiveData.alternate_ascendancy or 0, hashes, weaponSets, {}, charPassiveData.mastery_effects or {}, latestTreeVersion)
+	self.build.spec:ImportFromNodeList(charData.class, nil, nil, charPassiveData.alternate_ascendancy or 0, hashes, weaponSets, {}, charPassiveData.mastery_effects or {}, liveTreeVersion)
 
-	-- workaround to update the ui to last option
-	self.build.treeTab.controls.versionSelect.selIndex = #self.build.treeTab.treeVersions
+	-- workaround to update the ui to the imported tree's version
+	self.build.treeTab.controls.versionSelect:SelByValue(liveTreeVersion, "value")
 	-- attributes nodes
 	for skillId, nodeInfo in pairs(charPassiveData.skill_overrides) do
 		local id = tonumber(skillId)
@@ -1498,7 +1498,7 @@ function ImportTabClass:ImportItem(itemData, slotName)
 				return
 			end
 		elseif itemData.inventoryId == "PassiveJewels" then
-			slotName = "Jewel ".. self.build.latestTree.jewelSlots[itemData.x + 1]
+			slotName = "Jewel ".. main:LoadTree(liveTreeVersion).jewelSlots[itemData.x + 1]
 		elseif itemData.inventoryId == "Flask" then
 			if itemData.x > 1 then
 				slotName = "Charm " .. (itemData.x - 1)

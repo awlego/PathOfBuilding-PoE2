@@ -578,6 +578,7 @@ Item Level: 80
 	end
 
 	it("rebuilds an allocated jewel socket's distance from the class start", function()
+		build.treeTab:ConvertToVersion(liveTreeVersion, true) -- socket 60735 is a live-tree socket
 		local socket = build.spec.nodes[60735]
 		build.spec:AllocNode(socket)
 

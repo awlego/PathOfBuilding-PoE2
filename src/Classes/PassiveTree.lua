@@ -617,14 +617,20 @@ end
 
 -- Checks if a given image is present and downloads it from the given URL if it isn't there
 function PassiveTreeClass:LoadImage(imgName, data, ...)
-	local imgFile = io.open("TreeData/"..self.treeVersion.."/"..imgName, "r")
+	local dir = "TreeData/"..self.treeVersion.."/"
+	local imgFile = io.open(dir..imgName, "r")
+	if not imgFile and treeVersions[self.treeVersion].assetsFrom then
+		-- Predicted trees ship only their data and borrow the images of the tree they were built from
+		dir = "TreeData/"..treeVersions[self.treeVersion].assetsFrom.."/"
+		imgFile = io.open(dir..imgName, "r")
+	end
 	if imgFile then
 		imgFile:close()
 	else
 		ConPrintf("Image '%s' not found...", imgName)
 	end
 	data.handle = NewImageHandle()
-	data.handle:Load("TreeData/"..self.treeVersion.."/"..imgName, ...)
+	data.handle:Load(dir..imgName, ...)
 	data.width, data.height = data.handle:ImageSize()
 end
 
