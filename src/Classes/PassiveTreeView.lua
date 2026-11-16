@@ -54,7 +54,171 @@ function PassiveTreeViewClass:PassiveTreeView()
 	self.showStatDifferences = true
 	self.hoverNode = nil
 	self.connectorQueue = {}
+	-- Predicted trees (TreeData/1_0): overlay of the differences from the live tree, and every socket's radius at once
+	self.showPredictionDiff = false
+	self.showAllSocketRadii = false
+	self.allSocketRadiusIndex = 2
+	self.ghostTooltip = new("Tooltip"):Tooltip()
 	return self
+end
+
+-- Status of a node on a predicted tree: colour, short label
+local predictionStatusInfo = {
+	same = { { 0.2, 0.9, 0.2 }, "^x33E633", "Seen unchanged in the footage" },
+	moved = { { 1, 0.9, 0 }, "^xFFE600", "Moved" },
+	new = { { 1, 0.2, 1 }, "^xFF33FF", "New in 1.0 (seen in the footage)" },
+	art = { { 1, 0.55, 0 }, "^xFF8C00", "Same place, new art (stats probably changed)" },
+	spoiled = { { 1, 1, 1 }, "^xFFFFFF", "Revealed by a tooltip" },
+	rule = { { 0.3, 0.6, 1 }, "^x4D99FF", "Changed by a stated rule" },
+	guess = { { 0.6, 0.3, 1 }, "^x994DFF", "Guessed" },
+}
+PassiveTreeViewClass.predictionStatusInfo = predictionStatusInfo
+
+local function drawLine(x1, y1, x2, y2, width)
+	local dx, dy = x2 - x1, y2 - y1
+	local len = math.sqrt(dx * dx + dy * dy)
+	if len < 0.5 then
+		return
+	end
+	local nx, ny = -dy / len * width / 2, dx / len * width / 2
+	DrawImageQuad(nil, x1 + nx, y1 + ny, x2 + nx, y2 + ny, x2 - nx, y2 - ny, x1 - nx, y1 - ny)
+end
+
+-- Wraps a long note into tooltip lines
+local function addWrapped(tooltip, size, text, prefix)
+	local line = ""
+	for word in text:gmatch("%S+") do
+		if #line + #word > 70 and #line > 0 then
+			tooltip:AddLine(size, prefix .. line)
+			line = word
+		else
+			line = #line > 0 and (line .. " " .. word) or word
+		end
+	end
+	if #line > 0 then
+		tooltip:AddLine(size, prefix .. line)
+	end
+end
+
+function PassiveTreeViewClass:DrawPredictionOverlay(build, tree, treeToScreen, scale, hoverNode, cursorX, cursorY, viewPort)
+	local spec = build.spec
+	SetDrawLayer(nil, 22)
+	-- Areas the footage shows (everything else is the 0.5 tree plus guesses)
+	for _, area in ipairs(tree.predictionCoverage or { }) do
+		local poly = area.poly
+		if area.closeup then
+			SetDrawColor(1, 1, 1, 0.35)
+		else
+			SetDrawColor(0.4, 0.9, 1, 0.5)
+		end
+		for i = 1, #poly do
+			local a, b = poly[i], poly[i % #poly + 1]
+			local x1, y1 = treeToScreen(a[1] * tree.scaleImage, a[2] * tree.scaleImage)
+			local x2, y2 = treeToScreen(b[1] * tree.scaleImage, b[2] * tree.scaleImage)
+			drawLine(x1, y1, x2, y2, 2)
+		end
+	end
+	-- Rings on changed nodes, arrows from where moved nodes were
+	for nodeId, node in pairs(spec.nodes) do
+		local status = node.predictionStatus and predictionStatusInfo[node.predictionStatus]
+		if status and node.x and node.group and not node.ascendancyName then
+			local scrX, scrY = treeToScreen(node.x, node.y)
+			if scrX > viewPort.x - 200 and scrX < viewPort.x + viewPort.width + 200 and scrY > viewPort.y - 200 and scrY < viewPort.y + viewPort.height + 200 then
+				local col = status[1]
+				if node.predictionFrom then
+					SetDrawColor(col[1], col[2], col[3], 0.8)
+					local fx, fy = treeToScreen(node.predictionFrom[1] * tree.scaleImage, node.predictionFrom[2] * tree.scaleImage)
+					drawLine(fx, fy, scrX, scrY, 2)
+				end
+				if node.predictionStatus ~= "same" then
+					SetDrawColor(col[1], col[2], col[3], 0.9)
+					local size = (node.size or 40) * scale * 1.15 + 3
+					DrawImage(self.highlightRing, scrX - size, scrY - size, size * 2, size * 2)
+				end
+			end
+		end
+	end
+	-- Ghosts of removed 0.5 nodes
+	local hoverGhost
+	local ghostSize = m_max(5, 26 * scale)
+	SetDrawColor(1, 0.15, 0.15, 0.85)
+	for _, ghost in ipairs(tree.predictionRemoved or { }) do
+		local scrX, scrY = treeToScreen(ghost.x * tree.scaleImage, ghost.y * tree.scaleImage)
+		if scrX > viewPort.x and scrX < viewPort.x + viewPort.width and scrY > viewPort.y and scrY < viewPort.y + viewPort.height then
+			local s = ghost.type == "notable" and ghostSize * 1.5 or ghost.type == "keystone" and ghostSize * 2 or ghostSize
+			drawLine(scrX - s, scrY - s, scrX + s, scrY + s, 2)
+			drawLine(scrX - s, scrY + s, scrX + s, scrY - s, 2)
+			if not hoverNode and not hoverGhost and math.abs(cursorX - scrX) <= s and math.abs(cursorY - scrY) <= s then
+				hoverGhost = ghost
+			end
+		end
+	end
+	-- Legend
+	SetDrawLayer(nil, 90)
+	local counts = { }
+	for _, node in pairs(spec.nodes) do
+		if node.predictionStatus then
+			counts[node.predictionStatus] = (counts[node.predictionStatus] or 0) + 1
+		end
+	end
+	local lx, ly = viewPort.x + 6, viewPort.y + 32
+	SetDrawColor(0, 0, 0, 0.75)
+	DrawImage(nil, lx - 4, ly - 4, 330, 18 * 9 + 8)
+	local row = 0
+	for _, key in ipairs({ "new", "moved", "art", "spoiled", "rule", "guess", "same" }) do
+		local info = predictionStatusInfo[key]
+		DrawString(lx, ly + row * 18, "LEFT", 16, "VAR", info[2] .. info[3] .. "^7: " .. (counts[key] or 0))
+		row = row + 1
+	end
+	DrawString(lx, ly + row * 18, "LEFT", 16, "VAR", "^xFF3333X^7 removed from 0.5: " .. #(tree.predictionRemoved or { }))
+	DrawString(lx, ly + (row + 1) * 18, "LEFT", 16, "VAR", "^x66E6FFOutlined^7: areas shown in the footage")
+	if hoverGhost then
+		SetDrawLayer(nil, 100)
+		local tt = self.ghostTooltip
+		tt:Clear()
+		tt.center = false
+		tt:AddLine(20, "^xFF5555Removed: ^7" .. (hoverGhost.name or "?"))
+		for _, line in ipairs(hoverGhost.stats or { }) do
+			tt:AddLine(16, "^x8888FF" .. line)
+		end
+		tt:AddSeparator(10)
+		addWrapped(tt, 14, "0.5 node, gone in the predicted 1.0 tree: " .. (hoverGhost.reason or ""), "^7")
+		tt:Draw(cursorX + 16, cursorY + 8, nil, nil, viewPort)
+	end
+end
+
+function PassiveTreeViewClass:DrawAllSocketRadii(build, tree, treeToScreen, scale)
+	local spec = build.spec
+	local radData = build.data.jewelRadius[self.allSocketRadiusIndex]
+	if not radData then
+		return
+	end
+	SetDrawLayer(nil, 24)
+	local outerSize = radData.outer * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale
+	local inRadius = { }
+	for nodeId in pairs(tree.sockets) do
+		local node = spec.nodes[nodeId]
+		if node and node.name == "Jewel Socket" and not node.ascendancyName and node.x then
+			local scrX, scrY = treeToScreen(node.x, node.y)
+			SetDrawColor(radData.col)
+			DrawImage(self.ring, scrX - outerSize, scrY - outerSize, outerSize * 2, outerSize * 2)
+			if node.nodesInRadius and node.nodesInRadius[self.allSocketRadiusIndex] then
+				for id in pairs(node.nodesInRadius[self.allSocketRadiusIndex]) do
+					inRadius[id] = (inRadius[id] or 0) + 1
+				end
+			end
+		end
+	end
+	-- Mark notables and keystones that some socket reaches (brighter when several sockets reach them)
+	for id, n in pairs(inRadius) do
+		local node = spec.nodes[id]
+		if node and (node.type == "Notable" or node.type == "Keystone") and node.x then
+			local scrX, scrY = treeToScreen(node.x, node.y)
+			SetDrawColor(radData.col)
+			local size = (node.size or 40) * scale * (1.2 + 0.25 * m_min(n, 3))
+			DrawImage(self.highlightRing, scrX - size, scrY - size, size * 2, size * 2)
+		end
+	end
 end
 
 function PassiveTreeViewClass:Load(xml, fileName)
@@ -73,6 +237,9 @@ function PassiveTreeViewClass:Load(xml, fileName)
 	if xml.attrib.showStatDifferences then
 		self.showStatDifferences = xml.attrib.showStatDifferences == "true"
 	end
+	self.showPredictionDiff = xml.attrib.showPredictionDiff == "true"
+	self.showAllSocketRadii = xml.attrib.showAllSocketRadii == "true"
+	self.allSocketRadiusIndex = tonumber(xml.attrib.allSocketRadiusIndex) or self.allSocketRadiusIndex
 end
 
 function PassiveTreeViewClass:Save(xml)
@@ -83,6 +250,9 @@ function PassiveTreeViewClass:Save(xml)
 		zoomY = tostring(self.zoomY),
 		searchStr = self.searchStr,
 		showStatDifferences = tostring(self.showStatDifferences),
+		showPredictionDiff = tostring(self.showPredictionDiff),
+		showAllSocketRadii = tostring(self.showAllSocketRadii),
+		allSocketRadiusIndex = tostring(self.allSocketRadiusIndex),
 	}
 end
 
@@ -1315,6 +1485,13 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		end
 	end
 
+	if self.showPredictionDiff and tree.predictionCoverage then
+		self:DrawPredictionOverlay(build, tree, treeToScreen, scale, hoverNode, cursorX, cursorY, viewPort)
+	end
+	if self.showAllSocketRadii then
+		self:DrawAllSocketRadii(build, tree, treeToScreen, scale)
+	end
+
 	-- Draw ring overlays for jewel sockets
 	local function drawJewelRadius(jewel, scrX, scrY, tint)
 		local effectiveRadiusIndex = jewel.jewelRadiusIndex
@@ -1722,6 +1899,37 @@ function PassiveTreeViewClass:AddNodeName(tooltip, node, build)
 		end
 		if attribTotals["Int"] >= 40 then
 			tooltip:AddLine(fontSizeBig, "^7Can support "..colorCodes.INTELLIGENCE.."Intelligence ^7threshold jewels", "FONTIN SC")
+		end
+	end
+	if node.predictionStatus and predictionStatusInfo[node.predictionStatus] then
+		local info = predictionStatusInfo[node.predictionStatus]
+		tooltip:AddLine(16, info[2] .. "1.0 prediction: " .. info[3])
+		if node.predictionNote then
+			addWrapped(tooltip, 14, node.predictionNote, "^7")
+		end
+	elseif build.spec.tree.predictionCoverage and not node.ascendancyName then
+		tooltip:AddLine(14, "^8Not shown in the 1.0 footage: kept as in 0.5")
+	end
+	if node.type == "Socket" and node.nodesInRadius and (self.showAllSocketRadii or build.spec.tree.predictionCoverage) then
+		local radIndex = self.showAllSocketRadii and self.allSocketRadiusIndex or 2
+		local radData = build.data.jewelRadius[radIndex]
+		local names, small = { }, 0
+		for _, n in pairs(node.nodesInRadius[radIndex] or { }) do
+			if n.type == "Notable" or n.type == "Keystone" then
+				t_insert(names, n.dn)
+			elseif n.type == "Normal" then
+				small = small + 1
+			end
+		end
+		table.sort(names)
+		tooltip:AddSeparator(10)
+		tooltip:AddLine(16, (radData and radData.col or "^7") .. (radData and radData.label or "") .. " radius^7: " .. #names .. " notables/keystones, " .. small .. " small passives")
+		for i, name in ipairs(names) do
+			if i > 14 then
+				tooltip:AddLine(14, "^7  ...")
+				break
+			end
+			tooltip:AddLine(14, "^7  " .. name)
 		end
 	end
 	if node.type == "Socket" and node.alloc then

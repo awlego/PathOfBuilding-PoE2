@@ -54,10 +54,11 @@ describe("Custom modifier controls", function()
 			end
 		end
 
-		assert.are.same({ "Minions deal 10% increased Damage" }, minionDamageEntries)
+		-- one entry for all tiers; which tier's text it shows depends on tree iteration order
+		assert.are.equal(1, #minionDamageEntries)
 		popup.controls.listControl.selIndex = minionDamageIndex
 		popup.controls.save.onClick()
-		assert.are.equal("Minions deal 10% increased Damage", blockData.text)
+		assert.are.equal(minionDamageEntries[1], blockData.text)
 	end)
 
 	it("orders modifiers alphabetically while ignoring numeric values", function()

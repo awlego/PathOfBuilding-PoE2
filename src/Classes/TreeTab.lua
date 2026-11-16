@@ -342,6 +342,31 @@ function TreeTabClass:TreeTab(build)
 	self.controls.specConvertAll = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.specConvert, "RIGHT" }, { 8, 0, function() return DrawStringWidth(16, "VAR", buildConvertAllButtonLabel()) + 20 end, 20 }, buildConvertAllButtonLabel, function()
 		self:OpenVersionConvertAllPopup(getLatestTreeVersion())
 	end)
+	-- Predicted-tree toolbar (top left of the tree view)
+	self.anchorPredict = new("Control"):Control(nil, { 0, 0, 0, 20 })
+	self.controls.predictDiff = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.anchorPredict, "RIGHT" }, { 150, 0, 20 }, "^7Show 1.0 changes:", function(state)
+		self.viewer.showPredictionDiff = state
+	end)
+	self.controls.predictDiff.shown = function()
+		return self.build.spec.tree.predictionCoverage ~= nil
+	end
+	self.controls.predictDiff.tooltipText = "Colour the nodes of this predicted tree by how they differ from the 0.5 tree:\nnew, moved, new art, revealed by a tooltip, changed by a stated rule, or guessed.\nRed crosses mark 0.5 nodes that are gone (hover for what they were).\nThe outlined areas are the parts of the tree shown in the ExileCon footage; outside them the tree is 0.5 plus guesses."
+	self.controls.allSocketRadii = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.predictDiff, "RIGHT" }, { 150, 0, 20 }, "^7All socket radii:", function(state)
+		self.viewer.showAllSocketRadii = state
+	end)
+	self.controls.allSocketRadii.tooltipText = "Draw the chosen jewel radius around every jewel socket at once and ring the notables and keystones inside.\nHover a socket to list what its radius reaches."
+	local radiusList = { }
+	for i, rad in ipairs(self.build.data.jewelRadius) do
+		if rad.inner == 0 and i <= 4 then
+			t_insert(radiusList, { label = rad.label, index = i })
+		end
+	end
+	self.controls.allSocketRadiusSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.allSocketRadii, "RIGHT" }, { 8, 0, 100, 20 }, radiusList, function(index, value)
+		self.viewer.allSocketRadiusIndex = value.index
+	end)
+	self.controls.allSocketRadiusSelect.shown = function()
+		return self.viewer.showAllSocketRadii
+	end
 	self.jumpToNode = false
 	self.jumpToX = 0
 	self.jumpToY = 0
@@ -351,6 +376,13 @@ end
 function TreeTabClass:Draw(viewPort, inputEvents)
 	self.anchorControls.x = viewPort.x + 4
 	self.anchorControls.y = viewPort.y + viewPort.height - 24
+	self.anchorPredict.x = viewPort.x + 4
+	self.anchorPredict.y = viewPort.y + 4
+	self.controls.predictDiff.state = self.viewer.showPredictionDiff
+	self.controls.allSocketRadii.state = self.viewer.showAllSocketRadii
+	self.controls.allSocketRadiusSelect:SelByValue(self.viewer.allSocketRadiusIndex, "index")
+	-- the radius toggle sits on its own when the tree has no prediction data
+	self.controls.allSocketRadii:SetAnchor("LEFT", self.build.spec.tree.predictionCoverage and self.controls.predictDiff or self.anchorPredict, "RIGHT", 150, 0)
 
 	for id, event in ipairs(inputEvents) do
 		if event.type == "KeyDown" then

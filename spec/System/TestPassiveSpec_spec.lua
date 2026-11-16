@@ -586,6 +586,7 @@ Item Level: 80
 	end)
 
 	it("normal passive allocation promotes the shortest path instead of using a longer detour", function()
+		build.treeTab:ConvertToVersion(liveTreeVersion, true) -- live-tree node ids and paths
 		local spec = build.spec
 		allocNode(spec, 56651, 0)
 		local weaponSetNode = allocNode(spec, 38143, 1)
@@ -603,6 +604,7 @@ Item Level: 80
 	end)
 
 	it("normal passive allocation preserves an unused weapon-set path", function()
+		build.treeTab:ConvertToVersion(liveTreeVersion, true) -- live-tree node ids and paths
 		local spec = build.spec
 		allocNode(spec, 56651, 0)
 		allocNode(spec, 35324, 0)
@@ -622,6 +624,7 @@ Item Level: 80
 	end)
 
 	it("normal passive allocation promotes a required weapon-set path", function()
+		build.treeTab:ConvertToVersion(liveTreeVersion, true) -- live-tree node ids and paths
 		local spec = build.spec
 		allocNode(spec, 35660, 1)
 		allocNode(spec, 18548, 1)
@@ -639,6 +642,7 @@ Item Level: 80
 	end)
 
 	it("weapon-set allocation cannot originate from another weapon set path", function()
+		build.treeTab:ConvertToVersion(liveTreeVersion, true) -- live-tree node ids and paths
 		local spec = build.spec
 		allocNode(spec, 56651, 0)
 		allocNode(spec, 35324, 0)
@@ -658,6 +662,7 @@ Item Level: 80
 	end)
 
 	it("normal passives cannot stay connected through weapon-set-only paths", function()
+		build.treeTab:ConvertToVersion(liveTreeVersion, true) -- live-tree node ids and paths
 		local spec = build.spec
 		allocNode(spec, 56651, 0)
 		allocNode(spec, 35234, 0)

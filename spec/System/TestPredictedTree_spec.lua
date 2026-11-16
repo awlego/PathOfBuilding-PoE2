@@ -56,17 +56,21 @@ describe("TestPredictedTree", function()
 
 	it("moves the jewel sockets into clusters", function()
 		local tree = main:LoadTree("1_0")
-		local old = main:LoadTree("0_5")
-		local count = 0
+		local count, seenNew, guessed = 0, 0, 0
 		for id, node in pairs(tree.nodes) do
-			if node.type == "Socket" and node.group and not node.ascendancyName then
+			if node.type == "Socket" and node.dn == "Jewel Socket" and node.group and not node.ascendancyName then
 				count = count + 1
-				local oldNode = old.nodes[id]
-				-- every socket is either new or one of the special 0.5 sockets
-				assert.is_true(oldNode.type ~= "Socket" or oldNode.dn ~= "Jewel Socket", "highway socket " .. id .. " kept")
+				if node.predictionStatus == "new" then
+					seenNew = seenNew + 1
+				elseif node.predictionStatus == "guess" then
+					guessed = guessed + 1
+				end
 			end
 		end
 		assert.are.equals(60, count)
+		-- sockets the footage shows inside clusters, plus guessed ones outside it
+		assert.is_true(seenNew >= 15, seenNew)
+		assert.is_true(guessed > 0, guessed)
 	end)
 
 	it("has no Critical Hit Chance on small passives", function()
@@ -119,5 +123,86 @@ describe("TestPredictedTree", function()
 		local itemSet = build.itemsTab.activeItemSet
 		assert.is_false(build.itemsTab:IsItemValidForSlot(wand, "Weapon 2", itemSet, { arcaneArchery = false }))
 		assert.is_true(build.itemsTab:IsItemValidForSlot(wand, "Weapon 2", itemSet, { arcaneArchery = true }))
+	end)
+
+	it("records how each node differs from 0.5", function()
+		local tree = main:LoadTree("1_0")
+		local counts = { }
+		for _, node in pairs(tree.nodes) do
+			if node.predictionStatus then
+				counts[node.predictionStatus] = (counts[node.predictionStatus] or 0) + 1
+			end
+		end
+		for _, status in ipairs({ "same", "moved", "new", "spoiled", "rule", "guess" }) do
+			assert.is_true((counts[status] or 0) > 0, status)
+		end
+		assert.is_true(#tree.predictionRemoved > 100)
+		assert.is_true(#tree.predictionCoverage >= 2)
+		-- the bleed cluster close-up: two 0.5 notables now carry the new bleed notables
+		assert.are.equals("Practised Hunter", tree.nodes[42714].dn)
+		assert.are.equals("Thrill of the Hunt", tree.nodes[22817].dn)
+		assert.are.equals("spoiled", findNode(tree, "Excruciation").predictionStatus)
+		-- the keystone the Excruciation cluster replaced is gone
+		assert.is_nil(findNode(tree, "Wildsurge Incantation"))
+	end)
+
+	it("keeps the tree connected", function()
+		local function reachable(tree)
+			local seen, todo = { }, { }
+			for _, node in pairs(tree.nodes) do
+				if node.type == "ClassStart" then
+					seen[node.id] = true
+					table.insert(todo, node)
+				end
+			end
+			while #todo > 0 do
+				local node = table.remove(todo)
+				for _, otherId in ipairs(node.linkedId) do
+					local other = tree.nodes[otherId]
+					if other and not seen[other.id] and not other.ascendancyName then
+						seen[other.id] = true
+						table.insert(todo, other)
+					end
+				end
+			end
+			return seen
+		end
+		local tree, old = main:LoadTree("1_0"), main:LoadTree("0_5")
+		local seen, oldSeen = reachable(tree), reachable(old)
+		local lost, total = 0, 0
+		for id, node in pairs(tree.nodes) do
+			if node.group and not node.ascendancyName and node.type ~= "OnlyImage" and node.type ~= "Mastery" and not node.isProxy then
+				total = total + 1
+				-- nodes that are unconnected on purpose in 0.5 (e.g. Sinister Jewel Sockets) are not counted
+				if not seen[id] and not (old.nodes[id] and not oldSeen[id]) then
+					lost = lost + 1
+				end
+			end
+		end
+		assert.is_true(lost <= 5, lost .. " of " .. total .. " nodes cannot be reached")
+	end)
+
+	it("draws the change overlay and every socket radius", function()
+		local viewer = build.treeTab.viewer
+		viewer.showPredictionDiff = true
+		viewer.showAllSocketRadii = true
+		viewer:Draw(build, { x = 0, y = 0, width = 1600, height = 1000 }, { })
+		local socket
+		for id in pairs(build.spec.tree.sockets) do
+			local node = build.spec.nodes[id]
+			if node and not node.ascendancyName and node.nodesInRadius then
+				socket = node
+				break
+			end
+		end
+		local tooltip = new("Tooltip"):Tooltip()
+		viewer:AddNodeName(tooltip, socket, build)
+		local found = false
+		for _, line in ipairs(tooltip.lines) do
+			if line.text and line.text:match("radius") then
+				found = true
+			end
+		end
+		assert.is_true(found)
 	end)
 end)
