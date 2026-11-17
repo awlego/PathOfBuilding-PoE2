@@ -142,8 +142,32 @@ describe("TestPredictedTree", function()
 		assert.are.equals("Practised Hunter", tree.nodes[42714].dn)
 		assert.are.equals("Thrill of the Hunt", tree.nodes[22817].dn)
 		assert.are.equals("spoiled", findNode(tree, "Excruciation").predictionStatus)
-		-- the keystone the Excruciation cluster replaced is gone
-		assert.is_nil(findNode(tree, "Wildsurge Incantation"))
+		-- the keystone the Excruciation cluster replaced is no longer there (the footage shows its art on a keystone far away)
+		local old = findNode(main:LoadTree("0_5"), "Wildsurge Incantation")
+		local moved = findNode(tree, "Wildsurge Incantation")
+		assert.are.equals("moved", moved.predictionStatus)
+		assert.is_true(math.abs(moved.x - old.x) + math.abs(moved.y - old.y) > 5000)
+	end)
+
+	it("keeps every 0.5 keystone and the nodes the game never draws", function()
+		local tree, old = main:LoadTree("1_0"), main:LoadTree("0_5")
+		-- no keystone is shown missing in the footage: each one is seen in place, seen moved, or outside the views
+		for _, node in pairs(old.nodes) do
+			if node.type == "Keystone" and node.group and not node.ascendancyName then
+				assert.is_not_nil(findNode(tree, node.dn), node.dn)
+			end
+		end
+		for _, ghost in ipairs(tree.predictionRemoved) do
+			assert.are_not.equals("keystone", ghost.type, ghost.name)
+		end
+		-- unconnected 0.5 nodes (Voices' Sinister Jewel Sockets, anoint-only notables) are not in the game's tree view,
+		-- so footage cannot remove them
+		for id, node in pairs(old.nodes) do
+			if node.group and not node.ascendancyName and #node.linkedId == 0 and (node.type == "Socket" or node.type == "Notable") then
+				assert.is_not_nil(tree.nodes[id], node.dn)
+				assert.are.equals(node.dn, tree.nodes[id].dn)
+			end
+		end
 	end)
 
 	it("keeps the tree connected", function()

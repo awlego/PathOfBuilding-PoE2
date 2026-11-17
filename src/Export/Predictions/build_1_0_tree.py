@@ -6,11 +6,16 @@ Images are not copied: GameVersions marks 1_0 with assetsFrom = "0_5".
 
 Stages
   1. footage   footage_1_0.json (poe2extractor tools/treecmp): the parts of the 1.0 tree shown in the
-               ExileCon 2026 keynote, registered node-by-node against 0.5. Inside those areas nodes are
-               kept, moved, deleted or added, and all connections come from the footage.
+               ExileCon 2026 keynote (two pans, the Warrior start, two centre frames, three close-ups),
+               registered node-by-node against 0.5 and corrected by hand where a tile-by-tile comparison
+               with the footage showed a mismatch. Inside those areas nodes are kept, moved, deleted or
+               added, and all connections come from the footage. 0.5 nodes the footage has no verdict on
+               (outside the views, at a frame's edge, never drawn in game) keep their 0.5 connections.
   2. close-ups notables/keystones whose tooltip was shown on the tree (exact positions).
-  3. spec      tooltips shown off the tree and transcript-only items (placement guessed from a themed anchor).
-  4. rules     crit chance removal, highway sockets -> attributes, extra sockets outside the seen areas.
+  3. spec      tooltips shown off the tree and transcript-only items (placement guessed from a themed anchor,
+               never within SEEN_MARGIN of anything the footage shows).
+  4. rules     crit chance removal, extra sockets outside the seen areas. 0.5 highway sockets follow the
+               footage where it shows them (some became attribute nodes, some are still sockets).
 Every changed node gets predictionStatus / predictionNote; deleted 0.5 nodes go to tree.predictionRemoved and
 the seen areas to tree.predictionCoverage, so the tree view can show the differences from 0.5.
 """
@@ -32,7 +37,8 @@ SRC = os.path.join("TreeData", "0_5", "tree.json")
 OUT_DIR = os.path.join("TreeData", "1_0")
 FOOTAGE = os.path.join(HERE, "footage_1_0.json")
 STRAIGHT = 2147483647
-MOVED_MIN = 60  # tree units; smaller shifts are layout nudges, reported as unchanged  # connection orbit PoB draws as a straight line even inside one orbit
+MOVED_MIN = 60  # tree units; smaller shifts are layout nudges, reported as unchanged
+ART_MIN_K = 0.95  # node art is only compared in views at least this sharp (1 = the first pan); allocated nodes glow and are skipped
 
 tree = json.load(open(SRC, encoding="utf-8"))
 F = json.load(open(FOOTAGE, encoding="utf-8"))
@@ -133,12 +139,14 @@ def connected(a, b):
     return any(str(c["id"]) == b for c in nodes[a].get("connections", [])) or any(str(c["id"]) == a for c in nodes[b].get("connections", []))
 
 
-def connect(a, b, orbit=0):
+def connect(a, b, orbit=0, as_drawn=False):
+    """Link a to b. orbit 0 = a straight line, unless as_drawn: then it is a 0.5 connection kept as PoB draws it
+    (0 between two nodes on one orbit of one group is an arc along that orbit)."""
     a, b = str(a), str(b)
     if a == b or connected(a, b):
         return
     na, nb = nodes[a], nodes[b]
-    if orbit == 0 and na["group"] == nb["group"] and na["orbit"] == nb["orbit"] and na["orbit"] != 0:
+    if orbit == 0 and not as_drawn and na["group"] == nb["group"] and na["orbit"] == nb["orbit"] and na["orbit"] != 0:
         orbit = STRAIGHT
     na.setdefault("connections", []).append({"id": int(b), "orbit": orbit})
 
@@ -185,11 +193,26 @@ def point_in_poly(poly, x, y):
     return inside
 
 
-seen_polys = [c["poly"] for c in F["coverage"] if not c.get("closeup")]
+seen_polys = [c["poly"] for c in F["coverage"]]  # every registered view, close-ups included
 
 
 def seen(x, y):
     return any(point_in_poly(p, x, y) for p in seen_polys)
+
+
+SEEN_MARGIN = 350  # tree units; the edge strip of each view is visible in the footage but too close to the border to extract
+
+
+def near_seen(x, y, margin=SEEN_MARGIN):
+    """In a seen area or within `margin` of one: no guesses go here, the footage shows what is (and is not) there."""
+    if seen(x, y):
+        return True
+    for r in (margin / 2, margin):
+        for i in range(12):
+            a = i * math.pi / 6
+            if seen(x + r * math.cos(a), y + r * math.sin(a)):
+                return True
+    return False
 
 
 # ======================================================================= 1. footage
@@ -220,7 +243,7 @@ fn = {n["key"]: n for n in F["nodes"]}
 claimed = set()
 moved_by_art = {}
 for n in sorted(F["nodes"], key=lambda n: -(n["icons"][0][1] if n["icons"] else 0)):
-    if n["status"] != "new" or n["type"] not in ("notable", "keystone") or not n["icons"]:
+    if n["status"] != "new" or n["type"] not in ("notable", "keystone") or not n["icons"] or n.get("k", 1) < ART_MIN_K or n.get("alloc"):
         continue
     best = None
     icon = n["icons"][0][0]
@@ -268,13 +291,24 @@ for n in F["nodes"]:
         px, py = pos05[k]
         disp[nodes[k]["group"]].append((k, n["x"] - px, n["y"] - py, n))
 shifted_groups = 0
+unshifted = []
 for g, lst in disp.items():
     dx = sorted(d[1] for d in lst)[len(lst) // 2]
     dy = sorted(d[2] for d in lst)[len(lst) // 2]
-    if math.hypot(dx, dy) > 12:
+    # Move the whole cluster (with the members and art the footage does not show) only when the footage shows it moved
+    # as one: at least two seen members agree on the shift. Otherwise the cluster stays put and each seen member goes
+    # to where it was seen.
+    members = [m for m in groups[g - 1]["nodes"] if str(m) in nodes and kind(nodes[str(m)]) != "image"]
+    agree = sum(1 for d in lst if math.hypot(d[1] - dx, d[2] - dy) <= 30)
+    as_one = len(members) == 1 or (agree >= 2 and agree >= 0.5 * len(lst))
+    if math.hypot(dx, dy) > 12 and as_one:
         groups[g - 1]["x"] = round(groups[g - 1]["x"] + dx, 2)
         groups[g - 1]["y"] = round(groups[g - 1]["y"] + dy, 2)
         shifted_groups += 1
+    else:
+        if math.hypot(dx, dy) > 12:
+            unshifted.append((g, len(lst), len(members), round(dx), round(dy)))
+        dx = dy = 0
     for k, ex, ey, n in lst:
         key_to_id[n["key"]] = k
         rx, ry = ex - dx, ey - dy
@@ -282,19 +316,23 @@ for g, lst in disp.items():
             detach_to(k, n["x"], n["y"])
         dist = math.hypot(ex, ey)
         if dist > MOVED_MIN:
-            mark(k, "moved", "Seen in %s, %d units from its 0.5 position" % (n["view"], dist))
+            mark(k, "moved", "Seen in %s, %d units from its 0.5 position%s" % (n["view"], dist, " (%s)" % n["note"] if n.get("note") else ""))
             nodes[k]["predictionFrom"] = [round(pos05[k][0], 1), round(pos05[k][1], 1)]
-        elif n["type"] == "notable" and (n.get("icon05_rank") or 0) >= 5 and n["icons"]:
+        elif n["type"] == "notable" and (n.get("icon05_rank") or 0) >= 5 and n["icons"] and n.get("k", 1) >= ART_MIN_K and not n.get("alloc"):
             mark(k, "art", "Seen in %s in the same place, but its art changed (looks like %s), so its stats probably changed too"
                  % (n["view"], os.path.basename(n["icons"][0][0])[:-4]))
         else:
             mark(k, "same", "Seen in %s%s" % (n["view"], " (shifted %d units)" % dist if dist > 25 else ""))
 
-# Image-only nodes (cluster glows) follow their group; drop the glow of clusters that vanished
+# Image-only nodes (cluster glows) follow their group; drop the glow of clusters that vanished. A cluster whose
+# members were all placed one by one (seen, but not moved as one) is still there, so it keeps its glow.
+orig_members = collections.defaultdict(list)
+for k, v in orig.items():
+    if on_tree(v) and kind(v) != "image":
+        orig_members[v["group"]].append(k)
 for k, v in list(nodes.items()):
     if kind(v) == "image" and on_tree(v) and seen(*pos05[k]):
-        g = groups[v["group"] - 1]
-        alive = [m for m in g["nodes"] if str(m) in nodes and str(m) not in deleted and kind(nodes[str(m)]) != "image"]
+        alive = [m for m in orig_members[v["group"]] if m in nodes and m not in deleted]
         if not alive:
             deleted.add(k)
 
@@ -340,7 +378,7 @@ for n in F["nodes"]:
     was = (" replaces 0.5 %s" % orig[str(n["id05"])].get("name")) if n["status"] == "type" and str(n["id05"]) in orig else ""
     if t in ("socket", "attribute"):
         k = make_node(n["x"], n["y"], t, None, [], None, "new",
-                      "New %s seen in %s%s" % ("jewel socket" if t == "socket" else "attribute node", n["view"], was),
+                      "New %s seen in %s%s%s" % ("jewel socket" if t == "socket" else "attribute node", n["view"], was, " (%s)" % n["note"] if n.get("note") else ""),
                       "predicted_%s_%d" % (t, len(key_to_id)))
     else:
         src, icon = guess_from_art(n, t)
@@ -361,64 +399,82 @@ governed = set(key_to_id.values())
 for k in governed:
     v = nodes[k]
     v["connections"] = [c for c in v.get("connections", []) if str(c["id"]) not in governed]
-for k, v in nodes.items():
-    if k not in governed and v.get("connections") and not v.get("classesStart"):
-        v["connections"] = [c for c in v["connections"] if not (str(c["id"]) in governed and seen(*pos05.get(k, (1e9, 1e9))))]
+# (a 0.5 node the footage gave no verdict on - outside the views, in the margin of a frame, or never drawn in game -
+# keeps its 0.5 connections, including those to nodes the footage does govern)
 orig_conn = {}
 for k, v in orig.items():
     for c in v.get("connections", []):
         orig_conn[frozenset((k, str(c["id"])))] = (k, c["orbit"])
 n_edges = 0
-for a, b, o in F["edges"]:
+for e in F["edges"]:
+    a, b, o = e[0], e[1], e[2]
     if a not in key_to_id or b not in key_to_id:
         continue
     ia, ib = key_to_id[a], key_to_id[b]
     oc = orig_conn.get(frozenset((ia, ib)))
-    if oc and nodes[ia]["group"] == orig[ia]["group"] and nodes[ib]["group"] == orig[ib]["group"]:
+    # a 0.5 connection the footage confirmed keeps its 0.5 shape; one that was traced or corrected by hand uses the traced shape
+    kept_as_is = len(e) < 4 or e[3] == "prior"
+    if oc and kept_as_is and nodes[ia]["group"] == orig[ia]["group"] and nodes[ib]["group"] == orig[ib]["group"]:
         src, orbit = oc
-        connect(src, ib if src == ia else ia, orbit)
+        connect(src, ib if src == ia else ia, orbit, as_drawn=True)
     else:
         connect(ia, ib, o)
     n_edges += 1
-log.append("footage  %d nodes re-identified by position; " % len(nudged) + "%d groups shifted, %d nodes moved by art, %d 0.5 nodes removed, new %s, %d connections from footage  [seen, Day1 2:55:58 and 2:57:06-2:57:25]"
-           % (shifted_groups, len(moved_by_art), len([g for g in removed_ghosts]), dict(new_counts), n_edges))
+# Links between a footage node and a 0.5 node the footage has no verdict on (review corrections)
+for key, i, o in F.get("links05", []):
+    if key in key_to_id and str(i) in nodes:
+        connect(key_to_id[key], str(i), o)
+log.append("footage  %d nodes re-identified by position; " % len(nudged) + "%d groups shifted, %d nodes moved by art, %d 0.5 nodes removed, new %s, %d connections from footage  [seen: %s]"
+           % (shifted_groups, len(moved_by_art), len([g for g in removed_ghosts]), dict(new_counts), n_edges, "; ".join(F.get("views", []))))
 
 # ======================================================================= 2. close-ups
-by_name = {v["name"]: k for k, v in nodes.items() if on_tree(v) and v.get("name")}
 spoiled = {}
+
+
+def nearest_node(x, y, kinds, limit):
+    best = None
+    for k, v in nodes.items():
+        if on_tree(v) and kind(v) in kinds:
+            d = math.dist(pos(v), (x, y))
+            if d < limit and (best is None or d < best[0]):
+                best = (d, k)
+    return best[1] if best else None
+
+
 for m in F["manual"]:
     entry = next((e for e in spec.NOTABLES + spec.KEYSTONES if e["name"] == m["name"]), None)
     if m["kind"] == "replace":
+        # the tooltip sat on a node that exists in 0.5; if the footage re-identified that spot, take the notable there
         k = str(m["id05"])
-        old = nodes[k]["name"]
+        if k not in nodes:
+            k = nearest_node(pos05[k][0], pos05[k][1], ("notable",), 200)
+        old = orig[str(m["id05"])]["name"]
         nodes[k]["name"] = m["name"]
         nodes[k]["stats"] = list(entry["stats"])
         nodes[k].pop("recipe", None)
         mark(k, "spoiled", "Tooltip shown in the keynote (%s). Replaces 0.5 %s" % (m["evidence"], old))
         spoiled[m["name"]] = k
     else:
-        for r in m.get("remove", []):
-            if str(r) in nodes:
-                drop_node(str(r), "gone in the %s close-up" % m["name"])
         t = m["kind"]
         stats = entry.get("stats") or orig[str(entry["stats_from"])]["stats"]
         icon = orig[str(entry["icon_from"] if entry.get("icon_from") else entry["anchor"])]["icon"]
-        k = make_node(m["x"], m["y"], t, m["name"], stats, icon, "spoiled", "Tooltip shown on the tree in the keynote (%s)" % m["evidence"],
-                      "predicted_" + re.sub(r"\W+", "_", m["name"].lower()))
+        k = nearest_node(m["x"], m["y"], ("notable", "keystone"), 160)
+        if k is not None:
+            n = nodes[k]
+            n.update(name=m["name"], stats=list(stats), icon=icon, stringId="predicted_" + re.sub(r"\W+", "_", m["name"].lower()))
+            n.pop("isNotable", None)
+            n.pop("isKeystone", None)
+            n.pop("recipe", None)
+            n["isKeystone" if t == "keystone" else "isNotable"] = True
+            mark(k, "spoiled", "Tooltip shown on the tree in the keynote (%s)" % m["evidence"])
+        else:
+            k = make_node(m["x"], m["y"], t, m["name"], stats, icon, "spoiled", "Tooltip shown on the tree in the keynote (%s)" % m["evidence"],
+                          "predicted_" + re.sub(r"\W+", "_", m["name"].lower()))
+            link = nearest_node(m["x"], m["y"], ("small", "attribute", "notable"), 900)
+            if link:
+                connect(k, link)
         if entry.get("flavourText"):
             nodes[k]["flavourText"] = entry["flavourText"]
-        label = {}
-        for lab, nn in m.get("new_nodes", {}).items():
-            like = next(v for v in orig.values() if on_tree(v) and kind(v) == nn["type"] and v.get("name", "").startswith(nn["like"]))
-            label[lab] = make_node(nn["x"], nn["y"], nn["type"], like["name"], like["stats"], like["icon"], "new",
-                                   "New passive seen in the %s close-up; stats are a guess (%s art)" % (m["name"], nn["like"]),
-                                   "predicted_%s_%s" % (re.sub(r"\W+", "_", m["name"].lower()), lab))
-        for l in m["links"]:
-            connect(k, label.get(l, l))
-        for a, b in m.get("extra_links", []):
-            a, b = label.get(a, a), label.get(b, b)
-            if str(a) in nodes and str(b) in nodes:
-                connect(a, b)
         spoiled[m["name"]] = k
     log.append("closeup  %-26s [%s]" % (m["name"], m["evidence"]))
 
@@ -459,10 +515,10 @@ def resolve_anchor(a):
     """Where to put a guessed node themed after 0.5 node a: a itself if it survived outside the seen area,
     otherwise the nearest surviving notable outside it (the footage shows the spot near a has no such node)."""
     a = str(a)
-    if a in nodes and not seen(*cur_pos[a]):
+    if a in nodes and not near_seen(*cur_pos[a]):
         return a
     p = cur_pos.get(a, pos05[a])
-    return min((k for k, v in nodes.items() if on_tree(v) and v.get("isNotable") and not seen(*cur_pos[k])), key=lambda k: math.dist(cur_pos[k], p))
+    return min((k for k, v in nodes.items() if on_tree(v) and v.get("isNotable") and not near_seen(*cur_pos[k])), key=lambda k: math.dist(cur_pos[k], p))
 
 
 def place_guess(anchor, gaps):
@@ -473,7 +529,7 @@ def place_guess(anchor, gaps):
             for step in range(24):
                 ang = step * math.pi / 12
                 p = (ap[0] + math.sin(ang) * r, ap[1] - math.cos(ang) * r)
-                if seen(*p) or clearance(p) < min_gap or edge_clear(p) < edge_gap:
+                if near_seen(*p) or clearance(p) < min_gap or edge_clear(p) < edge_gap:
                     continue
                 targets = sorted((math.dist(p, q), k) for k, q in cur_pos.items()
                                  if not seen(*q) and kind(nodes[k]) in ("small", "notable", "attribute"))[:6]
@@ -567,23 +623,21 @@ if spec.REMOVE_CRIT_CHANCE:
             mark(k, "rule", (n.get("predictionNote", "") + ". " if n.get("predictionNote") else "") + "Crit chance removed from the tree (said, Day2 6:10:20)")
     log.append("crit     removed %d Critical Hit Chance lines from mixed nodes; turned %d crit-chance-only nodes into Critical Damage Bonus  [said, Day2 6:10:20]" % (removed_lines, converted))
 
-# Jewel sockets. The footage shows ~1 socket per N nodes inside clusters and the 0.5 highway sockets as attributes.
+# Jewel sockets. The footage shows sockets inside clusters. Of the 0.5 highway sockets it shows, some are attribute nodes
+# now and some are still sockets, so the ones it does not show are left as they are.
 refresh_positions()
-old_highway = [k for k, v in nodes.items() if on_tree(v) and v.get("isJewelSocket") and v.get("name") == "Jewel Socket"
-               and v.get("predictionStatus") is None and not seen(*cur_pos[k]) and k in orig]
-for k in old_highway:
-    n = nodes[k]
-    nodes[k] = {"connections": n.get("connections", []), "group": n["group"], "icon": attr_template["icon"], "isAttribute": True,
-                "name": "Attribute", "options": copy.deepcopy(attr_template["options"]), "orbit": n["orbit"], "orbitIndex": n["orbitIndex"],
-                "skill": int(k), "stats": list(attr_template["stats"]), "stringId": "predicted_attribute_" + k}
-    mark(k, "rule", "0.5 highway jewel socket; the footage shows these became attribute nodes (said, Day1 2:57:05)")
-    removed_ghosts.append({"id": int(k), "name": "Jewel Socket", "x": round(cur_pos[k][0], 1), "y": round(cur_pos[k][1], 1), "type": "socket",
-                           "stats": [], "icon": n.get("icon"), "reason": "highway sockets became attributes"})
+hw_kept = [k for k, v in orig.items() if on_tree(v) and v.get("isJewelSocket") and v.get("name") == "Jewel Socket"
+           and k in nodes and nodes[k].get("isJewelSocket") and nodes[k].get("predictionStatus") in ("same", "moved", "art")]
+hw_unseen = [k for k, v in orig.items() if on_tree(v) and v.get("isJewelSocket") and v.get("name") == "Jewel Socket"
+             and k in nodes and nodes[k].get("isJewelSocket") and nodes[k].get("predictionStatus") is None]
+hw_gone = [g for g in removed_ghosts if g["type"] == "socket" and g["name"] == "Jewel Socket"]
+for k in hw_kept:
+    nodes[k]["predictionNote"] = (nodes[k].get("predictionNote", "") + ". " if nodes[k].get("predictionNote") else "") + "0.5 highway jewel socket, still a socket in the footage"
 
 main = [k for k, v in nodes.items() if on_tree(v) and kind(v) != "image"]
 seen_nodes = [k for k in main if seen(*cur_pos[k])]
 seen_sockets = [k for k in seen_nodes if nodes[k].get("isJewelSocket") and nodes[k].get("name") == "Jewel Socket"]
-unseen_nodes = [k for k in main if not seen(*cur_pos[k])]
+unseen_nodes = [k for k in main if not near_seen(*cur_pos[k])]
 sockets_now = [k for k in main if nodes[k].get("isJewelSocket") and nodes[k].get("name") == "Jewel Socket"]
 density = len(seen_sockets) / max(1, len(seen_nodes))
 # "around 60 sockets" (said) for the whole tree; the footage density alone would give fewer, so the dev count wins
@@ -628,8 +682,9 @@ for g, k, _ in chosen:
 sockets = sorted(int(k) for k, v in nodes.items() if on_tree(v) and v.get("isJewelSocket"))
 tree["jewelSlots"] = sockets
 sockets = [k for k in sockets if nodes[str(k)].get("name") == "Jewel Socket"]
-log.append("sockets  %d seen in the footage (1 per %d nodes there, which would mean ~%d overall), %d guessed elsewhere to reach the stated ~%d, %d highway sockets -> attributes; %d in total  [seen + said, Day1 2:57:05]"
-           % (len(seen_sockets), round(1 / density) if density else 0, round(density * len(main)), len(chosen), spec.TARGET_SOCKETS, len(old_highway), len(sockets)))
+log.append("sockets  %d seen in the footage (1 per %d nodes there, which would mean ~%d overall), %d guessed elsewhere to reach the stated ~%d; "
+           "0.5 highway sockets: %d seen replaced (attribute node or gone), %d seen still a socket, %d not shown (left as in 0.5); %d in total  [seen + said, Day1 2:57:05]"
+           % (len(seen_sockets), round(1 / density) if density else 0, round(density * len(main)), len(chosen), spec.TARGET_SOCKETS, len(hw_gone), len(hw_kept), len(hw_unseen), len(sockets)))
 
 # ======================================================================= connectivity
 refresh_positions()
@@ -678,6 +733,7 @@ while left:
                 todo.append(o)
     comps.append(comp)
 joined = 0
+guessed_links = []
 for comp in sorted(comps, key=len, reverse=True):
     best = None
     for a in comp:
@@ -691,11 +747,15 @@ for comp in sorted(comps, key=len, reverse=True):
         connect(best[1], best[2])
         reach |= comp
         joined += 1
+        guessed_links.append("link     guessed: %s (%d, %d) to %s (%d, %d), reaching %d node%s"
+                             % (nodes[best[1]].get("name"), cur_pos[best[1]][0], cur_pos[best[1]][1], nodes[best[2]].get("name"),
+                                cur_pos[best[2]][0], cur_pos[best[2]][1], len(comp), "" if len(comp) == 1 else "s"))
         for a in comp:
             if not nodes[a].get("predictionStatus"):
                 mark(a, "guess", "Link to the rest of the tree is a guess")
 still = sum(len(c) for c in comps) - sum(len(c) for c in comps if c <= reach)
 log.append("links    %d unreachable pieces joined to the nearest node (%d nodes left unreachable)" % (joined, still))
+log.extend(guessed_links)
 
 # ======================================================================= write
 tree["predictionRemoved"] = removed_ghosts
