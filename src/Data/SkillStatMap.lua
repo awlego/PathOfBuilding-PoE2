@@ -126,6 +126,9 @@ return function(mod, flag, skill)
 ["base_skill_show_average_damage_instead_of_dps"] = {
 	skill("showAverage", true),
 },
+["skill_herald_bleeding_enemies_explode_for_%_blood_loss_as_unscalable_physical_damage"] = {
+	skill("bloodLossDamagePercent", nil),
+},
 ["skill_requires_X_ultimate_charge"] = {
 	skill("showAverage", true),
 },
