@@ -164,8 +164,8 @@ describe("TestPreviewShadowSkills", function()
 		assert.is_not_nil(skill.disableReason:match("^Preview: Icy Blast"))
 		newBuild()
 		equip("New Item\nMedallion Trap\nQuality: 0")
-		_, skill = mainSkill("Freezing Trap 13/0  1")
-		assert.is_not_nil(skill.disableReason:match("^Preview"))
+		_, skill = mainSkill("Freezing Trap 13/0  1", "FreezingTrapPlayer", 2)
+		assert.is_not_nil(skill.disableReason:match("^Preview: Ice Fragments"))
 		for id, label in pairs({ EtherealKnivesPlayer = "Stealth", PoisonTrapPlayer = "Explosion", ShadowExtractionPlayer = "Backstab", BladeOfNightPlayer = "Ambushing" }) do
 			local found
 			for _, statSet in ipairs(data.skills[id].statSets) do
@@ -174,6 +174,45 @@ describe("TestPreviewShadowSkills", function()
 				end
 			end
 			assert.is_true(found, id .. " " .. label)
+		end
+	end)
+	it("makes every skill without stat lines usable, with labelled estimates", function()
+		-- derived from the skill bar and the Act 5 demo's Skills panel; each description says so
+		local estimates = {
+			FreezingTrapPlayer = { baseMultiplier = 1.41, mana = 33, cooldown = 6, storedUses = 2 },
+			ClusterTrapPlayer = { baseMultiplier = 2.11, mana = 40, cooldown = 8, storedUses = 2 },
+			ViperStrikePlayer = { baseMultiplier = 1.3, mana = 23 },
+			NullTrapPlayer = { mana = 23, cooldown = 4, storedUses = 2 },
+		}
+		for skillId, values in pairs(estimates) do
+			local level = data.skills[skillId].levels[13]
+			assert.are.equals(values.baseMultiplier, level.baseMultiplier, skillId)
+			assert.are.equals(values.mana, level.cost.Mana, skillId)
+			assert.are.equals(values.cooldown, level.cooldown, skillId)
+			assert.are.equals(values.storedUses, level.storedUses, skillId)
+			assert.is_not_nil(data.skills[skillId].description:match("Estimate"), skillId)
+		end
+		assert.are.equals(60, data.skills.GrimBargainPlayer.levels[8].spiritReservationFlat)
+		for _, case in ipairs({
+			{ "Medallion Trap", "Freezing Trap 13/0  1", true }, { "Medallion Trap", "Cluster Trap 13/0  1", true }, { "Medallion Trap", "Null Trap 13/0  1" },
+			{ "Medallion Trap", "Detonate 13/0  1" }, { "Phantom Kris", "Viper Strike 13/0  1", true }, { "Phantom Kris", "Nightmare 13/0  1" },
+			{ "Phantom Kris", "Grim Bargain 8/0  1" }, { "Phantom Kris", "Scrap Collector 13/0  1" }, { "Phantom Kris", "Contingency Plan 13/0  1" },
+			{ "Phantom Kris", "Ghost Dance 13/0  1" },
+		}) do
+			newBuild()
+			equip("New Item\n" .. case[1] .. "\nQuality: 0")
+			local output, skill = mainSkill(case[2])
+			assert.is_nil(skill.disableReason, case[2])
+			if case[3] then
+				assert.is_true(output.TotalDPS > 0, case[2])
+			end
+		end
+		-- no skill of the Shadow set is left with every part disabled
+		for _, gem in pairs(data.gems) do
+			local effect = data.skills[gem.grantedEffectId]
+			if effect and effect.statSets and effect.statSets[1] and effect.weaponTypes and (effect.weaponTypes.Dagger or effect.weaponTypes.TrapTool) then
+				assert.is_falsy(effect.statSets[1].previewUnknown, gem.name)
+			end
 		end
 	end)
 end)

@@ -104,7 +104,7 @@ return {
 	["Metadata/Items/Gems/SkillGemConcussiveTrap"] = shadowGem("Concussive Trap", "ConcussiveTrap", "ConcussiveTrapPlayer", "Attack", "AoE, Trap, Trigger, Duration, Payoff, Hazard, Wind", "Trap", true),
 	["Metadata/Items/Gems/SkillGemPoisonTrap"] = shadowGem("Poison Trap", "PoisonTrap", "PoisonTrapPlayer", "Attack", "AoE, Trap, Trigger, Fire, Chaos, Duration, Hazard", "Trap", false),
 	["Metadata/Items/Gems/SkillGemShrapnelTrap"] = shadowGem("Shrapnel Trap", "ShrapnelTrap", "ShrapnelTrapPlayer", "Attack", "AoE, Trap, Trigger, Hazard", "Trap", false),
-	["Metadata/Items/Gems/SkillGemFreezingTrap"] = shadowGem("Freezing Trap", "FreezingTrap", "FreezingTrapPlayer", "Attack", "AoE, Trap", "Trap", false),
+	["Metadata/Items/Gems/SkillGemFreezingTrap"] = shadowGem("Freezing Trap", "FreezingTrap", "FreezingTrapPlayer", "Attack", "AoE, Trap, Cold", "Trap", false),
 	["Metadata/Items/Gems/SkillGemClusterTrap"] = shadowGem("Cluster Trap", "ClusterTrap", "ClusterTrapPlayer", "Attack", "AoE, Trap", "Trap", false),
 	["Metadata/Items/Gems/SkillGemEtherealKnives"] = shadowGem("Ethereal Knives", "EtherealKnives", "EtherealKnivesPlayer", "Attack", "Projectile, Physical, Chaos", "Dagger", true),
 	["Metadata/Items/Gems/SkillGemPestilentVolley"] = shadowGem("Pestilent Volley", "PestilentVolley", "PestilentVolleyPlayer", "Attack", "AoE, Projectile, Chaos, Duration, Payoff", "Dagger", true),

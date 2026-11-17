@@ -998,4 +998,120 @@ for _, def in ipairs({
 	}
 end
 
+-----------------------------------------------------------------------------------------------------------------------
+-- ESTIMATES. The skills below were on screen without stat lines (a skill bar hover, a Skills panel row, or a name).
+-- So that they can be used and compared, they replace the numberless placeholders above with best guesses, each one
+-- derived from something that was on screen and labelled "Estimate" in its description:
+--   cooldowns  the skill bar shows the character's cooldown; the same character's traps with a known gem cooldown give
+--              the ratio (Day 1 reveal: Fire Trap 6.00s shows 4 s, Shrapnel Trap 3.00s shows 2 s, so 1.5)
+--   costs      the skill bar shows the cost with supports; about 1.5 times the gem's on the skills where both are known
+--   damage     the Act 5 demo's Skills panel shows one damage number per skill at level 14; Electrocution Trap, whose
+--              Attack Damage is known (141% at level 13), reads 873 there
+--   speed      the skill bar's Attack Time against the same character's skills with a known Attack Speed
+-- Parts with nothing at all to go on (Ice Fragments, Virulent Burst, Shade Whip) stay disabled.
+-----------------------------------------------------------------------------------------------------------------------
+local EST = " (Estimate, not from a tooltip: "
+
+-- Freezing Trap: skill bar 4 s cooldown and 49 Mana on the Day 1 character (so about 6.00s and 33); badge shows 2 uses;
+-- Act 5 demo panel DMG 874 beside Electrocution Trap's 873, so the same 141%. Cold conversion is assumed from its name.
+trapSkill({
+	id = "FreezingTrapPlayer", name = "Freezing Trap", types = { SkillType.Cold },
+	description = "Throw a Trap with very high Freeze potential which creates Ice Fragments when Extracting Impale." .. EST .. "only the skill bar tooltip was shown. Attack Damage 141% at level 13 because the Act 5 demo's Skills panel shows it level with Electrocution Trap; Cooldown 6.00s with 2 uses and Cost 33 Mana from the skill bar; all Physical damage converted to Cold is assumed. Its Freeze bonus is unknown and not included.)",
+	spec = { damage = 1.41, mana = 33, cooldown = 6, uses = 2 },
+	statSets = {
+		statSet("Freezing Trap", trapFlags, nil, {
+			{ "active_skill_base_physical_damage_%_to_convert_to_cold", 100 },
+		}, { "is_area_damage" }),
+		unknownStatSet("Ice Fragments", { attack = true, area = true, trap = true }),
+	},
+})
+
+-- Cluster Trap: skill bar 5.93 s cooldown (2 uses) and 60 Mana on the creator-demo character, whose Electrocution Trap
+-- (4.00s) shows 2.96 s, so about 8.00s and 40; Act 5 demo panel DMG 1,307 against Electrocution Trap's 873.
+trapSkill({
+	id = "ClusterTrapPlayer", name = "Cluster Trap", types = { SkillType.Projectile },
+	description = "Throw a Trap that fires a mass of small bomb Projectiles." .. EST .. "only the skill bar tooltip was shown. Attack Damage 211% at level 13 is the whole trap, scaled from the Act 5 demo's Skills panel (1,307 against Electrocution Trap's 873 at 141%); how that splits between bombs is unknown. Cooldown 8.00s with 2 uses and Cost 40 Mana from the skill bar.)",
+	spec = { damage = 2.11, mana = 40, cooldown = 8, uses = 2 },
+	statSets = {
+		statSet("Cluster Trap", trapFlags, nil, { }, { "is_area_damage" }),
+	},
+})
+
+-- Skills with no damage of their own that anything on screen points to: usable, with their known costs and text
+local function utilitySkill(def)
+	local entryLevels = gemLevels({ mana = def.mana or 0, cooldown = def.cooldown })
+	for _, entry in ipairs(entryLevels) do
+		entry.storedUses = def.uses or entry.storedUses
+		entry.spiritReservationFlat = def.spirit
+		if def.spirit then
+			entry.cost = nil
+		end
+	end
+	local skillTypes = { }
+	for _, skillType in ipairs(def.types) do
+		skillTypes[skillType] = true
+	end
+	local sets = { {
+		label = def.name,
+		incrementalEffectiveness = 0.054999999701977,
+		statDescriptionScope = "skill_stat_descriptions",
+		baseFlags = { },
+		constantStats = { },
+		stats = { },
+		levels = statSetLevels(),
+	} }
+	for _, label in ipairs(def.unknown or { }) do
+		table.insert(sets, unknownStatSet(label, { attack = true, area = true }))
+	end
+	skills[def.id] = {
+		name = def.name, baseTypeName = def.name, color = 2, description = def.description,
+		skillTypes = skillTypes, weaponTypes = def.weaponTypes, castTime = def.castTime or 1,
+		qualityStats = { }, altQualityStats = { }, levels = entryLevels, statSets = sets,
+	}
+end
+
+utilitySkill({
+	id = "NullTrapPlayer", name = "Null Trap", types = { SkillType.Trapped, SkillType.Cooldown, SkillType.Hazard, SkillType.Area }, weaponTypes = trapWeaponTypes,
+	mana = 23, cooldown = 4, uses = 2, unknown = { "Engulf in Darkness" },
+	description = "Throws a Trap that inflicts Engulfs in Darkness when Triggered." .. EST .. "only the skill bar tooltip was shown: 34 Mana and a 2.86 s cooldown with 2 uses on the demo character, so about 23 Mana and 4.00s on the gem. No damage was shown or said for it; on stream it is described as another way to apply Darkness.)",
+})
+utilitySkill({
+	id = "NightmarePlayer", name = "Nightmare", types = { SkillType.Duration, SkillType.Area }, weaponTypes = daggerWeaponTypes, mana = 68, unknown = { "Shade Whip" },
+	description = "Build Glory by creating Shades. When you have maximum Glory, invoke unspeakable powers to create a new Shade, then transform all of your Shades into invulnerable creatures of nightmare. These demonic shades act on their own and no longer copy your Skills, but can move and Attack freely until the energy animating them expires. (Preview: Level 13, Cost 68 Mana, Requires Dagger. Generate 13 Glory for each Shade you create. Requires 100 Glory to use. Demon Shade duration is 20 seconds. The Shade Whip tab was not opened, so the demon Shades' damage is unknown.)",
+})
+utilitySkill({
+	id = "DetonatePlayer", name = "Detonate", types = { SkillType.Detonator }, weaponTypes = trapWeaponTypes,
+	description = "Trigger all of your placed Traps, causing them to detonate in the order in which you placed them with more damage and area of effect. If you use this Skill from Stealth, all of the detonations count as Ambushing, and gain damage from your Darkness. (Preview: seen at level 9: Requires a Trap, Has no Sockets, Traps Triggered have 26% more area of effect. How much more damage was not shown.)",
+})
+utilitySkill({
+	id = "GrimBargainPlayer", name = "Grim Bargain", types = { SkillType.Buff, SkillType.Persistent, SkillType.HasReservation }, spirit = 60,
+	description = "You've made a dark deal with Prospero. While active, you gain Darkness on Critical Hit and your Darkness is more powerful. (Preview: seen at level 8: Reservation 60 Spirit, Gain 5 Darkness on Critical Hit, Skills that consume Darkness count as consuming 10% increased amount of Darkness. Darkness is not modelled, so this only reserves Spirit.)",
+})
+utilitySkill({
+	id = "ScrapCollectorPlayer", name = "Scrap Collector", types = { SkillType.Buff },
+	description = "Chance to create Scrap Part Remnants when your Traps and Grenades detonate. (Preview: this is the text of its buff icon in the Act 5 demo; the gem itself was only seen as a Skills panel row, level 12 with 3 supports. No numbers were shown.)",
+})
+utilitySkill({
+	id = "ContingencyPlanPlayer", name = "Contingency Plan", types = { SkillType.Buff },
+	description = "(Preview: only its row in the Skills panel of the Act 5 demo was shown, level 13 with 2 supports and no damage number. What it does was not shown or said.)",
+})
+utilitySkill({
+	id = "GhostDancePlayer", name = "Ghost Dance", types = { SkillType.Buff },
+	description = "(Preview: named only in support gems' lists of skills they cannot support. What it does was not shown or said.)",
+})
+
+-- Viper Strike: skill bar 34 Mana and Attack Time 0.52 s on the Day 1 character, whose skills with a known Attack Speed
+-- put 100% of base at 0.435 s (Ethereal Knives 75% shows 0.58 s, Shadow Extraction 55% shows 0.79 s): about 85% of base.
+-- Nothing on screen gives its damage; 130% is a guess in line with the other single dagger strikes at that speed
+-- (Blade of Night 144% at 80%, Shadow Assault 78% at 110%).
+daggerSkill({
+	id = "ViperStrikePlayer", name = "Viper Strike", types = { SkillType.Melee, SkillType.MeleeSingleTarget, SkillType.Chaos },
+	description = "Dash forward and perform a Poisonous stab that Empowers subsequent Attacks when used from Stealth." .. EST .. "only the skill bar tooltip was shown. Attack Speed 85% of base and Cost 23 Mana are worked out from the skill bar; Attack Damage 130% at level 13 is a guess from the other dagger strikes, with nothing on screen behind it. It is assumed to always Poison. Said on stream: from Stealth it coats your blade in poison so follow-up strikes cause small poison explosions, which is the Virulent Burst part and is not included.)",
+	spec = { damage = 1.30, mana = 23, attackSpeed = -15 },
+	statSets = {
+		statSet("Viper Strike", { attack = true, melee = true }, nil, { }, { }, { mod("PoisonChance", "BASE", 100) }),
+		unknownStatSet("Virulent Burst", { attack = true, melee = true, area = true }),
+	},
+})
+
 end
