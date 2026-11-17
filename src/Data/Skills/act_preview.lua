@@ -1154,4 +1154,69 @@ for _, id in ipairs({
 	effect.description = effect.description .. note
 end
 
+-----------------------------------------------------------------------------------------------------------------------
+-- Third sweep (poe2extractor extractions/shadow_exilecon_day1/more2/README.md).
+--
+-- Engulf in Darkness has a full tooltip after all: the stand-alone copy an amulet grants on a keynote slide (Day 1
+-- 2:46:41), Level 18, Attack Damage 127%: "Inflicts the Engulfed in Darkness Debuff. Explodes, dealing Attack damage if
+-- the target dies, or is Immobilised while Engulfed. The explosion leaves behind a Remnant that grants 5 Darkness when
+-- collected. Impaling an Engulfed enemy also grants 1 Darkness." Remnants last for 12 seconds, Explosion radius is 1.8
+-- metres, Engulfed in Darkness duration is 6 seconds. The Engulf in Darkness tab of Blade of Night, Null Trap and
+-- Duplicity is taken to be this skill.
+-----------------------------------------------------------------------------------------------------------------------
+local engulfDescription = "Inflicts the Engulfed in Darkness Debuff. Explodes, dealing Attack damage if the target dies, or is Immobilised while Engulfed. The explosion leaves behind a Remnant that grants 5 Darkness when collected. Impaling an Engulfed enemy also grants 1 Darkness."
+local function engulfStatSet()
+	return statSet("Engulf in Darkness", { attack = true, area = true, duration = true }, 1.27 / damageCurve[18], {
+		{ "active_skill_base_area_of_effect_radius", 18 },
+		{ "base_skill_effect_duration", 6000 },
+	}, { "is_area_damage" })
+end
+skills["EngulfInDarknessPlayer"] = {
+	name = "Engulf in Darkness",
+	baseTypeName = "Engulf in Darkness",
+	color = 2,
+	description = engulfDescription .. " (Preview: seen at level 18 as a skill granted by an amulet: Attack Damage 127%, Requires Any Martial Weapon or Unarmed, no Cost. Remnants last for 12 seconds.)",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Triggered] = true, },
+	castTime = 1,
+	qualityStats = { },
+	altQualityStats = { },
+	levels = gemLevels({ damage = 1.27 / damageCurve[18], mana = 0 }),
+	statSets = { engulfStatSet() },
+}
+for _, id in ipairs({ "BladeOfNightPlayer", "NullTrapPlayer", "DuplicityPlayer" }) do
+	local effect = skills[id]
+	for index, set in ipairs(effect.statSets) do
+		if set.label == "Engulf in Darkness" then
+			effect.statSets[index] = engulfStatSet()
+		end
+	end
+	effect.description = effect.description:gsub("Engulf in Darkness, ", ""):gsub(", Engulf in Darkness", ""):gsub(" %(Engulf in Darkness: no damage of its own%.%)", "")
+		.. " (Engulf in Darkness: its explosion, from the stand-alone tooltip of that skill: Attack Damage 127% at level 18, radius 1.8 metres, when an Engulfed target dies or is Immobilised.)"
+end
+
+-- Detonate: skill bar in the Act 5 demo (G 0:00:45): Cost 9 Mana, Use Time 0.50 s. It has no sockets, so that is the gem's cost.
+for _, entry in ipairs(skills["DetonatePlayer"].levels) do
+	entry.cost = { Mana = 9 }
+end
+skills["DetonatePlayer"].castTime = 0.5
+skills["DetonatePlayer"].description = skills["DetonatePlayer"].description:gsub("%)$", " Cost 9 Mana and Use Time 0.50 s are from the Act 5 demo's skill bar, at level 13.)")
+
+-- Viper Strike: its damage is no longer a guess. The Day 1 reveal's Skills panel shows "Viper Strike, Level: 13, DMG: 402"
+-- on the character whose Blade of Night reads DPS 1,428 with no supports (144% Attack Damage, Attack Time 0.36 s), which
+-- puts 100% Attack Damage at about 357 per Hit, so Viper Strike is about 113%. The same sum gives 69% for Ethereal
+-- Knives (tooltip: 66%) and 128% for Shadow Extraction (tooltip: 122%), so it is good to about 5%. If Viper Strike had
+-- damage supports socketed, the gem's own value is lower.
+do
+	local viper = skills["ViperStrikePlayer"]
+	for level, entry in ipairs(viper.levels) do
+		entry.baseMultiplier = roundTo(1.13 * damageCurve[level], 2)
+	end
+	viper.description = viper.description:gsub("Attack Damage 130%% at level 13 is a guess from the other dagger strikes, with nothing on screen behind it%.",
+		"Attack Damage 113%% at level 13 is measured from the Day 1 Skills panel (DMG 402 beside Blade of Night's 1,428 DPS at 144%%); the same sum lands within 5%% of the tooltip for Ethereal Knives and Shadow Extraction.")
+end
+
+-- Cluster Trap: the Act 5 demo's skill bar (G 0:00:45) shows Cooldown Time 4.97 s where that character's Electrocution
+-- Trap (4.00s) shows 2.48 s, which gives 8.0 s again: the estimate above now has two independent readings.
+skills["ClusterTrapPlayer"].description = skills["ClusterTrapPlayer"].description:gsub("from the skill bar%.%)$", "from the skill bar; a second character's skill bar gives the same 8.00s.)")
+
 end

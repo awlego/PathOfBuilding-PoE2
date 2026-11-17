@@ -126,4 +126,5 @@ return {
 	["Metadata/Items/Gems/SkillGemDuplicity"] = shadowGem("Duplicity", "Duplicity", "DuplicityPlayer", "Attack", "AoE, Melee, Trigger, Duration, Channelling, Remnant", "Dagger", true),
 	["Metadata/Items/Gems/SkillGemNightmare"] = shadowGem("Nightmare", "Nightmare", "NightmarePlayer", "Attack", "AoE, Melee, Strike, Duration, Conditional", "Dagger", true),
 	["Metadata/Items/Gems/SkillGemGrimBargain"] = shadowGem("Grim Bargain", "GrimBargain", "GrimBargainPlayer", "Buff", "Buff, Persistent", nil, true),
+	["Metadata/Items/Gems/SkillGemEngulfInDarkness"] = shadowGem("Engulf in Darkness", "EngulfInDarkness", "EngulfInDarknessPlayer", "Attack", "AoE, Trigger, Duration, Remnant", "Any Martial Weapon, Unarmed", false),
 }

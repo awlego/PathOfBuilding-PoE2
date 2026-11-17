@@ -206,7 +206,7 @@ describe("TestPreviewShadowSkills", function()
 		local estimates = {
 			FreezingTrapPlayer = { baseMultiplier = 1.41, mana = 33, cooldown = 6, storedUses = 2 },
 			ClusterTrapPlayer = { baseMultiplier = 2.11, mana = 40, cooldown = 8, storedUses = 2 },
-			ViperStrikePlayer = { baseMultiplier = 1.3, mana = 23 },
+			ViperStrikePlayer = { baseMultiplier = 1.13, mana = 23 },
 			NullTrapPlayer = { mana = 23, cooldown = 4, storedUses = 2 },
 		}
 		for skillId, values in pairs(estimates) do
@@ -218,6 +218,11 @@ describe("TestPreviewShadowSkills", function()
 			assert.is_not_nil(data.skills[skillId].description:match("Estimate"), skillId)
 		end
 		assert.are.equals(60, data.skills.GrimBargainPlayer.levels[8].spiritReservationFlat)
+		-- seen: Detonate costs 9 Mana (Act 5 demo skill bar); Engulf in Darkness is 127% Attack Damage at level 18
+		assert.are.equals(9, data.skills.DetonatePlayer.levels[13].cost.Mana)
+		assert.are.equals(1.27, data.skills.EngulfInDarknessPlayer.levels[18].baseMultiplier)
+		assert.are.equals(1.27, data.skills.BladeOfNightPlayer.statSets[3].levels[18].baseMultiplier)
+		assert.are.equals("Engulf in Darkness", data.skills.BladeOfNightPlayer.statSets[3].label)
 		for _, case in ipairs({
 			{ "Medallion Trap", "Freezing Trap 13/0  1", true }, { "Medallion Trap", "Cluster Trap 13/0  1", true }, { "Medallion Trap", "Null Trap 13/0  1" },
 			{ "Medallion Trap", "Detonate 13/0  1" }, { "Phantom Kris", "Viper Strike 13/0  1", true }, { "Phantom Kris", "Nightmare 13/0  1" },
