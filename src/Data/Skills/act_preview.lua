@@ -597,4 +597,335 @@ skills["BladeConduitPlayer"] = {
 	},
 }
 
+-----------------------------------------------------------------------------------------------------------------------
+-- PREVIEW Shadow skills: traps and daggers (PoE2 1.0, ExileCon 2026 Day 1 reveal and the Act 5 demo)
+--
+-- Hand-built from the level 13 gem tooltips transcribed in poe2extractor
+-- extractions/shadow_exilecon_day1/abilities.md. Every number a tooltip showed is reproduced exactly; other gem
+-- levels follow the shared attack-gem curves above. A tooltip only ever shows the stat lines of its selected tab, so
+-- the other tabs (Throw, Stealth, Explosion, Backstab, ...) and the skills that were only hovered on the skill bar
+-- exist here as numberless parts: listed, but disabled with a "Preview:" reason. Nothing is invented.
+--
+-- Trap skills are Attacks that need a Trap weapon. Their Throw tab was never opened, so the throwing speed is not
+-- known from a tooltip: the skill bar shows Attack Time 0.45 s for a 1.70 attacks per second trap with 8% increased
+-- Attack Speed on the gloves, which is 120% of base. That inference is used and is the one number here not read off
+-- a tooltip line.
+-----------------------------------------------------------------------------------------------------------------------
+local trapWeaponTypes = { ["TrapTool"] = true }
+local daggerWeaponTypes = { ["Dagger"] = true }
+local TRAP_THROW_SPEED = 20
+
+local function levelsWithUses(spec)
+	local levels = gemLevels(spec)
+	if spec.uses then
+		for _, entry in ipairs(levels) do
+			entry.storedUses = spec.uses
+		end
+	end
+	return levels
+end
+
+local function statSet(label, baseFlags, damage, constantStats, stats, baseMods)
+	return {
+		label = label,
+		incrementalEffectiveness = 0.054999999701977,
+		statDescriptionScope = "skill_stat_descriptions",
+		baseFlags = baseFlags,
+		baseMods = baseMods,
+		constantStats = constantStats or { },
+		stats = stats or { },
+		levels = statSetLevels(damage),
+	}
+end
+
+-- def: id, name, description, types, levels spec, statSets
+local function trapSkill(def)
+	local skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Trapped] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Hazard] = true, }
+	for _, skillType in ipairs(def.types or { }) do
+		skillTypes[skillType] = true
+	end
+	for _, set in ipairs(def.statSets) do
+		-- thrown with the trap weapon's attack time, not the fixed throwing time older trap code assumes
+		set.baseMods = set.baseMods or { }
+		table.insert(set.baseMods, skill("trapThrowIsAttack", true))
+	end
+	table.insert(def.statSets, unknownStatSet("Throw", { attack = true, trap = true }))
+	def.spec.attackSpeed = def.spec.attackSpeed or TRAP_THROW_SPEED
+	skills[def.id] = {
+		name = def.name,
+		baseTypeName = def.name,
+		color = 2,
+		description = def.description,
+		skillTypes = skillTypes,
+		weaponTypes = trapWeaponTypes,
+		castTime = 1,
+		qualityStats = { },
+		altQualityStats = { },
+		levels = levelsWithUses(def.spec),
+		statSets = def.statSets,
+	}
+end
+
+local function daggerSkill(def)
+	local skillTypes = { [SkillType.Attack] = true, }
+	for _, skillType in ipairs(def.types or { }) do
+		skillTypes[skillType] = true
+	end
+	skills[def.id] = {
+		name = def.name,
+		baseTypeName = def.name,
+		fromItem = def.fromItem,
+		color = def.color or 2,
+		description = def.description,
+		skillTypes = skillTypes,
+		weaponTypes = def.weaponTypes or daggerWeaponTypes,
+		castTime = def.castTime or 1,
+		qualityStats = { },
+		altQualityStats = { },
+		levels = levelsWithUses(def.spec),
+		statSets = def.statSets,
+	}
+end
+
+local trapFlags = { attack = true, area = true, trap = true }
+
+-- Fire Trap: Level 13, Cost 38 Mana, Cooldown 6.00s (2 uses), Attack Damage 352%
+trapSkill({
+	id = "FireTrapPlayer", name = "Fire Trap", types = { SkillType.Fire, SkillType.Detonator },
+	description = "Throw a Trap that deals Fire damage when Triggered and is particularly effective at Igniting targets.",
+	spec = { damage = 3.52, mana = 38, cooldown = 6, uses = 2 },
+	statSets = {
+		statSet("Fire Trap", trapFlags, nil, {
+			{ "active_skill_base_physical_damage_%_to_convert_to_fire", 100 },
+			{ "active_skill_ignite_chance_+%_final", 400 },
+			{ "active_skill_ignite_effect_+%_final", 100 },
+			{ "active_skill_base_area_of_effect_radius", 24 },
+		}, { "is_area_damage" }),
+	},
+})
+
+-- Electrocution Trap: Level 13, Cost 31 Mana, Cooldown 4.00s (3 uses), Attack Damage 141%
+trapSkill({
+	id = "ElectrocutionTrapPlayer", name = "Electrocution Trap", types = { SkillType.Lightning },
+	description = "Throw a Trap that discharges a blast of electricity when Triggered, Electrocuting targets caught in the blast. Any Impale on targets Hit is Electrified, causing it to deal extra Lightning damage and also Electrocute when Extracted.",
+	spec = { damage = 1.41, mana = 31, cooldown = 4, uses = 3 },
+	statSets = {
+		statSet("Electrocution Trap", trapFlags, nil, {
+			{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 100 },
+			{ "active_skill_electrocutes_as_though_dealt_damage_+%_final", 100 },
+			{ "active_skill_base_area_of_effect_radius", 24 },
+		}, { "is_area_damage", "base_lightning_damage_can_electrocute", "never_shock" }),
+	},
+})
+
+-- Concussive Trap: Level 13, Cost 33 Mana, Cooldown 6.00s (3 uses); Shockwave: Attack Damage 188%
+trapSkill({
+	id = "ConcussiveTrapPlayer", name = "Concussive Trap", types = { SkillType.Duration },
+	description = "Throw a Trap that emits a forceful blast wave when Triggered, causing significant Heavy Stun buildup. Frozen targets Hit have their icy coating shattered into an explosion, Ignited targets release a cone of embers that Spread the Ignite as Ignited Ground, and any gas clouds in the area are expanded.",
+	spec = { damage = 1.88, mana = 33, cooldown = 6, uses = 3 },
+	statSets = {
+		statSet("Shockwave", trapFlags, nil, {
+			{ "active_skill_hit_damage_stun_multiplier_+%_final", 500 },
+			{ "active_skill_base_area_of_effect_radius", 32 },
+		}, { "is_area_damage", "global_knockback" }),
+		unknownStatSet("Icy Blast", { attack = true, area = true, trap = true }),
+		unknownStatSet("Embers", { attack = true, area = true, trap = true }),
+	},
+})
+
+-- Poison Trap: Level 13, Cost 24 Mana, Cooldown 3.00s (3 uses); Gas Cloud: Attack Damage 474%, radius 1.6 m, 8 seconds
+-- "Does not Hit, but inflicts Necrotic Poison on targets as though Hitting them": PoB has no hitless Poison, so the
+-- cloud is a Hit that always Poisons. Read the Poison numbers, not the Hit.
+trapSkill({
+	id = "PoisonTrapPlayer", name = "Poison Trap", types = { SkillType.Fire, SkillType.Chaos, SkillType.Duration },
+	description = "Throw a Trap that spews Poisonous gas when Triggered. The cloud will detonate if hit by a Detonator skill or Ignited Ground, creating a fiery explosion. (Preview: the Gas Cloud does not Hit; it inflicts Necrotic Poison as though Hitting. PoB shows it as a Hit that always Poisons, so only its Poison numbers are meaningful. Gains 10% more Radius per second up to 40%: not modelled.)",
+	spec = { damage = 4.74, mana = 24, cooldown = 3, uses = 3 },
+	statSets = {
+		statSet("Gas Cloud", { attack = true, area = true, trap = true, duration = true }, nil, {
+			{ "active_skill_base_area_of_effect_radius", 16 },
+			{ "base_skill_effect_duration", 8000 },
+		}, { "is_area_damage" }, { mod("PoisonChance", "BASE", 100) }),
+		unknownStatSet("Explosion", { attack = true, area = true, trap = true }),
+	},
+})
+
+-- Seen on the skill bar only: no tags, level or stat lines
+for _, def in ipairs({
+	{ "ShrapnelTrapPlayer", "Shrapnel Trap", "Throw a Trap that sprays metal shards. (Preview: only the skill bar tooltip was shown: no Cost, Cooldown Time 2 s. Granted by trap weapons.)", { "Shrapnel Trap" }, true },
+	{ "FreezingTrapPlayer", "Freezing Trap", "Throw a Trap with very high Freeze potential which creates Ice Fragments when Extracting Impale. (Preview: only the skill bar tooltip was shown: Cost 49 Mana with supports, Cooldown Time 4 s.)", { "Freezing Trap", "Ice Fragments" } },
+	{ "ClusterTrapPlayer", "Cluster Trap", "(Preview: only its row in the Skills panel of the Act 5 demo was shown, at level 14. No tooltip.)", { "Cluster Trap" } },
+}) do
+	local sets = { }
+	for _, label in ipairs(def[4]) do
+		table.insert(sets, unknownStatSet(label, { attack = true, area = true, trap = true }))
+	end
+	skills[def[1]] = {
+		name = def[2], baseTypeName = def[2], fromItem = def[5], color = 2, description = def[3],
+		skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Trapped] = true, [SkillType.Hazard] = true, },
+		weaponTypes = trapWeaponTypes, castTime = 1, qualityStats = { }, altQualityStats = { },
+		levels = gemLevels({ mana = 0 }), statSets = sets,
+	}
+end
+
+-- Ethereal Knives: Level 13, Cost 20 Mana, Attack Speed 75% of base, Attack Damage 66%
+daggerSkill({
+	id = "EtherealKnivesPlayer", name = "Ethereal Knives", types = { SkillType.Projectile, SkillType.Physical, SkillType.Chaos, SkillType.RangedAttack },
+	description = "Flip backwards and throw a fan of daggers, multiple of which can Hit the same target, damaging and Impaling them. Using this Skill from Stealth does not break Stealth or backflip, and throws spectral knives in a tighter spread. The spectral knives do not Hit targets or deal damage, but inflict powerful Spectral Impales.",
+	spec = { damage = 0.66, mana = 20, attackSpeed = -25 },
+	statSets = {
+		statSet("Standard", { attack = true, projectile = true }, nil, {
+			{ "base_number_of_projectiles", 11 },
+			{ "active_skill_impale_magnitude_+%_final", 250 },
+		}, { }, {
+			mod("ProjectileCount", "MORE", 35, 0, 0, { type = "Condition", var = "DualWielding" }),
+			mod("ImpaleChance", "BASE", 100),
+		}),
+		unknownStatSet("Stealth", { attack = true, projectile = true }),
+	},
+})
+
+-- Pestilent Volley: Level 13, Cost 38 Mana, Attack Speed 75% of base, Attack Damage 44%
+daggerSkill({
+	id = "PestilentVolleyPlayer", name = "Pestilent Volley", types = { SkillType.Area, SkillType.Projectile, SkillType.Chaos, SkillType.Duration, SkillType.RangedAttack },
+	description = "Jump back and throw multiple knives, which stick into their target or terrain and explode after a short delay. Knives lodged in a Poisoned enemy create a Gas Cloud in the same area, Spreading the largest active Poison affecting the enemy the knife lodged in. The cloud will detonate if hit by a Detonator skill or Ignited Ground, creating a fiery explosion. (Preview: Detonation Time is 0.6 seconds; explosion radius is 0.6 metres, +1 metre if lodged in a Poisoned target.)",
+	spec = { damage = 0.44, mana = 38, attackSpeed = -25 },
+	statSets = {
+		statSet("Projectiles", { attack = true, projectile = true, area = true }, nil, {
+			{ "base_number_of_projectiles", 6 },
+			{ "active_skill_base_area_of_effect_radius", 6 },
+		}, { "is_area_damage" }, { flag("CannotChain") }),
+		unknownStatSet("Gas Cloud", { attack = true, area = true, duration = true }),
+		unknownStatSet("Explosion", { attack = true, area = true }),
+	},
+})
+
+-- Blade Vortex: Level 13, Cost 15.3 Mana per second, Attack Speed 160% of base, Attack Damage 25%
+daggerSkill({
+	id = "BladeVortexPlayer", name = "Blade Vortex", types = { SkillType.Area, SkillType.Physical, SkillType.Duration, SkillType.Channel },
+	description = "Channel to periodically Extract Impales from targets in a large radius around you, creating blades that are pulled into orbit around you. These blades disintegrate after Hitting enemies a fixed number of times, but continue orbiting if you stop Channelling. Your weapon also orbits you as a blade while Channelling, but returns to your hand when you stop. (Preview: the Extraction Hits one Impaled target per Attack time and cannot Impale. The orbiting blades were not shown.)",
+	spec = { damage = 0.25, manaPerSecond = 15.3, attackSpeed = 60 },
+	statSets = {
+		statSet("Extraction", { attack = true, area = true }, nil, {
+			{ "active_skill_attack_speed_+%_final_while_dual_wielding", 40 },
+			{ "active_skill_base_area_of_effect_radius", 60 },
+		}, { "is_area_damage" }),
+		unknownStatSet("Blades", { attack = true, area = true }),
+		unknownStatSet("Enhanced Blades", { attack = true, area = true }),
+	},
+})
+
+-- Blade of Night: Level 13, Cost 23 Mana, Attack Speed 80% of base, Attack Damage 144%
+daggerSkill({
+	id = "BladeOfNightPlayer", name = "Blade of Night", types = { SkillType.Area, SkillType.Melee, SkillType.MeleeSingleTarget, SkillType.Duration },
+	description = "Cleave with your dagger, Triggering Engulf in Darkness on enemies Hit. When Ambushing, dash to your target and Hit all enemies within a wide swathe.",
+	spec = { damage = 1.44, mana = 23, attackSpeed = -20 },
+	statSets = {
+		statSet("Normal Strikes", { attack = true, melee = true, area = true }, nil, {
+			{ "active_skill_attack_speed_+%_final_while_dual_wielding", 30 },
+		}, { "is_area_damage" }, { mod("MeleeWeaponRange", "BASE", 5) }),
+		unknownStatSet("Ambushing", { attack = true, melee = true, area = true }),
+		unknownStatSet("Engulf in Darkness", { attack = true, area = true, duration = true }),
+	},
+})
+
+-- Shadow Extraction: Level 13, Cost 46 Mana, Attack Speed 55% of base, Attack Damage 122%
+-- "Spin forward, Hitting targets around you twice": two Hits per use. "Performs an additional main hand Hit while Dual
+-- Wielding" and the Shades ("Shades have 64% of your maximum Life") are not modelled.
+daggerSkill({
+	id = "ShadowExtractionPlayer", name = "Shadow Extraction", types = { SkillType.Area, SkillType.Melee, SkillType.MeleeSingleTarget },
+	description = "Spin forward, Hitting targets around you twice. Hitting an enemy that is Engulfed in Darkness Consumes the Debuff, manifesting a Shade that backstabs the enemy. (Preview: the two Hits are counted; the additional main hand Hit while Dual Wielding and the Shades, which have 64% of your maximum Life, are not.)",
+	spec = { damage = 1.22, mana = 46, attackSpeed = -45 },
+	statSets = {
+		statSet("Shadow Extraction", { attack = true, melee = true, area = true }, nil, { }, { "is_area_damage" }, { skill("dpsMultiplier", 2) }),
+		unknownStatSet("Backstab", { attack = true, melee = true }),
+	},
+})
+
+-- Parry with a Dagger (Act 5 demo): Level 13, Attack Time 0.75s, Attack Damage 62%, no cost. The exported Parry (buckler)
+-- owns the name, so this is a separate gem.
+daggerSkill({
+	id = "DaggerParryPlayer", name = "Dagger Parry", types = { SkillType.Area, SkillType.Melee, SkillType.Physical, SkillType.Duration, SkillType.Channel },
+	description = "Ready your Dagger to parry the next Hit you would take, Blocking the Hit and retaliating with a quick sweep that leaves enemies off balance, causing them to take massively increased Attack damage for a short duration. Parrying causes you to accumulate Heavy Stun buildup. You cannot Evade a Hit you could parry, but Evasion instead grants an equal chance to avoid this Heavy Stun buildup. (Preview: in the Act 5 demo this is the Parry gem itself, with \"Requires: Dagger\". Can Block Damage from enemies within 1 metre, Projectile Damage within 1.5 metres.)",
+	castTime = 0.75,
+	spec = { damage = 0.62, mana = 0 },
+	statSets = {
+		statSet("Parry", { attack = true, melee = true, area = true }, nil, {
+			{ "active_skill_hit_damage_stun_multiplier_+%_final", 400 },
+		}, { "is_area_damage" }, { flag("CannotBeEvaded") }),
+	},
+})
+
+-- Dagger Stab, the default dagger attack (skill bar tooltip only). Default attacks deal 100% at level 1 and follow the
+-- shared curve, as Mace Strike and Spear Stab do.
+for _, def in ipairs({ { "MeleeDaggerPlayer", false }, { "MeleeDaggerDaggerPlayer", true } }) do
+	local skillTypes = { SkillType.Melee, SkillType.MeleeSingleTarget }
+	local constantStats, stats = { { "melee_conditional_step_distance", 10 } }, { }
+	if def[2] then
+		table.insert(skillTypes, SkillType.DualWieldOnly)
+		table.insert(constantStats, { "active_skill_attack_speed_+%_final_while_dual_wielding", -30 })
+		table.insert(stats, "skill_double_hits_when_dual_wielding")
+	end
+	daggerSkill({
+		id = def[1], name = "Dagger Stab", fromItem = true, color = 4, types = skillTypes,
+		description = def[2] and "Strike quickly with your Daggers. When Ambushing, dash to your target. (Preview: only the skill bar tooltip was shown. 100% of base damage at level 1 like every default attack, and the dual wield behaviour of the other default attacks, are assumed.)"
+			or "Strike quickly with your Dagger. When Ambushing, dash to your target. (Preview: only the skill bar tooltip was shown. 100% of base damage at level 1 is assumed, like every default attack.)",
+		spec = { damage = 2.22, mana = 0 },
+		statSets = {
+			statSet("Dagger Stab", { attack = true, melee = true }, nil, constantStats, stats),
+			unknownStatSet("Ambushing", { attack = true, melee = true }),
+		},
+	})
+end
+
+-- Seen on the skill bar or by name only
+for _, def in ipairs({
+	{ "ViperStrikePlayer", "Viper Strike", "Dash forward and perform a Poisonous stab that Empowers subsequent Attacks when used from Stealth. (Preview: only the skill bar tooltip was shown: Cost 34 Mana and Attack Time 0.52 s on the demo character.)", { "Viper Strike", "Virulent Burst" }, { attack = true, melee = true } },
+	{ "ShroudPlayer", "Shroud", "Blind nearby enemies and create a Shade, then dash and enter Stealth. (Preview: only the skill bar tooltip was shown: Cost 64 Mana, Attack Time 0.55 s, Cooldown Time 6.43 s on the demo character.)", { "Shroud", "Shade" }, { attack = true, area = true } },
+}) do
+	local sets = { }
+	for _, label in ipairs(def[4]) do
+		table.insert(sets, unknownStatSet(label, def[5]))
+	end
+	daggerSkill({ id = def[1], name = def[2], description = def[3], types = { SkillType.Melee }, spec = { mana = 0 }, statSets = sets })
+end
+
+-- Eclipse: Level 13, Cost 57 Mana, Cast Time 0.75s. A buff with no damage of its own.
+skills["EclipsePlayer"] = {
+	name = "Eclipse",
+	baseTypeName = "Eclipse",
+	color = 2,
+	description = "Build Glory by gaining Darkness. When you have maximum Glory, you may entreat Prospero for aid, binding your Shades to your will. While the Skill lasts, every Attack you make counts as being used from Stealth and your Shades cannot expire. However, your Darkness drains at an accelerating rate, and the Skill ends when you run out. (Preview: Requires 100 Glory to use. After the first 4 seconds, drains 6 Darkness per second, increasing by 40% each second. Stealth, Darkness and Shades are not modelled.)",
+	skillTypes = { [SkillType.Spell] = true, [SkillType.Buff] = true, },
+	castTime = 0.75,
+	qualityStats = { },
+	altQualityStats = { },
+	levels = gemLevels({ mana = 57 }),
+	statSets = {
+		[1] = {
+			label = "Eclipse",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = { spell = true, },
+			constantStats = { },
+			stats = { },
+			levels = statSetLevels(),
+		},
+	},
+}
+
+-- Named in the footage without any tooltip: Skills panel rows of the Act 5 demo, or a support's list of skills
+for _, def in ipairs({
+	{ "ScrapCollectorPlayer", "Scrap Collector", "(Preview: only its Skills panel row and buff icon were shown. Buff: \"Chance to create Scrap Part Remnants when your Traps and Grenades detonate.\")" },
+	{ "ContingencyPlanPlayer", "Contingency Plan", "(Preview: only its row in the Skills panel of the Act 5 demo was shown. No tooltip.)" },
+	{ "DetonatePlayer", "Detonate", "(Preview: only its row in the Skills panel of the Act 5 demo was shown. No tooltip. Said on stream: it detonates your traps from Stealth and spends Darkness to empower them.)" },
+	{ "GhostDancePlayer", "Ghost Dance", "(Preview: named only in a support gem's list of skills it cannot support. No tooltip.)" },
+}) do
+	skills[def[1]] = {
+		name = def[2], baseTypeName = def[2], color = 2, description = def[3],
+		skillTypes = { [SkillType.Buff] = true, }, castTime = 1, qualityStats = { }, altQualityStats = { },
+		levels = gemLevels({ mana = 0 }),
+		statSets = { unknownStatSet(def[2], { }) },
+	}
+end
+
 end

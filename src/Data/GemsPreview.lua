@@ -13,7 +13,8 @@ local function swordGem(name, variantId, grantedEffectId, tags, tagString)
 	for _, tag in ipairs(tags) do
 		gemTags[tag] = true
 	end
-	return {
+	
+return {
 		name = name,
 		baseTypeName = name,
 		gameId = "Metadata/Items/Gem/SkillGem" .. variantId,
@@ -50,6 +51,39 @@ local function defaultSwordGem(variantId, grantedEffectId, weaponRequirements)
 	}
 end
 
+-- Shadow trap and dagger skills (ExileCon 2026 Day 1 and the Act 5 demo; see Data/Skills/act_preview.lua).
+-- Tooltips at gem level 13 show "Requires Level 52, 51 Dex, 51 Int": a 50/50 Dex/Int gem. Poison Trap and Parry show a
+-- level only. Skills with no gem tooltip in the footage have no known requirements.
+local function shadowGem(name, variantId, grantedEffectId, gemType, tagString, weaponRequirements, attributes)
+	local gemTags = { grants_active_skill = true }
+	for tag in tagString:gmatch("%a+") do
+		gemTags[tag:lower() == "aoe" and "area" or tag:lower()] = true
+	end
+	if gemType == "Attack" then
+		gemTags.attack = true
+	end
+	if attributes then
+		gemTags.dexterity = true
+		gemTags.intelligence = true
+	end
+	return {
+		name = name,
+		baseTypeName = name,
+		gameId = "Metadata/Items/Gem/SkillGem" .. variantId,
+		variantId = variantId,
+		grantedEffectId = grantedEffectId,
+		tags = gemTags,
+		gemType = gemType,
+		tagString = tagString,
+		weaponRequirements = weaponRequirements,
+		reqStr = 0,
+		reqDex = attributes and 50 or 0,
+		reqInt = attributes and 50 or 0,
+		Tier = variantId:match("^PlayerDefault") and 0 or 1,
+		naturalMaxLevel = 20,
+	}
+end
+
 return {
 	["Metadata/Items/Gems/SkillGemPlayerDefault1HSword"] = defaultSwordGem("PlayerDefault1HSword", "MeleeOneHandSwordPlayer", "One Hand Sword"),
 	["Metadata/Items/Gems/SkillGemPlayerDefault2HSword"] = defaultSwordGem("PlayerDefault2HSword", "MeleeTwoHandSwordPlayer", "Two Hand Sword"),
@@ -65,4 +99,26 @@ return {
 	["Metadata/Items/Gems/SkillGemChargedSlash"] = swordGem("Charged Slash", "ChargedSlash", "ChargedSlashPlayer", { "area", "melee", "strike", "projectile", "lightning" }, "AoE, Melee, Strike, Projectile, Lightning"),
 	["Metadata/Items/Gems/SkillGemEarthrend"] = swordGem("Earthrend", "Earthrend", "EarthrendPlayer", { "area", "melee", "trigger", "sustained", "duration" }, "AoE, Melee, Trigger, Sustained, Duration"),
 	["Metadata/Items/Gems/SkillGemBladeConduit"] = swordGem("Blade Conduit", "BladeConduit", "BladeConduitPlayer", { "area", "lightning", "duration", "nova" }, "AoE, Lightning, Duration, Nova"),
+	["Metadata/Items/Gems/SkillGemFireTrap"] = shadowGem("Fire Trap", "FireTrap", "FireTrapPlayer", "Attack", "AoE, Trap, Trigger, Fire, Detonator, Hazard", "Trap", true),
+	["Metadata/Items/Gems/SkillGemElectrocutionTrap"] = shadowGem("Electrocution Trap", "ElectrocutionTrap", "ElectrocutionTrapPlayer", "Attack", "AoE, Trap, Trigger, Lightning, Hazard", "Trap", true),
+	["Metadata/Items/Gems/SkillGemConcussiveTrap"] = shadowGem("Concussive Trap", "ConcussiveTrap", "ConcussiveTrapPlayer", "Attack", "AoE, Trap, Trigger, Duration, Payoff, Hazard, Wind", "Trap", true),
+	["Metadata/Items/Gems/SkillGemPoisonTrap"] = shadowGem("Poison Trap", "PoisonTrap", "PoisonTrapPlayer", "Attack", "AoE, Trap, Trigger, Fire, Chaos, Duration, Hazard", "Trap", false),
+	["Metadata/Items/Gems/SkillGemShrapnelTrap"] = shadowGem("Shrapnel Trap", "ShrapnelTrap", "ShrapnelTrapPlayer", "Attack", "AoE, Trap", "Trap", false),
+	["Metadata/Items/Gems/SkillGemFreezingTrap"] = shadowGem("Freezing Trap", "FreezingTrap", "FreezingTrapPlayer", "Attack", "AoE, Trap", "Trap", false),
+	["Metadata/Items/Gems/SkillGemClusterTrap"] = shadowGem("Cluster Trap", "ClusterTrap", "ClusterTrapPlayer", "Attack", "AoE, Trap", "Trap", false),
+	["Metadata/Items/Gems/SkillGemEtherealKnives"] = shadowGem("Ethereal Knives", "EtherealKnives", "EtherealKnivesPlayer", "Attack", "Projectile, Physical, Chaos", "Dagger", true),
+	["Metadata/Items/Gems/SkillGemPestilentVolley"] = shadowGem("Pestilent Volley", "PestilentVolley", "PestilentVolleyPlayer", "Attack", "AoE, Projectile, Chaos, Duration, Payoff", "Dagger", true),
+	["Metadata/Items/Gems/SkillGemBladeVortex"] = shadowGem("Blade Vortex", "BladeVortex", "BladeVortexPlayer", "Attack", "AoE, Sustained, Physical, Duration, Channelling", "Dagger", true),
+	["Metadata/Items/Gems/SkillGemBladeOfNight"] = shadowGem("Blade of Night", "BladeOfNight", "BladeOfNightPlayer", "Attack", "AoE, Melee, Strike, Trigger, Duration", "Dagger", true),
+	["Metadata/Items/Gems/SkillGemShadowExtraction"] = shadowGem("Shadow Extraction", "ShadowExtraction", "ShadowExtractionPlayer", "Attack", "AoE, Melee, Strike", "Dagger", true),
+	["Metadata/Items/Gems/SkillGemDaggerParry"] = shadowGem("Dagger Parry", "DaggerParry", "DaggerParryPlayer", "Attack", "AoE, Melee, Physical, Duration, Channelling", "Dagger", false),
+	["Metadata/Items/Gems/SkillGemPlayerDefaultDagger"] = shadowGem("Dagger Stab", "PlayerDefaultDagger", "MeleeDaggerPlayer", "Attack", "Melee, Strike", "Dagger", false),
+	["Metadata/Items/Gems/SkillGemPlayerDefaultDaggerDagger"] = shadowGem("Dagger Stab", "PlayerDefaultDaggerDagger", "MeleeDaggerDaggerPlayer", "Attack", "Melee, Strike", "Dagger", false),
+	["Metadata/Items/Gems/SkillGemViperStrike"] = shadowGem("Viper Strike", "ViperStrike", "ViperStrikePlayer", "Attack", "Melee", "Dagger", false),
+	["Metadata/Items/Gems/SkillGemShroud"] = shadowGem("Shroud", "Shroud", "ShroudPlayer", "Attack", "AoE", "Dagger", false),
+	["Metadata/Items/Gems/SkillGemEclipse"] = shadowGem("Eclipse", "Eclipse", "EclipsePlayer", "Spell", "Buff, Conditional", nil, true),
+	["Metadata/Items/Gems/SkillGemScrapCollector"] = shadowGem("Scrap Collector", "ScrapCollector", "ScrapCollectorPlayer", "Buff", "Buff", nil, false),
+	["Metadata/Items/Gems/SkillGemContingencyPlan"] = shadowGem("Contingency Plan", "ContingencyPlan", "ContingencyPlanPlayer", "Buff", "Buff", nil, false),
+	["Metadata/Items/Gems/SkillGemDetonate"] = shadowGem("Detonate", "Detonate", "DetonatePlayer", "Buff", "Buff", nil, false),
+	["Metadata/Items/Gems/SkillGemGhostDance"] = shadowGem("Ghost Dance", "GhostDance", "GhostDancePlayer", "Buff", "Buff", nil, false),
 }

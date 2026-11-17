@@ -1774,7 +1774,8 @@ function calcs.offence(env, actor, activeSkill)
 		skillFlags.showAverage = false
 		skillData.showAverage = false
 	end
-	if skillFlags.trap then
+	-- Predicted 1.0 trap skills are Attacks thrown with the trap weapon's attack time (skillData.trapThrowIsAttack)
+	if skillFlags.trap and not skillData.trapThrowIsAttack then
 		local baseSpeed = 1 / skillModList:Sum("BASE", skillCfg, "TrapThrowingTime")
 		local timeMod = calcLib.mod(skillModList, skillCfg, "SkillTrapThrowingTime")
 		if timeMod > 0 then
