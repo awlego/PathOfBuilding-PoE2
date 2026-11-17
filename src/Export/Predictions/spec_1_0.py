@@ -410,5 +410,30 @@ TARGET_SOCKETS = 60
 #   "keep"       they stay sockets, as in 0.5
 HIGHWAY_SOCKETS_UNSEEN = "attribute"
 
+# Item bases of the two weapon classes the Shadow brings (build_1_0_bases.py turns these into Data/Bases/predicted.lua).
+# Only these two tooltips are known; every other dagger and trap number in PoB is an estimate built around them.
+# weapon = (physical min, physical max, critical hit chance %, attacks per second)
+SEEN_BASES = {
+    "Medallion Trap": {
+        "level": 54,
+        "weapon": (28, 47, 10, 1.7),
+        "req": {"dex": 53, "int": 53},
+        "implicit": ["Grants Skill: Shrapnel Trap"],
+        "evidence": "seen, Act 5 demo G 0:02:00 (unidentified on the ground: Trap, Physical Damage 28-47, Critical Hit Chance 10.00%, "
+                    "Attacks per Second 1.70, Requires 53 Dex 53 Int, Grants Skill: Shrapnel Trap) and G 0:00:01 (rare: Requires Level 54)",
+    },
+    "Phantom Kris": {
+        "level": 49,
+        "weapon": (14, 43, 15, 1.75),
+        "req": {"dex": 57, "int": 40},
+        "implicit": ["+1 to Shade Limit"],
+        "evidence": "seen, Day1 6:32:07 (Razor-sharp Phantom Kris of Infusion: Dagger, Physical Damage 34-78 with Adds 20 to 35, "
+                    "Critical Hit Chance 15.00%, Attacks per Second 1.75, Requires Level 49, 57 Dex, 40 Int, +1 to Shade Limit)",
+    },
+}
+# The 0.5 game data lists 13 trap bases by name only, in what reads as a level order (Clay ... Refined). Their levels are a
+# guess: the usual 13-step ladder of a weapon class, with the Medallion Trap (11th) on the level its tooltip shows.
+TRAP_LADDER_LEVELS = [1, 6, 11, 16, 21, 27, 33, 39, 45, 50, 54, 59, 65]
+
 # "Crit chance is gone from the tree" (said, Day2 6:10:20; you can still reach ~60% crit from gear).
 REMOVE_CRIT_CHANCE = True

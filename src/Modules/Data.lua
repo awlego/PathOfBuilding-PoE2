@@ -38,6 +38,7 @@ local itemTypes = {
 	"sceptre",
 	"sword",
 	"talisman",
+	"traptool",
 	"wand",
 	"body",
 	"gloves",
@@ -651,6 +652,8 @@ data.weaponTypeInfo = {
 	["Two Hand Mace"] = { oneHand = false, melee = true, flag = "Mace" },
 	["Two Hand Sword"] = { oneHand = false, melee = true, flag = "Sword" },
 	["Talisman"] = { oneHand = false, melee = true, flag = "Talisman" },
+	-- Predicted 1.0: the game data tags trap bases two-handed, and the Act 5 demo shows one as an attack weapon ("Trap")
+	["TrapTool"] = { oneHand = false, melee = false, flag = "TrapTool", label = "Trap" },
 }
 data.unarmedWeaponData = {
 	[0] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 6 }, -- Scion
@@ -762,6 +765,20 @@ data.itemMods = {
 	Exclusive = LoadModule("Data/ModItemExclusive"),
 	Desecrated = LoadModule("Data/ModVeiled")
 }
+
+-- Predicted 1.0: the 0.5 data lets trap bases roll a caster-style pool (trap damage, mana, trap gem levels), from when they
+-- were an unreleased stat stick. The rare trap in the Act 5 demo is an attack weapon: increased and added physical damage,
+-- accuracy, life per hit, reduced requirements. Best guess: traps also roll what bows roll, apart from the bow-only affixes.
+-- Bows are the two-handed class with one-handed added-damage values, which fits the "Adds 22 to 37" seen at that level.
+for _, mod in pairs(data.itemMods.Item) do
+	local keys, vals = mod.weightKey, mod.weightVal
+	local bow = keys and not isValueInArray(keys, "trap") and isValueInArray(keys, "bow")
+	if bow and vals[bow] > 0 and #keys > 2 then
+		local at = isValueInArray(keys, "default") or (#keys + 1)
+		t_insert(keys, at, "trap")
+		t_insert(vals, at, vals[bow])
+	end
+end
 
 -- update JewelRadius affixes for Time-Lost jewels
 do
@@ -1173,6 +1190,8 @@ data.itemBases = { }
 for _, type in pairs(itemTypes) do
 	LoadModule("Data/Bases/" .. type)(data.itemBases)
 end
+-- Predicted 1.0: best-guess dagger and trap bases (built by Export/Predictions/build_1_0_bases.py)
+LoadModule("Data/Bases/predicted")(data.itemBases)
 
 -- Build lists of item bases, separated by type
 data.itemBaseLists = { }
