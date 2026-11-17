@@ -157,15 +157,16 @@ old_trap = {e["name"]: e for e in read("traptool")}
 TRAP_TAGS = "{ default = true, predicted = true, trap = true, twohand = true, weapon = true, }"
 for name, level in zip(TRAP_NAMES, TRAP_LEVELS):
     implicit = ["Grants Skill: Shrapnel Trap"] + old_trap[name]["implicit"]
-    if name == "Medallion Trap":
-        lo, hi = med["weapon"][0], med["weapon"][1]
-        note = med["evidence"]
+    crit, rate = med["weapon"][2], med["weapon"][3]
+    if name in SEEN:
+        lo, hi, crit, rate = SEEN[name]["weapon"]
+        note = SEEN[name]["evidence"]
     else:
         lo, hi = split(med["weapon"][0], med["weapon"][1], med_avg * growth(level))
         note = "estimate: the Medallion Trap scaled to level %d; the level itself is a guess from the base's place in the list" % level
     a = round(interp(EVEN, level))
     out.append((name, dict(type="TrapTool", socketLimit=4, tags=TRAP_TAGS, implicit=implicit,
-                           weapon=weapon_block(lo, hi, med["weapon"][2], med["weapon"][3], 120), req=req_block(level, dex=a, int=a)), note))
+                           weapon=weapon_block(lo, hi, crit, rate, 120), req=req_block(level, dex=a, int=a)), note))
 # endgame tier
 top = TRAP_NAMES[-1]
 lo, hi = split(med["weapon"][0], med["weapon"][1], med_avg * growth(65) * EXPERT)

@@ -749,11 +749,26 @@ trapSkill({
 	},
 })
 
+-- Shrapnel Trap, the basic attack every trap weapon grants. Level 1 tooltip (Day 2 design talk): Cost 0 Mana, Cooldown
+-- 3.00s (4 uses), Attack Damage 50%. Other levels follow the shared curve from that level 1 value.
+trapSkill({
+	id = "ShrapnelTrapPlayer", name = "Shrapnel Trap", types = { SkillType.Physical },
+	description = "Throw a Trap that sprays shards of metal when Triggered, damaging and Impaling nearby enemies. (Preview: Impales 3 times on Hit. Seen at level 1 only.)",
+	spec = { damage = 0.50 / damageCurve[1], mana = 0, cooldown = 3, uses = 4 },
+	statSets = {
+		statSet("Shrapnel Trap", trapFlags, nil, {
+			{ "active_skill_impale_magnitude_+%_final", 200 },
+			{ "active_skill_base_area_of_effect_radius", 18 },
+		}, { "is_area_damage" }, { mod("ImpaleChance", "BASE", 100) }),
+	},
+})
+skills["ShrapnelTrapPlayer"].fromItem = true
+
 -- Seen on the skill bar only: no tags, level or stat lines
 for _, def in ipairs({
-	{ "ShrapnelTrapPlayer", "Shrapnel Trap", "Throw a Trap that sprays metal shards. (Preview: only the skill bar tooltip was shown: no Cost, Cooldown Time 2 s. Granted by trap weapons.)", { "Shrapnel Trap" }, true },
 	{ "FreezingTrapPlayer", "Freezing Trap", "Throw a Trap with very high Freeze potential which creates Ice Fragments when Extracting Impale. (Preview: only the skill bar tooltip was shown: Cost 49 Mana with supports, Cooldown Time 4 s.)", { "Freezing Trap", "Ice Fragments" } },
-	{ "ClusterTrapPlayer", "Cluster Trap", "(Preview: only its row in the Skills panel of the Act 5 demo was shown, at level 14. No tooltip.)", { "Cluster Trap" } },
+	{ "ClusterTrapPlayer", "Cluster Trap", "Throw a Trap that fires a mass of small bomb Projectiles. (Preview: only the skill bar tooltip was shown: Cost 60 Mana with supports, Cooldown Time 5.93 s, 2 uses.)", { "Cluster Trap" } },
+	{ "NullTrapPlayer", "Null Trap", "Throws a Trap that inflicts Engulfs in Darkness when Triggered. (Preview: only the skill bar tooltip was shown: Cost 34 Mana with supports, Cooldown Time 2.86 s, 2 uses.)", { "Null Trap", "Engulf in Darkness" } },
 }) do
 	local sets = { }
 	for _, label in ipairs(def[4]) do
@@ -802,17 +817,25 @@ daggerSkill({
 -- Blade Vortex: Level 13, Cost 15.3 Mana per second, Attack Speed 160% of base, Attack Damage 25%
 daggerSkill({
 	id = "BladeVortexPlayer", name = "Blade Vortex", types = { SkillType.Area, SkillType.Physical, SkillType.Duration, SkillType.Channel },
-	description = "Channel to periodically Extract Impales from targets in a large radius around you, creating blades that are pulled into orbit around you. These blades disintegrate after Hitting enemies a fixed number of times, but continue orbiting if you stop Channelling. Your weapon also orbits you as a blade while Channelling, but returns to your hand when you stop. (Preview: the Extraction Hits one Impaled target per Attack time and cannot Impale. The orbiting blades were not shown.)",
+	description = "Channel to periodically Extract Impales from targets in a large radius around you, creating blades that are pulled into orbit around you. These blades disintegrate after Hitting enemies a fixed number of times, but continue orbiting if you stop Channelling. Your weapon also orbits you as a blade while Channelling, but returns to your hand when you stop. (Preview: the Extraction Hits one Impaled target per Attack time and cannot Impale. Blades: radius 0.7 metres, orbit radius 1.5 metres, one orbit every 0.67 seconds, maximum 50 non-weapon blades, which disintegrate after 5 Hits. Enhanced Blades: blades Extracted from Poisoned targets Poison on Hit with 500% more Magnitude; Spectral blades Gain 100% of damage as Chaos; Electrified blades Gain 50% as Lightning; 100% more damage for each additional Impale Extracted to create them. No tooltip gives the blades a damage of their own, so they are not calculated. Attack Damage was seen as 15% at level 11 and 25% at level 13, and the Dual Wielding speed as 30% and 40%: other levels continue that straight line.)",
 	spec = { damage = 0.25, manaPerSecond = 15.3, attackSpeed = 60 },
 	statSets = {
 		statSet("Extraction", { attack = true, area = true }, nil, {
-			{ "active_skill_attack_speed_+%_final_while_dual_wielding", 40 },
 			{ "active_skill_base_area_of_effect_radius", 60 },
-		}, { "is_area_damage" }),
+		}, { "active_skill_attack_speed_+%_final_while_dual_wielding", "is_area_damage" }),
 		unknownStatSet("Blades", { attack = true, area = true }),
 		unknownStatSet("Enhanced Blades", { attack = true, area = true }),
 	},
 })
+
+do
+	-- Blade Vortex does not follow the shared damage curve: two levels were seen, and the rest continue their line
+	local vortex = skills["BladeVortexPlayer"]
+	for level = 1, 40 do
+		vortex.levels[level].baseMultiplier = roundTo(math.max(0.05, 0.25 + 0.05 * (level - 13)), 2)
+		vortex.statSets[1].levels[level][1] = math.max(0, 40 + 5 * (level - 13))
+	end
+end
 
 -- Blade of Night: Level 13, Cost 23 Mana, Attack Speed 80% of base, Attack Damage 144%
 daggerSkill({
@@ -880,7 +903,6 @@ end
 -- Seen on the skill bar or by name only
 for _, def in ipairs({
 	{ "ViperStrikePlayer", "Viper Strike", "Dash forward and perform a Poisonous stab that Empowers subsequent Attacks when used from Stealth. (Preview: only the skill bar tooltip was shown: Cost 34 Mana and Attack Time 0.52 s on the demo character.)", { "Viper Strike", "Virulent Burst" }, { attack = true, melee = true } },
-	{ "ShroudPlayer", "Shroud", "Blind nearby enemies and create a Shade, then dash and enter Stealth. (Preview: only the skill bar tooltip was shown: Cost 64 Mana, Attack Time 0.55 s, Cooldown Time 6.43 s on the demo character.)", { "Shroud", "Shade" }, { attack = true, area = true } },
 }) do
 	local sets = { }
 	for _, label in ipairs(def[4]) do
@@ -888,6 +910,53 @@ for _, def in ipairs({
 	end
 	daggerSkill({ id = def[1], name = def[2], description = def[3], types = { SkillType.Melee }, spec = { mana = 0 }, statSets = sets })
 end
+
+-- Shroud. Level 1 tooltip (Day 2 design talk): Cost 12 Mana, Cooldown 8.00s, Attack Speed 80% of base, Attack Damage 30%
+daggerSkill({
+	id = "ShroudPlayer", name = "Shroud", types = { SkillType.Area, SkillType.Melee, SkillType.Duration, SkillType.Cooldown },
+	description = "Cloak yourself in shadow, dash in the target direction and enter Stealth, Triggering a Shade to appear at your previous location. Targets near the Shade take minor damage and are Blinded, and Unique monsters are Blinded in a much larger radius. This Skill can be used while using other Skills to interrupt them. (Preview: seen at level 1 only. Blinds Unique monsters within 8 metres. While not in Stealth, killing an enemy resets this Skill's Cooldown. Shades have 25 maximum Life at level 1.)",
+	spec = { damage = 0.30 / damageCurve[1], mana = 12 / costCurve[1], attackSpeed = -20, cooldown = 8 },
+	statSets = {
+		statSet("Shroud", { attack = true, melee = true, area = true }, nil, {
+			{ "active_skill_hit_damage_stun_multiplier_+%_final", 300 },
+			{ "active_skill_base_area_of_effect_radius", 25 },
+		}, { "is_area_damage" }, { flag("CannotBeEvaded") }),
+		unknownStatSet("Shade", { attack = true, melee = true }),
+	},
+})
+
+-- Shadow Assault: Level 13, Cost 17 Mana, Attack Speed 110% of base, Attack Damage 78% (Day 1 creator demo)
+daggerSkill({
+	id = "ShadowAssaultPlayer", name = "Shadow Assault", types = { SkillType.Area, SkillType.Melee, SkillType.MeleeSingleTarget },
+	description = "Strike rapidly three times, with the Final Strike creating a Shade that dashes through enemies, and causing any other Shades you have to teleport to the target and repeat the dash. When Ambushing, dash to the target and immediately perform the Final Strike. (Preview: first and third Attack Hit separately with both weapons while Dual Wielding. Shades have 641 maximum Life at level 13.)",
+	spec = { damage = 0.78, mana = 17, attackSpeed = 10 },
+	statSets = {
+		statSet("Shadow Assault", { attack = true, melee = true, area = true }, nil, { }, { "is_area_damage" }),
+		unknownStatSet("Shade Dash", { attack = true, melee = true, area = true }),
+	},
+})
+
+-- Duplicity. Level 9 tooltip (Day 2 design talk): Attack Damage 125%, no Cost line, "Requires: Dagger & Parrying Shield, Dual Daggers"
+daggerSkill({
+	id = "DuplicityPlayer", name = "Duplicity", types = { SkillType.Area, SkillType.Melee, SkillType.Duration, SkillType.Channel },
+	description = "Prepare yourself to bait an attack and take advantage. The next time a nearby enemy would Hit you, Trigger Engulf in Darkness on them and other enemies in the vicinity, and teleport behind them in Stealth, leaving a Shade in your position to take the Hit instead and retaliate. Avoiding damage in this way causes you to accumulate Heavy Stun buildup, and none of this Skill's other effects will occur if the Hit Heavy Stuns you. (Preview: seen at level 9 only. Requires a Dagger and a Parrying Shield, or two Daggers. Can Block Damage from enemies within 2 metres, Projectile Damage within 4 metres. Shades have 327 maximum Life at level 9. Engulfs targets within 2.5 metres.)",
+	spec = { damage = 1.25 / damageCurve[9], mana = 0 },
+	statSets = {
+		statSet("Duplicity", { attack = true, melee = true, area = true }, nil, { }, { "is_area_damage" }),
+		unknownStatSet("Engulf in Darkness", { attack = true, area = true, duration = true }),
+	},
+})
+
+-- Nightmare: Level 13, Cost 68 Mana (Day 2 design talk). No damage line on its own tab.
+daggerSkill({
+	id = "NightmarePlayer", name = "Nightmare", types = { SkillType.Area, SkillType.Melee, SkillType.Duration },
+	description = "Build Glory by creating Shades. When you have maximum Glory, invoke unspeakable powers to create a new Shade, then transform all of your Shades into invulnerable creatures of nightmare. These demonic shades act on their own and no longer copy your Skills, but can move and Attack freely until the energy animating them expires. (Preview: Generate 13 Glory for each Shade you create. Requires 100 Glory to use. Demon Shade duration is 20 seconds.)",
+	spec = { mana = 68 },
+	statSets = {
+		unknownStatSet("Nightmare", { attack = true, melee = true, area = true }),
+		unknownStatSet("Shade Whip", { attack = true, melee = true, area = true }),
+	},
+})
 
 -- Eclipse: Level 13, Cost 57 Mana, Cast Time 0.75s. A buff with no damage of its own.
 skills["EclipsePlayer"] = {
@@ -917,7 +986,8 @@ skills["EclipsePlayer"] = {
 for _, def in ipairs({
 	{ "ScrapCollectorPlayer", "Scrap Collector", "(Preview: only its Skills panel row and buff icon were shown. Buff: \"Chance to create Scrap Part Remnants when your Traps and Grenades detonate.\")" },
 	{ "ContingencyPlanPlayer", "Contingency Plan", "(Preview: only its row in the Skills panel of the Act 5 demo was shown. No tooltip.)" },
-	{ "DetonatePlayer", "Detonate", "(Preview: only its row in the Skills panel of the Act 5 demo was shown. No tooltip. Said on stream: it detonates your traps from Stealth and spends Darkness to empower them.)" },
+	{ "DetonatePlayer", "Detonate", "Trigger all of your placed Traps, causing them to detonate in the order in which you placed them with more damage and area of effect. If you use this Skill from Stealth, all of the detonations count as Ambushing, and gain damage from your Darkness. (Preview: seen at level 9: Requires a Trap, Has no Sockets, Traps Triggered have 26% more area of effect. The damage it adds was not shown.)" },
+	{ "GrimBargainPlayer", "Grim Bargain", "You've made a dark deal with Prospero. While active, you gain Darkness on Critical Hit and your Darkness is more powerful. (Preview: seen at level 8: Reservation 60 Spirit, Gain 5 Darkness on Critical Hit, Skills that consume Darkness count as consuming 10% increased amount of Darkness. Darkness is not modelled.)" },
 	{ "GhostDancePlayer", "Ghost Dance", "(Preview: named only in a support gem's list of skills it cannot support. No tooltip.)" },
 }) do
 	skills[def[1]] = {

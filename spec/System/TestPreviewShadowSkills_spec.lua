@@ -57,10 +57,51 @@ describe("TestPreviewShadowSkills", function()
 		assert.are.equals(50, data.gems["Metadata/Items/Gems/SkillGemFireTrap"].reqInt)
 	end)
 
+	it("reproduces the tooltips seen at other gem levels", function()
+		-- Shrapnel Trap, level 1: Cost 0 Mana, Cooldown 3.00s (4 uses), Attack Damage 50%
+		local shrapnel = data.skills.ShrapnelTrapPlayer.levels[1]
+		assert.are.equals(0.5, shrapnel.baseMultiplier)
+		assert.are.equals(3, shrapnel.cooldown)
+		assert.are.equals(4, shrapnel.storedUses)
+		assert.are.equals(0, shrapnel.cost.Mana)
+		-- Shroud, level 1: Cost 12 Mana, Cooldown 8.00s, Attack Speed 80% of base, Attack Damage 30%
+		local shroud = data.skills.ShroudPlayer.levels[1]
+		assert.are.equals(0.3, shroud.baseMultiplier)
+		assert.are.equals(12, shroud.cost.Mana)
+		assert.are.equals(8, shroud.cooldown)
+		assert.are.equals(-20, shroud.attackSpeedMultiplier)
+		-- Duplicity, level 9: Attack Damage 125%
+		assert.are.equals(1.25, data.skills.DuplicityPlayer.levels[9].baseMultiplier)
+		-- Blade Vortex, level 11: 12.8 Mana per second, Attack Damage 15%, 30% more attack speed while Dual Wielding
+		local vortex = data.skills.BladeVortexPlayer
+		assert.are.equals(0.15, vortex.levels[11].baseMultiplier)
+		assert.are.near(12.8, vortex.levels[11].cost.ManaPerMinute / 60, 0.06)
+		assert.are.equals(30, vortex.statSets[1].levels[11][1])
+		assert.are.equals(40, vortex.statSets[1].levels[13][1])
+		-- Shadow Assault, level 13: Cost 17 Mana, Attack Speed 110% of base, Attack Damage 78%
+		local assault = data.skills.ShadowAssaultPlayer.levels[13]
+		assert.are.equals(0.78, assault.baseMultiplier)
+		assert.are.equals(17, assault.cost.Mana)
+		assert.are.equals(10, assault.attackSpeedMultiplier)
+		assert.are.equals(68, data.skills.NightmarePlayer.levels[13].cost.Mana)
+	end)
+
+	it("grants Shrapnel Trap with a trap weapon's numbers", function()
+		equip("New Item\nBladed Trap\nQuality: 0")
+		local output, skill = mainSkill("Shrapnel Trap 1/0  1")
+		assert.is_nil(skill.disableReason)
+		-- Bladed Trap: 16-25 physical, 14% crit; Shrapnel Trap level 1: 50% Attack Damage, 200% more Impale Magnitude
+		assert.is_true(output.MainHand.PhysicalHitAverage > 0)
+		assert.are.equals(16, build.calcsTab.mainEnv.player.weaponData1.PhysicalMin)
+		assert.are.near(14, output.MainHand.PreEffectiveCritChance or output.MainHand.CritChance, 14)
+		assert.are.near(3, skill.skillModList:More(skill.skillCfg, "ImpaleEffect"), 0.0001)
+		assert.are.equals(3, output.Cooldown)
+	end)
+
 	it("has a gem for every skill the footage shows", function()
 		for _, name in ipairs({ "Fire Trap", "Electrocution Trap", "Concussive Trap", "Poison Trap", "Shrapnel Trap", "Freezing Trap", "Cluster Trap",
 			"Ethereal Knives", "Pestilent Volley", "Blade Vortex", "Blade of Night", "Shadow Extraction", "Dagger Parry", "Viper Strike", "Shroud",
-			"Eclipse", "Scrap Collector", "Contingency Plan", "Detonate", "Ghost Dance" }) do
+			"Eclipse", "Scrap Collector", "Contingency Plan", "Detonate", "Ghost Dance", "Null Trap", "Shadow Assault", "Duplicity", "Nightmare", "Grim Bargain" }) do
 			local found
 			for _, gem in pairs(data.gems) do
 				if gem.name == name and data.skills[gem.grantedEffectId] then

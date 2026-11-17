@@ -59,7 +59,7 @@ itemBases["Incense Trap"] = {
 	weapon = { PhysicalMin = 13, PhysicalMax = 22, CritChanceBase = 10, AttackRateBase = 1.7, Range = 120, },
 	req = { level = 21, dex = 23, int = 23, },
 }
--- estimate: the Medallion Trap scaled to level 27; the level itself is a guess from the base's place in the list
+-- seen, Day2 0:42:50 design talk slide (Trap, Physical Damage 16-25, Critical Hit Chance 14.00%, Attacks per Second 1.75, Requires Level 26, 28 Dex, 28 Int, Grants Skill: Shrapnel Trap). The slide also says traps are two handed ranged weapons
 itemBases["Bladed Trap"] = {
 	type = "TrapTool",
 	quality = 20,
@@ -67,8 +67,8 @@ itemBases["Bladed Trap"] = {
 	tags = { default = true, predicted = true, trap = true, twohand = true, weapon = true, },
 	implicit = "Grants Skill: Shrapnel Trap",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 16, PhysicalMax = 27, CritChanceBase = 10, AttackRateBase = 1.7, Range = 120, },
-	req = { level = 27, dex = 29, int = 29, },
+	weapon = { PhysicalMin = 16, PhysicalMax = 25, CritChanceBase = 14, AttackRateBase = 1.75, Range = 120, },
+	req = { level = 26, dex = 28, int = 28, },
 }
 -- estimate: the Medallion Trap scaled to level 33; the level itself is a guess from the base's place in the list
 itemBases["Dart Trap"] = {

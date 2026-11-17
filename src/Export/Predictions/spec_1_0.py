@@ -411,7 +411,7 @@ TARGET_SOCKETS = 60
 HIGHWAY_SOCKETS_UNSEEN = "attribute"
 
 # Item bases of the two weapon classes the Shadow brings (build_1_0_bases.py turns these into Data/Bases/predicted.lua).
-# Only these two tooltips are known; every other dagger and trap number in PoB is an estimate built around them.
+# Only these tooltips are known; every other dagger and trap number in PoB is an estimate built around them.
 # weapon = (physical min, physical max, critical hit chance %, attacks per second)
 SEEN_BASES = {
     "Medallion Trap": {
@@ -421,6 +421,14 @@ SEEN_BASES = {
         "implicit": ["Grants Skill: Shrapnel Trap"],
         "evidence": "seen, Act 5 demo G 0:02:00 (unidentified on the ground: Trap, Physical Damage 28-47, Critical Hit Chance 10.00%, "
                     "Attacks per Second 1.70, Requires 53 Dex 53 Int, Grants Skill: Shrapnel Trap) and G 0:00:01 (rare: Requires Level 54)",
+    },
+    "Bladed Trap": {
+        "level": 26,
+        "weapon": (16, 25, 14, 1.75),
+        "req": {"dex": 28, "int": 28},
+        "implicit": ["Grants Skill: Shrapnel Trap"],
+        "evidence": "seen, Day2 0:42:50 design talk slide (Trap, Physical Damage 16-25, Critical Hit Chance 14.00%, Attacks per Second 1.75, "
+                    "Requires Level 26, 28 Dex, 28 Int, Grants Skill: Shrapnel Trap). The slide also says traps are two handed ranged weapons",
     },
     "Phantom Kris": {
         "level": 49,
@@ -432,8 +440,10 @@ SEEN_BASES = {
     },
 }
 # The 0.5 game data lists 13 trap bases by name only, in what reads as a level order (Clay ... Refined). Their levels are a
-# guess: the usual 13-step ladder of a weapon class, with the Medallion Trap (11th) on the level its tooltip shows.
-TRAP_LADDER_LEVELS = [1, 6, 11, 16, 21, 27, 33, 39, 45, 50, 54, 59, 65]
+# guess: the usual 13-step ladder of a weapon class, with the Bladed Trap (6th) and the Medallion Trap (11th) on the levels
+# their tooltips show. Those two differ in crit and speed (14% / 1.75 and 10% / 1.70), so the real bases vary; the
+# estimates for the other eleven use the Medallion Trap's 10% and 1.70.
+TRAP_LADDER_LEVELS = [1, 6, 11, 16, 21, 26, 33, 39, 45, 50, 54, 59, 65]
 
 # "Crit chance is gone from the tree" (said, Day2 6:10:20; you can still reach ~60% crit from gear).
 REMOVE_CRIT_CHANCE = True
