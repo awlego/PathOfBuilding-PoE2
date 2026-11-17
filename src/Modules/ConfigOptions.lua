@@ -1648,6 +1648,12 @@ Huge sets the radius to 11.
 	{ var = "conditionImpaledRecently", type = "check", ifCond = "ImpaledRecently", label = "Impaled an enemy recently?", apply = function(val, modList, enemyModLIst)
 		modList:NewMod("Condition:ImpaledRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "conditionExtractedImpaleInPast8Sec", type = "check", ifCond = "ExtractedImpaleInPast8Sec", label = "Extracted Impale in the past 8s?", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:ExtractedImpaleInPast8Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionDamagingAilmentInPast8Sec", type = "check", ifCond = "DamagingAilmentInPast8Sec", label = "Inflicted a Damaging Ailment in the past 8s?", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:DamagingAilmentInPast8Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "multiplierImpalesOnEnemy", type = "countAllowZero", label = "# of Impales Extracted on enemy:", ifFlag = "impale", defaultPlaceholderState = 1, apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:ImpaleStacks", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },

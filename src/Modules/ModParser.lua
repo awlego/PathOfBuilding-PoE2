@@ -1951,6 +1951,8 @@ local modTagList = {
 	["if you[' ]h?a?ve crit in the past 8 seconds"] = { tag = { type = "Condition", var = "CritInPast8Sec" } },
 	["if you[' ]h?a?ve dealt a crit in the past 8 seconds"] = { tag = { type = "Condition", var = "CritInPast8Sec" } },
 	["if you[' ]h?a?ve dealt a critical hit in the past 8 seconds"] = { tag = { type = "Condition", var = "CritInPast8Sec" } },
+	["if you[' ]h?a?ve inflicted a damaging ailment in the past 8 seconds"] = { tag = { type = "Condition", var = "DamagingAilmentInPast8Sec" } }, -- Predicted 1.0 notable Weak Points
+	["if your hits have extracted impale in the past 8 seconds"] = { tag = { type = "Condition", var = "ExtractedImpaleInPast8Sec" } },
 	["if you haven't crit recently"] = { tag = { type = "Condition", var = "CritRecently", neg = true } },
 	["if you haven't dealt a critical hit recently"] = { tag = { type = "Condition", var = "CritRecently", neg = true } },
 	["if you[' ]h?a?ve dealt a non%-critical hit recently"] = { tag = { type = "Condition", var = "NonCritRecently" } },
@@ -2108,6 +2110,7 @@ local modTagList = {
 	["that are on full life"] = { tag = { type = "ActorCondition", actor = "enemy", var = "FullLife" } },
 	["against enemies on low life"] = { tag = { type = "ActorCondition", actor = "enemy", var = "LowLife" } },
 	["against enemies that are on low life"] = { tag = { type = "ActorCondition", actor = "enemy", var = "LowLife" } },
+	["against targets that are on low life"] = { tag = { type = "ActorCondition", actor = "enemy", var = "LowLife" } },
 	["to enemies which have energy shield"] = { tag = { type = "ActorCondition", actor = "enemy", var = "HaveEnergyShield" }, keywordFlags = bor(KeywordFlag.Hit, KeywordFlag.Ailment) },
 	["against cursed enemies"] = { tag = { type = "ActorCondition", actor = "enemy", var = "Cursed" } },
 	["against dazed enemies"] = { tag = { type = "ActorCondition", actor = "enemy", var = "Dazed" } },
@@ -2647,6 +2650,9 @@ local specialModList = {
 	["gain %d+ rage when you kill a bleeding enemy"] = {
 		flag("Condition:CanGainRage", { type = "ActorCondition", actor = "enemy", var = "Bleeding" }),
 	},
+	-- Predicted 1.0 trap notables (tooltips from the Act 5 demo). The Stealth, Rearm and Hazard lines stay unmodelled
+	["%+(%d+) to trap limit"] = function(num) return { mod("ActiveTrapLimit", "BASE", num) } end,
+	["skills which throw traps have %+(%d+) cooldown uses?"] = function(num) return { mod("AdditionalCooldownUses", "BASE", num, nil, 0, KeywordFlag.Trap) } end,
 	["gain armour equal to (%d+)%% of total strength requirements of equipped boots, gloves and helmet"] = function(num) return {
 		mod("Armour", "BASE", 1, { type = "PercentStat", stat = "StrRequirementsOnBoots", percent = num }),
 		mod("Armour", "BASE", 1, { type = "PercentStat", stat = "StrRequirementsOnGloves", percent = num }),

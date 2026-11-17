@@ -1,6 +1,7 @@
 """Evidence-backed predictions for the PoE2 1.0 passive tree.
 
-Every entry cites the ExileCon 2026 livestream (poe2extractor repo, extractions/passive_tree_exilecon/).
+Entries cite the ExileCon 2026 livestream (poe2extractor repo, extractions/passive_tree_exilecon/) or, for TOOLTIPS,
+Gingerhair's Act 5 demo video (extractions/act5_demo_gingerhair/).
   seen = read off an on-screen tooltip (exact text)
   said = from the transcript only (wording is our guess)
 
@@ -116,6 +117,274 @@ KEYSTONES = [
     },
 ]
 
+# Tooltips hovered on the tree in Gingerhair's Act 5 demo video (poe2extractor extractions/act5_demo_gingerhair/;
+# "G" times are video time). The node each one sits on comes from the footage (footage_1_0.json), so nothing here is
+# placed by guesswork. kind: keystone / notable / small / attribute.
+TOOLTIPS = [
+    {
+        "name": "Resonance",
+        "kind": "keystone",
+        "stats": [
+            "Gain Power Charges instead of Frenzy Charges",
+            "Gain Frenzy Charges instead of Endurance Charges",
+            "Gain Endurance Charges instead of Power Charges",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:13",
+    },
+    {
+        "name": "Attribute",
+        "kind": "attribute",
+        "stats": [
+            "+5 to any Attribute",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:14",
+    },
+    {
+        "name": "Frantic Reach",
+        "kind": "notable",
+        "stats": [
+            "20% reduced Accuracy Rating",
+            "15% increased Area of Effect for Attacks",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:18",
+    },
+    {
+        "name": "Spectral Ward",
+        "kind": "notable",
+        "stats": [
+            "+1 to Maximum Energy Shield per 12 Item Evasion on Equipped Body Armour",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:20",
+    },
+    {
+        "name": "Chaos Damage",
+        "kind": "small",
+        "stats": [
+            "13% increased Chaos Damage",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:20",
+    },
+    {
+        "name": "Shadow Dancing",
+        "kind": "notable",
+        "stats": [
+            "40% faster start of Energy Shield Recharge if you've been Stunned Recently",
+            "40% increased Evasion Rating if you have been Hit Recently",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:21",
+    },
+    {
+        "name": "Trap Damage",
+        "kind": "small",
+        "stats": [
+            "12% increased Trap Damage",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:22",
+    },
+    {
+        "name": "Clever Construction",
+        "kind": "notable",
+        "stats": [
+            "+1 to Level of all Trap Skills",
+            "+1 to Trap Limit",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:22",
+    },
+    {
+        "name": "Prospero's Pact",
+        "kind": "notable",
+        "stats": [
+            "Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered:",
+            "First Trap: 11% chance for Damage with Hits to be Lucky",
+            "Second Trap: 33% chance for Damage with Hits to be Lucky",
+            "Third Trap: 66% chance for Damage with Hits to be Lucky",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:24",
+    },
+    {
+        "name": "Devastating Devices",
+        "kind": "notable",
+        "stats": [
+            "Traps Triggered by breaking Stealth gain bonuses based on order Triggered:",
+            "First Trap: +10% Surpassing chance to Rearm",
+            "Second Trap: +20% Surpassing chance to Rearm",
+            "Third Trap: +40% Surpassing chance to Rearm",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:25",
+    },
+    {
+        "name": "Embracing Frost",
+        "kind": "notable",
+        "stats": [
+            "+1% to Maximum Cold Resistance",
+            "+10% to Cold Resistance",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:25",
+    },
+    {
+        "name": "Dizzying Sweep",
+        "kind": "notable",
+        "stats": [
+            "20% increased Attack Area Damage",
+            "10% increased Area of Effect for Attacks",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:26",
+    },
+    {
+        "name": "Tenfold Attacks",
+        "kind": "notable",
+        "stats": [
+            "4% increased Attack Speed",
+            "6% increased Attack Speed if you've been Hit Recently",
+            "+10 to Strength",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:28",
+    },
+    {
+        "name": "Killer Instinct",
+        "kind": "notable",
+        "stats": [
+            "40% increased Attack Damage while on Full Life",
+            "60% increased Attack Damage while on Low Life",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:29",
+    },
+    {
+        "name": "Specialty Sapper",
+        "kind": "notable",
+        "stats": [
+            "Electrocute you inflict with Hazards can be Consumed an additional time",
+            "Freeze you inflict with Hazards can be Consumed an additional time",
+            "Traps have 10% Surpassing Chance to Rearm",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:29",
+    },
+    {
+        "name": "Engineering Enigma",
+        "kind": "notable",
+        "stats": [
+            "Skills which Throw Traps have +1 Cooldown Use",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:30",
+    },
+    {
+        "name": "Catalytic Trigger",
+        "kind": "notable",
+        "stats": [
+            "10% chance per Ailment on Enemies you kill to gain a Cooldown use of your Traps",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:31",
+    },
+    {
+        "name": "Shimmering",
+        "kind": "notable",
+        "stats": [
+            "10% faster start of Energy Shield Recharge",
+            "20% increased Evasion Rating if you haven't been Hit Recently",
+            "3% increased Movement Speed while you have Energy Shield",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:32",
+    },
+    {
+        "name": "Immaterial",
+        "kind": "notable",
+        "stats": [
+            "50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds",
+            "30% increased Evasion Rating while you have Energy Shield",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:32",
+    },
+    {
+        "name": "Stun Buildup",
+        "kind": "small",
+        "stats": [
+            "15% increased Stun Buildup",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:32",
+    },
+    {
+        "name": "Concussive Attack",
+        "kind": "notable",
+        "stats": [
+            "15% increased Stun Buildup",
+            "25% increased Attack Damage",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:33",
+    },
+    {
+        "name": "Attack Damage",
+        "kind": "small",
+        "stats": [
+            "10% increased Attack Damage",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:33",
+    },
+    {
+        "name": "Weak Points",
+        "kind": "notable",
+        "stats": [
+            "20% increased Damage if your Hits have Extracted Impale in the past 8 seconds",
+            "20% increased Damage if you've inflicted a Damaging Ailment in the past 8 seconds",
+            "10% increased Duration of Damaging Ailments on Enemies",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:33",
+    },
+    {
+        "name": "Assassinate",
+        "kind": "notable",
+        "stats": [
+            "10% increased Critical Hit Chance against targets that are on Low Life",
+            "20% increased Critical Damage Bonus",
+            "Recover 10 Mana when you Kill an Enemy with a Critical Hit",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:34",
+    },
+    {
+        "name": "Careful Planning",
+        "kind": "notable",
+        "stats": [
+            "5% increased Skill Speed",
+            "15% increased Cooldown Recovery Rate",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:34",
+    },
+    {
+        "name": "Life on Kill",
+        "kind": "small",
+        "stats": [
+            "Gain 3 Life per enemy killed",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:34",
+    },
+    {
+        "name": "Mindful Awareness",
+        "kind": "notable",
+        "stats": [
+            "24% increased Evasion Rating",
+            "24% increased maximum Energy Shield",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:34",
+    },
+    {
+        "name": "Shadewalk",
+        "kind": "notable",
+        "stats": [
+            "4% increased Movement Speed",
+            "15% increased Mana Regeneration Rate",
+            "+5 to Dexterity and Intelligence",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:35",
+    },
+    {
+        "name": "Impale Magnitude",
+        "kind": "small",
+        "stats": [
+            "12% increased Impale Magnitude",
+        ],
+        "evidence": "seen, Act 5 demo G 0:00:36",
+    },
+]
+
 # Existing keystones that were reworked.
 REWORKS = {
     14540: {  # Unwavering Stance
@@ -132,6 +401,14 @@ REWORKS = {
 # embedded into clusters" (said, Day1 2:57:05). The plain 0.5 highway sockets become attribute
 # nodes and sockets are spread evenly over notable clusters until the main tree has this many.
 TARGET_SOCKETS = 60
+
+# The 12 highway sockets of 0.5. The keynote shows four of them as attribute nodes and three still as sockets. The Act 5
+# demo shows three: all attribute nodes, and one of them (north-east) is a socket in the keynote. So the demo is the later
+# build, and in it every highway socket on screen is an attribute node. Sockets that footage shows stay as shown (the two
+# the keynote alone shows remain sockets, with a note). For the three that no footage shows:
+#   "attribute"  they become attribute nodes (status "rule")
+#   "keep"       they stay sockets, as in 0.5
+HIGHWAY_SOCKETS_UNSEEN = "attribute"
 
 # "Crit chance is gone from the tree" (said, Day2 6:10:20; you can still reach ~60% crit from gear).
 REMOVE_CRIT_CHANCE = True

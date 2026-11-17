@@ -6,16 +6,19 @@ Images are not copied: GameVersions marks 1_0 with assetsFrom = "0_5".
 
 Stages
   1. footage   footage_1_0.json (poe2extractor tools/treecmp): the parts of the 1.0 tree shown in the
-               ExileCon 2026 keynote (two pans, the Warrior start, two centre frames, three close-ups),
+               ExileCon 2026 keynote (two pans, the Warrior start, two centre frames, three close-ups) and
+               in Gingerhair's Act 5 demo video (the Shadow's side at five zoom levels, a later build),
                registered node-by-node against 0.5 and corrected by hand where a tile-by-tile comparison
                with the footage showed a mismatch. Inside those areas nodes are kept, moved, deleted or
                added, and all connections come from the footage. 0.5 nodes the footage has no verdict on
                (outside the views, at a frame's edge, never drawn in game) keep their 0.5 connections.
-  2. close-ups notables/keystones whose tooltip was shown on the tree (exact positions).
+  2. tooltips  notables/keystones whose tooltip was shown on the tree: the keynote close-ups, and the 29
+               passives hovered in the Act 5 demo (spec.TOOLTIPS; the footage says which node each is).
   3. spec      tooltips shown off the tree and transcript-only items (placement guessed from a themed anchor,
                never within SEEN_MARGIN of anything the footage shows).
-  4. rules     crit chance removal, extra sockets outside the seen areas. 0.5 highway sockets follow the
-               footage where it shows them (some became attribute nodes, some are still sockets).
+  4. rules     crit chance removal (never on a node whose tooltip was read), extra sockets outside the seen
+               areas. 0.5 highway sockets follow the footage where it shows them; the ones no footage
+               shows follow spec.HIGHWAY_SOCKETS_UNSEEN.
 Every changed node gets predictionStatus / predictionNote; deleted 0.5 nodes go to tree.predictionRemoved and
 the seen areas to tree.predictionCoverage, so the tree view can show the differences from 0.5.
 """
@@ -441,7 +444,48 @@ def nearest_node(x, y, kinds, limit):
     return best[1] if best else None
 
 
+tooltip_log = collections.Counter()
 for m in F["manual"]:
+    if m["kind"] == "tooltip":
+        # A tooltip hovered on the tree (Act 5 demo): the footage says which node, spec.TOOLTIPS gives the exact text
+        entry = next(e for e in spec.TOOLTIPS if e["name"] == m["name"])
+        kinds = {"notable": ("notable", "keystone"), "keystone": ("keystone", "notable"), "small": ("small", "attribute"),
+                 "attribute": ("attribute", "small")}[entry["kind"]]
+        k = nearest_node(m["x"], m["y"], kinds, 90)
+        if k is None:
+            raise SystemExit("no %s at (%d, %d) for the %s tooltip" % (entry["kind"], m["x"], m["y"], m["name"]))
+        n = nodes[k]
+        was = orig.get(k)
+        unchanged = was is not None and was.get("name") == m["name"] and sorted(was.get("stats", [])) == sorted(entry["stats"])
+        where = "Tooltip shown in the Act 5 demo (%s)" % m["evidence"]
+        if unchanged:
+            n["predictionNote"] = (n.get("predictionNote", "") + ". " if n.get("predictionNote") else "") + where + ": same as in 0.5"
+            if not n.get("predictionStatus"):
+                n["predictionStatus"] = "same"
+            tooltip_log["confirmed unchanged"] += 1
+        else:
+            if was is not None and was.get("name") == m["name"]:
+                note = "%s. Stats changed from 0.5 (%s)" % (where, " / ".join(was.get("stats", [])))
+                tooltip_log["with changed stats"] += 1
+            elif was is not None and sorted(was.get("stats", [])) == sorted(entry["stats"]):
+                note = "%s. Renamed from 0.5 %s; its stats are unchanged" % (where, was.get("name"))
+                tooltip_log["renamed"] += 1
+            elif was is not None and kind(was) == entry["kind"]:
+                note = "%s. Replaces 0.5 %s (%s)" % (where, was.get("name"), " / ".join(was.get("stats", [])))
+                tooltip_log["replacing a 0.5 node"] += 1
+            else:
+                note = where
+                tooltip_log["on a new node"] += 1
+            # a node the footage found away from its 0.5 spot keeps that part of its note
+            seen_note = n.get("predictionNote") if n.get("predictionStatus") == "moved" else None
+            n["name"] = m["name"]
+            n["stats"] = list(entry["stats"])
+            n.pop("recipe", None)
+            if entry["kind"] in ("notable", "keystone"):
+                n["stringId"] = "predicted_" + re.sub(r"\W+", "_", m["name"].lower())
+            mark(k, "spoiled", note + (". " + seen_note if seen_note else ""))
+        spoiled[m["name"]] = k
+        continue
     entry = next((e for e in spec.NOTABLES + spec.KEYSTONES if e["name"] == m["name"]), None)
     if m["kind"] == "replace":
         # the tooltip sat on a node that exists in 0.5; if the footage re-identified that spot, take the notable there
@@ -477,6 +521,10 @@ for m in F["manual"]:
             nodes[k]["flavourText"] = entry["flavourText"]
         spoiled[m["name"]] = k
     log.append("closeup  %-26s [%s]" % (m["name"], m["evidence"]))
+
+if tooltip_log:
+    log.append("tooltips %d hovered in the Act 5 demo: %s  [seen, G 0:00:13-0:00:36]"
+               % (sum(tooltip_log.values()), ", ".join("%d %s" % (v, k) for k, v in sorted(tooltip_log.items()))))
 
 # ======================================================================= 3. spec items not placed by the footage
 cur_pos = {}
@@ -623,8 +671,8 @@ if spec.REMOVE_CRIT_CHANCE:
             mark(k, "rule", (n.get("predictionNote", "") + ". " if n.get("predictionNote") else "") + "Crit chance removed from the tree (said, Day2 6:10:20)")
     log.append("crit     removed %d Critical Hit Chance lines from mixed nodes; turned %d crit-chance-only nodes into Critical Damage Bonus  [said, Day2 6:10:20]" % (removed_lines, converted))
 
-# Jewel sockets. The footage shows sockets inside clusters. Of the 0.5 highway sockets it shows, some are attribute nodes
-# now and some are still sockets, so the ones it does not show are left as they are.
+# Jewel sockets. The footage shows sockets inside clusters. Of the 0.5 highway sockets, the keynote shows some as attribute
+# nodes and some still as sockets; the Act 5 demo, a later build, shows only attribute nodes (spec.HIGHWAY_SOCKETS_UNSEEN).
 refresh_positions()
 hw_kept = [k for k, v in orig.items() if on_tree(v) and v.get("isJewelSocket") and v.get("name") == "Jewel Socket"
            and k in nodes and nodes[k].get("isJewelSocket") and nodes[k].get("predictionStatus") in ("same", "moved", "art")]
@@ -632,7 +680,19 @@ hw_unseen = [k for k, v in orig.items() if on_tree(v) and v.get("isJewelSocket")
              and k in nodes and nodes[k].get("isJewelSocket") and nodes[k].get("predictionStatus") is None]
 hw_gone = [g for g in removed_ghosts if g["type"] == "socket" and g["name"] == "Jewel Socket"]
 for k in hw_kept:
-    nodes[k]["predictionNote"] = (nodes[k].get("predictionNote", "") + ". " if nodes[k].get("predictionNote") else "") + "0.5 highway jewel socket, still a socket in the footage"
+    nodes[k]["predictionNote"] = ((nodes[k].get("predictionNote", "") + ". " if nodes[k].get("predictionNote") else "")
+                                  + "0.5 highway jewel socket, still a socket in the keynote footage. The Act 5 demo, a later build, shows the"
+                                  " north-east highway socket as an attribute node, so this one may be gone by then too")
+hw_ruled = []
+if getattr(spec, "HIGHWAY_SOCKETS_UNSEEN", "keep") == "attribute":
+    for k in hw_unseen:
+        n = nodes[k]
+        n.pop("isJewelSocket", None)
+        n.update(isAttribute=True, icon=attr_template["icon"], name="Attribute", options=copy.deepcopy(attr_template["options"]),
+                 stats=list(attr_template["stats"]))
+        mark(k, "rule", "0.5 highway jewel socket that no footage shows. Predicted to be an attribute node: every highway socket the"
+                        " Act 5 demo shows is one, including one the keynote still showed as a socket (seen, G 0:00:13-0:00:37)")
+    hw_ruled, hw_unseen = hw_unseen, []
 
 main = [k for k, v in nodes.items() if on_tree(v) and kind(v) != "image"]
 seen_nodes = [k for k in main if seen(*cur_pos[k])]
@@ -683,8 +743,10 @@ sockets = sorted(int(k) for k, v in nodes.items() if on_tree(v) and v.get("isJew
 tree["jewelSlots"] = sockets
 sockets = [k for k in sockets if nodes[str(k)].get("name") == "Jewel Socket"]
 log.append("sockets  %d seen in the footage (1 per %d nodes there, which would mean ~%d overall), %d guessed elsewhere to reach the stated ~%d; "
-           "0.5 highway sockets: %d seen replaced (attribute node or gone), %d seen still a socket, %d not shown (left as in 0.5); %d in total  [seen + said, Day1 2:57:05]"
-           % (len(seen_sockets), round(1 / density) if density else 0, round(density * len(main)), len(chosen), spec.TARGET_SOCKETS, len(hw_gone), len(hw_kept), len(hw_unseen), len(sockets)))
+           "0.5 highway sockets: %d seen replaced (attribute node or gone), %d still a socket in the keynote only, %d not shown and predicted to be "
+           "attribute nodes, %d not shown and left as in 0.5; %d in total  [seen + said, Day1 2:57:05; seen, Act 5 demo G 0:00:13-0:00:37]"
+           % (len(seen_sockets), round(1 / density) if density else 0, round(density * len(main)), len(chosen), spec.TARGET_SOCKETS, len(hw_gone), len(hw_kept),
+              len(hw_ruled), len(hw_unseen), len(sockets)))
 
 # ======================================================================= connectivity
 refresh_positions()
