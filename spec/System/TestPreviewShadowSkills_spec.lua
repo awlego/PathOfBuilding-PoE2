@@ -158,24 +158,49 @@ describe("TestPreviewShadowSkills", function()
 		assert.are.equals(100, skill.skillModList:Sum("BASE", skill.skillCfg, "SkillPhysicalDamageConvertToLightning"))
 	end)
 
-	it("lists the parts no tooltip showed, disabled with a reason", function()
+	it("leaves no part of a skill unusable: unopened tabs carry the skill's damage or none, and say so", function()
 		equip("New Item\nMedallion Trap\nQuality: 0")
-		local _, skill = mainSkill("Concussive Trap 13/0  1", "ConcussiveTrapPlayer", 2)
-		assert.is_not_nil(skill.disableReason:match("^Preview: Icy Blast"))
-		newBuild()
-		equip("New Item\nMedallion Trap\nQuality: 0")
-		_, skill = mainSkill("Freezing Trap 13/0  1", "FreezingTrapPlayer", 2)
-		assert.is_not_nil(skill.disableReason:match("^Preview: Ice Fragments"))
-		for id, label in pairs({ EtherealKnivesPlayer = "Stealth", PoisonTrapPlayer = "Explosion", ShadowExtractionPlayer = "Backstab", BladeOfNightPlayer = "Ambushing" }) do
+		local output, skill = mainSkill("Concussive Trap 13/0  1", "ConcussiveTrapPlayer", 2)
+		assert.is_nil(skill.disableReason)
+		assert.are.equals("Icy Blast (estimate)", data.skills.ConcussiveTrapPlayer.statSets[2].label)
+		assert.is_true(output.TotalDPS > 0)
+		assert.is_not_nil(data.skills.ConcussiveTrapPlayer.description:match("Estimate: the Icy Blast, Embers tabs were never opened"))
+		for id, effect in pairs(data.skills) do
+			if effect.weaponTypes and (effect.weaponTypes.Dagger or effect.weaponTypes.TrapTool) then
+				for _, statSet in ipairs(effect.statSets) do
+					assert.is_falsy(statSet.previewUnknown, id .. " " .. tostring(statSet.label))
+				end
+			end
+		end
+		-- a trap's Throw and Ethereal Knives from Stealth deal no damage of their own
+		for id, label in pairs({ FireTrapPlayer = "Throw", EtherealKnivesPlayer = "Stealth" }) do
 			local found
 			for _, statSet in ipairs(data.skills[id].statSets) do
-				if statSet.label == label and statSet.previewUnknown then
+				if statSet.label == label and not next(statSet.baseFlags) then
 					found = true
 				end
 			end
 			assert.is_true(found, id .. " " .. label)
 		end
 	end)
+
+	it("lets Shades repeat a melee dagger attack at half damage", function()
+		equip("New Item\nPhantom Kris\nQuality: 0\nImplicits: 1\n+1 to Shade Limit")
+		local output = mainSkill("Blade of Night 13/0  1")
+		local before = output.TotalDPS
+		build.configTab.input.shadesAttackingWithYou = 2
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.near(before * 2, build.calcsTab.mainOutput.TotalDPS, before * 0.001)
+		-- the default limit is 3; the Phantom Kris adds one
+		build.configTab.input.shadesAttackingWithYou = 4
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.near(before * 3, build.calcsTab.mainOutput.TotalDPS, before * 0.001)
+	end)
+
 	it("makes every skill without stat lines usable, with labelled estimates", function()
 		-- derived from the skill bar and the Act 5 demo's Skills panel; each description says so
 		local estimates = {

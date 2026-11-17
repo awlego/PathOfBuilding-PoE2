@@ -1114,4 +1114,44 @@ daggerSkill({
 	},
 })
 
+-----------------------------------------------------------------------------------------------------------------------
+-- The unopened tabs. A tooltip only shows the stat lines of its selected tab, so the other tabs of the Shadow skills
+-- were listed above without numbers. To leave no part of a skill unusable they are resolved here by what the tooltips
+-- do say, and each skill's description names the parts this applies to:
+--   no damage    parts the description gives no Hit to: the Throw of a trap, Engulf in Darkness (a Debuff), a Shade being
+--                created, and Ethereal Knives from Stealth ("do not Hit targets or deal damage")
+--   same damage  every other part uses the skill's own Attack Damage. The tooltip header (or the one open tab) is the
+--                only damage figure a skill shows, and a tab that differed would say so; that was never seen, so this
+--                is an assumption, marked "estimate" on the part's label.
+-----------------------------------------------------------------------------------------------------------------------
+local noDamageParts = { ["Throw"] = true, ["Engulf in Darkness"] = true, ["Shade"] = true, ["Stealth"] = true }
+for _, id in ipairs({
+	"FireTrapPlayer", "ElectrocutionTrapPlayer", "ConcussiveTrapPlayer", "PoisonTrapPlayer", "ShrapnelTrapPlayer", "FreezingTrapPlayer", "ClusterTrapPlayer", "NullTrapPlayer",
+	"EtherealKnivesPlayer", "PestilentVolleyPlayer", "BladeVortexPlayer", "BladeOfNightPlayer", "ShadowExtractionPlayer", "ShadowAssaultPlayer", "ShroudPlayer",
+	"DuplicityPlayer", "DaggerParryPlayer", "MeleeDaggerPlayer", "MeleeDaggerDaggerPlayer", "ViperStrikePlayer", "NightmarePlayer",
+}) do
+	local effect = skills[id]
+	local silent, assumed = { }, { }
+	for _, set in ipairs(effect.statSets) do
+		if set.previewUnknown then
+			set.previewUnknown = nil
+			if noDamageParts[set.label] or id == "NullTrapPlayer" or id == "NightmarePlayer" then
+				table.insert(silent, set.label)
+				set.baseFlags = { }
+			else
+				table.insert(assumed, set.label)
+				set.label = set.label .. " (estimate)"
+			end
+		end
+	end
+	local note = ""
+	if #assumed > 0 then
+		note = note .. " (Estimate: the " .. table.concat(assumed, ", ") .. " tab" .. (#assumed > 1 and "s were" or " was") .. " never opened; " .. (#assumed > 1 and "they are" or "it is") .. " given this skill's own Attack Damage and none of " .. (#assumed > 1 and "their" or "its") .. " own modifiers.)"
+	end
+	if #silent > 0 and id ~= "NullTrapPlayer" and id ~= "NightmarePlayer" then
+		note = note .. " (" .. table.concat(silent, ", ") .. ": no damage of " .. (#silent > 1 and "their" or "its") .. " own.)"
+	end
+	effect.description = effect.description .. note
+end
+
 end

@@ -2652,6 +2652,7 @@ local specialModList = {
 		flag("Condition:CanGainRage", { type = "ActorCondition", actor = "enemy", var = "Bleeding" }),
 	},
 	-- Predicted 1.0 trap notables (tooltips from the Act 5 demo). The Stealth, Rearm and Hazard lines stay unmodelled
+	["%+(%d+) to shade limit"] = function(num) return { mod("ShadeLimit", "BASE", num) } end,
 	["%+(%d+) to trap limit"] = function(num) return { mod("ActiveTrapLimit", "BASE", num) } end,
 	["skills which throw traps have %+(%d+) cooldown uses?"] = function(num) return { mod("AdditionalCooldownUses", "BASE", num, nil, 0, KeywordFlag.Trap) } end,
 	["gain armour equal to (%d+)%% of total strength requirements of equipped boots, gloves and helmet"] = function(num) return {

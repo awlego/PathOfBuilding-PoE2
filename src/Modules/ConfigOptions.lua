@@ -1665,6 +1665,11 @@ Huge sets the radius to 11.
 	{ var = "conditionImpaledRecently", type = "check", ifCond = "ImpaledRecently", label = "Impaled an enemy recently?", apply = function(val, modList, enemyModLIst)
 		modList:NewMod("Condition:ImpaledRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	-- Predicted 1.0 Shadow. Shade keyword (seen, Day2 0:48:30): "Ambushing with a Melee Attack will cause your Shades to also perform
+	-- that Attack if they are in range of a target ... their portion deals 50% less damage ... You have a default Shade Limit of 3."
+	{ var = "shadesAttackingWithYou", type = "count", label = "# of Shades Ambushing with you:", ifCond = "UsingDagger", tooltip = "Predicted 1.0: when you Ambush (attack from Stealth) with a Melee Attack, each Shade in range\nperforms the same Attack for 50% less damage. Default Shade Limit: 3 (the count is not capped here: add any +Shade Limit you have).\nStealth and Darkness themselves are not modelled.", apply = function(val, modList, enemyModList)
+		modList:NewMod("DPS", "MORE", 50 * val, "Shades", ModFlag.Melee, { type = "Condition", var = "UsingDagger" })
+	end },
 	{ var = "conditionExtractedImpaleInPast8Sec", type = "check", ifCond = "ExtractedImpaleInPast8Sec", label = "Extracted Impale in the past 8s?", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ExtractedImpaleInPast8Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
