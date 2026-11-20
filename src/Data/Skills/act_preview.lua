@@ -817,14 +817,16 @@ daggerSkill({
 -- Blade Vortex: Level 13, Cost 15.3 Mana per second, Attack Speed 160% of base, Attack Damage 25%
 daggerSkill({
 	id = "BladeVortexPlayer", name = "Blade Vortex", types = { SkillType.Area, SkillType.Physical, SkillType.Duration, SkillType.Channel },
-	description = "Channel to periodically Extract Impales from targets in a large radius around you, creating blades that are pulled into orbit around you. These blades disintegrate after Hitting enemies a fixed number of times, but continue orbiting if you stop Channelling. Your weapon also orbits you as a blade while Channelling, but returns to your hand when you stop. (Preview: the Extraction Hits one Impaled target per Attack time and cannot Impale. Blades: radius 0.7 metres, orbit radius 1.5 metres, one orbit every 0.67 seconds, maximum 50 non-weapon blades, which disintegrate after 5 Hits. Enhanced Blades: blades Extracted from Poisoned targets Poison on Hit with 500% more Magnitude; Spectral blades Gain 100% of damage as Chaos; Electrified blades Gain 50% as Lightning; 100% more damage for each additional Impale Extracted to create them. No tooltip gives the blades a damage of their own, so they are not calculated. Attack Damage was seen as 15% at level 11 and 25% at level 13, and the Dual Wielding speed as 30% and 40%: other levels continue that straight line.)",
+	description = "Channel to periodically Extract Impales from targets in a large radius around you, creating blades that are pulled into orbit around you. These blades disintegrate after Hitting enemies a fixed number of times, but continue orbiting if you stop Channelling. Your weapon also orbits you as a blade while Channelling, but returns to your hand when you stop. (Preview, from poe2db: Blade Plunge Hits one Impaled target per Attack time to create a blade, or removes an Impale from a Corpse if no target was Hit, and cannot Impale. Other modifiers to Attack speed also affect its cost. Blades cannot inflict or Extract Impale: radius 0.7 metres, orbit radius 1.5 metres, one orbit every 0.67 seconds, maximum 50 non-weapon blades, which disintegrate after 5 Hits. Enhanced Blades: blades Extracted from Poisoned targets Poison on Hit with 500% more Magnitude; Spectral blades Gain 100% of damage as Chaos; Electrified blades Gain 50% as Lightning, which Contributes to Electrocution Buildup. Blades deal 100% more damage for each additional Impale Extracted to create them; one Impale per blade is assumed. Attack Damage was seen as 15% at level 11 and 25% at level 13, and the Dual Wielding speed as 30% and 40%: other levels continue that straight line.)",
 	spec = { damage = 0.25, manaPerSecond = 15.3, attackSpeed = 60 },
 	statSets = {
-		statSet("Extraction", { attack = true, area = true }, nil, {
+		statSet("Blade Plunge", { attack = true, area = true }, nil, {
 			{ "active_skill_base_area_of_effect_radius", 60 },
-		}, { "active_skill_attack_speed_+%_final_while_dual_wielding", "is_area_damage" }),
+		}, { "active_skill_attack_speed_+%_final_while_dual_wielding", "is_area_damage", "attack_speed_modifiers_apply_to_over_time_cost" }),
 		unknownStatSet("Blades", { attack = true, area = true }),
-		unknownStatSet("Enhanced Blades", { attack = true, area = true }),
+		unknownStatSet("Poisoned Blades", { attack = true, area = true }),
+		unknownStatSet("Spectral Blades", { attack = true, area = true }),
+		unknownStatSet("Electrified Blades", { attack = true, area = true }),
 	},
 })
 
@@ -1154,6 +1156,18 @@ for _, id in ipairs({
 	effect.description = effect.description .. note
 end
 
+-- Blade Vortex's Enhanced Blades, from the poe2db stat lines: each kind keeps the estimated Attack Damage and adds its own modifier
+do
+	local enhanced = {
+		["Poisoned Blades (estimate)"] = { mod("PoisonChance", "BASE", 100), mod("AilmentMagnitude", "MORE", 500, 0, KeywordFlag.Poison) },
+		["Spectral Blades (estimate)"] = { mod("DamageGainAsChaos", "BASE", 100) },
+		["Electrified Blades (estimate)"] = { mod("DamageGainAsLightning", "BASE", 50), flag("LightningCanElectrocute") },
+	}
+	for _, set in ipairs(skills["BladeVortexPlayer"].statSets) do
+		set.baseMods = enhanced[set.label] or set.baseMods
+	end
+end
+
 -----------------------------------------------------------------------------------------------------------------------
 -- Third sweep (poe2extractor extractions/shadow_exilecon_day1/more2/README.md).
 --
@@ -1218,5 +1232,584 @@ end
 -- Cluster Trap: the Act 5 demo's skill bar (G 0:00:45) shows Cooldown Time 4.97 s where that character's Electrocution
 -- Trap (4.00s) shows 2.48 s, which gives 8.0 s again: the estimate above now has two independent readings.
 skills["ClusterTrapPlayer"].description = skills["ClusterTrapPlayer"].description:gsub("from the skill bar%.%)$", "from the skill bar; a second character's skill bar gives the same 8.00s.)")
+
+-----------------------------------------------------------------------------------------------------------------------
+-- Fourth sweep: poe2db.tw (2026-11-17, its "Conquerors of Wraeclast" gem list: 60 gems).
+--
+-- poe2db transcribes 1.0 tooltips from the reveal footage; it is not datamined (1.0 releases December 11). It shows
+-- one level per gem: level 13 for most, but level 20 ("Level: 20 (Max)", "Requires: Level 90, 86 Str, 86 Dex") for
+-- Bloodied Blade, Perforate, Cyclone, Haemorrhage, Sand Scour, Shroud, Ethereal Knives, Freezing Trap, Concussive Trap
+-- and Null Trap, and levels 1, 5 and 9 for a few others. Its level 13 tooltips match ours number for number.
+--
+-- Rules for this sweep:
+--   * A poe2db tooltip replaces ours where both exist. The level shown is the anchor; the other levels follow the
+--     shared attack-gem curves from it, the same way level 13 anchors everything above.
+--   * Where the curve cannot join the two readings (Cyclone 78% at level 13 at Gamescom and 78% at level 20 on poe2db;
+--     Haemorrhage 89% and 103%; Concussive Trap 188% and 290%), the skill was changed between the two builds and
+--     poe2db is taken as the later one. Where the curve does join them (Ethereal Knives 66% and 94%, Shroud 30% at
+--     level 1 and 94% at level 20) the curve is confirmed.
+--   * New tabs with numbers are calculated. New tabs without numbers keep this file's earlier rule: a part with no
+--     Hit of its own deals no damage, any other part is given the skill's Attack Damage and labelled "estimate".
+-----------------------------------------------------------------------------------------------------------------------
+local P2DB = " (poe2db.tw: "
+
+-- Converts a value read at gem level `level` into the level 13 value the curves expect
+local function damageAt(level, value)
+	return value / damageCurve[level]
+end
+local function costAt(level, value)
+	return value / costCurve[level]
+end
+
+-- A stat set read at gem level `level`
+local function statSetAt(level, label, baseFlags, damage, constantStats, stats, baseMods)
+	return statSet(label, baseFlags, damage and damageAt(level, damage), constantStats, stats, baseMods)
+end
+
+-- A part that deals no damage of its own (a Throw, a Shade being created, a Debuff)
+local function silentStatSet(label)
+	return statSet(label, { }, nil, { }, { })
+end
+
+-- A tab poe2db lists without numbers: the skill's own Attack Damage, labelled as an estimate
+local function estimateStatSet(label, baseFlags, constantStats, stats, baseMods)
+	return statSet(label .. " (estimate)", baseFlags, nil, constantStats, stats, baseMods)
+end
+
+-- A damage over time stat set ("Deals X Physical damage per second"), read at gem level `level`.
+-- Ground damage of attack skills has no level curve on screen; the attack damage curve is assumed.
+local function groundDotStatSet(level, label, statName, perSecond, baseFlags, constantStats, requireCondition, requireConditionLabel)
+	local set = statSet(label, baseFlags, nil, constantStats, { statName })
+	for gemLevel, entry in ipairs(set.levels) do
+		entry[1] = roundTo(perSecond * 60 * damageCurve[gemLevel] / damageCurve[level], 0)
+	end
+	set.requireCondition = requireCondition
+	set.requireConditionLabel = requireConditionLabel
+	return set
+end
+
+local function previewSkill(def)
+	daggerSkill(def)
+	local effect = skills[def.id]
+	-- daggerSkill defaults to Dagger; here no weaponTypes means no weapon requirement
+	effect.weaponTypes = def.weaponTypes
+	effect.requireDualWieldOrTwoHand = def.requireDualWieldOrTwoHand
+	if def.attackTime then
+		for _, entry in ipairs(effect.levels) do
+			entry.attackTime = def.attackTime
+		end
+	end
+	if def.lifeCost then
+		for _, entry in ipairs(effect.levels) do
+			entry.cost = { Life = def.lifeCost }
+		end
+	end
+	return effect
+end
+
+local oneHandOrTwoHandSword = swordWeaponTypes
+local twoHandSword = { ["Two Hand Sword"] = true }
+local maceWeaponTypes = { ["One Hand Mace"] = true, ["Two Hand Mace"] = true }
+local inBloodStance = { "BloodStance", "Blood Stance" }
+local inSandStance = { "SandStance", "Sand Stance" }
+local inReadyStance = { "ReadyStance", "Ready Stance" }
+local function inStance(set, stance)
+	set.requireCondition = stance[1]
+	set.requireConditionLabel = stance[2]
+	return set
+end
+local dualWieldBoth = "skill_double_hits_when_dual_wielding"
+
+----------------------------------------------------------------------------------------------------- Duelist: swords
+
+-- Sword Slash (level 13, Two Hand Sword: Attack Damage 222%, which confirms the 100%-at-level-1 default attack curve)
+for _, id in ipairs({ "MeleeOneHandSwordPlayer", "MeleeTwoHandSwordPlayer", "MeleeSwordSwordPlayer" }) do
+	local effect = skills[id]
+	effect.skillTypes[SkillType.Sustained] = true
+	effect.description = "Strike with your Sword. Fires a shockwave if used in Ready Stance, a blood wave from Blood Stance, or a sand disk from Sand Stance." .. P2DB .. "level 13 with a Two Hand Sword: Attack Damage 222%, Causes a Shock when Attacking from Ready Stance. The Shockwave, blood wave and sand disk tabs show no numbers, so they are given the Strike's Attack Damage.)"
+	effect.statSets[1].baseMods = { mod("EnemyShockChance", "BASE", 100, 0, 0, { type = "Condition", var = "ReadyStance" }) }
+	effect.statSets[2] = inStance(estimateStatSet("Shockwave (Ready Stance)", { attack = true, area = true }, { }, { "is_area_damage" }), inReadyStance)
+	effect.statSets[3] = inStance(estimateStatSet("Blood Wave (Blood Stance)", { attack = true, area = true }, { }, { "is_area_damage" }, { mod("BleedChance", "BASE", 100) }), inBloodStance)
+	effect.statSets[4] = inStance(estimateStatSet("Sand Disk (Sand Stance)", { attack = true, area = true }, { }, { "is_area_damage" }), inSandStance)
+end
+
+-- Engage (level 13): the same numbers, plus the Strike's own lines
+do
+	local set = skills["EngagePlayer"].statSets[1]
+	table.insert(set.constantStats, { "melee_range_+", 8 })
+	table.insert(set.constantStats, { "active_skill_damage_+%_final_while_dual_wielding", -30 })
+	table.insert(set.stats, dualWieldBoth)
+	skills["EngagePlayer"].description = skills["EngagePlayer"].description .. P2DB .. "+0.8 metres to Melee Strike Range; while Dual Wielding, both weapons Hit separately with 30% less damage.)"
+end
+
+-- Bloodied Blade (level 20): Cost 62 Mana, Added Attack Time +0.50s, Attack Damage 187%; Explosion 235%
+previewSkill({
+	id = "BloodiedBladePlayer", name = "Bloodied Blade", color = 1, weaponTypes = oneHandOrTwoHandSword,
+	types = { SkillType.MeleeSingleTarget, SkillType.Melee, SkillType.Area, SkillType.Physical, SkillType.Channel, SkillType.AttackInPlace },
+	description = "Whirl forward and perform two slashing Strikes. Hitting a Parried target causes an explosion of gore that inflicts Bleeding, and consuming a Frenzy Charge to use this Skill causes the explosion from every target Hit. Holding down the Skill places you in Ready Stance, or Blood Stance if it inflicted Bleeding." .. P2DB .. "level 20: Cost 62 Mana, Added Attack Time +0.50s, Attack Damage 187%, +0.8 metres to Melee Strike Range. Both Strikes are counted. The additional main hand Hit while Dual Wielding is not. The Explosion needs a Parried enemy; the Frenzy Charge version is not modelled.)",
+	spec = { damage = damageAt(20, 1.87), mana = costAt(20, 62) },
+	statSets = {
+		statSet("Strikes", { attack = true, melee = true, area = true }, nil, {
+			{ "melee_range_+", 8 },
+			{ "total_attack_time_+_ms", 500 },
+		}, { "is_area_damage" }, { skill("dpsMultiplier", 2) }),
+		(function()
+			local set = statSetAt(20, "Explosion", { attack = true, area = true }, 2.35, {
+				{ "active_skill_base_area_of_effect_radius", 15 },
+				{ "total_attack_time_+_ms", 500 },
+			}, { "is_area_damage" }, { mod("BleedChance", "BASE", 100) })
+			set.requireCondition = "EnemyParried"
+			set.requireConditionLabel = "A Parried enemy"
+			return set
+		end)(),
+	},
+})
+
+-- Perforate (level 20): Cost 29 Mana, Attack Speed 130% of base, Attack Damage 140%; Drill 56%, Blood Waves 312%, Sand Disks 326%
+previewSkill({
+	id = "PerforatePlayer", name = "Perforate", color = 1, weaponTypes = oneHandOrTwoHandSword,
+	types = { SkillType.MeleeSingleTarget, SkillType.Melee, SkillType.Area, SkillType.Sustained, SkillType.Physical, SkillType.PerformsFinalStrike, SkillType.AttackInPlace },
+	description = "Stab forward three times in rapid succession. The Final Strike in the sequence drills forward, causing rapid additional Hits that inflict Bleeding. Using this Skill from Ready Stance immediately performs the Final Strike, and additionally causes the drill's first Hit against each enemy to release a Blood Nova if you are in Blood Stance or Sand Disks if you are in Sand Stance." .. P2DB .. "level 20. The Drill Hits every 0.15 seconds over 3.2 metres, with 100% more Area of Effect with Two-Handed Weapons. Blood Waves send out 5 waves in a nova, radius 1 metre; Sand Disks send out 1 Disk per side, radius 0.5 metres, growing by up to 150% more area over 0.4 seconds.)",
+	spec = { damage = damageAt(20, 1.40), mana = costAt(20, 29), attackSpeed = 30 },
+	statSets = {
+		statSet("Strikes", { attack = true, melee = true, area = true }, nil, {
+			{ "melee_range_+", 5 },
+			{ "active_skill_damage_+%_final_while_dual_wielding", -20 },
+		}, { "is_area_damage" }),
+		statSetAt(20, "Drill", { attack = true, melee = true, area = true }, 0.56, {
+			{ "active_skill_bleeding_effect_+%_final", 400 },
+			{ "active_skill_damage_+%_final_while_dual_wielding", -20 },
+		}, { "is_area_damage" }, {
+			mod("BleedChance", "BASE", 100),
+			skill("hitTimeOverride", 0.15),
+			mod("AreaOfEffect", "MORE", 100, 0, 0, { type = "Condition", var = "UsingTwoHandedWeapon" }),
+		}),
+		inStance(statSetAt(20, "Blood Waves (Blood Stance)", { attack = true, area = true }, 3.12, {
+			{ "active_skill_base_area_of_effect_radius", 10 },
+			{ "active_skill_damage_+%_final_while_dual_wielding", -20 },
+		}, { "is_area_damage", dualWieldBoth, "base_skill_show_average_damage_instead_of_dps" }, { mod("BleedChance", "BASE", 100) }), inBloodStance),
+		inStance(statSetAt(20, "Sand Disks (Sand Stance)", { attack = true, area = true }, 3.26, {
+			{ "active_skill_base_area_of_effect_radius", 5 },
+			{ "active_skill_damage_+%_final_while_dual_wielding", -20 },
+		}, { "is_area_damage", dualWieldBoth }, { skill("hitTimeOverride", 0.15) }), inSandStance),
+	},
+})
+
+-- Worldcutter (level 13; the Gamescom commentary called it "World Cutter"): Cost 15 Mana, Attack Time 2.67s, Attack
+-- Damage 282%. A fully channelled cleave (3 Stages, 200% more damage per additional Stage) is assumed.
+previewSkill({
+	id = "WorldCutterPlayer", name = "Worldcutter", color = 1, weaponTypes = twoHandSword,
+	types = { SkillType.Melee, SkillType.MeleeSingleTarget, SkillType.Area, SkillType.Duration, SkillType.Channel, SkillType.GainsStages },
+	description = "Channel to encase your sword with power and release to cleave the world in twain. Each Stage increases the area and damage of Strike. This Skill has its own Attack time." .. P2DB .. "level 13: Cost 15 Mana, Attack Time 2.67s, Attack Damage 282%, +1.3 metres to Melee Strike Range, Maximum 3 Stages, 200% more Damage per additional Stage. A full channel, 3 Stages for 400% more damage, is assumed. Blood-Enhanced: Blood Ground deals 72.2 Physical damage per second for 8 seconds. Sand-Enhanced: Attack Damage 111%, a Sandstorm that Hits every 0.15 seconds for 1.2 seconds.)",
+	castTime = 2.67,
+	spec = { damage = 2.82, mana = 15 },
+	statSets = {
+		statSet("Strike (3 Stages)", { attack = true, melee = true, area = true }, nil, {
+			{ "melee_range_+", 13 },
+		}, { "is_area_damage", "base_skill_show_average_damage_instead_of_dps" }, { mod("Damage", "MORE", 400) }),
+		groundDotStatSet(13, "Blood Ground (Blood Stance)", "base_physical_damage_to_deal_per_minute", 72.2, { area = true, duration = true }, {
+			{ "base_skill_effect_duration", 8000 },
+		}, inBloodStance[1], inBloodStance[2]),
+		inStance(statSetAt(13, "Sandstorm (Sand Stance)", { attack = true, area = true, duration = true }, 1.11, {
+			{ "base_skill_effect_duration", 1200 },
+		}, { "is_area_damage" }, { skill("hitTimeOverride", 0.15), mod("Damage", "MORE", 400) }), inSandStance),
+	},
+})
+skills["WorldCutterPlayer"].qualityStats = { { "movement_speed_+%_final_while_performing_action", 0.5 } }
+-- "This Skill has its own Attack time": 2.67s replaces the weapon's, modified by Attack Speed
+for _, set in ipairs(skills["WorldCutterPlayer"].statSets) do
+	set.baseMods = set.baseMods or { }
+	table.insert(set.baseMods, skill("castTimeOverridesAttackTime", true))
+end
+
+-- Cyclone (level 20): Cost 49.3 Mana per second, Attack Speed 330% of base, Attack Damage 78%; Sand 62%; Blood 234%
+do
+	local cyclone = skills["CyclonePlayer"]
+	cyclone.skillTypes[SkillType.Wind] = true
+	cyclone.levels = gemLevels({ damage = damageAt(20, 0.78), manaPerSecond = costAt(20, 49.3), attackSpeed = 230 })
+	cyclone.statSets[1].constantStats = { { "active_skill_attack_speed_+%_final_while_dual_wielding", -35 } }
+	cyclone.statSets[2].constantStats = { { "active_skill_attack_speed_+%_final_while_dual_wielding", -35 }, { "active_skill_base_area_of_effect_radius", 9 } }
+	cyclone.statSets[2].levels = statSetLevels(damageAt(20, 0.62))
+	cyclone.statSets[3].constantStats = { { "base_chance_to_inflict_bleeding_%", 100 }, { "active_skill_attack_speed_+%_final_while_dual_wielding", -35 }, { "active_skill_base_area_of_effect_radius", 15 } }
+	cyclone.statSets[3].levels = statSetLevels(damageAt(20, 2.34))
+	cyclone.description = "Channel to spin rapidly, damaging targets around you and moving forward. Overlapping an Elemental Ground Surface takes on that Element, applying the Elemental Ground Surface's Debuff to enemies Hit. Using this Skill from Blood or Sand Stances causes blood waves or sand disks to fly out for the first few seconds of Channelling." .. P2DB .. "level 20, a later build than the Gamescom level 13 tooltip, which had 25 Mana per second, the same 78% Attack Damage, 30% less Attack Speed while Dual Wielding and 40% less Movement Speed. Now: 35% less Attack Speed while Dual Wielding, no Movement Speed line, Sand-Enhanced 62% (was 55%), Blood-Enhanced Attack Damage 234% with Inflicts Bleeding in place of 200% more Bleeding Magnitude. Elemental cyclones Gain 50% of damage as damage of the corresponding Type: not modelled.)"
+end
+
+-- Haemorrhage (level 20): Cost 30 Mana, Attack Speed 125% of base, Attack Damage 103%; Final Strike; Explosion 250%
+do
+	local haemorrhage = skills["HaemorrhagePlayer"]
+	haemorrhage.levels = gemLevels({ damage = damageAt(20, 1.03), mana = costAt(20, 30), attackSpeed = 25 })
+	local finalStrike = statSet("Final Strike", { attack = true, melee = true, area = true }, nil, {
+		{ "melee_range_+", 48 },
+		{ "active_skill_attack_speed_+%_final", -25 },
+		{ "active_skill_damage_+%_final_while_dual_wielding", -20 },
+	}, { "is_area_damage", dualWieldBoth }, { skill("ruptureBleedingPercentOfPhysicalHit", 400) })
+	haemorrhage.statSets[2] = finalStrike
+	haemorrhage.statSets[3] = statSetAt(20, "Explosion (Bleeding target)", { attack = true, area = true }, 2.50, {
+		{ "active_skill_base_area_of_effect_radius", 14 },
+		{ "active_skill_damage_+%_final_while_dual_wielding", -20 },
+	}, { "is_area_damage", "base_skill_show_average_damage_instead_of_dps" })
+	haemorrhage.description = haemorrhage.description .. P2DB .. "level 20, a later build than the Gamescom level 13 tooltip's 89%. Final Strike: Ruptures 400% of Physical Hit damage, 25% less Attack Speed, +4.8 metres to Melee Strike Range. Explosion: Attack Damage 250%, radius 1.4 metres, on Hitting a Bleeding target.)"
+end
+
+-- Rending Dash (level 13): the same numbers; dash width 1.2 metres
+table.insert(skills["RendingDashPlayer"].statSets[1].constantStats, { "active_skill_base_area_of_effect_radius", 12 })
+
+-- Charged Slash (level 13): the Readied tab is now known. Readied Spin: Cost 34 Mana, Attack Speed 60% of base,
+-- Attack Damage 133%; Projectiles 129%, 5 Projectiles, Chains 3 times
+do
+	local chargedSlash = skills["ChargedSlashPlayer"]
+	chargedSlash.statSets[2] = inStance(statSet("Readied Spin (Ready Stance)", { attack = true, melee = true, area = true }, nil, {
+		{ "melee_range_+", 5 },
+		{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 75 },
+		-- 60% of base, where the skill's own line is 115% of base
+		{ "active_skill_attack_speed_+%_final", -48 },
+		{ "active_skill_damage_+%_final_while_dual_wielding", -20 },
+	}, { "is_area_damage", "never_shock" }), inReadyStance)
+	chargedSlash.statSets[3] = inStance(statSet("Projectiles (Ready Stance)", { attack = true, projectile = true }, 1.29, {
+		{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 100 },
+		{ "base_number_of_projectiles", 4 },
+		{ "number_of_chains", 3 },
+		{ "active_skill_attack_speed_+%_final", -48 },
+	}, { "never_shock" }), inReadyStance)
+	chargedSlash.qualityStats = { { "shock_effect_+%", 1.25 } }
+	chargedSlash.description = chargedSlash.description .. P2DB .. "the Readied tab: Readied Spin Cost 34 Mana, Attack Speed 60% of base, Attack Damage 133%, Performs 2 additional Hits while Dual Wielding (not modelled), Cannot Shock; Projectiles Attack Damage 129%, 5 Projectiles, Chains 3 times. The Readied Spin's own cost is not modelled.)"
+end
+
+-- Earthrend (level 13): the Buried Blade tabs. Eruption 66%, radius 1 metre, 8 seconds; Charged Blades 43%, zap every 0.6s
+do
+	local earthrend = skills["EarthrendPlayer"]
+	earthrend.statSets[2] = statSet("Buried Blade: Eruption", { attack = true, area = true, duration = true }, 0.66, {
+		{ "active_skill_base_area_of_effect_radius", 10 },
+		{ "base_skill_effect_duration", 8000 },
+	}, { "is_area_damage", "base_skill_show_average_damage_instead_of_dps" })
+	earthrend.statSets[3] = statSet("Buried Blade: Charged Blades", { attack = true, area = true, duration = true }, 0.43, {
+		{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 100 },
+		{ "active_skill_base_area_of_effect_radius", 35 },
+	}, { "is_area_damage" }, { skill("hitTimeOverride", 0.6) })
+	earthrend.description = earthrend.description .. P2DB .. "Eruption Attack Damage 66%, radius 1 metre, Blade duration 8 seconds, Limit 10 active Blades. Charged Blades Attack Damage 43%, all Lightning, zap 3 targets within 3.5 metres every 0.6 seconds; Blades charge for 4 seconds when Hit by Lightning beams.)"
+end
+
+-- Sand Scour (level 20): Cost 54 Mana, Added Attack Time +0.25s, Attack Damage 218%; Sand Disks 91%
+previewSkill({
+	id = "SandScourPlayer", name = "Sand Scour", color = 1, weaponTypes = oneHandOrTwoHandSword,
+	types = { SkillType.MeleeSingleTarget, SkillType.Melee, SkillType.Area, SkillType.Sustained, SkillType.Channel, SkillType.CanCancelActions, SkillType.AttackInPlace },
+	description = "Step backwards and slash forward while flinging sand, Blinding enemies and Heavy Stunning enemies that are Primed for Stun. Consumes a Frenzy Charge if possible to additionally fire Sand Disks. This Skill can be used while using other Skills to interrupt them, and can be held to enter Ready Stance after use, or Sand Stance instead if an enemy was Heavy Stunned or a Frenzy Charge was Consumed." .. P2DB .. "level 20: Cost 54 Mana, Added Attack Time +0.25s, Attack Damage 218%, Blind enemies on Hit, +1.9 metres to Melee Strike Range. Sand Disks (when a Frenzy Charge is Consumed): Attack Damage 91%, 3 Disks, Hit every 0.15 seconds, radius 0.7 metres.)",
+	spec = { damage = damageAt(20, 2.18), mana = costAt(20, 54) },
+	statSets = {
+		statSet("Strike", { attack = true, melee = true, area = true }, nil, {
+			{ "melee_range_+", 19 },
+			{ "total_attack_time_+_ms", 250 },
+			{ "global_chance_to_blind_on_hit_%", 100 },
+			{ "active_skill_damage_+%_final_while_dual_wielding", -35 },
+		}, { "is_area_damage", dualWieldBoth }),
+		statSetAt(20, "Sand Disks (Frenzy Charge)", { attack = true, area = true }, 0.91, {
+			{ "active_skill_base_area_of_effect_radius", 7 },
+		}, { "is_area_damage" }, { skill("hitTimeOverride", 0.15) }),
+	},
+})
+
+-- Blade Plunge (level 13): Cost 27.9 Mana per second, Attack Speed 150% of base, Attack Damage 155%
+previewSkill({
+	id = "BladePlungePlayer", name = "Blade Plunge", color = 1, weaponTypes = twoHandSword,
+	types = { SkillType.Melee, SkillType.Area, SkillType.Triggers, SkillType.Sustained, SkillType.Physical, SkillType.Duration, SkillType.Channel, SkillType.CreatesFissure },
+	description = "Plunge your blade into the ground, damaging nearby targets and sending out multiple fissures that Trigger Buried Blade when they end. All Buried Blades explode after you finish Channelling. Channelling for an additional attack time primes the Buried Blades, causing their explosions to deal more damage in a larger area. Using this Skill from Blood Stance or Sand Stance creates Blood Pools or sand disks around the Buried Blades, damaging nearby enemies for as long as you hold the Skill." .. P2DB .. "level 13, Requires a single Two Hand Sword: 3 fissures, maximum Channelling time 4 seconds. Explosion 244% (primed: 100% more damage, +0.6 metres; not assumed), Lightning Bolts from Charged Blades 177%, Chains 2 times. Blood Ground 144.4 Physical damage per second. Sand Disks 111%. Eruption 66%, Charged Blades 43%, as Earthrend.)",
+	spec = { damage = 1.55, manaPerSecond = 27.9, attackSpeed = 50 },
+	statSets = {
+		statSet("Plunge", { attack = true, melee = true, area = true }, nil, {
+			{ "active_skill_base_area_of_effect_radius", 11 },
+		}, { "is_area_damage" }),
+		statSet("Explosion", { attack = true, area = true }, 2.44, {
+			{ "active_skill_base_area_of_effect_radius", 17 },
+		}, { "is_area_damage", "base_skill_show_average_damage_instead_of_dps" }, { mod("BleedChance", "BASE", 100, 0, 0, { type = "Condition", var = "BloodStance" }) }),
+		statSet("Lightning Bolts", { attack = true, area = true }, 1.77, {
+			{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 100 },
+			{ "number_of_chains", 2 },
+		}, { "base_skill_show_average_damage_instead_of_dps" }),
+		groundDotStatSet(13, "Blood Ground (Blood Stance)", "base_physical_damage_to_deal_per_minute", 144.4, { area = true, duration = true }, {
+			{ "active_skill_base_area_of_effect_radius", 20 },
+			{ "base_skill_effect_duration", 4000 },
+		}, inBloodStance[1], inBloodStance[2]),
+		inStance(statSet("Sand Disks (Sand Stance)", { attack = true, area = true }, 1.11, {
+			{ "active_skill_base_area_of_effect_radius", 20 },
+		}, { "is_area_damage" }, { skill("hitTimeOverride", 0.15) }), inSandStance),
+		statSet("Buried Blade: Eruption", { attack = true, area = true, duration = true }, 0.66, {
+			{ "active_skill_base_area_of_effect_radius", 10 },
+			{ "base_skill_effect_duration", 8000 },
+		}, { "is_area_damage", "base_skill_show_average_damage_instead_of_dps" }),
+		statSet("Buried Blade: Charged Blades", { attack = true, area = true, duration = true }, 0.43, {
+			{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 100 },
+			{ "active_skill_base_area_of_effect_radius", 35 },
+		}, { "is_area_damage" }, { skill("hitTimeOverride", 0.6) }),
+	},
+})
+
+-- Slicing Winds (level 5): Cost 8 Mana, Attack Speed 110% of base, Attack Damage 100%
+previewSkill({
+	id = "SlicingWindsPlayer", name = "Slicing Winds", color = 1, weaponTypes = oneHandOrTwoHandSword,
+	types = { SkillType.MeleeSingleTarget, SkillType.Melee, SkillType.Area, SkillType.Physical, SkillType.Wind, SkillType.AttackInPlace },
+	description = "Perform a series of slashes forward that project solid wind, dealing damage and applying Wind Blades to enemies Hit." .. P2DB .. "level 5: Cost 8 Mana, Attack Speed 110% of base, Attack Damage 100%, slash length 5 metres, both weapons Hit separately while Dual Wielding. Wind Blades have no numbers yet and are not modelled. The Third Strike tab shows no numbers and is given the same Attack Damage.)",
+	spec = { damage = damageAt(5, 1.00), mana = costAt(5, 8), attackSpeed = 10 },
+	statSets = {
+		statSet("Normal Strikes", { attack = true, melee = true, area = true }, nil, { }, { "is_area_damage", dualWieldBoth }),
+		estimateStatSet("Third Strike", { attack = true, melee = true, area = true }, { }, { "is_area_damage", dualWieldBoth }),
+	},
+})
+
+-- Intimidate (level 13): Warcry, Cost 56 Mana, Cooldown 8.00s, Use Time 0.80s. The Shockwave shows no numbers.
+previewSkill({
+	id = "IntimidatePlayer", name = "Intimidate", color = 1, weaponTypes = nil, castTime = 0.8,
+	types = { SkillType.Warcry, SkillType.Area, SkillType.Melee, SkillType.Triggers, SkillType.Nova, SkillType.Cooldown },
+	description = "Perform a Warcry, Intimidating nearby enemies and Empowering subsequent Melee Attacks to Trigger a damaging shockwave on Hit. This Skill's cooldown can be bypassed by expending an Endurance Charge." .. P2DB .. "level 13: Cost 56 Mana, Cooldown 8.00s, Use Time 0.80s. Empowers one Attack per 10 enemy Power in range, counting up to 50 Power. Intimidates enemies for 8 seconds; Warcry radius 4 metres; Empowered Attacks Trigger a Shockwave on up to the first 5 enemies Hit. The Shockwave tab shows no numbers, so only the Warcry is usable.)",
+	spec = { mana = 56, cooldown = 8 },
+	statSets = { silentStatSet("Intimidate") },
+})
+skills["IntimidatePlayer"].statSets[2] = unknownStatSet("Shockwave", { attack = true, area = true })
+
+-- Echoing Strikes (level 1): Spell, Cost 18 Mana, Cooldown 12.80s, Cast Time 0.80s
+previewSkill({
+	id = "EchoingStrikesPlayer", name = "Echoing Strikes", color = 1, weaponTypes = oneHandOrTwoHandSword, castTime = 0.8,
+	types = { SkillType.Spell, SkillType.Buff, SkillType.Duration, SkillType.Cooldown, SkillType.ConsumesCharges, SkillType.EmpowersOtherSkill },
+	description = "Become swift and deadly, Consuming your Frenzy Charges on use to Empower your next Strike to create afterimages that use that same Strike in additional locations." .. P2DB .. "level 1: Cost 18 Mana, Cooldown 12.80s, Cast Time 0.80s. Empower duration 10 seconds; 50% less damage with Afterimages; 2 afterimages and 1 more per Frenzy Charge Consumed. The afterimages are not modelled.)",
+	spec = { mana = costAt(1, 18), cooldown = 12.8 },
+	statSets = { silentStatSet("Echoing Strikes") },
+})
+
+-- Blood Rage (level 13): Buff, Cost 19 Life, Cooldown 8.70s
+previewSkill({
+	id = "BloodRagePlayer", name = "Blood Rage", color = 1, weaponTypes = nil,
+	types = { SkillType.Buff, SkillType.Cooldown },
+	description = "Overcome the fury of battle to consume all your current Rage to gain Frenzy Charges." .. P2DB .. "level 13: Cost 19 Life, Cooldown 8.70s. Consumes all Rage on use; 5% Surpassing Chance to gain a Frenzy Charge per Rage Consumed.)",
+	lifeCost = 19,
+	spec = { mana = 0, cooldown = 8.7 },
+	statSets = { silentStatSet("Blood Rage") },
+})
+skills["BloodRagePlayer"].skillTypes[SkillType.Attack] = nil
+
+---------------------------------------------------------------------------------------------------- Other new skills
+
+-- Molten Forge (level 1): Cost 14 Mana, Cooldown 6.00s, Attack Damage 90%, Requires a Mace
+previewSkill({
+	id = "MoltenForgePlayer", name = "Molten Forge", color = 1, weaponTypes = maceWeaponTypes,
+	types = { SkillType.Area, SkillType.Slam, SkillType.Triggers, SkillType.Sustained, SkillType.Duration, SkillType.Cooldown, SkillType.Melee },
+	description = "Call down an Anvil from the sky, Slamming into the ground after a delay. Striking the Anvil creates a damaging shockwave, and builds up Forged in Flame on your Weapon, causing your Slam Skills to deal bonus Fire damage. When Ignited, the Anvil's shockwaves have increased area of effect and extra Fire Damage." .. P2DB .. "level 1: Cost 14 Mana, Cooldown 6.00s, Attack Damage 90%, impact radius 2.4 metres, Anvil fall delay 1 second. The shockwave and Forged in Flame have no numbers yet.)",
+	spec = { damage = damageAt(1, 0.90), mana = costAt(1, 14), cooldown = 6 },
+	statSets = {
+		statSet("Forge Slam", { attack = true, melee = true, area = true }, nil, {
+			{ "active_skill_base_area_of_effect_radius", 24 },
+		}, { "is_area_damage", "base_skill_show_average_damage_instead_of_dps" }),
+		unknownStatSet("Molten Forge shockwave", { attack = true, area = true }),
+	},
+})
+
+-- Soul Extraction (level 9): Spell, Cost 18.8 Mana per second, Cast Time 0.25s; 18.1 Chaos damage per second,
+-- +334.5 against a target with Decay. Spell damage over time has no level curve on screen; the attack curve is used.
+previewSkill({
+	id = "SoulExtractionPlayer", name = "Soul Extraction", color = 3, weaponTypes = nil, castTime = 0.25,
+	types = { SkillType.Spell, SkillType.Area, SkillType.Sustained, SkillType.Chaos, SkillType.Duration, SkillType.Channel, SkillType.DamageOverTime },
+	description = "Reach forward your hand and tear the souls of enemies in front of you, dealing Chaos Damage. Removes Decay on the enemy in order to do massively increased Damage." .. P2DB .. "level 9: Cost 18.8 Mana per second, Cast Time 0.25s, cone 3.8 metres. Deals 18.1 Chaos damage per second, +334.5 if the target has Decay, removing 334.5 Decay per second. Other levels follow the attack damage curve, an assumption.)",
+	spec = { manaPerSecond = costAt(9, 18.8) },
+	statSets = {
+		groundDotStatSet(9, "Soul Extraction", "base_chaos_damage_to_deal_per_minute", 18.1, { spell = true, area = true }, { }),
+		groundDotStatSet(9, "Against a target with Decay", "base_chaos_damage_to_deal_per_minute", 18.1 + 334.5, { spell = true, area = true }, { }),
+	},
+})
+skills["SoulExtractionPlayer"].skillTypes[SkillType.Attack] = nil
+
+-- Demon Magus (level 20): a Reviving Companion that casts socketed Spells. Meta minion mechanics are not modelled.
+previewSkill({
+	id = "DemonMagusPlayer", name = "Demon Magus", color = 3, weaponTypes = nil,
+	types = { SkillType.Minion, SkillType.Companion, SkillType.Persistent, SkillType.Meta, SkillType.CreatesMinion, SkillType.CreatesDemonMinion },
+	description = "Summon a Reviving Demon Magus which casts socketed Spells." .. P2DB .. "level 20: Cost of Spells cast by the Minion are paid by you; Spells cast by the Minion cost 50% less; the Minion deals 15% more Damage per different socketed Skill. Not modelled.)",
+	spec = { mana = 0 },
+	statSets = { silentStatSet("Demon Magus") },
+})
+skills["DemonMagusPlayer"].skillTypes[SkillType.Attack] = nil
+
+------------------------------------------------------------------------------------------------- Shadow: daggers, traps
+
+-- Shroud (level 20): Cost 81 Mana, Cooldown 7.00s, Attack Speed 80% of base, Attack Damage 94%. The level 1 slide (30%,
+-- 12 Mana, 8.00s) sits on the same damage curve; its cost and cooldown are from an earlier build.
+do
+	local shroud = skills["ShroudPlayer"]
+	shroud.levels = gemLevels({ damage = damageAt(20, 0.94), mana = costAt(20, 81), attackSpeed = -20, cooldown = 7 })
+	shroud.description = shroud.description:gsub("%(Preview: seen at level 1 only%.", "(Preview: level 1 on a Day 2 slide (Cost 12 Mana, Cooldown 8.00s) and level 20 on poe2db.tw (Cost 81 Mana, Cooldown 7.00s, Attack Damage 94%, Shades have 97% of your maximum Life), which is used.")
+end
+
+-- Ethereal Knives (level 20): Cost 35 Mana, Attack Damage 94% (the Day 1 level 13 66% is on the same curve)
+do
+	-- Both readings are exact at their own level; the curve from level 13 rounds to 93% and 36 Mana at level 20
+	local knives = skills["EtherealKnivesPlayer"]
+	knives.levels[20].baseMultiplier = 0.94
+	knives.levels[20].cost = { Mana = 35 }
+	knives.description = knives.description .. P2DB .. "level 20: Cost 35 Mana, Attack Damage 94%, on the same curve as the Day 1 level 13 tooltip. Stealth: 12 Projectiles, 35% more Projectile Speed, 125% more Impale Magnitude, Spectral Impales, no Hit.)"
+end
+
+-- Cluster Trap (level 13): Cost 60 Mana, Cooldown 8.00s, Attack Damage 199%. Replaces the estimate (211%, 40 Mana, 2 uses).
+trapSkill({
+	id = "ClusterTrapPlayer", name = "Cluster Trap", types = { SkillType.Projectile, SkillType.Physical },
+	description = "Throw a Trap that fires a mass of small bomb Projectiles when Triggered. The bombs explode after a delay, or when Detonated. Both the Trap and the bombs Impale enemies with shrapnel when they explode." .. P2DB .. "level 13: Cost 60 Mana, Cooldown 8.00s, Attack Damage 199%, 250% more Impale Magnitude, Impales 3 times on Hit, explosion radius 2.4 metres. The earlier estimate from the skill bar (8.00s, 211%) was close. No uses count is shown, so 1 is used where a skill bar badge showed 2. The Projectiles tab shows no numbers and is given the same Attack Damage.)",
+	spec = { damage = 1.99, mana = 60, cooldown = 8 },
+	statSets = {
+		statSet("Cluster Trap", trapFlags, nil, {
+			{ "active_skill_impale_magnitude_+%_final", 250 },
+			{ "active_skill_base_area_of_effect_radius", 24 },
+		}, { "is_area_damage" }, { mod("ImpaleChance", "BASE", 100) }),
+		estimateStatSet("Projectiles", { attack = true, area = true, projectile = true, trap = true }, {
+			{ "active_skill_impale_magnitude_+%_final", 250 },
+		}, { "is_area_damage" }, { mod("ImpaleChance", "BASE", 100) }),
+	},
+})
+
+-- Freezing Trap (level 20): Cost 47 Mana, Cooldown 6.00s (2 uses); Primary 217%, Small Explosions 44%, Ice Fragments 140%
+trapSkill({
+	id = "FreezingTrapPlayer", name = "Freezing Trap", types = { SkillType.Projectile, SkillType.Cold },
+	description = "Throw a Trap that emits an icy burst followed by a series of smaller explosions when Triggered, with very high potential to Freeze targets. Extracting Impale from a target Triggers an Ice Fragment to fly out, and explode after a short delay." .. P2DB .. "level 20: Cost 47 Mana, Cooldown 6.00s (2 uses). Primary Explosion: Attack Damage 217%, all Cold, 250% more Freeze Buildup, Extracts an additional Impale on Hit, radius 2 metres. 8 Small Explosions: 44% each, radius 1 metre. Ice Fragments: 140%, 60% more Projectile Speed, radius 1.8 metres, explode after 2.5 seconds. This replaces the estimate from the skill bar.)",
+	spec = { damage = damageAt(20, 2.17), mana = costAt(20, 47), cooldown = 6, uses = 2 },
+	statSets = {
+		statSet("Primary Explosion", trapFlags, nil, {
+			{ "active_skill_base_physical_damage_%_to_convert_to_cold", 100 },
+			{ "active_skill_hit_damage_freeze_multiplier_+%_final", 250 },
+			{ "active_skill_base_area_of_effect_radius", 20 },
+		}, { "is_area_damage" }),
+		statSetAt(20, "Small Explosions", trapFlags, 0.44, {
+			{ "active_skill_base_physical_damage_%_to_convert_to_cold", 100 },
+			{ "active_skill_hit_damage_freeze_multiplier_+%_final", 250 },
+			{ "active_skill_base_area_of_effect_radius", 10 },
+		}, { "is_area_damage" }),
+		statSetAt(20, "Ice Fragments", { attack = true, area = true, projectile = true }, 1.40, {
+			{ "active_skill_base_physical_damage_%_to_convert_to_cold", 100 },
+			{ "active_skill_projectile_speed_+%_final", 60 },
+			{ "active_skill_base_area_of_effect_radius", 18 },
+		}, { "is_area_damage" }),
+	},
+})
+
+-- Concussive Trap (level 20): Cost 60 Mana, Cooldown 6.00s (3 uses); Shockwave 290%, Icy Blast 1363%. The Day 1 level 13
+-- tooltip (188%) is not on the same curve; poe2db is used.
+trapSkill({
+	id = "ConcussiveTrapPlayer", name = "Concussive Trap", types = { SkillType.Duration, SkillType.Wind },
+	description = "Throw a Trap that emits a forceful blast wave when Triggered, causing significant Heavy Stun buildup. Frozen targets Hit have their icy coating shattered into an explosion, Ignited targets release a cone of embers that Spread the Ignite as Ignited Ground, and any gas clouds in the area are expanded." .. P2DB .. "level 20: Cost 60 Mana, Cooldown 6.00s (3 uses). Shockwave: Attack Damage 290%, 500% more Stun buildup, radius 3.2 metres, gas clouds gain 50% more area. Icy Blast (Frozen targets): 1363%, all Cold, radius 2 metres. Embers (Ignited targets): Ignited Ground, radius 1.5 metres, 4 seconds, no Hit. The Day 1 level 13 tooltip's 188% and 33 Mana do not sit on the same curve: a different build.)",
+	spec = { damage = damageAt(20, 2.90), mana = costAt(20, 60), cooldown = 6, uses = 3 },
+	statSets = {
+		statSet("Shockwave", trapFlags, nil, {
+			{ "active_skill_hit_damage_stun_multiplier_+%_final", 500 },
+			{ "active_skill_base_area_of_effect_radius", 32 },
+		}, { "is_area_damage", "global_knockback" }),
+		statSetAt(20, "Icy Blast (Frozen target)", trapFlags, 13.63, {
+			{ "active_skill_base_physical_damage_%_to_convert_to_cold", 100 },
+			{ "active_skill_base_area_of_effect_radius", 20 },
+		}, { "is_area_damage", "base_skill_show_average_damage_instead_of_dps" }),
+		silentStatSet("Embers"),
+	},
+})
+
+-- Null Trap (level 20): Cost 51 Mana, Cooldown 5.00s, Attack Damage 471%; Engulf in Darkness 145%
+trapSkill({
+	id = "NullTrapPlayer", name = "Null Trap", types = { SkillType.Chaos, SkillType.Duration },
+	description = "Throws a Trap that rips a hole in space when Triggered, dealing chaos damage and Triggering Engulf In Darkness on each target hit." .. P2DB .. "level 20: Cost 51 Mana, Cooldown 5.00s, Attack Damage 471%, all Chaos, radius 3.2 metres. Engulf in Darkness: 145%, radius 1.8 metres, 6 seconds; explodes if the target dies or is Immobilised while Engulfed. This replaces the estimate from the skill bar, which had no damage.)",
+	spec = { damage = damageAt(20, 4.71), mana = costAt(20, 51), cooldown = 5 },
+	statSets = {
+		statSet("Null Trap", trapFlags, nil, {
+			{ "active_skill_base_physical_damage_%_to_convert_to_chaos", 100 },
+			{ "active_skill_base_area_of_effect_radius", 32 },
+		}, { "is_area_damage" }),
+		statSetAt(20, "Engulf in Darkness", { attack = true, area = true, duration = true }, 1.45, {
+			{ "active_skill_base_area_of_effect_radius", 18 },
+			{ "base_skill_effect_duration", 6000 },
+		}, { "is_area_damage", "base_skill_show_average_damage_instead_of_dps" }),
+	},
+})
+
+-- trapSkill appends a numberless Throw tab; the throw deals no damage of its own
+for _, id in ipairs({ "ClusterTrapPlayer", "FreezingTrapPlayer", "ConcussiveTrapPlayer", "NullTrapPlayer" }) do
+	local sets = skills[id].statSets
+	sets[#sets] = silentStatSet("Throw")
+end
+
+skills["PoisonTrapPlayer"].skillTypes[SkillType.Detonator] = true
+
+-------------------------------------------------------------------------------------------------------- Support gems
+-- poe2db lists 17 new supports. Those with a stat PoB can calculate are modelled; the rest carry their text so they
+-- can be socketed and read. Fan The Flames is already in the exported data and is left alone.
+
+-- Sand Disk stat sets carry a condition so that Sandstorm only boosts the disks
+for _, ref in ipairs({ { "CyclonePlayer", 2 }, { "PerforatePlayer", 4 }, { "SandScourPlayer", 2 }, { "BladePlungePlayer", 5 },
+	{ "MeleeOneHandSwordPlayer", 4 }, { "MeleeTwoHandSwordPlayer", 4 }, { "MeleeSwordSwordPlayer", 4 } }) do
+	local set = skills[ref[1]].statSets[ref[2]]
+	set.baseMods = set.baseMods or { }
+	table.insert(set.baseMods, flag("Condition:SandDiskHit"))
+end
+
+-- def: id, name, color, description, requireSkillTypes, manaMultiplier, constantStats, baseMods, excludeSkillTypes
+local function previewSupport(def)
+	skills[def.id] = {
+		name = def.name,
+		description = def.description,
+		color = def.color,
+		support = true,
+		requireSkillTypes = def.requireSkillTypes,
+		addSkillTypes = { },
+		excludeSkillTypes = def.excludeSkillTypes or { },
+		gemFamily = { def.family or def.name },
+		levels = {
+			[1] = { levelRequirement = 0, manaMultiplier = def.manaMultiplier },
+		},
+		statSets = {
+			[1] = {
+				label = def.name,
+				incrementalEffectiveness = 0.092720001935959,
+				statDescriptionScope = "gem_stat_descriptions",
+				baseFlags = { },
+				constantStats = def.constantStats or { },
+				stats = { },
+				baseMods = def.baseMods,
+				levels = {
+					[1] = { actorLevel = 1, },
+				},
+			},
+		},
+	}
+end
+
+-- Calculated
+previewSupport({
+	id = "SupportElementalPenetrationPlayer", name = "Elemental Penetration", color = 3, manaMultiplier = 20,
+	description = "Supports any Skill that Hits, making those Hits Penetrate target Elemental resistances." .. P2DB .. "Cost Multiplier 120%, Supported Skills Penetrate 30% of Enemy Elemental Resistances.)",
+	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill },
+	constantStats = { { "base_penetrate_elemental_resistances_%", 30 } },
+})
+previewSupport({
+	id = "SupportOverchannelPlayer", name = "Overchannel", color = 2,
+	description = "Supports Channelling Skills. Channelling a Supported Skill for long enough causes it to deal more damage. Using a non-Channelling Skill immediately after you finish Channelling Empowers that Skill with the same bonus." .. P2DB .. "Gain Overchannel after Channelling Supported Skills for 1.5 seconds; Overchannel grants Skills 15% more damage. Calculated as always Overchannelled, which suits long channels; the Empower of the next Skill is not modelled.)",
+	requireSkillTypes = { SkillType.Channel },
+	baseMods = { mod("Damage", "MORE", 15) },
+})
+previewSupport({
+	id = "SupportSandstormPlayer", name = "Sandstorm", color = 2,
+	description = "Supports Skills which create Sand Disks, causing those Sand Disks to deal extra Lightning damage but less Physical damage." .. P2DB .. "Sand Disks created by Supported Skills Gain 40% of damage as extra Lightning Damage. The \"less Physical damage\" in its description has no number and is not included.)",
+	requireSkillTypes = { SkillType.Attack },
+	baseMods = { mod("DamageGainAsLightning", "BASE", 40, 0, 0, { type = "Condition", var = "SandDiskHit" }) },
+})
+
+-- Text only
+for _, def in ipairs({
+	{ "SupportGalvanisingBladesPlayer", "Galvanising Blades", 2, 30, { SkillType.CreatesFissure }, "Supports Skills which create Buried Blades, causing you and Allies to gain more damage the more Buried Blades are nearby. (poe2db.tw: Cost Multiplier 130%. Buried Blades from Supported Skills grant 3% more damage with Melee weapons to you or Allies if within 2 metres; a maximum of 5 Blades can affect each target. Not modelled: it needs a Blade count.)" },
+	{ "SupportErodingSandsPlayer", "Eroding Sands", 1, nil, { SkillType.Attack }, "Supports Skills which create Sand Disks, causing those Sand Disks to Break Armour on Hit. (poe2db.tw: at level 13, copying the level of the Sword Slash gem it is socketed into: Hits from Sand Disks created by Supported Skills Break 88 Armour. Not modelled.)" },
+	{ "SupportShatteringParryPlayer", "Shattering Parry", 2, nil, { SkillType.Attack }, "Supports Skills which apply Parried, causing you to Break Armour on applying the Parried Debuff. (poe2db.tw: at level 1, copying the level of the gem it is socketed into: Break 50 Armour on applying the Parried Debuff. Not modelled.)" },
+	{ "SupportRendingBladePlayer", "Rending Blade", 2, nil, { SkillType.MeleeSingleTarget }, "Supports Strikes you use yourself, causing a gigantic sword to periodically erupt from the earth on Hitting a target in front of you. (poe2db.tw: at level 2, copying the level of the Sword Slash gem: Cooldown 5.00s, Attack Damage 143%, blade length 4.5 metres. The triggered blade is not modelled.)" },
+	{ "SupportImpalingBladePlayerTwo", "Impaling Blade II", 2, nil, { SkillType.MeleeSingleTarget }, "Supports Strikes you use yourself, causing a gigantic sword to periodically erupt from the earth on Hitting a target in front of you, impaling them. (poe2db.tw: copies the parent gem's level: Cooldown 5.00s, Attack Damage 343%, Impales on Hit, blade length 4 metres. The triggered blade is not modelled.)", "Impaling Blade" },
+	{ "SupportGougePlayer", "Gouge", 1, nil, { SkillType.Attack }, "Supports Attacks you use yourself, causing them to carve Flesh Chunks from targets when inflicting Bleeding. (poe2db.tw: Supported Skills Trigger Flesh Chunks when they inflict Bleeding. The Flesh Chunks tab shows no numbers. Not modelled.)" },
+	{ "SupportVampirismPlayer", "Vampirism", 2, nil, { SkillType.MeleeSingleTarget }, "Supports Strikes you use yourself, providing a powerful Vampiric Boost every few seconds. Cannot Support Skills used by Minions. (poe2db.tw: Supported Skills are Vampirically Boosted once every 6 seconds. What the Boost does was not shown. Not modelled.)" },
+	{ "SupportVolatileShadesPlayer", "Volatile Shades", 3, nil, { SkillType.Attack }, "Supports Skills which create Shades, causing them to Trigger an explosion on death. (poe2db.tw: copies the parent gem's level: Attack Damage 125%, explosion radius 1.6 metres; modifiers to Shade damage also apply. Shades are not modelled.)" },
+	{ "SupportGloriousCarnagePlayer", "Glorious Carnage", 1, nil, { SkillType.Attack, SkillType.Spell, SkillType.Buff }, "Supports Skills which can require Glory, causing them to generate Glory when you kill a target. (poe2db.tw: Supported Skills generate 1 Glory when you kill an enemy. Not modelled.)" },
+	{ "SupportConcealPlayer", "Conceal", 2, 10, { SkillType.Attack, SkillType.Spell }, "Supports Skills which can put you into Stealth, causing them to grant you Darkness when they do. (poe2db.tw: Cost Multiplier 110%. Gain 10 Darkness when you enter Stealth with Supported Skills. Not modelled.)" },
+	{ "SupportAbundantRemnantsPlayer", "Abundant Remnants I", 3, nil, { SkillType.GeneratesRemnants, SkillType.Attack }, "Supports Skills which create Remnants, causing those Skills to create additional Remnants. (poe2db.tw: 25% chance for Supported Skills to create an additional Remnant. Not modelled.)", "Abundant Remnants" },
+	{ "SupportFromTheIcyBrinkPlayer", "From the Icy Brink", 3, nil, { SkillType.Minion }, "Supports Minion Skills which summon Reviving Minions. Supported Minions which have Revived Recently are empowered by the icy cold of death. (poe2db.tw: if they have Revived Recently, Supported Minions cause 200% more Freeze Buildup, Convert 100% of Physical Damage to Cold Damage and Gain 40% of Damage as Extra Cold Damage. Not modelled.)", "Crazed Minions" },
+	{ "SupportInfernalEmpowermentPlayer", "Infernal Empowerment", 1, nil, { SkillType.EmpowersOtherSkill, SkillType.Warcry }, "Supports Skills that can Empower Skills other than themselves. Melee Attacks Empowered by Supported Skills will cause targets to Combust when Killed. (poe2db.tw: Combust copies the parent gem's level: Attack Damage 122%, all Fire, 10% more Fire Damage per 1 Power of the exploding Corpse, radius 1.6 metres. Not modelled.)" },
+	{ "SupportMalignantGrowthPlayer", "Malignant Growth", 3, nil, { SkillType.Plant }, "Supports Plant Skills, causing them to Trigger a bundle of explosive blooming flowers after a delay when they Overgrow. (poe2db.tw: the flower, at level 19 copied from Vine Arrow: Attack Damage 100% with 194 to 292 base Physical Damage not based on your weapon, radius 2.5 metres, explodes after 3 seconds. Not modelled.)", "Accelerated Growth" },
+}) do
+	previewSupport({ id = def[1], name = def[2], color = def[3], manaMultiplier = def[4], requireSkillTypes = def[5], description = def[6], family = def[7] })
+end
 
 end

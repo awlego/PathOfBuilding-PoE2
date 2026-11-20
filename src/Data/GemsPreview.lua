@@ -84,7 +84,7 @@ local function shadowGem(name, variantId, grantedEffectId, gemType, tagString, w
 	}
 end
 
-return {
+local gems = {
 	["Metadata/Items/Gems/SkillGemPlayerDefault1HSword"] = defaultSwordGem("PlayerDefault1HSword", "MeleeOneHandSwordPlayer", "One Hand Sword"),
 	["Metadata/Items/Gems/SkillGemPlayerDefault2HSword"] = defaultSwordGem("PlayerDefault2HSword", "MeleeTwoHandSwordPlayer", "Two Hand Sword"),
 	["Metadata/Items/Gems/SkillGemPlayerDefaultSwordSword"] = defaultSwordGem("PlayerDefaultSwordSword", "MeleeSwordSwordPlayer", "One Hand Sword, Two Hand Sword"),
@@ -128,3 +128,108 @@ return {
 	["Metadata/Items/Gems/SkillGemGrimBargain"] = shadowGem("Grim Bargain", "GrimBargain", "GrimBargainPlayer", "Buff", "Buff, Persistent", nil, true),
 	["Metadata/Items/Gems/SkillGemEngulfInDarkness"] = shadowGem("Engulf in Darkness", "EngulfInDarkness", "EngulfInDarknessPlayer", "Attack", "AoE, Trigger, Duration, Remnant", "Any Martial Weapon, Unarmed", false),
 }
+
+-- Fourth sweep: poe2db.tw (2026-11-17). See the matching section of Data/Skills/act_preview.lua.
+local function setTags(gem, tagString)
+	gem.tagString = tagString
+	for tag in tagString:gmatch("%a+") do
+		gem.tags[tag:lower() == "aoe" and "area" or tag:lower()] = true
+	end
+end
+setTags(gems["Metadata/Items/Gems/SkillGemPlayerDefault1HSword"], "AoE, Melee, Strike, Sustained")
+setTags(gems["Metadata/Items/Gems/SkillGemPlayerDefault2HSword"], "AoE, Melee, Strike, Sustained")
+setTags(gems["Metadata/Items/Gems/SkillGemPlayerDefaultSwordSword"], "AoE, Melee, Strike, Sustained")
+setTags(gems["Metadata/Items/Gems/SkillGemBloodiedBlade"], "AoE, Melee, Strike, Physical, Channelling")
+setTags(gems["Metadata/Items/Gems/SkillGemPerforate"], "AoE, Melee, Strike, Sustained, Physical")
+setTags(gems["Metadata/Items/Gems/SkillGemCyclone"], "AoE, Melee, Strike, Sustained, Channelling, Wind")
+setTags(gems["Metadata/Items/Gems/SkillGemClusterTrap"], "AoE, Trap, Projectile, Trigger, Physical, Hazard")
+setTags(gems["Metadata/Items/Gems/SkillGemFreezingTrap"], "AoE, Trap, Projectile, Trigger, Cold, Hazard, Fragment")
+setTags(gems["Metadata/Items/Gems/SkillGemNullTrap"], "AoE, Trap, Trigger, Chaos, Duration, Hazard")
+setTags(gems["Metadata/Items/Gems/SkillGemPoisonTrap"], "AoE, Trap, Trigger, Fire, Chaos, Detonator, Hazard")
+setTags(gems["Metadata/Items/Gems/SkillGemBladeOfNight"], "AoE, Melee, Strike, Trigger, Duration, Remnant")
+-- poe2db shows "Requires: Level 52, 51 Dex, 51 Int" or "Level 90, 86 Dex, 86 Int" for these: 50/50 Dex/Int gems
+for _, key in ipairs({ "Metadata/Items/Gems/SkillGemFreezingTrap", "Metadata/Items/Gems/SkillGemClusterTrap", "Metadata/Items/Gems/SkillGemNullTrap" }) do
+	gems[key].reqDex = 50
+	gems[key].reqInt = 50
+	gems[key].tags.dexterity = true
+	gems[key].tags.intelligence = true
+end
+
+-- "World Cutter" in the Gamescom commentary; the gem is "Worldcutter", Two Hand Sword only
+gems["Metadata/Items/Gems/SkillGemWorldCutter"] = nil
+gems["Metadata/Items/Gems/SkillGemWorldcutter"] = swordGem("Worldcutter", "Worldcutter", "WorldCutterPlayer", { "area", "melee", "strike", "duration", "channelling", "staged" }, "AoE, Melee, Strike, Duration, Channelling, Staged")
+gems["Metadata/Items/Gems/SkillGemWorldcutter"].weaponRequirements = "Two Hand Sword"
+
+gems["Metadata/Items/Gems/SkillGemSandScour"] = swordGem("Sand Scour", "SandScour", "SandScourPlayer", { "area", "melee", "strike", "sustained", "channelling" }, "AoE, Melee, Strike, Sustained, Channelling")
+gems["Metadata/Items/Gems/SkillGemBladePlunge"] = swordGem("Blade Plunge", "BladePlunge", "BladePlungePlayer", { "area", "melee", "trigger", "sustained", "physical", "duration", "channelling" }, "AoE, Melee, Trigger, Sustained, Physical, Duration, Channelling")
+gems["Metadata/Items/Gems/SkillGemBladePlunge"].weaponRequirements = "Single Two Hand Sword"
+gems["Metadata/Items/Gems/SkillGemSlicingWinds"] = swordGem("Slicing Winds", "SlicingWinds", "SlicingWindsPlayer", { "area", "melee", "strike", "physical", "wind" }, "AoE, Melee, Strike, Physical, Wind")
+gems["Metadata/Items/Gems/SkillGemEchoingStrikes"] = swordGem("Echoing Strikes", "EchoingStrikes", "EchoingStrikesPlayer", { "buff", "duration" }, "Buff, Duration")
+gems["Metadata/Items/Gems/SkillGemEchoingStrikes"].gemType = "Spell"
+gems["Metadata/Items/Gems/SkillGemEchoingStrikes"].tags.attack = nil
+gems["Metadata/Items/Gems/SkillGemEchoingStrikes"].tags.spell = true
+gems["Metadata/Items/Gems/SkillGemIntimidate"] = swordGem("Intimidate", "Intimidate", "IntimidatePlayer", { "warcry", "area", "melee", "trigger", "nova" }, "Warcry, AoE, Melee, Trigger, Nova")
+gems["Metadata/Items/Gems/SkillGemIntimidate"].weaponRequirements = nil
+gems["Metadata/Items/Gems/SkillGemBloodRage"] = swordGem("Blood Rage", "BloodRage", "BloodRagePlayer", { "buff", "conditional" }, "Buff, Conditional")
+gems["Metadata/Items/Gems/SkillGemBloodRage"].weaponRequirements = nil
+gems["Metadata/Items/Gems/SkillGemBloodRage"].gemType = "Buff"
+gems["Metadata/Items/Gems/SkillGemBloodRage"].tags.attack = nil
+
+local function singleAttributeGem(name, variantId, grantedEffectId, gemType, tagString, weaponRequirements, attribute)
+	local gem = shadowGem(name, variantId, grantedEffectId, gemType, tagString, weaponRequirements, false)
+	gem.reqStr = attribute == "str" and 100 or 0
+	gem.reqInt = attribute == "int" and 100 or 0
+	gem.tags[attribute == "str" and "strength" or "intelligence"] = true
+	return gem
+end
+gems["Metadata/Items/Gems/SkillGemMoltenForge"] = singleAttributeGem("Molten Forge", "MoltenForge", "MoltenForgePlayer", "Attack", "AoE, Slam, Trigger, Sustained, Duration", "One Hand Mace, Two Hand Mace", "str")
+gems["Metadata/Items/Gems/SkillGemSoulExtraction"] = singleAttributeGem("Soul Extraction", "SoulExtraction", "SoulExtractionPlayer", "Spell", "AoE, Sustained, Chaos, Duration, Channelling", nil, "int")
+gems["Metadata/Items/Gems/SkillGemSoulExtraction"].tags.spell = true
+gems["Metadata/Items/Gems/SkillGemDemonMagus"] = singleAttributeGem("Demon Magus", "DemonMagus", "DemonMagusPlayer", "Minion", "Minion, Companion, Persistent, Meta", nil, "int")
+gems["Metadata/Items/Gems/SkillGemDemonMagus"].tags.minion = true
+
+-- Support gems. poe2db shows "Support Requirements: +5 Str/Dex/Int"; Tier was not shown, 1 is a placeholder.
+local function supportGem(name, variantId, grantedEffectId, tagString, attribute, family)
+	local tags = { support = true }
+	for tag in tagString:gmatch("%a+") do
+		tags[tag:lower() == "aoe" and "area" or tag:lower()] = true
+	end
+	return {
+		name = name,
+		gameId = "Metadata/Items/Gem/SupportGem" .. variantId,
+		variantId = variantId .. "Support",
+		grantedEffectId = grantedEffectId,
+		tags = tags,
+		gemType = "Support",
+		gemFamily = family or name,
+		tagString = tagString,
+		reqStr = attribute == "str" and 100 or 0,
+		reqDex = attribute == "dex" and 100 or 0,
+		reqInt = attribute == "int" and 100 or 0,
+		Tier = 1,
+		naturalMaxLevel = 1,
+	}
+end
+for _, def in ipairs({
+	{ "Elemental Penetration", "ElementalPenetration", "SupportElementalPenetrationPlayer", "Lightning, Cold, Fire", "int" },
+	{ "Overchannel", "Overchannel", "SupportOverchannelPlayer", "Trigger, Channelling", "dex" },
+	{ "Sandstorm", "Sandstorm", "SupportSandstormPlayer", "Lightning", "dex" },
+	{ "Galvanising Blades", "GalvanisingBlades", "SupportGalvanisingBladesPlayer", "", "dex" },
+	{ "Eroding Sands", "ErodingSands", "SupportErodingSandsPlayer", "Physical", "str" },
+	{ "Shattering Parry", "ShatteringParry", "SupportShatteringParryPlayer", "Physical", "dex" },
+	{ "Rending Blade", "RendingBlade", "SupportRendingBladePlayer", "", "dex" },
+	{ "Impaling Blade II", "ImpalingBladeTwo", "SupportImpalingBladePlayerTwo", "", "dex", "Impaling Blade" },
+	{ "Gouge", "Gouge", "SupportGougePlayer", "Fragment, Attack, AoE, Projectile, Trigger, Physical", "str" },
+	{ "Vampirism", "Vampirism", "SupportVampirismPlayer", "Attack, Melee, Strike", "dex" },
+	{ "Volatile Shades", "VolatileShades", "SupportVolatileShadesPlayer", "", "int" },
+	{ "Glorious Carnage", "GloriousCarnage", "SupportGloriousCarnagePlayer", "", "str" },
+	{ "Conceal", "Conceal", "SupportConcealPlayer", "", "dex" },
+	{ "Abundant Remnants I", "AbundantRemnants", "SupportAbundantRemnantsPlayer", "Remnant", "int", "Abundant Remnants" },
+	{ "From the Icy Brink", "FromTheIcyBrink", "SupportFromTheIcyBrinkPlayer", "Minion, Persistent", "int", "Crazed Minions" },
+	{ "Infernal Empowerment", "InfernalEmpowerment", "SupportInfernalEmpowermentPlayer", "Attack, AoE, Trigger, Fire", "str" },
+	{ "Malignant Growth", "MalignantGrowth", "SupportMalignantGrowthPlayer", "Spell, Attack, AoE, Trigger, Plant", "int", "Accelerated Growth" },
+}) do
+	gems["Metadata/Items/Gems/SkillGem" .. def[2] .. "Support"] = supportGem(def[1], def[2], def[3], def[4], def[5], def[6])
+end
+
+return gems

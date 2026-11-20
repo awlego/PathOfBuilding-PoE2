@@ -28,7 +28,6 @@ describe("TestPreviewShadowSkills", function()
 		local expected = {
 			FireTrapPlayer = { baseMultiplier = 3.52, mana = 38, cooldown = 6, storedUses = 2 },
 			ElectrocutionTrapPlayer = { baseMultiplier = 1.41, mana = 31, cooldown = 4, storedUses = 3 },
-			ConcussiveTrapPlayer = { baseMultiplier = 1.88, mana = 33, cooldown = 6, storedUses = 3 },
 			PoisonTrapPlayer = { baseMultiplier = 4.74, mana = 24, cooldown = 3, storedUses = 3 },
 			EtherealKnivesPlayer = { baseMultiplier = 0.66, mana = 20, attackSpeedMultiplier = -25 },
 			PestilentVolleyPlayer = { baseMultiplier = 0.44, mana = 38, attackSpeedMultiplier = -25 },
@@ -64,12 +63,15 @@ describe("TestPreviewShadowSkills", function()
 		assert.are.equals(3, shrapnel.cooldown)
 		assert.are.equals(4, shrapnel.storedUses)
 		assert.are.equals(0, shrapnel.cost.Mana)
-		-- Shroud, level 1: Cost 12 Mana, Cooldown 8.00s, Attack Speed 80% of base, Attack Damage 30%
+		-- Shroud, level 1 (Day 2 slide): Attack Speed 80% of base, Attack Damage 30%. Its Cost 12 Mana and Cooldown 8.00s
+		-- were superseded by the poe2db.tw level 20 tooltip: Cost 81 Mana, Cooldown 7.00s, Attack Damage 94%
 		local shroud = data.skills.ShroudPlayer.levels[1]
 		assert.are.equals(0.3, shroud.baseMultiplier)
-		assert.are.equals(12, shroud.cost.Mana)
-		assert.are.equals(8, shroud.cooldown)
 		assert.are.equals(-20, shroud.attackSpeedMultiplier)
+		local shroud20 = data.skills.ShroudPlayer.levels[20]
+		assert.are.equals(0.94, shroud20.baseMultiplier)
+		assert.are.equals(81, shroud20.cost.Mana)
+		assert.are.equals(7, shroud20.cooldown)
 		-- Duplicity, level 9: Attack Damage 125%
 		assert.are.equals(1.25, data.skills.DuplicityPlayer.levels[9].baseMultiplier)
 		-- Blade Vortex, level 11: 12.8 Mana per second, Attack Damage 15%, 30% more attack speed while Dual Wielding
@@ -158,13 +160,41 @@ describe("TestPreviewShadowSkills", function()
 		assert.are.equals(100, skill.skillModList:Sum("BASE", skill.skillCfg, "SkillPhysicalDamageConvertToLightning"))
 	end)
 
+	it("reproduces the poe2db.tw tooltips that replaced the skill bar estimates", function()
+		local expected = {
+			{ "FreezingTrapPlayer", 20, 2.17, 47, 6, 2 },
+			{ "ConcussiveTrapPlayer", 20, 2.90, 60, 6, 3 },
+			{ "NullTrapPlayer", 20, 4.71, 51, 5, 1 },
+			{ "ClusterTrapPlayer", 13, 1.99, 60, 8, 1 },
+			{ "EtherealKnivesPlayer", 20, 0.94, 35 },
+		}
+		for _, case in ipairs(expected) do
+			local level = data.skills[case[1]].levels[case[2]]
+			assert.are.equals(case[3], level.baseMultiplier, case[1])
+			assert.are.equals(case[4], level.cost.Mana, case[1])
+			assert.are.equals(case[5], level.cooldown, case[1])
+			if case[6] then
+				assert.are.equals(case[6], level.storedUses or 1, case[1])
+			end
+		end
+		assert.are.equals(0.44, data.skills.FreezingTrapPlayer.statSets[2].levels[20].baseMultiplier)
+		assert.are.equals(1.40, data.skills.FreezingTrapPlayer.statSets[3].levels[20].baseMultiplier)
+		assert.are.equals(13.63, data.skills.ConcussiveTrapPlayer.statSets[2].levels[20].baseMultiplier)
+		assert.are.equals(1.45, data.skills.NullTrapPlayer.statSets[2].levels[20].baseMultiplier)
+		-- Ethereal Knives keeps its Day 1 level 13 numbers as well
+		assert.are.equals(0.66, data.skills.EtherealKnivesPlayer.levels[13].baseMultiplier)
+		equip("New Item\nMedallion Trap\nQuality: 0")
+		local _, skill = mainSkill("Null Trap 20/0  1")
+		assert.are.equals(100, skill.skillModList:Sum("BASE", skill.skillCfg, "SkillPhysicalDamageConvertToChaos"))
+	end)
+
 	it("leaves no part of a skill unusable: unopened tabs carry the skill's damage or none, and say so", function()
 		equip("New Item\nMedallion Trap\nQuality: 0")
-		local output, skill = mainSkill("Concussive Trap 13/0  1", "ConcussiveTrapPlayer", 2)
+		local output, skill = mainSkill("Poison Trap 13/0  1", "PoisonTrapPlayer", 2)
 		assert.is_nil(skill.disableReason)
-		assert.are.equals("Icy Blast (estimate)", data.skills.ConcussiveTrapPlayer.statSets[2].label)
+		assert.are.equals("Explosion (estimate)", data.skills.PoisonTrapPlayer.statSets[2].label)
 		assert.is_true(output.TotalDPS > 0)
-		assert.is_not_nil(data.skills.ConcussiveTrapPlayer.description:match("Estimate: the Icy Blast, Embers tabs were never opened"))
+		assert.is_not_nil(data.skills.PoisonTrapPlayer.description:match("Estimate: the Explosion tab was never opened"))
 		for id, effect in pairs(data.skills) do
 			if effect.weaponTypes and (effect.weaponTypes.Dagger or effect.weaponTypes.TrapTool) then
 				for _, statSet in ipairs(effect.statSets) do
@@ -204,10 +234,7 @@ describe("TestPreviewShadowSkills", function()
 	it("makes every skill without stat lines usable, with labelled estimates", function()
 		-- derived from the skill bar and the Act 5 demo's Skills panel; each description says so
 		local estimates = {
-			FreezingTrapPlayer = { baseMultiplier = 1.41, mana = 33, cooldown = 6, storedUses = 2 },
-			ClusterTrapPlayer = { baseMultiplier = 2.11, mana = 40, cooldown = 8, storedUses = 2 },
 			ViperStrikePlayer = { baseMultiplier = 1.13, mana = 23 },
-			NullTrapPlayer = { mana = 23, cooldown = 4, storedUses = 2 },
 		}
 		for skillId, values in pairs(estimates) do
 			local level = data.skills[skillId].levels[13]
@@ -224,7 +251,7 @@ describe("TestPreviewShadowSkills", function()
 		assert.are.equals(1.27, data.skills.BladeOfNightPlayer.statSets[3].levels[18].baseMultiplier)
 		assert.are.equals("Engulf in Darkness", data.skills.BladeOfNightPlayer.statSets[3].label)
 		for _, case in ipairs({
-			{ "Medallion Trap", "Freezing Trap 13/0  1", true }, { "Medallion Trap", "Cluster Trap 13/0  1", true }, { "Medallion Trap", "Null Trap 13/0  1" },
+			{ "Medallion Trap", "Freezing Trap 13/0  1", true }, { "Medallion Trap", "Cluster Trap 13/0  1", true }, { "Medallion Trap", "Null Trap 13/0  1", true },
 			{ "Medallion Trap", "Detonate 13/0  1" }, { "Phantom Kris", "Viper Strike 13/0  1", true }, { "Phantom Kris", "Nightmare 13/0  1" },
 			{ "Phantom Kris", "Grim Bargain 8/0  1" }, { "Phantom Kris", "Scrap Collector 13/0  1" }, { "Phantom Kris", "Contingency Plan 13/0  1" },
 			{ "Phantom Kris", "Ghost Dance 13/0  1" },
@@ -244,5 +271,38 @@ describe("TestPreviewShadowSkills", function()
 				assert.is_falsy(effect.statSets[1].previewUnknown, gem.name)
 			end
 		end
+	end)
+	it("models Blade Vortex from its poe2db stat lines", function()
+		local labels = { }
+		for _, set in ipairs(data.skills.BladeVortexPlayer.statSets) do
+			table.insert(labels, set.label)
+		end
+		assert.are.same({ "Blade Plunge", "Blades (estimate)", "Poisoned Blades (estimate)", "Spectral Blades (estimate)", "Electrified Blades (estimate)" }, labels)
+		equip("New Item\nSimple Dagger\nQuality: 0")
+		-- "Other modifiers to Attack speed also affect this Skill's cost": 15.3 Mana per second at level 13
+		local output = mainSkill("Blade Vortex 13/0  1")
+		-- (PoB floors the base cost per second: 15.3 shows as 15, as for every channelled skill)
+		local baseCost = output.ManaPerSecondCost
+		assert.are.near(15, baseCost, 0.5)
+		build.configTab.input.customMods = "20% increased Attack Speed"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.near(baseCost * 1.2, build.calcsTab.mainOutput.ManaPerSecondCost, 0.01)
+		-- Enhanced Blades: each kind adds its own modifier to the estimated Attack Damage
+		local function setMods(index)
+			local output, skill = mainSkill("Blade Vortex 13/0  1", "BladeVortexPlayer", index)
+			local mods = skill.skillModList
+			return output, function(name, modType, cfg) return mods:Sum(modType or "BASE", cfg or skill.skillCfg, name) end
+		end
+		local poisoned, poisonedSum = setMods(3)
+		assert.are.equals(100, poisonedSum("PoisonChance"))
+		local spectral, spectralSum = setMods(4)
+		assert.are.equals(100, spectralSum("DamageGainAsChaos"))
+		assert.is_true(spectral.MainHand.ChaosHitAverage > 0)
+		local electrified, electrifiedSum = setMods(5)
+		assert.are.equals(50, electrifiedSum("DamageGainAsLightning"))
+		assert.are.equals(0, electrifiedSum("DamageGainAsChaos"))
+		assert.is_true(electrified.MainHand.LightningHitAverage > 0)
 	end)
 end)

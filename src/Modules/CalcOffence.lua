@@ -3054,7 +3054,10 @@ function calcs.offence(env, actor, activeSkill)
 				output.Speed = 1 / output.WarcryCastTime
 			else
 				output.Speed = 1 / (baseTime / round((1 + inc/100) * more, 2) + skillModList:Sum("BASE", cfg, "TotalAttackTime") + skillModList:Sum("BASE", cfg, "TotalCastTime"))
-
+				if isAttack then
+					-- Increased and more attack speed together, for skills whose cost scales with them (AttackSpeedScalesCost)
+					output.AttackSpeedModifier = round((1 + inc/100) * more, 2)
+				end
 			end
 			output.CastRate = output.Speed
 			if skillFlags.selfCast then
@@ -3253,6 +3256,7 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("HitChance", "AVERAGE")
 		combineStat("AccuracyHitChanceUncapped", "AVERAGE")
 		combineStat("Speed", "HARMONICMEAN")
+		combineStat("AttackSpeedModifier", "AVERAGE")
 		combineStat("HitSpeed", "OR")
 		combineStat("HitTime", "OR")
 		if output.Speed == 0 then
@@ -6283,6 +6287,24 @@ function calcs.offence(env, actor, activeSkill)
 		end
 		output.TotalDot = output.TotalDotInstance
 		output.TotalDotCalcSection = output.TotalDotInstance
+	end
+
+	-- "Other modifiers to Attack speed also affect this Skill's cost" (attack_speed_modifiers_apply_to_over_time_cost):
+	-- a channelled attack's cost per second rises and falls with its increased and more attack speed
+	if skillFlags.attack and output.AttackSpeedModifier and output.AttackSpeedModifier ~= 1 and skillModList:Flag(skillCfg, "AttackSpeedScalesCost") then
+		for _, resource in ipairs(costs.order) do
+			if not costs[resource].upfront then
+				local costName = resource:gsub("Minute", "Second") .. "Cost"
+				if output[costName] and output[costName] > 0 then
+					output[costName] = output[costName] * output.AttackSpeedModifier
+					if breakdown and breakdown[costName] then
+						t_remove(breakdown[costName])
+						t_insert(breakdown[costName], s_format("x %.2f ^8(attack speed modifiers)", output.AttackSpeedModifier))
+						t_insert(breakdown[costName], s_format("= %.2f"..(costs[resource].percent and "%%" or ""), output[costName]))
+					end
+				end
+			end
+		end
 	end
 
 	--Calculates and displays cost per second for skills that don't already have one (link skills)
