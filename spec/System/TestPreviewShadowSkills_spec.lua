@@ -46,12 +46,12 @@ describe("TestPreviewShadowSkills", function()
 				assert.are.equals(values.attackSpeedMultiplier, level.attackSpeedMultiplier, skillId)
 			end
 		end
-		-- Blade Vortex: 15.3 Mana per second, Attack Speed 160% of base, Attack Damage 25%
+		-- Blade Vortex: 15.3 Mana per second, Attack Speed 160% of base, Attack Damage 16% (World Tour; Day 1 read 25%)
 		local vortex = data.skills.BladeVortexPlayer.levels[13]
 		assert.are.equals(918, vortex.cost.ManaPerMinute)
 		assert.are.equals(60, vortex.attackSpeedMultiplier)
-		assert.are.equals(0.25, vortex.baseMultiplier)
-		assert.are.equals(57, data.skills.EclipsePlayer.levels[13].cost.Mana)
+		assert.are.equals(0.16, vortex.baseMultiplier)
+		assert.are.equals(65, data.skills.EclipsePlayer.levels[13].cost.Mana)
 		assert.are.equals(50, data.gems["Metadata/Items/Gems/SkillGemFireTrap"].reqDex)
 		assert.are.equals(50, data.gems["Metadata/Items/Gems/SkillGemFireTrap"].reqInt)
 	end)
@@ -72,14 +72,15 @@ describe("TestPreviewShadowSkills", function()
 		assert.are.equals(0.94, shroud20.baseMultiplier)
 		assert.are.equals(81, shroud20.cost.Mana)
 		assert.are.equals(7, shroud20.cooldown)
-		-- Duplicity, level 9: Attack Damage 125%
-		assert.are.equals(1.25, data.skills.DuplicityPlayer.levels[9].baseMultiplier)
-		-- Blade Vortex, level 11: 12.8 Mana per second, Attack Damage 15%, 30% more attack speed while Dual Wielding
+		-- Duplicity: 162% at level 13 (World Tour). The Day 2 level 9 slide's 125% was an earlier build.
+		assert.are.equals(1.62, data.skills.DuplicityPlayer.levels[13].baseMultiplier)
+		-- Blade Vortex, level 11 (Day 1): 12.8 Mana per second, Attack Damage 15%, 30% more attack speed while Dual Wielding;
+		-- the World Tour level 13 tooltip's 16% and 30% sit on the same curve
 		local vortex = data.skills.BladeVortexPlayer
-		assert.are.equals(0.15, vortex.levels[11].baseMultiplier)
+		assert.are.near(0.15, vortex.levels[11].baseMultiplier, 0.01)
 		assert.are.near(12.8, vortex.levels[11].cost.ManaPerMinute / 60, 0.06)
 		assert.are.equals(30, vortex.statSets[1].levels[11][1])
-		assert.are.equals(40, vortex.statSets[1].levels[13][1])
+		assert.are.equals(30, vortex.statSets[1].levels[13][1])
 		-- Shadow Assault, level 13: Cost 17 Mana, Attack Speed 110% of base, Attack Damage 78%
 		local assault = data.skills.ShadowAssaultPlayer.levels[13]
 		assert.are.equals(0.78, assault.baseMultiplier)
@@ -192,9 +193,11 @@ describe("TestPreviewShadowSkills", function()
 		equip("New Item\nMedallion Trap\nQuality: 0")
 		local output, skill = mainSkill("Poison Trap 13/0  1", "PoisonTrapPlayer", 2)
 		assert.is_nil(skill.disableReason)
-		assert.are.equals("Explosion (estimate)", data.skills.PoisonTrapPlayer.statSets[2].label)
-		assert.is_true(output.TotalDPS > 0)
-		assert.is_not_nil(data.skills.PoisonTrapPlayer.description:match("Estimate: the Explosion tab was never opened"))
+		assert.are.equals("Explosion", data.skills.PoisonTrapPlayer.statSets[2].label)
+		assert.is_true(output.AverageDamage > 0)
+		-- a tab no footage has opened is still labelled and described as an estimate
+		assert.are.equals("Blades (estimate)", data.skills.BladeVortexPlayer.statSets[2].label)
+		assert.is_not_nil(data.skills.BladeVortexPlayer.description:match("Estimate: the Blades, Poisoned Blades, Spectral Blades, Electrified Blades tabs were never opened"))
 		for id, effect in pairs(data.skills) do
 			if effect.weaponTypes and (effect.weaponTypes.Dagger or effect.weaponTypes.TrapTool) then
 				for _, statSet in ipairs(effect.statSets) do
@@ -232,28 +235,17 @@ describe("TestPreviewShadowSkills", function()
 	end)
 
 	it("makes every skill without stat lines usable, with labelled estimates", function()
-		-- derived from the skill bar and the Act 5 demo's Skills panel; each description says so
-		local estimates = {
-			ViperStrikePlayer = { baseMultiplier = 1.13, mana = 23 },
-		}
-		for skillId, values in pairs(estimates) do
-			local level = data.skills[skillId].levels[13]
-			assert.are.equals(values.baseMultiplier, level.baseMultiplier, skillId)
-			assert.are.equals(values.mana, level.cost.Mana, skillId)
-			assert.are.equals(values.cooldown, level.cooldown, skillId)
-			assert.are.equals(values.storedUses, level.storedUses, skillId)
-			assert.is_not_nil(data.skills[skillId].description:match("Estimate"), skillId)
-		end
 		assert.are.equals(60, data.skills.GrimBargainPlayer.levels[8].spiritReservationFlat)
-		-- seen: Detonate costs 9 Mana (Act 5 demo skill bar); Engulf in Darkness is 127% Attack Damage at level 18
-		assert.are.equals(9, data.skills.DetonatePlayer.levels[13].cost.Mana)
-		assert.are.equals(1.27, data.skills.EngulfInDarknessPlayer.levels[18].baseMultiplier)
-		assert.are.equals(1.27, data.skills.BladeOfNightPlayer.statSets[3].levels[18].baseMultiplier)
+		-- seen: Detonate costs 12 Mana at level 13 (World Tour); Engulf in Darkness is 127% Attack Damage at level 18
+		-- (amulet), which its steep level curve from 94% at level 13 reproduces to within 1%
+		assert.are.equals(12, data.skills.DetonatePlayer.levels[13].cost.Mana)
+		assert.are.near(1.27, data.skills.EngulfInDarknessPlayer.levels[18].baseMultiplier, 0.015)
+		assert.are.near(1.27, data.skills.BladeOfNightPlayer.statSets[3].levels[18].baseMultiplier, 0.015)
 		assert.are.equals("Engulf in Darkness", data.skills.BladeOfNightPlayer.statSets[3].label)
 		for _, case in ipairs({
 			{ "Medallion Trap", "Freezing Trap 13/0  1", true }, { "Medallion Trap", "Cluster Trap 13/0  1", true }, { "Medallion Trap", "Null Trap 13/0  1", true },
 			{ "Medallion Trap", "Detonate 13/0  1" }, { "Phantom Kris", "Viper Strike 13/0  1", true }, { "Phantom Kris", "Nightmare 13/0  1" },
-			{ "Phantom Kris", "Grim Bargain 8/0  1" }, { "Phantom Kris", "Scrap Collector 13/0  1" }, { "Phantom Kris", "Contingency Plan 13/0  1" },
+			{ "Phantom Kris", "Grim Bargain 8/0  1" }, { "Phantom Kris", "Scrap Collector 13/0  1" }, { "Medallion Trap", "Contingency Plan 13/0  1" },
 			{ "Phantom Kris", "Ghost Dance 13/0  1" },
 		}) do
 			newBuild()
@@ -304,5 +296,103 @@ describe("TestPreviewShadowSkills", function()
 		assert.are.equals(50, electrifiedSum("DamageGainAsLightning"))
 		assert.are.equals(0, electrifiedSum("DamageGainAsChaos"))
 		assert.is_true(electrified.MainHand.LightningHitAverage > 0)
+	end)
+
+	-- poe2extractor extractions/lumdoun_shadow_worldtour: every Shadow gem at level 13, every tab
+	it("reproduces the World Tour level 13 tooltips", function()
+		local function level13(id) return data.skills[id].levels[13] end
+		local function setAt(id, label, level)
+			for _, set in ipairs(data.skills[id].statSets) do
+				if set.label == label then return set.levels[level or 13].baseMultiplier end
+			end
+		end
+		for id, values in pairs({
+			ShroudPlayer = { 0.66, 45, 7.4 }, FreezingTrapPlayer = { 1.41, 26, 6 }, ViperStrikePlayer = { 1.64, 22 },
+			ConcussiveTrapPlayer = { 1.88, 33, 6 }, NullTrapPlayer = { 3.05, 29, 5 }, DuplicityPlayer = { 1.62, 0 },
+			ContingencyPlanPlayer = { nil, 57, 50 }, WhispersOfTheDamnedPlayer = { nil, 56, 6 }, WhirlingBladesPlayer = { 0.65, 40 },
+			EclipsePlayer = { nil, 65 }, DetonatePlayer = { nil, 12 },
+		}) do
+			assert.are.equals(values[1], level13(id).baseMultiplier, id)
+			assert.are.equals(values[2], level13(id).cost.Mana, id)
+			assert.are.equals(values[3], level13(id).cooldown, id)
+		end
+		assert.are.equals(0.32, setAt("FreezingTrapPlayer", "Small Explosions"))
+		assert.are.equals(1.00, setAt("FreezingTrapPlayer", "Ice Fragments"))
+		assert.are.equals(7.38, setAt("ConcussiveTrapPlayer", "Icy Blast (Frozen target)"))
+		assert.are.equals(0.59, setAt("ViperStrikePlayer", "Virulent Burst"))
+		assert.are.equals(0.94, setAt("BladeOfNightPlayer", "Engulf in Darkness"))
+		assert.are.equals(0.94, setAt("DuplicityPlayer", "Engulf in Darkness"))
+		assert.are.equals(5.48, setAt("PestilentVolleyPlayer", "Explosion (detonated Gas Cloud)"))
+		assert.are.equals(4.73, setAt("PoisonTrapPlayer", "Explosion"))
+		assert.are.equals(1.77, setAt("ShadowAssaultPlayer", "Dashing Shade"))
+		assert.are.equals(1.77, setAt("ShadowExtractionPlayer", "Backstab"))
+		assert.are.equals(0.94, setAt("ClusterTrapPlayer", "Bombs"))
+		-- Shroud's cooldown falls with level: 8.00s at 1, 7.40s at 13, 7.00s at 20
+		assert.are.equals(8, data.skills.ShroudPlayer.levels[1].cooldown)
+		assert.are.equals(7, data.skills.ShroudPlayer.levels[20].cooldown)
+		-- trap Hits and Engulf in Darkness grow 1.54 times from level 13 to 20, which joins these tooltips to poe2db's
+		assert.are.near(2.17, data.skills.FreezingTrapPlayer.levels[20].baseMultiplier, 0.005)
+		assert.are.near(2.90, data.skills.ConcussiveTrapPlayer.levels[20].baseMultiplier, 0.005)
+		assert.are.near(1.45, setAt("NullTrapPlayer", "Engulf in Darkness", 20), 0.005)
+		-- the two new gems exist, with the tooltips' requirements
+		assert.are.equals("Whirling Blades", data.gems["Metadata/Items/Gems/SkillGemWhirlingBlades"].name)
+		assert.are.equals("Dagger", data.gems["Metadata/Items/Gems/SkillGemWhirlingBlades"].weaponRequirements)
+		assert.are.equals(50, data.gems["Metadata/Items/Gems/SkillGemWhispersOfTheDamned"].reqDex)
+		assert.are.equals(50, data.gems["Metadata/Items/Gems/SkillGemViperStrike"].reqInt)
+	end)
+
+	it("calculates the World Tour parts and the two new skills", function()
+		equip("New Item\nPhantom Kris\nQuality: 0")
+		-- Whirling Blades: 20 Projectiles, Impale, +0.60s added Attack Time
+		local output, skill = mainSkill("Whirling Blades 13/0  1")
+		assert.is_nil(skill.disableReason)
+		assert.is_true(output.TotalDPS > 0)
+		assert.are.equals(20, output.ProjectileCount)
+		assert.are.equals(100, skill.skillModList:Sum("BASE", skill.skillCfg, "ImpaleChance"))
+		local whirlingSpeed = output.Speed
+		-- Viper Strike Poisons with 100% more Magnitude; Virulent Burst with 200% more
+		output, skill = mainSkill("Viper Strike 13/0  1")
+		assert.are.equals(100, skill.skillModList:Sum("BASE", skill.skillCfg, "PoisonChance"))
+		assert.are.equals(2, skill.skillModList:More({ keywordFlags = KeywordFlag.Poison }, "AilmentMagnitude"))
+		output, skill = mainSkill("Viper Strike 13/0  1", "ViperStrikePlayer", 2)
+		assert.is_true(output.TotalDPS > 0)
+		-- Whispers of the Damned: Empowered Attacks Gain 42% of Damage as extra Chaos Damage
+		newBuild()
+		equip("New Item\nPhantom Kris\nQuality: 0")
+		output = mainSkill("Ethereal Knives 13/0  1")
+		local knives = build.mainSocketGroup
+		build.skillsTab:PasteSocketGroup("Whispers of the Damned 13/0  1")
+		build.mainSocketGroup = knives
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local plain = build.calcsTab.mainOutput.MainHand.ChaosHitAverage or 0
+		build.configTab.input.conditionEmpowered = true
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_true((build.calcsTab.mainOutput.MainHand.ChaosHitAverage or 0) > plain)
+		-- Contingency Plan: Empowered Traps deal 22% more damage
+		newBuild()
+		equip("New Item\nMedallion Trap\nQuality: 0")
+		output = mainSkill("Fire Trap 13/0  1")
+		local trap, before = build.mainSocketGroup, output.AverageDamage
+		build.skillsTab:PasteSocketGroup("Contingency Plan 13/0  1")
+		build.mainSocketGroup = trap
+		build.configTab.input.conditionEmpowered = true
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.near(before * 1.22, build.calcsTab.mainOutput.AverageDamage, before * 0.001)
+		-- Pestilent Volley's detonated Gas Cloud and Cluster Trap's bombs are calculated
+		newBuild()
+		equip("New Item\nPhantom Kris\nQuality: 0")
+		output = mainSkill("Pestilent Volley 13/0  1", "PestilentVolleyPlayer", 3)
+		assert.is_true(output.MainHand.FireHitAverage > 0)
+		newBuild()
+		equip("New Item\nMedallion Trap\nQuality: 0")
+		output = mainSkill("Cluster Trap 13/0  1", "ClusterTrapPlayer", 2)
+		assert.is_true(output.AverageDamage > 0)
+		-- Phantom Kris: 1.75 attacks per second, plus 0.60s
+		assert.are.near(1 / (1 / 1.75 + 0.6), whirlingSpeed, 0.01)
 	end)
 end)

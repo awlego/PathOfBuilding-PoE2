@@ -232,4 +232,25 @@ for _, def in ipairs({
 	gems["Metadata/Items/Gems/SkillGem" .. def[2] .. "Support"] = supportGem(def[1], def[2], def[3], def[4], def[5], def[6])
 end
 
+-- Fifth sweep: LumdouN "21 Skills Shadow" (World Tour Bangkok), every Shadow gem's tooltip at level 13. See the matching
+-- section of Data/Skills/act_preview.lua.
+gems["Metadata/Items/Gems/SkillGemWhispersOfTheDamned"] = shadowGem("Whispers of the Damned", "WhispersOfTheDamned", "WhispersOfTheDamnedPlayer", "Warcry", "Warcry, AoE, Chaos, Duration, Nova", nil, true)
+gems["Metadata/Items/Gems/SkillGemWhirlingBlades"] = shadowGem("Whirling Blades", "WhirlingBlades", "WhirlingBladesPlayer", "Attack", "Projectile, Physical", "Dagger", true)
+setTags(gems["Metadata/Items/Gems/SkillGemViperStrike"], "AoE, Melee, Strike, Trigger, Chaos")
+setTags(gems["Metadata/Items/Gems/SkillGemNullTrap"], "AoE, Trap, Trigger, Chaos, Duration, Remnant, Hazard")
+setTags(gems["Metadata/Items/Gems/SkillGemPoisonTrap"], "AoE, Trap, Trigger, Fire, Chaos, Duration, Hazard")
+gems["Metadata/Items/Gems/SkillGemContingencyPlan"].weaponRequirements = "Trap"
+gems["Metadata/Items/Gems/SkillGemDetonate"].weaponRequirements = "Trap"
+gems["Metadata/Items/Gems/SkillGemDetonate"].gemType = "Detonator"
+gems["Metadata/Items/Gems/SkillGemDetonate"].tagString = ""
+gems["Metadata/Items/Gems/SkillGemDetonate"].tags.buff = nil
+-- Every tooltip shows "Requires: Level 52, 51 Dex, 51 Int" at level 13 (Poison Trap shows the level only)
+for _, name in ipairs({ "ViperStrike", "Shroud", "ContingencyPlan", "Detonate" }) do
+	local gem = gems["Metadata/Items/Gems/SkillGem" .. name]
+	gem.reqDex = 50
+	gem.reqInt = 50
+	gem.tags.dexterity = true
+	gem.tags.intelligence = true
+end
+
 return gems

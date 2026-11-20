@@ -1686,7 +1686,7 @@ trapSkill({
 })
 
 -- Concussive Trap (level 20): Cost 60 Mana, Cooldown 6.00s (3 uses); Shockwave 290%, Icy Blast 1363%. The Day 1 level 13
--- tooltip (188%) is not on the same curve; poe2db is used.
+-- tooltip (188%) turned out to be the same gem: see the fifth sweep, where trap Hits get a steeper level curve.
 trapSkill({
 	id = "ConcussiveTrapPlayer", name = "Concussive Trap", types = { SkillType.Duration, SkillType.Wind },
 	description = "Throw a Trap that emits a forceful blast wave when Triggered, causing significant Heavy Stun buildup. Frozen targets Hit have their icy coating shattered into an explosion, Ignited targets release a cone of embers that Spread the Ignite as Ignited Ground, and any gas clouds in the area are expanded." .. P2DB .. "level 20: Cost 60 Mana, Cooldown 6.00s (3 uses). Shockwave: Attack Damage 290%, 500% more Stun buildup, radius 3.2 metres, gas clouds gain 50% more area. Icy Blast (Frozen targets): 1363%, all Cold, radius 2 metres. Embers (Ignited targets): Ignited Ground, radius 1.5 metres, 4 seconds, no Hit. The Day 1 level 13 tooltip's 188% and 33 Mana do not sit on the same curve: a different build.)",
@@ -1728,6 +1728,287 @@ for _, id in ipairs({ "ClusterTrapPlayer", "FreezingTrapPlayer", "ConcussiveTrap
 end
 
 skills["PoisonTrapPlayer"].skillTypes[SkillType.Detonator] = true
+
+-----------------------------------------------------------------------------------------------------------------------
+-- Fifth sweep: LumdouN "21 Skills Shadow" (World Tour Bangkok; YouTube LLgByZW7plM; poe2extractor
+-- extractions/lumdoun_shadow_worldtour). All 21 Shadow gems at level 13 in a Thai client, with every tab cut out and
+-- shown. Same build and level as the ExileCon tooltips.
+--
+-- Rules for this sweep:
+--   * These level 13 tooltips are the anchor, ahead of poe2db: every tab is shown, and the level-13 values that were
+--     already known (Ethereal Knives, Fire Trap, Electrocution Trap, Blade of Night, Shadow Extraction, Shadow Assault,
+--     Cluster Trap...) match number for number.
+--   * Trap Hits and Engulf in Darkness grow faster with gem level than other attacks. From level 13 (here) to level 20
+--     (poe2db), Freezing Trap goes 141% -> 217%, Concussive Trap 188% -> 290%, Null Trap 305% -> 471% and Null Trap's
+--     Engulf in Darkness 94% -> 145%: all 1.54 times, where the shared attack curve gives 1.40 (Ethereal Knives and
+--     Shroud fit it). steepCurve is the attack curve raised to the power that joins those readings; the amulet's Engulf
+--     in Darkness (127% at level 18) lands within 1% of it. A trap's other parts (Small Explosions, Ice Fragments) stay
+--     on the attack curve. Every trap's own Hit is assumed to be on the steep curve.
+--   * So the Day 1 Concussive Trap (188%) was not a different build: poe2db's 290% is the same gem at level 20.
+-----------------------------------------------------------------------------------------------------------------------
+local LW = " (World Tour, level 13: "
+local STEEP = math.log(1.542) / math.log(damageCurve[20])
+local steepCurve = { }
+for level = 1, 40 do
+	steepCurve[level] = damageCurve[level] ^ STEEP
+end
+
+local function setSkillDamage(effect, damage13, curve)
+	for level, entry in ipairs(effect.levels) do
+		entry.baseMultiplier = roundTo(damage13 * (curve or damageCurve)[level], 2)
+	end
+end
+local function setSetDamage(set, damage13, curve)
+	for level, entry in ipairs(set.levels) do
+		entry.baseMultiplier = roundTo(damage13 * (curve or damageCurve)[level], 2)
+	end
+end
+local function setSkillMana(effect, mana13)
+	for level, entry in ipairs(effect.levels) do
+		entry.cost = { Mana = math.floor(mana13 * costCurve[level] + 0.5) }
+	end
+end
+local function replaceSet(effect, label, newSet)
+	for index, set in ipairs(effect.statSets) do
+		if set.label == label then
+			effect.statSets[index] = newSet
+			return
+		end
+	end
+	error("act_preview: " .. tostring(effect.name) .. " has no stat set " .. label)
+end
+local function findSet(effect, label)
+	for _, set in ipairs(effect.statSets) do
+		if set.label == label then
+			return set
+		end
+	end
+	error("act_preview: " .. tostring(effect.name) .. " has no stat set " .. label)
+end
+local poisonOnHit = mod("PoisonChance", "BASE", 100)
+local function poisonMagnitude(percent)
+	return mod("AilmentMagnitude", "MORE", percent, 0, KeywordFlag.Poison)
+end
+
+-- Engulf in Darkness, on the steep curve: 94% at level 13 (Blade of Night and Duplicity tabs here), 145% at level 20
+-- (Null Trap on poe2db), 127% at level 18 (the amulet's copy; the curve gives 128%)
+setSkillDamage(skills["EngulfInDarknessPlayer"], 0.94, steepCurve)
+setSetDamage(skills["EngulfInDarknessPlayer"].statSets[1], 0.94, steepCurve)
+for _, id in ipairs({ "BladeOfNightPlayer", "DuplicityPlayer", "NullTrapPlayer" }) do
+	setSetDamage(findSet(skills[id], "Engulf in Darkness"), 0.94, steepCurve)
+end
+skills["EngulfInDarknessPlayer"].description = skills["EngulfInDarknessPlayer"].description .. LW .. "the Engulf in Darkness tab of Blade of Night and Duplicity shows 94%, and the level 18 amulet copy's 127% is on the same steep level curve as the traps' Hits.)"
+
+-- Traps: each one's own Hit on the steep curve, from its level 13 Attack Damage
+for id, damage in pairs({ FireTrapPlayer = 3.52, ElectrocutionTrapPlayer = 1.41, PoisonTrapPlayer = 4.74, ClusterTrapPlayer = 1.99, FreezingTrapPlayer = 1.41, ConcussiveTrapPlayer = 1.88, NullTrapPlayer = 3.05 }) do
+	setSkillDamage(skills[id], damage, steepCurve)
+	skills[id].description = skills[id].description .. " (Level curve: like every trap's Hit, its Attack Damage grows 1.54 times from level 13 to 20; that is measured on Freezing, Concussive and Null Trap, and assumed here.)"
+end
+
+-- Freezing Trap: Primary Explosion 141%, 26 Mana, creates 7 Small Explosions (32%, radius 1 metre); Ice Shards 100%
+setSkillMana(skills["FreezingTrapPlayer"], 26)
+setSetDamage(findSet(skills["FreezingTrapPlayer"], "Small Explosions"), 0.32)
+setSetDamage(findSet(skills["FreezingTrapPlayer"], "Ice Fragments"), 1.00)
+skills["FreezingTrapPlayer"].description = skills["FreezingTrapPlayer"].description .. LW .. "Cost 26 Mana, Primary Explosion 141% and creates 7 Small Explosions (8 at level 20 on poe2db), Small Explosions 32%, Ice Shards 100%. The Small Explosions are one Hit each here, not 7.)"
+
+-- Concussive Trap: Shockwave 188%, Icy Blast 738%, 33 Mana. Embers converts to Fire and makes Ignited Ground (no Hit).
+setSkillMana(skills["ConcussiveTrapPlayer"], 33)
+setSetDamage(findSet(skills["ConcussiveTrapPlayer"], "Icy Blast (Frozen target)"), 7.38)
+skills["ConcussiveTrapPlayer"].description = skills["ConcussiveTrapPlayer"].description:gsub(" The Day 1 level 13 tooltip's 188%% and 33 Mana do not sit on the same curve: a different build%.", "")
+	.. LW .. "Cost 33 Mana, Shockwave 188%, Icy Blast 738%. The Day 1 188% is the same gem as poe2db's 290%: trap Hits are on a steeper level curve. Icy Blast follows the attack curve, which gives 1035% at level 20 where poe2db shows 1363%; level 20 uses poe2db's number.)"
+
+-- Null Trap: 305%, 29 Mana, Cooldown 5.00s
+setSkillMana(skills["NullTrapPlayer"], 29)
+skills["NullTrapPlayer"].description = skills["NullTrapPlayer"].description .. LW .. "Cost 29 Mana, Attack Damage 305%, all Chaos, radius 3.2 metres. The Engulf in Darkness and Throw tabs were not shown.)"
+
+-- Poison Trap: Explosion 473%, all Physical converted to Fire, inflicts Gaseous Poison as though Hitting
+replaceSet(skills["PoisonTrapPlayer"], "Explosion (estimate)", statSet("Explosion", trapFlags, 4.73, {
+	{ "active_skill_base_physical_damage_%_to_convert_to_fire", 100 },
+}, { "is_area_damage", "base_skill_show_average_damage_instead_of_dps" }, { poisonOnHit, skill("trapThrowIsAttack", true) }))
+skills["PoisonTrapPlayer"].description = skills["PoisonTrapPlayer"].description:gsub(" %(Estimate: the Explosion tab was never opened; it is given this skill's own Attack Damage and none of its own modifiers%.%)", "")
+	.. LW .. "the Gas Cloud is Gaseous Poison, 474%. Explosion: 473%, converts all Physical to Fire, and also inflicts Gaseous Poison as though Hitting. The Gas Cloud's radius grows 10% each second up to 40% (not modelled).)"
+
+-- Cluster Trap: the bombs (Projectile tab): 94%, 15 bombs fired in a circle (the number cannot be modified), Detonation
+-- Time 2 seconds, explosion radius 1.2 metres, 250% more Impale Magnitude, Impale on Hit
+replaceSet(skills["ClusterTrapPlayer"], "Projectiles (estimate)", statSet("Bombs", { attack = true, area = true, projectile = true, trap = true }, 0.94, {
+	{ "active_skill_impale_magnitude_+%_final", 250 },
+	{ "active_skill_base_area_of_effect_radius", 12 },
+	{ "base_number_of_projectiles", 15 },
+}, { "is_area_damage" }, { mod("ImpaleChance", "BASE", 100), skill("trapThrowIsAttack", true) }))
+skills["ClusterTrapPlayer"].description = skills["ClusterTrapPlayer"].description:gsub(" The Projectiles tab shows no numbers and is given the same Attack Damage%.", "")
+	.. LW .. "Bombs: 94% (the cursor covers part of the line), 15 bombs fired in a circle, the number cannot be modified, Projectiles cannot Split, explode after 2 seconds, radius 1.2 metres. How many bombs hit one target is not known, so this is one bomb.)"
+
+-- poe2db's level 20 readings stay exact at level 20, as for Ethereal Knives and Shroud; the curves land within 1% of
+-- them except Concussive Trap's Icy Blast (1035% on the curve, 1363% on poe2db)
+do
+	local freezing, concussive, null = skills["FreezingTrapPlayer"], skills["ConcussiveTrapPlayer"], skills["NullTrapPlayer"]
+	freezing.levels[20].cost = { Mana = 47 }
+	findSet(freezing, "Small Explosions").levels[20].baseMultiplier = 0.44
+	concussive.levels[20].cost = { Mana = 60 }
+	findSet(concussive, "Icy Blast (Frozen target)").levels[20].baseMultiplier = 13.63
+	null.levels[20].baseMultiplier = 4.71
+	null.levels[20].cost = { Mana = 51 }
+end
+
+-- Fire Trap: "Inflicts Flammability with 400% more Magnitude" is the line PoB reads as its ignite chance multiplier
+skills["FireTrapPlayer"].description = skills["FireTrapPlayer"].description .. LW .. "the same numbers; its 400% line is \"Inflicts Flammability with 400% more Magnitude\".)"
+
+-- Viper Strike: the whole tooltip. 164%, 22 Mana, 85% of base; Virulent Burst 59%
+daggerSkill({
+	id = "ViperStrikePlayer", name = "Viper Strike", types = { SkillType.Area, SkillType.Melee, SkillType.MeleeSingleTarget, SkillType.Chaos, SkillType.Triggers },
+	description = "Perform a noxious stab that Poisons enemies. If the target is further away, dash to them and Trigger Virulent Burst in addition to the stab. Ambushing a target Empowers your next few Melee Attacks to also Trigger Virulent Burst the first time they Hit a target." .. LW .. "Cost 22 Mana, Attack Speed 85% of base, Attack Damage 164%, +0.3 metres to Melee Strike Range, Hits Poison, 100% more Poison Magnitude, while Dual Wielding both weapons Hit separately with 25% less damage and targets can have one more of this skill's Poisons. Ambushing Empowers your next 3 Melee Attacks to Trigger Virulent Burst on Hit. Virulent Burst: 59%, Poisons on Hit with 200% more Magnitude, radius 1.4 metres. The extra Poison stack is not modelled. This replaces the estimate (113%).)",
+	spec = { damage = 1.64, mana = 22, attackSpeed = -15 },
+	statSets = {
+		statSet("Viper Strike", { attack = true, melee = true }, nil, {
+			{ "melee_range_+", 3 },
+			{ "active_skill_damage_+%_final_while_dual_wielding", -25 },
+		}, { dualWieldBoth }, { poisonOnHit, poisonMagnitude(100) }),
+		statSet("Virulent Burst", { attack = true, area = true }, 0.59, {
+			{ "active_skill_base_area_of_effect_radius", 14 },
+		}, { "is_area_damage" }, { poisonOnHit, poisonMagnitude(200) }),
+	},
+})
+
+-- Blade of Night: the Ambushing tab. 40% more Attack Speed, +0.5 metres, both weapons Hit separately at 35% less
+replaceSet(skills["BladeOfNightPlayer"], "Ambushing (estimate)", statSet("Ambushing", { attack = true, melee = true, area = true }, nil, {
+	{ "active_skill_attack_speed_+%_final", 40 },
+	{ "active_skill_damage_+%_final_while_dual_wielding", -35 },
+}, { "is_area_damage", dualWieldBoth }, { mod("MeleeWeaponRange", "BASE", 5) }))
+skills["BladeOfNightPlayer"].description = skills["BladeOfNightPlayer"].description:gsub(" %(Estimate: the Ambushing tab was never opened; it is given this skill's own Attack Damage and none of its own modifiers%.%)", "")
+	.. LW .. "Ambushing: 40% more Attack Speed, +0.5 metres to Melee Strike Range, while Dual Wielding both weapons Hit separately with 35% less damage. Engulf in Darkness 94%.)"
+
+-- Pestilent Volley: the Gas Cloud has no Hit of its own (it Spreads the largest Poison); its detonation is 548% Fire
+replaceSet(skills["PestilentVolleyPlayer"], "Gas Cloud (estimate)", silentStatSet("Gas Cloud"))
+replaceSet(skills["PestilentVolleyPlayer"], "Explosion (estimate)", statSet("Explosion (detonated Gas Cloud)", { attack = true, area = true }, 5.48, {
+	{ "active_skill_base_physical_damage_%_to_convert_to_fire", 100 },
+}, { "is_area_damage", "base_skill_show_average_damage_instead_of_dps" }))
+skills["PestilentVolleyPlayer"].description = skills["PestilentVolleyPlayer"].description:gsub(" %(Estimate: the Gas Cloud, Explosion tabs were never opened; they are given this skill's own Attack Damage and none of their own modifiers%.%)", "")
+	.. LW .. "Gas Cloud: no Attack Damage line, inflicts Gaseous Poison as though Hitting, radius grows 20% each second up to 80%. Explosion: 548% (last digit slightly soft), converts all Physical to Fire. All three tabs \"cannot\" something the Thai text does not name.)"
+
+-- Shadow Assault: the Dashing Shade tab. 177%, Attack Speed 90% of base, Hits with both weapons while Dual Wielding
+replaceSet(skills["ShadowAssaultPlayer"], "Shade Dash (estimate)", statSet("Dashing Shade", { attack = true, melee = true, area = true }, 1.77, {
+	-- 90% of base, where the skill's own line is 110% of base
+	{ "active_skill_attack_speed_+%_final", -18 },
+}, { "is_area_damage", dualWieldBoth }))
+skills["ShadowAssaultPlayer"].description = skills["ShadowAssaultPlayer"].description:gsub(" %(Estimate: the Shade Dash tab was never opened; it is given this skill's own Attack Damage and none of its own modifiers%.%)", "")
+	.. LW .. "the same numbers. Dashing Shade: Attack Damage 177%, Attack Speed 90% of base, Hits with both weapons while Dual Wielding.)"
+
+-- Shadow Extraction: the Backstab tab. 177%, both weapons Hit separately at 35% less while Dual Wielding
+replaceSet(skills["ShadowExtractionPlayer"], "Backstab (estimate)", statSet("Backstab", { attack = true, melee = true }, 1.77, {
+	{ "active_skill_damage_+%_final_while_dual_wielding", -35 },
+}, { dualWieldBoth }))
+skills["ShadowExtractionPlayer"].description = skills["ShadowExtractionPlayer"].description:gsub(" %(Estimate: the Backstab tab was never opened; it is given this skill's own Attack Damage and none of its own modifiers%.%)", "")
+	.. LW .. "the same numbers, plus: can Consume Engulfed in Darkness one more time against Rare enemies and two more against Unique enemies. Backstab: 177%, while Dual Wielding both weapons Hit separately with 35% less damage.)"
+
+-- Shroud: 66%, 45 Mana, Cooldown 7.40s at level 13. Cooldown is 8.00s at level 1 and 7.00s at level 20, so it falls with
+-- level; past level 20 it keeps falling at the 13-20 rate. Level 20 keeps poe2db's exact 94% and 81 Mana.
+do
+	local shroud = skills["ShroudPlayer"]
+	shroud.levels = gemLevels({ damage = 0.66, mana = 45, attackSpeed = -20, cooldown = 7.4 })
+	for level, entry in ipairs(shroud.levels) do
+		if level <= 13 then
+			entry.cooldown = roundTo(8 - 0.6 * (level - 1) / 12, 2)
+		else
+			entry.cooldown = roundTo(math.max(4, 7.4 - 0.4 * (level - 13) / 7), 2)
+		end
+	end
+	shroud.levels[20].baseMultiplier = 0.94
+	shroud.levels[20].cost = { Mana = 81 }
+	shroud.description = shroud.description .. LW .. "Cost 45 Mana, Cooldown 7.40s, Attack Damage 66%, Shades have 788 maximum Life. The cooldown falls with gem level: 8.00s at level 1, 7.40s at 13, 7.00s at 20.)"
+end
+
+-- Duplicity: 162% (the Day 2 level 9 slide's 125% is about 152% on the curve: that slide was an earlier build)
+setSkillDamage(skills["DuplicityPlayer"], 1.62)
+skills["DuplicityPlayer"].description = skills["DuplicityPlayer"].description .. LW .. "Attack Damage 162%, no Cost or Cooldown line, Shades have 641 maximum Life, Engulf in Darkness 94%. The level 9 slide's 125% is from an earlier build.)"
+
+-- Detonate: Cost 12 Mana; Triggered Traps have 16% more area of effect (the level 9 slide said 26%)
+setSkillMana(skills["DetonatePlayer"], 12)
+skills["DetonatePlayer"].description = skills["DetonatePlayer"].description .. LW .. "Cost 12 Mana, has no sockets, Triggered Traps have 16% more area of effect. That replaces the level 9 slide's 26% and the 9 Mana read off a skill bar. The area and damage it adds to Traps are not modelled.)"
+
+-- Blade Vortex: 16% (not 25%), 30% more Attack Speed while Dual Wielding (not 40%), blades break after 6 Hits (not 5).
+-- 16% at level 13 is on the attack curve with the Day 1 15% at level 11, so the attack curve is used.
+do
+	local vortex = skills["BladeVortexPlayer"]
+	setSkillDamage(vortex, 0.16)
+	for level = 1, 40 do
+		vortex.statSets[1].levels[level][1] = 30
+	end
+	vortex.description = vortex.description:gsub("which disintegrate after 5 Hits", "which disintegrate after 6 Hits")
+		:gsub(" Attack Damage was seen as 15%% at level 11 and 25%% at level 13, and the Dual Wielding speed as 30%% and 40%%: other levels continue that straight line%.", "")
+		.. LW .. "Cost 15.3 Mana per second, Attack Speed 160% of base, Attack Damage 16%, 30% more Attack Speed while Dual Wielding, Extraction radius 6 metres, blades destroyed after 6 Hits. 16% sits on the attack curve with the Day 1 level 11 tooltip's 15%; the Day 1 level 13 reading of 25% is dropped.)"
+end
+
+-- Eclipse: Cost 65 Mana. After the first 3 seconds it drains 8 Darkness per second, increasing by 50% each second;
+-- 70% less Darkness gained while active; Shade durations are paused.
+setSkillMana(skills["EclipsePlayer"], 65)
+skills["EclipsePlayer"].description = "Build Glory by gaining Darkness. When you have maximum Glory, you may entreat Prospero for aid, binding your Shades to your will. While the Skill lasts, every Attack you make counts as being used from Stealth and your Shades cannot expire. However, your Darkness drains at an accelerating rate, and the Skill ends when you run out." .. LW .. "Cost 65 Mana, Cast Time 0.75s, Requires Any Martial Weapon or Unarmed. Requires 100 Glory to use. Attacks count as used from Stealth and pay their full Darkness cost. Pauses the duration of Shades. After the first 3 seconds, drains 8 Darkness per second, increasing by 50% each second. 70% less Darkness gained while active. Stealth, Darkness and Shades are not modelled.)"
+
+-- Contingency Plan: Buff, Cost 57 Mana, Cooldown 50.00s, Requires a Trap. 36% increased Cooldown Recovery Rate (taken as
+-- this skill's own); Empowered Traps deal 22% more damage. PoB applies the 22% to all Trap damage when the "Is the
+-- skill Empowered?" option is on, although only the next few Traps are Empowered.
+skills["ContingencyPlanPlayer"] = {
+	name = "Contingency Plan",
+	baseTypeName = "Contingency Plan",
+	color = 2,
+	description = "Refresh all of your Traps' cooldowns, and Empower the next few Traps you throw to deal more damage. Does not break Stealth." .. LW .. "Cost 57 Mana, Cooldown 50.00s, Requires a Trap. 36% increased Cooldown Recovery Rate; Empowered Traps deal 22% more damage. How many Traps are Empowered is not shown: the 22% applies to all Trap damage while \"Is the skill Empowered?\" is checked in the Configuration tab.)",
+	skillTypes = { [SkillType.Buff] = true, [SkillType.Cooldown] = true, [SkillType.EmpowersOtherSkill] = true, },
+	weaponTypes = trapWeaponTypes,
+	castTime = 1,
+	qualityStats = { },
+	altQualityStats = { },
+	levels = gemLevels({ mana = 57, cooldown = 50 }),
+	statSets = {
+		[1] = {
+			label = "Contingency Plan",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = { },
+			constantStats = { },
+			stats = { },
+			baseMods = {
+				mod("CooldownRecovery", "INC", 36),
+				mod("Damage", "MORE", 22, 0, KeywordFlag.Trap, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "Empowered" }),
+			},
+			levels = statSetLevels(),
+		},
+	},
+}
+
+-- Whispers of the Damned (new): Warcry, Cost 56 Mana, Cooldown 6.00s, Use Time 0.80s. Empowered Attacks Gain 42% of
+-- Damage as extra Chaos Damage (while "Is the skill Empowered?" is checked). The linked fates are not modelled.
+previewSkill({
+	id = "WhispersOfTheDamnedPlayer", name = "Whispers of the Damned", color = 2, weaponTypes = nil, castTime = 0.8,
+	types = { SkillType.Warcry, SkillType.Area, SkillType.Chaos, SkillType.Duration, SkillType.Nova, SkillType.Cooldown, SkillType.Buff, SkillType.EmpowersOtherSkill },
+	description = "Whisper a malediction that condemns all who hear it to a shared fate. Chaos damage dealt to one linked target causes every other linked target to Lose Life equal to the Chaos damage dealt. Also Empowers your subsequent Attacks to deal extra Chaos damage. Does not break Stealth." .. LW .. "Warcry, Cost 56 Mana, Cooldown 6.00s, Use Time 0.80s, radius 6 metres, links enemies' fates for 8 seconds. Empowers 1 Attack per 10 Power of enemies in range, counting up to 50 Power. Empowered Attacks Gain 42% of Damage as extra Chaos Damage: applied to Attacks while \"Is the skill Empowered?\" is checked in the Configuration tab. The shared Life loss is not modelled.)",
+	spec = { mana = 56, cooldown = 6 },
+	statSets = {
+		statSet("Whispers of the Damned", { }, nil, {
+			{ "base_skill_effect_duration", 8000 },
+			{ "active_skill_base_area_of_effect_radius", 60 },
+		}, { }, {
+			mod("DamageGainAsChaos", "BASE", 42, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "Empowered" }),
+		}),
+	},
+})
+skills["WhispersOfTheDamnedPlayer"].skillTypes[SkillType.Attack] = nil
+
+-- Whirling Blades (new): Cost 40 Mana, +0.60s added Attack Time, Attack Damage 65%, 20 Projectiles, 35% more Projectiles
+-- while Dual Wielding, 250% more Impale Magnitude, Impales on Hit
+daggerSkill({
+	id = "WhirlingBladesPlayer", name = "Whirling Blades", types = { SkillType.Projectile, SkillType.Physical, SkillType.RangedAttack },
+	description = "Spin forward and throw a volley of knives in a spiral around you, Impaling targets Hit. Multiple knives can hit the same target. When Ambushing, throws additional knives based on the amount of Darkness expended." .. LW .. "Cost 40 Mana, Added Attack Time +0.60s, Attack Damage 65%, 20 Projectiles, 1 more Projectile per Darkness expended when Ambushing, 35% more Projectiles while Dual Wielding, 250% more Impale Magnitude, Impales on Hit. How many knives hit one target is not known, so this is one knife; Darkness is not modelled.)",
+	spec = { damage = 0.65, mana = 40 },
+	statSets = {
+		statSet("Whirling Blades", { attack = true, projectile = true }, nil, {
+			{ "base_number_of_projectiles", 20 },
+			{ "total_attack_time_+_ms", 600 },
+			{ "active_skill_impale_magnitude_+%_final", 250 },
+		}, { }, {
+			mod("ProjectileCount", "MORE", 35, 0, 0, { type = "Condition", var = "DualWielding" }),
+			mod("ImpaleChance", "BASE", 100),
+		}),
+	},
+})
 
 -------------------------------------------------------------------------------------------------------- Support gems
 -- poe2db lists 17 new supports. Those with a stat PoB can calculate are modelled; the rest carry their text so they
