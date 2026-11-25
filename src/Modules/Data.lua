@@ -328,6 +328,12 @@ data.misc = { -- magic numbers
 	-- Puppet Master: base maximum stacks and per-stack duration (seconds)
 	PuppetMasterBaseMaxStacks = 5,
 	PuppetMasterBaseDuration = 8,
+	-- Mountain's Teachings (Martial Artist, Way of the Mountain): granted while you have any stacks
+	MountainsTeachingsAttackDamageMore = 15,
+	MountainsTeachingsStunThresholdMore = 50,
+	MountainsTeachingsSmallHitDamageTakenMore = -40,
+	MountainsTeachingsSmallHitLifeThreshold = 30,
+	MountainsTeachingsExpireDuration = 20,
 }
 
 -- Buff stat lines, parsed at calc time and scaled by buff effect (and Puppet Master stack count)

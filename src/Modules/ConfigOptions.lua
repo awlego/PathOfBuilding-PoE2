@@ -886,6 +886,12 @@ Huge sets the radius to 11.
 	{ var = "overridePuppetMasterStacks", type = "count", label = "# of Puppet Master stacks (if not calculated):", ifOption = "usePuppetMaster", apply = function(val, modList, enemyModList)
 		modList:NewMod("PuppetMasterStacks", "OVERRIDE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "conditionMountainsTeachings", type = "check", label = "Do you have Mountain's Teachings?", ifFlag = "CanGainMountainsTeachings", tooltip = "While you have any amount of Mountain's Teachings:\n\tAttacks you use yourself deal 15% more damage\n\tEnemy Hits you take that would deal damage less than or equal to 30% of your maximum Life\n\t(after Armour and Resistances, but before other modifiers to damage taken) deal 40% less damage\n\tYou have 50% more Stun Threshold\nYou gain Mountain's Teachings when you Immobilise an enemy (100% Surpassing chance per enemy Power, up to 30),\nand lose one when you are Hit or use or Sustain an Attack that benefits from them.\nAll are lost if you go 20 seconds without gaining any.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:HaveMountainsTeachings", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "mountainsTeachingsUptime", type = "countAllowZero", label = "Mountain's Teachings uptime %:", ifOption = "conditionMountainsTeachings", defaultPlaceholderState = 100, tooltip = "Percentage of the time you have at least one Mountain's Teaching.\nEach Attack you use yourself consumes one, so this is roughly the share of your Attacks that benefit.\nThe buff's effects are averaged over this uptime. Defaults to 100%.", apply = function(val, modList, enemyModList)
+		modList:NewMod("MountainsTeachingsUptime", "OVERRIDE", m_max(m_min(val, 100), 0), "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "useSiphoningCharges", type = "check", label = "Do you use Siphoning Charges?", ifMult = "SiphoningCharge", apply = function(val, modList, enemyModList)
 		modList:NewMod("UseSiphoningCharges", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },

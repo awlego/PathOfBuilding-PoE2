@@ -1272,6 +1272,25 @@ function calcs.perform(env, skipEHP)
 		modDB:NewMod("Multiplier:BannerValour", "BASE", m_min(stacks, max), "Base")
 	end
 
+	-- Mountain's Teachings (Martial Artist): all effects are granted while you have any stacks, averaged over the configured uptime
+	if modDB:Flag(nil, "Condition:HaveMountainsTeachings") then
+		local uptime = m_max(m_min(modDB:Override(nil, "MountainsTeachingsUptime") or 100, 100), 0)
+		output.MountainsTeachingsUptime = uptime
+		output.MountainsTeachingsStacksMax = modDB:Sum("BASE", nil, "MountainsTeachingsStacksMax")
+		if uptime > 0 then
+			local scale = uptime / 100
+			local source = "Mountain's Teachings"
+			-- "Attacks you use yourself and Attacks granted by this Ascendancy Class": excludes triggered and totem-used attacks,
+			-- except Hollow Resonance, the Martial Artist's own triggered Attack
+			local attackMore = data.misc.MountainsTeachingsAttackDamageMore * scale
+			modDB:NewMod("Damage", "MORE", attackMore, source, ModFlag.Attack, { type = "SkillType", skillType = SkillType.Triggered, neg = true }, { type = "SkillType", skillType = SkillType.UsedByTotem, neg = true })
+			modDB:NewMod("Damage", "MORE", attackMore, source, ModFlag.Attack, { type = "SkillType", skillType = SkillType.Triggered }, { type = "SkillId", skillId = "HollowResonancePlayer" })
+			modDB:NewMod("StunThreshold", "MORE", data.misc.MountainsTeachingsStunThresholdMore * scale, source)
+			modDB:NewMod("SmallHitDamageTaken", "MORE", data.misc.MountainsTeachingsSmallHitDamageTakenMore * scale, source)
+			modDB:NewMod("SmallHitLifeThreshold", "MAX", data.misc.MountainsTeachingsSmallHitLifeThreshold, source)
+		end
+	end
+
 	-- Puppet Master: stacking buff from Command Skills, each stack grants the lines below
 	local commandRate = modDB:Override(nil, "CommandSkillUsesPerSecond") or data.misc.CommandSkillUsesPerSecond
 	local puppetMasterBreakdown

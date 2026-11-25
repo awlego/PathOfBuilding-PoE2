@@ -2496,6 +2496,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			},
 		}
 	end
+	local mitigatedHitTotal = 0
 	local enemyImpaleChance = (enemyDB:Sum("BASE", { flags = (damageCategoryConfig == "Melee" or damageCategoryConfig == "Projectile" or damageCategoryConfig == "Average") and ModFlag.Attack or 0, keywordFlags = 0 } , "ImpaleChance") or 0) * (damageCategoryConfig == "Average" and 0.5 or 1) * (1 - (output.ImpaleAvoidChance or 0))
 	for _, damageType in ipairs(dmgTypeList) do
 		-- Calculate incoming damage multiplier
@@ -2615,6 +2616,7 @@ function calcs.buildDefenceEstimations(env, actor)
 		output[damageType.."BaseTakenHitMult"] = baseMult * afterReductionMulti
 		local takenMultReflect = output[damageType.."TakenReflect"]
 		local finalReflect = baseMult * takenMultReflect
+		mitigatedHitTotal = mitigatedHitTotal + m_max(damage * baseMult + takenFlat, 0)
 		output[damageType.."TakenHit"] = m_max(damage * baseMult + takenFlat, 0) * afterReductionMulti + impaleDamage
 		output[damageType.."TakenHitMult"] = (damage > 0) and (output[damageType.."TakenHit"] / damage) or 0
 		output["totalTakenHit"] = output["totalTakenHit"] + output[damageType.."TakenHit"]
@@ -2698,6 +2700,28 @@ function calcs.buildDefenceEstimations(env, actor)
 		end
 	end
 
+	-- Less damage taken from small Hits (Mountain's Teachings): applies when the whole Hit, after Armour and Resistances
+	-- but before other modifiers to damage taken, is at most a percentage of maximum Life
+	local smallHitMult = modDB:More(nil, "SmallHitDamageTaken")
+	if smallHitMult ~= 1 then
+		local threshold = (modDB:Max(nil, "SmallHitLifeThreshold") or 0) * output.Life / 100
+		output.SmallHitLifeThreshold = threshold
+		output.SmallHitMitigatedDamage = mitigatedHitTotal
+		output.SmallHitApplies = mitigatedHitTotal <= threshold
+		if output.SmallHitApplies then
+			output["totalTakenHit"] = 0
+			for _, damageType in ipairs(dmgTypeList) do
+				output[damageType.."TakenHit"] = output[damageType.."TakenHit"] * smallHitMult
+				output[damageType.."TakenHitMult"] = output[damageType.."TakenHitMult"] * smallHitMult
+				output["totalTakenHit"] = output["totalTakenHit"] + output[damageType.."TakenHit"]
+				if breakdown and breakdown[damageType.."TakenHitMult"] then
+					t_insert(breakdown[damageType.."TakenHitMult"], s_format("x Small Hit: %.3f ^8(Hit of %d <= %d, %d%% of Life)", smallHitMult, mitigatedHitTotal, threshold, modDB:Max(nil, "SmallHitLifeThreshold")))
+					t_insert(breakdown[damageType.."TakenHitMult"], s_format("= %.3f", output[damageType.."TakenHitMult"]))
+				end
+			end
+		end
+	end
+
 	-- stun
 	do
 		local stunThresholdBase = 0
@@ -2723,7 +2747,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			stunThresholdSource = stunThresholdSource.." and "..ESMult.."% of Energy Shield"
 		end
 		local StunThresholdInc = 1 + modDB:Sum("INC", nil, "StunThreshold") / 100
-		local StunThresholdMore = modDB:More("INC", nil, "StunThreshold")
+		local StunThresholdMore = modDB:More(nil, "StunThreshold")
 		local StunThresholdModBase = modDB:Sum("BASE", nil, "StunThreshold")
 		output.StunThreshold = (stunThresholdBase + StunThresholdModBase) * StunThresholdInc * StunThresholdMore
 
