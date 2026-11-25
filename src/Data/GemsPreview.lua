@@ -253,4 +253,37 @@ for _, name in ipairs({ "ViperStrike", "Shroud", "ContingencyPlan", "Detonate" }
 	gem.tags.intelligence = true
 end
 
+-- Knight (Duelist ascendancy) skills, granted by its notables like other ascendancy skills: no gem item, no requirements.
+-- See the Knight section of Data/Skills/act_preview.lua.
+for _, def in ipairs({
+	{ "SummonSquire", "Summon Squire", "Minion", "Minion, Companion, Persistent", { "minion", "companion", "persistent" } },
+	{ "LiberatorsChariot", "Liberator's Chariot", "Attack", "Attack, AoE, Melee, Travel, Physical", { "attack", "area", "melee", "travel", "physical" } },
+	{ "HonourboundBlade", "Honourbound Blade", "Attack", "Attack, AoE, Melee", { "attack", "area", "melee" } },
+	{ "MarakethStandard", "Maraketh Standard", "Buff", "Buff, Persistent, AoE, Trigger, Duration", { "buff", "persistent", "area", "trigger", "duration", "banner" } },
+	{ "KaruiStandard", "Karui Standard", "Buff", "Buff, Persistent, AoE, Melee, Slam, Trigger, Duration", { "buff", "persistent", "area", "melee", "slam", "trigger", "duration", "banner" } },
+	{ "VaalStandard", "Vaal Standard", "Buff", "Buff, Persistent, AoE, Duration", { "buff", "persistent", "area", "duration", "banner" } },
+	{ "EzomyteStandard", "Ezomyte Standard", "Buff", "Buff, Persistent, AoE, Duration", { "buff", "persistent", "area", "duration", "banner" } },
+	{ "KalguuranStandard", "Kalguuran Standard", "Buff", "Buff, Persistent, AoE, Duration", { "buff", "persistent", "area", "duration", "banner" } },
+}) do
+	local tags = { grants_active_skill = true }
+	for _, tag in ipairs(def[5]) do
+		tags[tag] = true
+	end
+	gems["Metadata/Items/Gems/SkillGem" .. def[1]] = {
+		name = def[2],
+		baseTypeName = def[2],
+		gameId = "Metadata/Items/Gems/SkillGemAscendancy" .. def[1],
+		variantId = def[1],
+		grantedEffectId = def[1] .. "Player",
+		tags = tags,
+		gemType = def[3],
+		tagString = def[4],
+		reqStr = 0,
+		reqDex = 0,
+		reqInt = 0,
+		Tier = 0,
+		naturalMaxLevel = 20,
+	}
+end
+
 return gems

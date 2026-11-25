@@ -772,6 +772,44 @@ return {
 			["base_str"]=7,
 			integerId=10,
 			name="Monk"
+		},
+		[9]={
+			ascendancies={
+				[1]={
+					background={
+						height=1500,
+						image="ClassesKnight",
+						section="AscendancyBackground",
+						width=1500,
+						x=6319,
+						y=14194
+					},
+					id="Knight",
+					internalId="Duelist1",
+					name="Knight"
+				}
+			},
+			background={
+				active={
+					height=2000,
+					width=2000
+				},
+				bg={
+					height=2000,
+					width=2000
+				},
+				height=1500,
+				image="ClassesMercenary",
+				section="AscendancyBackground",
+				width=1500,
+				x=0,
+				y=0
+			},
+			["base_dex"]=11,
+			["base_int"]=7,
+			["base_str"]=11,
+			integerId=4,
+			name="Duelist"
 		}
 	},
 	connectionArt={
@@ -33479,6 +33517,227 @@ return {
 			},
 			x=-2197.32,
 			y=-10860.49
+		},
+		[2550]={
+			isAscendancyStart=true,
+			nodes={
+				[1]=62052
+			},
+			orbits={
+				[1]=0
+			},
+			x=6311.62,
+			y=15428.43
+		},
+		[2551]={
+			nodes={
+				[1]=62053
+			},
+			orbits={
+				[1]=0
+			},
+			x=5273.92,
+			y=14754.66
+		},
+		[2552]={
+			nodes={
+				[1]=62054
+			},
+			orbits={
+				[1]=0
+			},
+			x=5273.92,
+			y=14243.18
+		},
+		[2553]={
+			nodes={
+				[1]=62055
+			},
+			orbits={
+				[1]=0
+			},
+			x=5391.95,
+			y=13955.48
+		},
+		[2554]={
+			nodes={
+				[1]=62056
+			},
+			orbits={
+				[1]=0
+			},
+			x=5391.95,
+			y=13665.31
+		},
+		[2555]={
+			nodes={
+				[1]=62057
+			},
+			orbits={
+				[1]=0
+			},
+			x=5534.57,
+			y=14752.2
+		},
+		[2556]={
+			nodes={
+				[1]=62058
+			},
+			orbits={
+				[1]=0
+			},
+			x=5534.57,
+			y=14250.56
+		},
+		[2557]={
+			nodes={
+				[1]=62059
+			},
+			orbits={
+				[1]=0
+			},
+			x=5778.02,
+			y=14533.34
+		},
+		[2558]={
+			nodes={
+				[1]=62060
+			},
+			orbits={
+				[1]=0
+			},
+			x=5775.56,
+			y=13500.56
+		},
+		[2559]={
+			nodes={
+				[1]=62061
+			},
+			orbits={
+				[1]=0
+			},
+			x=6161.62,
+			y=13291.54
+		},
+		[2560]={
+			nodes={
+				[1]=62062
+			},
+			orbits={
+				[1]=0
+			},
+			x=6532.93,
+			y=13080.07
+		},
+		[2561]={
+			nodes={
+				[1]=62063
+			},
+			orbits={
+				[1]=0
+			},
+			x=6006.7,
+			y=14651.38
+		},
+		[2562]={
+			nodes={
+				[1]=62064
+			},
+			orbits={
+				[1]=0
+			},
+			x=6210.8,
+			y=14548.1
+		},
+		[2563]={
+			nodes={
+				[1]=62065
+			},
+			orbits={
+				[1]=0
+			},
+			x=6427.2,
+			y=14543.18
+		},
+		[2564]={
+			nodes={
+				[1]=62066
+			},
+			orbits={
+				[1]=0
+			},
+			x=6628.84,
+			y=14651.38
+		},
+		[2565]={
+			nodes={
+				[1]=62067
+			},
+			orbits={
+				[1]=0
+			},
+			x=5620.64,
+			y=14101.49
+		},
+		[2566]={
+			nodes={
+				[1]=62068
+			},
+			orbits={
+				[1]=0
+			},
+			x=5683.64,
+			y=14164.49
+		},
+		[2567]={
+			nodes={
+				[1]=62069
+			},
+			orbits={
+				[1]=0
+			},
+			x=5706.7,
+			y=14250.56
+		},
+		[2568]={
+			nodes={
+				[1]=62070
+			},
+			orbits={
+				[1]=0
+			},
+			x=5683.64,
+			y=14336.62
+		},
+		[2569]={
+			nodes={
+				[1]=62071
+			},
+			orbits={
+				[1]=0
+			},
+			x=5620.64,
+			y=14399.63
+		},
+		[2570]={
+			nodes={
+				[1]=62072
+			},
+			orbits={
+				[1]=0
+			},
+			x=5225.68,
+			y=13709.86
+		},
+		[2571]={
+			nodes={
+				[1]=62073
+			},
+			orbits={
+				[1]=0
+			},
+			x=5225.68,
+			y=13620.76
 		}
 	},
 	jewelSlots={
@@ -151683,6 +151942,618 @@ return {
 			},
 			stringId="melee42"
 		},
+		[62052]={
+			ascendancyName="Knight",
+			connections={
+				[1]={
+					id=62053,
+					orbit=0
+				},
+				[2]={
+					id=62057,
+					orbit=0
+				},
+				[3]={
+					id=62059,
+					orbit=0
+				},
+				[4]={
+					id=62063,
+					orbit=0
+				},
+				[5]={
+					id=62066,
+					orbit=0
+				}
+			},
+			group=2550,
+			icon="Art/2DArt/SkillIcons/passives/damage.dds",
+			isAscendancyStart=true,
+			name="Knight",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy start",
+			predictionStatus="new",
+			skill=62052,
+			stats={
+			},
+			stringId="AscendancyDuelist1Start"
+		},
+		[62053]={
+			ascendancyName="Knight",
+			connections={
+				[1]={
+					id=62054,
+					orbit=0
+				}
+			},
+			group=2551,
+			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds",
+			name="Glory Generation",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: seen, Day1 2:30:16",
+			predictionStatus="new",
+			skill=62053,
+			stats={
+				[1]="Skills which require Glory generate 1 Glory every 2 seconds"
+			},
+			stringId="AscendancyDuelist1Small0"
+		},
+		[62054]={
+			ascendancyName="Knight",
+			connections={
+				[1]={
+					id=62055,
+					orbit=0
+				}
+			},
+			group=2552,
+			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianAlliesGainAttack.dds",
+			isNotable=true,
+			name="Glorious Entrance",
+			nodeOverlay={
+				alloc="TacticianFrameLargeAllocated",
+				path="TacticianFrameLargeCanAllocate",
+				unalloc="TacticianFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: seen, Day1 2:30:17",
+			predictionStatus="new",
+			skill=62054,
+			stats={
+				[1]="Grants Skill: Liberator's Chariot"
+			},
+			stringId="AscendancyDuelist1Notable1"
+		},
+		[62055]={
+			ascendancyName="Knight",
+			connections={
+				[1]={
+					id=62056,
+					orbit=0
+				},
+				[2]={
+					id=62058,
+					orbit=0
+				}
+			},
+			group=2553,
+			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds",
+			name="Glory Generation",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: seen, world tour post",
+			predictionStatus="new",
+			skill=62055,
+			stats={
+				[1]="Skills which require Glory generate 1 Glory every 2 seconds"
+			},
+			stringId="AscendancyDuelist1Small2"
+		},
+		[62056]={
+			ascendancyName="Knight",
+			connections={
+				[1]={
+					id=62072,
+					orbit=0
+				},
+				[2]={
+					id=62073,
+					orbit=0
+				}
+			},
+			group=2554,
+			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonSpeedBloodlustedEnemy.dds",
+			isMultipleChoice=true,
+			isNotable=true,
+			name="Commanding Crusade",
+			nodeOverlay={
+				alloc="TacticianFrameLargeAllocated",
+				path="TacticianFrameLargeCanAllocate",
+				unalloc="TacticianFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: seen, world tour post (translated)",
+			predictionStatus="new",
+			skill=62056,
+			stats={
+			},
+			stringId="AscendancyDuelist1Notable3"
+		},
+		[62057]={
+			ascendancyName="Knight",
+			connections={
+				[1]={
+					id=62058,
+					orbit=0
+				}
+			},
+			group=2555,
+			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds",
+			name="Banner Duration",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: seen, Day1 2:29:16",
+			predictionStatus="new",
+			skill=62057,
+			stats={
+				[1]="Banner Skills have 25% increased Duration"
+			},
+			stringId="AscendancyDuelist1Small4"
+		},
+		[62058]={
+			ascendancyName="Knight",
+			connections={
+				[1]={
+					id=62067,
+					orbit=0
+				},
+				[2]={
+					id=62068,
+					orbit=0
+				},
+				[3]={
+					id=62069,
+					orbit=0
+				},
+				[4]={
+					id=62070,
+					orbit=0
+				},
+				[5]={
+					id=62071,
+					orbit=0
+				}
+			},
+			group=2556,
+			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds",
+			isMultipleChoice=true,
+			isNotable=true,
+			name="Bannerlord",
+			nodeOverlay={
+				alloc="TacticianFrameLargeAllocated",
+				path="TacticianFrameLargeCanAllocate",
+				unalloc="TacticianFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: seen, Day1 2:29:17",
+			predictionStatus="new",
+			skill=62058,
+			stats={
+			},
+			stringId="AscendancyDuelist1Notable5"
+		},
+		[62059]={
+			ascendancyName="Knight",
+			connections={
+				[1]={
+					id=62060,
+					orbit=0
+				}
+			},
+			group=2557,
+			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds",
+			name="Armour and Evasion",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: seen, Day1 2:29:15",
+			predictionStatus="new",
+			skill=62059,
+			stats={
+				[1]="15% increased Armour and Evasion Rating"
+			},
+			stringId="AscendancyDuelist1Small6"
+		},
+		[62060]={
+			ascendancyName="Knight",
+			connections={
+				[1]={
+					id=62061,
+					orbit=0
+				}
+			},
+			group=2558,
+			icon="Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBlockChance.dds",
+			isNotable=true,
+			name="Honourbound",
+			nodeOverlay={
+				alloc="TacticianFrameLargeAllocated",
+				path="TacticianFrameLargeCanAllocate",
+				unalloc="TacticianFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: seen, Day1 2:29:46",
+			predictionStatus="new",
+			skill=62060,
+			stats={
+				[1]="Grants Skill: Honourbound Blade",
+				[2]="Gain 5 Valour every 2 seconds while a Rare or Unique monster is in your Presence",
+				[3]="Gain 5 Valour per 10 Glory consumed"
+			},
+			stringId="AscendancyDuelist1Notable7"
+		},
+		[62061]={
+			ascendancyName="Knight",
+			connections={
+				[1]={
+					id=62062,
+					orbit=0
+				}
+			},
+			group=2559,
+			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds",
+			name="Empowered Attack Damage",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: seen, world tour post (translated)",
+			predictionStatus="new",
+			skill=62061,
+			stats={
+				[1]="Empowered Attacks deal 20% increased Damage"
+			},
+			stringId="AscendancyDuelist1Small8"
+		},
+		[62062]={
+			ascendancyName="Knight",
+			connections={
+			},
+			group=2560,
+			icon="Art/2DArt/SkillIcons/passives/Shaman/ShamanPickEleDmg.dds",
+			isNotable=true,
+			name="Bound by Oath",
+			nodeOverlay={
+				alloc="TacticianFrameLargeAllocated",
+				path="TacticianFrameLargeCanAllocate",
+				unalloc="TacticianFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: seen, world tour post (translated)",
+			predictionStatus="new",
+			skill=62062,
+			stats={
+				[1]="While affected by Valour, gain a random non-damaging Shrine buff for 20 seconds"
+			},
+			stringId="AscendancyDuelist1Notable9"
+		},
+		[62063]={
+			ascendancyName="Knight",
+			connections={
+				[1]={
+					id=62064,
+					orbit=0
+				}
+			},
+			group=2561,
+			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds",
+			name="Companion Damage",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: seen, Day1 5:34:56",
+			predictionStatus="new",
+			skill=62063,
+			stats={
+				[1]="Companions deal 15% increased Damage"
+			},
+			stringId="AscendancyDuelist1Small10"
+		},
+		[62064]={
+			ascendancyName="Knight",
+			connections={
+			},
+			group=2562,
+			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerCompanionDmgWeapon.dds",
+			isNotable=true,
+			name="Esteemed Mentor",
+			nodeOverlay={
+				alloc="TacticianFrameLargeAllocated",
+				path="TacticianFrameLargeCanAllocate",
+				unalloc="TacticianFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: seen, Day1 2:27:40",
+			predictionStatus="new",
+			skill=62064,
+			stats={
+				[1]="Grants Skill: Summon Squire"
+			},
+			stringId="AscendancyDuelist1Notable11"
+		},
+		[62065]={
+			ascendancyName="Knight",
+			connections={
+			},
+			group=2563,
+			icon="Art/2DArt/SkillIcons/passives/Warbringer/WarbringerCanBlockAllDamageShieldNotRaised.dds",
+			isNotable=true,
+			name="Righteous Bastion",
+			nodeOverlay={
+				alloc="TacticianFrameLargeAllocated",
+				path="TacticianFrameLargeCanAllocate",
+				unalloc="TacticianFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: seen, Day1 5:34:57",
+			predictionStatus="new",
+			skill=62065,
+			stats={
+				[1]="Gain Guard for 4 seconds equal to 25% of Damage Blocked"
+			},
+			stringId="AscendancyDuelist1Notable12"
+		},
+		[62066]={
+			ascendancyName="Knight",
+			connections={
+				[1]={
+					id=62065,
+					orbit=0
+				}
+			},
+			group=2564,
+			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds",
+			name="Block",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: seen, Day1 5:35:01",
+			predictionStatus="new",
+			skill=62066,
+			stats={
+				[1]="8% increased Block chance"
+			},
+			stringId="AscendancyDuelist1Small13"
+		},
+		[62067]={
+			ascendancyName="Knight",
+			connections={
+			},
+			group=2565,
+			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds",
+			isMultipleChoiceOption=true,
+			name="Maraketh Standard",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: option 1 of Bannerlord; placed beside it (options are not drawn on the screenshot)",
+			predictionStatus="new",
+			skill=62067,
+			stats={
+				[1]="Grants Skill: Maraketh Standard"
+			},
+			stringId="AscendancyDuelist1BannerlordOption1"
+		},
+		[62068]={
+			ascendancyName="Knight",
+			connections={
+			},
+			group=2566,
+			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds",
+			isMultipleChoiceOption=true,
+			name="Karui Standard",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: option 2 of Bannerlord; placed beside it (options are not drawn on the screenshot)",
+			predictionStatus="new",
+			skill=62068,
+			stats={
+				[1]="Grants Skill: Karui Standard"
+			},
+			stringId="AscendancyDuelist1BannerlordOption2"
+		},
+		[62069]={
+			ascendancyName="Knight",
+			connections={
+			},
+			group=2567,
+			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds",
+			isMultipleChoiceOption=true,
+			name="Vaal Standard",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: option 3 of Bannerlord; placed beside it (options are not drawn on the screenshot)",
+			predictionStatus="new",
+			skill=62069,
+			stats={
+				[1]="Grants Skill: Vaal Standard"
+			},
+			stringId="AscendancyDuelist1BannerlordOption3"
+		},
+		[62070]={
+			ascendancyName="Knight",
+			connections={
+			},
+			group=2568,
+			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds",
+			isMultipleChoiceOption=true,
+			name="Ezomyte Standard",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: option 4 of Bannerlord; placed beside it (options are not drawn on the screenshot)",
+			predictionStatus="new",
+			skill=62070,
+			stats={
+				[1]="Grants Skill: Ezomyte Standard"
+			},
+			stringId="AscendancyDuelist1BannerlordOption4"
+		},
+		[62071]={
+			ascendancyName="Knight",
+			connections={
+			},
+			group=2569,
+			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds",
+			isMultipleChoiceOption=true,
+			name="Kalguuran Standard",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: option 5 of Bannerlord; placed beside it (options are not drawn on the screenshot)",
+			predictionStatus="new",
+			skill=62071,
+			stats={
+				[1]="Grants Skill: Kalguuran Standard"
+			},
+			stringId="AscendancyDuelist1BannerlordOption5"
+		},
+		[62072]={
+			ascendancyName="Knight",
+			connections={
+			},
+			group=2570,
+			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonSpeedBloodlustedEnemy.dds",
+			isMultipleChoiceOption=true,
+			name="Commanding Crusade (option 1)",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: option 1 of Commanding Crusade; placed beside it (options are not drawn on the screenshot)",
+			predictionStatus="new",
+			skill=62072,
+			stats={
+				[1]="15% more Damage while a Rare or Unique enemy is in your Presence",
+				[2]="15% less Damage taken while Surrounded"
+			},
+			stringId="AscendancyDuelist1CrusadeOption1"
+		},
+		[62073]={
+			ascendancyName="Knight",
+			connections={
+			},
+			group=2571,
+			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonSpeedBloodlustedEnemy.dds",
+			isMultipleChoiceOption=true,
+			name="Commanding Crusade (option 2)",
+			nodeOverlay={
+				alloc="TacticianFrameSmallAllocated",
+				path="TacticianFrameSmallCanAllocate",
+				unalloc="TacticianFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/knight",
+			predictionNote="Knight ascendancy: option 2 of Commanding Crusade; placed beside it (options are not drawn on the screenshot)",
+			predictionStatus="new",
+			skill=62073,
+			stats={
+				[1]="15% more Damage while Surrounded",
+				[2]="15% less Damage taken while a Rare or Unique enemy is in your Presence"
+			},
+			stringId="AscendancyDuelist1CrusadeOption2"
+		},
 		[62096]={
 			connections={
 				[1]={
@@ -165262,6 +166133,16 @@ return {
 			type="small",
 			x=8721.9,
 			y=5872.3
+		}
+	},
+	spriteCoords={
+		["KnightAscendancy.png"]={
+			ClassesKnight={
+				h=1000,
+				w=1000,
+				x=0,
+				y=0
+			}
 		}
 	},
 	tree="Default"

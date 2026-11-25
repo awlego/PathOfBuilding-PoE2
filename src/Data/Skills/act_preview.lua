@@ -2093,4 +2093,71 @@ for _, def in ipairs({
 	previewSupport({ id = def[1], name = def[2], color = def[3], manaMultiplier = def[4], requireSkillTypes = def[5], description = def[6], family = def[7] })
 end
 
+----------------------------------------------------------------------------------------- Knight (Duelist ascendancy)
+-- Skills granted by the Knight's notables (TreeData/1_0, built by Export/Predictions/build_1_0_tree.py from
+-- spec_1_0.KNIGHT). Sources: vaal.tools/release-1-0/knight (ExileCon 2026 Day 1 2:27:40-2:30:17 and 5:34:56-5:35:01,
+-- and an r/PathOfExile2 post of a Chinese world tour client, translated); the two Standards' tooltips come from a
+-- Japanese tooltip in that post's comments. No numbers for any Hit, buff or minion were shown, so every skill here is
+-- listed for its name, types and description only. Their stat sets either deal nothing or are disabled as unknown.
+local KNIGHT = " (Preview, Knight ascendancy: "
+
+local function knightSkill(def)
+	previewSkill(def)
+	local effect = skills[def.id]
+	if not def.attack then
+		effect.skillTypes[SkillType.Attack] = nil
+	end
+	return effect
+end
+
+-- Esteemed Mentor
+knightSkill({
+	id = "SummonSquirePlayer", name = "Summon Squire", color = 1, weaponTypes = nil,
+	types = { SkillType.Minion, SkillType.Companion, SkillType.Persistent, SkillType.CreatesMinion, SkillType.CreatesCompanion },
+	description = "Recruit a loyal Squire Companion who can be outfitted with weapons and armour and can use any melee Skill Gem." .. KNIGHT .. "granted by Esteemed Mentor. The Squire's equipment and skills are not modelled.)",
+	spec = { mana = 0 },
+	statSets = { silentStatSet("Summon Squire") },
+})
+
+-- Glorious Entrance
+knightSkill({
+	id = "LiberatorsChariotPlayer", name = "Liberator's Chariot", color = 1, weaponTypes = nil, attack = true,
+	types = { SkillType.Melee, SkillType.Area, SkillType.Travel, SkillType.Movement, SkillType.Physical },
+	description = "Requires Glory. Ride a chariot headlong into enemy ranks, scattering them, and Stunning them so that they wander in a drunken stupor, unable to act for a short time." .. KNIGHT .. "granted by Glorious Entrance. Glory cost, damage and stun duration were not shown.)",
+	spec = { mana = 0 },
+	statSets = { unknownStatSet("Mounted Charge", { attack = true, melee = true, area = true }) },
+})
+
+-- Honourbound
+knightSkill({
+	id = "HonourboundBladePlayer", name = "Honourbound Blade", color = 1, weaponTypes = nil, attack = true,
+	types = { SkillType.Melee, SkillType.Area },
+	description = "Granted by Honourbound, which also grants Valour: 5 every 2 seconds while a Rare or Unique monster is in your Presence, and 5 per 10 Glory consumed." .. KNIGHT .. "the skill's tooltip was not shown.)",
+	spec = { mana = 0 },
+	statSets = { unknownStatSet("Honourbound Blade", { attack = true, melee = true, area = true }) },
+})
+
+-- Bannerlord: one Standard per choice
+local standardTypes = { SkillType.Banner, SkillType.Buff, SkillType.Persistent, SkillType.Area, SkillType.Triggers, SkillType.Duration }
+for _, def in ipairs({
+	{ "MarakethStandardPlayer", "Maraketh Standard", { SkillType.Projectile }, "A placed Banner periodically creates Whirlwinds that Slow and Blind enemies in their area. Firing Projectiles through a Whirlwind causes it to explode, dealing Damage, Knocking Back enemies and granting nearby allies a buff." .. KNIGHT .. "level 13, Requires Level 52, translated from Japanese. Creates 3 Whirlwinds when you place the Banner, then one every 2.3 seconds; Whirlwinds in the Banner's area gain 1 Stage every second; Cooldown Recovery Rate also applies to Whirlwind creation and Stage gain. Explosion damage and the buff were not shown.)", "Whirlwind explosion" },
+	{ "KaruiStandardPlayer", "Karui Standard", { SkillType.Melee, SkillType.Slam }, "A placed Banner periodically creates earthen protrusions. Using a Warcry near a protrusion shatters it, dealing Slam Damage to nearby enemies and granting nearby allies a buff." .. KNIGHT .. "level 13, Requires Level 52, translated from Japanese. Creates 3 protrusions when you place the Banner, then one every 1.4 seconds; Cooldown Recovery Rate also applies to protrusion creation. Slam damage and the buff were not shown.)", "Shattered protrusion" },
+	{ "VaalStandardPlayer", "Vaal Standard", { }, "Raise the Vaal standard to cover the battlefield in blood, empowering Attacks." .. KNIGHT .. "described in the reveal only; no tooltip was shown.)" },
+	{ "EzomyteStandardPlayer", "Ezomyte Standard", { }, "An Ezomyte War Banner." .. KNIGHT .. "named on Bannerlord only; no tooltip was shown.)" },
+	{ "KalguuranStandardPlayer", "Kalguuran Standard", { }, "A Kalguuran War Banner." .. KNIGHT .. "named on Bannerlord only; no tooltip was shown.)" },
+}) do
+	local types = { }
+	for _, skillType in ipairs(standardTypes) do
+		table.insert(types, skillType)
+	end
+	for _, skillType in ipairs(def[3]) do
+		table.insert(types, skillType)
+	end
+	local statSets = { silentStatSet(def[2]) }
+	if def[5] then
+		table.insert(statSets, unknownStatSet(def[5], { area = true }))
+	end
+	knightSkill({ id = def[1], name = def[2], color = 1, weaponTypes = nil, types = types, description = def[4], spec = { mana = 0 }, statSets = statSets })
+end
+
 end

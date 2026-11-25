@@ -447,3 +447,81 @@ TRAP_LADDER_LEVELS = [1, 6, 11, 16, 21, 26, 33, 39, 45, 50, 54, 59, 65]
 
 # "Crit chance is gone from the tree" (said, Day2 6:10:20; you can still reach ~60% crit from gear).
 REMOVE_CRIT_CHANCE = True
+
+# Knight, the Duelist's first ascendancy (the second, Master of Arms, comes later). The Duelist shares the Mercenary's
+# start (DUELIST, ['Duelist', 'Mercenary'] in 0.5) and gets no class art of its own.
+# Source: vaal.tools/release-1-0/knight, which collects ExileCon 2026 Day 1 close-ups (2:27:40-2:30:17, 5:34:56-5:35:01)
+# and an r/PathOfExile2 post of the full tree from a Chinese world tour client (1y47o00; "translated" entries below
+# are its English translation, wording unconfirmed; poe2db.tw names Bound by Oath "Oathsworn").
+# px = node centre in vaal.tools' 1220x1220 screenshot of the tree (knight-ascendancy-tree.webp), which becomes the
+# ascendancy background; the screenshot spans 3000 tree units, like the 1500x1500 ascendancy art drawn at scale 2.
+KNIGHT = {
+    "class": {"name": "Duelist", "integerId": 4, "base_str": 11, "base_dex": 11, "base_int": 7},  # integerId: PoE1's, a guess
+    "ascendancy": {"id": "Knight", "internalId": "Duelist1", "art": "KnightAscendancy.png"},
+    # Mirror of the Disciple of Varashta's spot, between the Mercenary ascendancies and the Ritualist
+    "centre": (6319.0, 14194.0),
+    "image_px": 1220,
+    "art_px": 1000,  # side of the PNG made from the screenshot
+    "start_px": (607, 1112),
+    "first_id": 62052,  # a free run in 0.5 and the predicted tree; fixed so saved builds keep their nodes
+    "nodes": [
+        # key, name, kind, px, stats, icon, evidence
+        ("glory1", "Glory Generation", "small", (185, 838), ["Skills which require Glory generate 1 Glory every 2 seconds"],
+         "Tactician/TacticianNode", "seen, Day1 2:30:16"),
+        ("chariot", "Glorious Entrance", "notable", (185, 630), ["Grants Skill: Liberator's Chariot"],
+         "Tactician/TacticianAlliesGainAttack", "seen, Day1 2:30:17"),
+        ("glory2", "Glory Generation", "small", (233, 513), ["Skills which require Glory generate 1 Glory every 2 seconds"],
+         "Tactician/TacticianNode", "seen, world tour post"),
+        ("crusade", "Commanding Crusade", "choice", (233, 395), [],
+         "Amazon/AmazonSpeedBloodlustedEnemy", "seen, world tour post (translated)"),
+        ("bannerdur", "Banner Duration", "small", (291, 837), ["Banner Skills have 25% increased Duration"],
+         "Tactician/TacticianNode", "seen, Day1 2:29:16"),
+        ("bannerlord", "Bannerlord", "choice", (291, 633), [],
+         "Tactician/TacticianMultipleBanners", "seen, Day1 2:29:17"),
+        ("armour", "Armour and Evasion", "small", (390, 748), ["15% increased Armour and Evasion Rating"],
+         "Tactician/TacticianNode", "seen, Day1 2:29:15"),
+        ("honour", "Honourbound", "notable", (389, 328), [
+            "Grants Skill: Honourbound Blade",
+            "Gain 5 Valour every 2 seconds while a Rare or Unique monster is in your Presence",
+            "Gain 5 Valour per 10 Glory consumed"],
+         "Warbringer/WarbringerBlockChance", "seen, Day1 2:29:46"),
+        ("empowered", "Empowered Attack Damage", "small", (546, 243), ["Empowered Attacks deal 20% increased Damage"],
+         "Tactician/TacticianNode", "seen, world tour post (translated)"),
+        ("oath", "Bound by Oath", "notable", (697, 157), ["While affected by Valour, gain a random non-damaging Shrine buff for 20 seconds"],
+         "Shaman/ShamanPickEleDmg", "seen, world tour post (translated)"),
+        ("companion", "Companion Damage", "small", (483, 796), ["Companions deal 15% increased Damage"],
+         "Tactician/TacticianNode", "seen, Day1 5:34:56"),
+        ("mentor", "Esteemed Mentor", "notable", (566, 754), ["Grants Skill: Summon Squire"],
+         "Wildspeaker/WildspeakerCompanionDmgWeapon", "seen, Day1 2:27:40"),
+        ("bastion", "Righteous Bastion", "notable", (654, 752), ["Gain Guard for 4 seconds equal to 25% of Damage Blocked"],
+         "Warbringer/WarbringerCanBlockAllDamageShieldNotRaised", "seen, Day1 5:34:57"),
+        ("block", "Block", "small", (736, 796), ["8% increased Block chance"],
+         "Tactician/TacticianNode", "seen, Day1 5:35:01"),
+    ],
+    # Lines as drawn in the screenshot ("start" = the ascendancy start)
+    "links": [
+        ("start", "glory1"), ("glory1", "chariot"), ("chariot", "glory2"), ("glory2", "crusade"), ("glory2", "bannerlord"),
+        ("start", "bannerdur"), ("bannerdur", "bannerlord"),
+        ("start", "armour"), ("armour", "honour"), ("honour", "empowered"), ("empowered", "oath"),
+        ("start", "companion"), ("companion", "mentor"),
+        ("start", "block"), ("block", "bastion"),
+    ],
+    # "Select one option to allocate". Options sit in a fan beside their parent (they are not drawn in the screenshot):
+    # (parent, fan direction in degrees, 0 = right, clockwise; [(name, stats)])
+    "choices": [
+        ("bannerlord", 0, [
+            ("Maraketh Standard", ["Grants Skill: Maraketh Standard"]),
+            ("Karui Standard", ["Grants Skill: Karui Standard"]),
+            ("Vaal Standard", ["Grants Skill: Vaal Standard"]),
+            ("Ezomyte Standard", ["Grants Skill: Ezomyte Standard"]),
+            ("Kalguuran Standard", ["Grants Skill: Kalguuran Standard"]),
+        ]),
+        ("crusade", 180, [
+            ("Commanding Crusade (option 1)", ["15% more Damage while a Rare or Unique enemy is in your Presence",
+                                               "15% less Damage taken while Surrounded"]),
+            ("Commanding Crusade (option 2)", ["15% more Damage while Surrounded",
+                                               "15% less Damage taken while a Rare or Unique enemy is in your Presence"]),
+        ]),
+    ],
+    "choice_radius_px": 70,
+}
