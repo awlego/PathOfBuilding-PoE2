@@ -4977,6 +4977,9 @@ local specialModList = {
 	["(%d+)%% increased effect of puppet master"] = function(num) return { mod("PuppetMasterEffect", "INC", num) } end,
 	["(%d+)%% increased duration of each puppet master stack"] = function(num) return { mod("PuppetMasterDuration", "INC", num) } end,
 	["puppet master does not expire while you have archon of undeath"] = { flag("PuppetMasterNoExpireWithArchonOfUndeath") },
+	["(%d+)%% surpassing chance per enemy power to gain mountain's teachings on immobilising an enemy, up to a maximum of (%d+)"] = function(num, _, max) return { mod("MountainsTeachingsChance", "BASE", num), mod("MountainsTeachingsStacksMax", "BASE", tonumber(max)), flag("CanGainMountainsTeachings") } end,
+	["(%d+)%% surpassing chance per enemy power to gain mountain's teachings on immobilising an enemy if you have the way of the mountain ascendancy passive skill"] = function(num) return { mod("MountainsTeachingsChance", "BASE", num) } end,
+	["lose a mountain's teaching when you are hit, or when you use or sustain an attack that benefits from mountain's teachings"] = { },
 	["every five rage also grants you (%d+)%% increased movement speed"] = function(num) return {mod("MovementSpeed", "INC", num, { type = "PerStat", stat = "Rage", div = 5 })} end,
 	["every rage also grants you (%d+)%% increased minion damage"] = function(num) return {
 		mod("MinionModifier", "LIST", { mod = mod("Damage", "INC", num, { type = "Multiplier", var = "RageEffect", actor = "player" }) }),
