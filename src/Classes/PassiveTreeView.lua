@@ -1617,8 +1617,11 @@ function PassiveTreeViewClass:DrawAsset(data, x, y, scale, isHalf)
 		DrawImage(data.handle, x - width, y - height * 2, width * 2, height * 2)
 		DrawImage(data.handle, x - width, y, width * 2, height * 2, 0, 1, 1, 0)
 	else
-		if data[2] then
+		if data[5] then
 			DrawImage(data.handle, x - width, y - height, width * 2, height * 2, data[1], data[2], data[3], data[4], data[5])
+		elseif data[2] then
+			-- spriteMap entries have texture coords but no array layer
+			DrawImage(data.handle, x - width, y - height, width * 2, height * 2, data[1], data[2], data[3], data[4])
 		else
 			DrawImage(data.handle, x - width, y - height, width * 2, height * 2, data[1])
 		end
