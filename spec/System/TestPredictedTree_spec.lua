@@ -68,9 +68,9 @@ describe("TestPredictedTree", function()
 			end
 		end
 		assert.are.equals(60, count)
-		-- sockets the footage shows inside clusters, plus guessed ones outside it
+		-- all 60 are seen (the poe2db whole-tree screenshot circles every one), most of them new spots inside clusters
 		assert.is_true(seenNew >= 15, seenNew)
-		assert.is_true(guessed > 0, guessed)
+		assert.are.equals(0, guessed)
 	end)
 
 	it("has no Critical Hit Chance on small passives", function()
@@ -210,24 +210,14 @@ describe("TestPredictedTree", function()
 				end
 			end
 		end
-		-- north-east: a socket in the keynote, an attribute node in the Act 5 demo (the later build), which wins;
-		-- north and north-north-east: attribute nodes in the demo
-		for _, id in ipairs({ 61834, 61419, 21984 }) do
+		-- The Act 5 demo and the poe2db whole-tree screenshot (both later builds than the keynote) show every 0.5 highway
+		-- socket as an attribute node, including the west and south-west ones the keynote still showed as sockets
+		for _, id in ipairs({ 61834, 61419, 21984, 55190, 26725, 26196, 7960, 46882 }) do
 			assert.are.equals("Socket", old.nodes[id].type)
 			local node = nodeAt(old.nodes[id].x, old.nodes[id].y)
 			assert.is_not_nil(node, id)
 			assert.is_true(node.isAttribute, id)
-		end
-		-- west and south-west are only in the keynote, as sockets: kept as shown
-		for _, id in ipairs({ 55190, 26725 }) do
-			assert.are.equals("Socket", tree.nodes[id].type)
-			assert.are.equals("same", tree.nodes[id].predictionStatus)
-		end
-		-- the three that no footage shows are predicted to be attribute nodes
-		for _, id in ipairs({ 26196, 7960, 46882 }) do
-			assert.is_true(tree.nodes[id].isAttribute, id)
-			assert.are.equals("rule", tree.nodes[id].predictionStatus)
-			assert.is_true(#tree.nodes[id].linkedId > 0)
+			assert.is_true(#node.linkedId > 0, id)
 		end
 	end)
 

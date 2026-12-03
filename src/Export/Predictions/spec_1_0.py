@@ -95,6 +95,9 @@ KEYSTONES = [
             "You can wield a Wand in your Off Hand while wielding a Bow",
         ],
         "anchor": 60764,  # Feathered Fletching (bows)
+        # The poe2db whole-tree screenshot (2026-12-02) has exactly three new keystones nothing identifies; this is the one
+        # left over after the two with telling art or position. Pure guess.
+        "claim_near": (-5046, -6057),
         "icon_from": 44017,  # Resolute Technique
         "evidence": "said, Day2 6:05:31 'lets you use a wand in your offhand with a bow ... instead of a quiver'",
     },
@@ -103,6 +106,8 @@ KEYSTONES = [
         # The Acolyte of Chayula's 0.5 Darkness notable, which the keynote says moved to the main tree.
         "stats_from": 41076,
         "anchor": 56063,  # Lingering Horror (chaos, near the Monk start)
+        # the new keystone with a purple-black eye icon (Act 5 demo G 0:00:13-0:00:37, poe2db screenshot): Chayula's darkness colours
+        "claim_near": (9133, -5552),
         "icon_from": 56349,  # Chaos Inoculation
         "evidence": "said, Day1 3:01:49 'the old darkness mechanic the Acolyte had has been completely moved into a keystone on the main passive tree'; Day2 6:06:41",
     },
@@ -112,6 +117,8 @@ KEYSTONES = [
             "Stun and Ailment Threshold from Energy Shield is instead granted from Mana",
         ],
         "anchor": 3894,  # Eldritch Will (ES stun/ailment threshold)
+        # the new keystone 2100 units from Eldritch Will, blue-white art (Day1 2:56:02 close-up, poe2db screenshot)
+        "claim_near": (-2559, -7738),
         "icon_from": 45918,  # Mind Over Matter
         "evidence": "said, Day2 6:07:02 'take your ... stun threshold, ailment threshold nodes that give you from the energy shield and turn that into mana' (name heard as 'Indomitable Will')",
     },

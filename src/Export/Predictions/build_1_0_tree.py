@@ -566,7 +566,27 @@ def resolve_anchor(a):
     if a in nodes and not near_seen(*cur_pos[a]):
         return a
     p = cur_pos.get(a, pos05[a])
+    if all(near_seen(*q) for q in cur_pos.values()):
+        raise SystemExit("no unseen area left and no unidentified node to take for anchor %s" % a)
     return min((k for k, v in nodes.items() if on_tree(v) and v.get("isNotable") and not near_seen(*cur_pos[k])), key=lambda k: math.dist(cur_pos[k], p))
+
+
+def anchor_pos(a):
+    a = str(a)
+    return cur_pos[a] if a in cur_pos else pos05[a]
+
+
+def claim_unknown(a, ntype, maxd=3000, near=None):
+    """Since the poe2db whole-tree screenshot every spot of the tree is seen, so there is no free unseen spot to invent a node in.
+    A notable or keystone known from a tooltip or the talks is then most likely one of the new nodes of that kind that
+    nothing identifies yet: take the nearest one to the anchor's theme cluster."""
+    p = near or anchor_pos(a)
+    cands = [k for k, v in nodes.items() if on_tree(v) and v.get("predictionStatus") == "new" and kind(v) == ntype
+             and str(v.get("name", "")).startswith("Unknown")]
+    if not cands:
+        return None
+    k = min(cands, key=lambda k: math.dist(cur_pos[k], p))
+    return k if math.dist(cur_pos[k], p) <= maxd else None
 
 
 def place_guess(anchor, gaps):
@@ -593,6 +613,15 @@ refresh_positions()
 for entry in spec.NOTABLES:
     if entry["name"] in spoiled:
         continue
+    k = claim_unknown(entry["anchor"], "notable")
+    if k is not None:
+        n = nodes[k]
+        n.update(name=entry["name"], stats=list(entry["stats"]), icon=orig[str(entry["anchor"])]["icon"])
+        mark(k, "guess", "Tooltip shown in the keynote (%s). Assigned to the nearest unidentified new notable to the 0.5 %s cluster;"
+                         " which node it is, is a guess" % (entry["evidence"], orig[str(entry["anchor"])]["name"]))
+        log.append("notable  %-26s on the unidentified new notable at (%d, %d), nearest to %s  [%s]"
+                   % (entry["name"], cur_pos[k][0], cur_pos[k][1], orig[str(entry["anchor"])]["name"], entry["evidence"]))
+        continue
     anchor = resolve_anchor(entry["anchor"])
     best, target = place_guess(anchor, ((210, 130), (180, 100), (150, 80)))
     if best is None:
@@ -607,11 +636,22 @@ for entry in spec.NOTABLES:
 for entry in spec.KEYSTONES:
     if entry["name"] in spoiled:
         continue
+    stats = list(entry["stats"]) if "stats" in entry else list(orig[str(entry["stats_from"])]["stats"])
+    k = claim_unknown(entry["anchor"], "keystone", 300 if entry.get("claim_near") else 6000, entry.get("claim_near"))
+    if k is not None:
+        n = nodes[k]
+        n.update(name=entry["name"], stats=stats, icon=orig[str(entry["icon_from"])]["icon"])
+        if entry.get("flavourText"):
+            n["flavourText"] = entry["flavourText"]
+        mark(k, "guess", "Mentioned in the keynote/creator panel (%s). Assigned to the nearest unidentified new keystone to %s;"
+                         " which keystone it is, is a guess" % (entry["evidence"], orig[str(entry["anchor"])]["name"]))
+        log.append("keystone %-26s on the unidentified new keystone at (%d, %d), nearest to %s  [%s]"
+                   % (entry["name"], cur_pos[k][0], cur_pos[k][1], orig[str(entry["anchor"])]["name"], entry["evidence"]))
+        continue
     anchor = resolve_anchor(entry["anchor"])
     best, target = place_guess(anchor, ((260, 110),))
     if best is None:
         raise SystemExit("no room for keystone %s" % entry["name"])
-    stats = list(entry["stats"]) if "stats" in entry else list(orig[str(entry["stats_from"])]["stats"])
     k = make_node(best[0], best[1], "keystone", entry["name"], stats, orig[str(entry["icon_from"])]["icon"], "guess",
                   "Mentioned in the keynote/creator panel (%s); placement near %s is a guess" % (entry["evidence"], nodes[anchor]["name"]),
                   "predicted_keystone_" + re.sub(r"\W+", "_", entry["name"].lower()))
