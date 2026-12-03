@@ -6,7 +6,7 @@ A collapsible Claude Code chat panel on the right side of the build screen.
 
 - **Ctrl+K**, or the orange **CLAUDE** tab on the right edge, opens and closes the panel. Drag the panel's left border to resize it.
 - **Enter** sends, **Shift+Enter** adds a new line, and **Up/Down** recall earlier prompts when the box is empty. **Esc** (or **Stop**) cancels a running turn and kills the CLI process tree.
-- Right-click a message to copy it. Click a tool line to expand its input and result.
+- Drag to select chat text (double-click selects a word, Ctrl+A everything) and Ctrl+C to copy it; copied text keeps line breaks, list markers and code fences. Right-click copies the selection, or the whole message when nothing is selected. Click a tool line to expand its input and result.
 - **New** starts a fresh conversation; the previous one is kept. **History** swaps the chat area for a list of past conversations, newest first, each with its date, build, message count and cost. Click a row to reopen it: Claude resumes that same session, so it remembers the earlier context. Click **x** twice to delete one. `/title <name>` renames the current conversation. **Reload** restarts PoB's Lua so source edits take effect; the chat, the session and the open build are kept.
 - The permission dropdown picks what Claude may do:
   - **Read-only**: reads files and queries the live build.

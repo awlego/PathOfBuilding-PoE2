@@ -65,20 +65,23 @@ local function lastColorCode(s)
 	return best
 end
 
--- Word-wrap one logical line (may contain colour codes) to a pixel width
+-- Word-wrap one logical line (may contain colour codes) to a pixel width.
+-- out.joins[i] records how wrapped line i continues line i-1 when copied: " " after a soft wrap,
+-- "" after a hard split, nil for the first line.
 local function wrapLine(str, font, size, width)
-	local out = { }
-	if str == "" then
-		return { "" }
-	end
-	if DrawStringWidth(size, font, str) <= width then
-		return { str }
+	local out = { joins = { } }
+	if str == "" or DrawStringWidth(size, font, str) <= width then
+		out[1] = str
+		return out
 	end
 	local cur = ""
 	local color = ""
+	local join
 	local function flush()
 		local line = cur:gsub("%s+$", "")
 		t_insert(out, line)
+		out.joins[#out] = join
+		join = " "
 		color = lastColorCode(cur) or color
 		cur = color
 	end
@@ -101,12 +104,15 @@ local function wrapLine(str, font, size, width)
 			cut = m_max(cut, 1)
 			local head = cur:sub(1, cut)
 			t_insert(out, head)
+			out.joins[#out] = join
+			join = ""
 			color = lastColorCode(head) or color
 			cur = color .. cur:sub(cut + 1)
 		end
 	end
 	if StripEscapes(cur):match("%S") then
 		t_insert(out, (cur:gsub("%s+$", "")))
+		out.joins[#out] = join
 	end
 	return out
 end
@@ -134,10 +140,11 @@ local function layoutMarkdown(lines, text, width, indent)
 		local line = raw
 		if line:match("^%s*```") then
 			inCode = not inCode
-			t_insert(lines, { h = 4, codeBg = true, x = indent })
+			t_insert(lines, { h = 4, codeBg = true, x = indent, copyText = line:match("^%s*(.-)%s*$") })
 		elseif inCode then
-			for _, w in ipairs(wrapLine(COLOR_TEXT .. line, "FIXED", CODE_SIZE, width - indent - 8)) do
-				t_insert(lines, { text = w, font = "FIXED", size = CODE_SIZE, h = CODE_LINE, x = indent + 4, codeBg = true })
+			local wl = wrapLine(COLOR_TEXT .. line, "FIXED", CODE_SIZE, width - indent - 8)
+			for i, w in ipairs(wl) do
+				t_insert(lines, { text = w, join = wl.joins[i], font = "FIXED", size = CODE_SIZE, h = CODE_LINE, x = indent + 4, codeBg = true })
 			end
 		elseif line:match("^%s*|") then
 			if not line:match("^%s*|[%s%-:|]+|%s*$") then
@@ -146,14 +153,15 @@ local function layoutMarkdown(lines, text, width, indent)
 		elseif line:match("^%s*$") then
 			t_insert(lines, { h = 7 })
 		elseif line:match("^%s*[-*_]%s*[-*_]%s*[-*_][-*_%s]*$") then
-			t_insert(lines, { h = 9, rule = true, x = indent })
+			t_insert(lines, { h = 9, rule = true, x = indent, copyText = "---" })
 		else
 			local hashes, heading = line:match("^(#+)%s+(.*)$")
 			if hashes then
 				local size = #hashes <= 1 and 20 or (#hashes == 2 and 18 or 16)
 				t_insert(lines, { h = 3 })
-				for _, w in ipairs(wrapLine(inlineFormat((heading:gsub("%*%*", "")), COLOR_BRIGHT), "VAR BOLD", size, width - indent)) do
-					t_insert(lines, { text = w, font = "VAR BOLD", size = size, h = size + 3, x = indent })
+				local wl = wrapLine(inlineFormat((heading:gsub("%*%*", "")), COLOR_BRIGHT), "VAR BOLD", size, width - indent)
+				for i, w in ipairs(wl) do
+					t_insert(lines, { text = w, join = wl.joins[i], font = "VAR BOLD", size = size, h = size + 3, x = indent, copyPrefix = i == 1 and hashes .. " " or nil })
 				end
 			else
 				local lead, bullet, content = line:match("^(%s*)([-*+])%s+(.*)$")
@@ -168,8 +176,9 @@ local function layoutMarkdown(lines, text, width, indent)
 					local textX = bx + (num and (DrawStringWidth(BODY_SIZE, "VAR", num) + 6) or 12)
 					local wrapped = wrapLine(inlineFormat(content, COLOR_TEXT), "VAR", BODY_SIZE, width - textX)
 					for i, w in ipairs(wrapped) do
-						local l = { text = w, font = "VAR", size = BODY_SIZE, h = BODY_LINE, x = textX }
+						local l = { text = w, join = wrapped.joins[i], font = "VAR", size = BODY_SIZE, h = BODY_LINE, x = textX }
 						if i == 1 then
+							l.copyPrefix = string.rep("  ", depth) .. (num or "-") .. " "
 							if num then
 								l.prefix = COLOR_DIM .. num
 								l.prefixX = bx
@@ -180,12 +189,14 @@ local function layoutMarkdown(lines, text, width, indent)
 						t_insert(lines, l)
 					end
 				elseif quote then
-					for _, w in ipairs(wrapLine(inlineFormat(quote, COLOR_DIM), "VAR", BODY_SIZE, width - indent - 12)) do
-						t_insert(lines, { text = w, font = "VAR", size = BODY_SIZE, h = BODY_LINE, x = indent + 12, quoteBar = indent + 3 })
+					local wl = wrapLine(inlineFormat(quote, COLOR_DIM), "VAR", BODY_SIZE, width - indent - 12)
+					for i, w in ipairs(wl) do
+						t_insert(lines, { text = w, join = wl.joins[i], font = "VAR", size = BODY_SIZE, h = BODY_LINE, x = indent + 12, quoteBar = indent + 3, copyPrefix = i == 1 and "> " or nil })
 					end
 				else
-					for _, w in ipairs(wrapLine(inlineFormat(line, COLOR_TEXT), "VAR", BODY_SIZE, width - indent)) do
-						t_insert(lines, { text = w, font = "VAR", size = BODY_SIZE, h = BODY_LINE, x = indent })
+					local wl = wrapLine(inlineFormat(line, COLOR_TEXT), "VAR", BODY_SIZE, width - indent)
+					for i, w in ipairs(wl) do
+						t_insert(lines, { text = w, join = wl.joins[i], font = "VAR", size = BODY_SIZE, h = BODY_LINE, x = indent })
 					end
 				end
 			end
@@ -199,8 +210,9 @@ local function layoutMessage(msg, width, expanded)
 	if msg.role == "user" then
 		t_insert(lines, { text = COLOR_USER .. "You", font = "VAR BOLD", size = 14, h = 17, x = 0 })
 		for raw in (text .. "\n"):gmatch("(.-)\n") do
-			for _, w in ipairs(wrapLine(COLOR_TEXT .. raw, "VAR", BODY_SIZE, width - 12)) do
-				t_insert(lines, { text = w, font = "VAR", size = BODY_SIZE, h = BODY_LINE, x = 6, userBg = true })
+			local wl = wrapLine(COLOR_TEXT .. raw, "VAR", BODY_SIZE, width - 12)
+			for i, w in ipairs(wl) do
+				t_insert(lines, { text = w, join = wl.joins[i], font = "VAR", size = BODY_SIZE, h = BODY_LINE, x = 6, userBg = true })
 			end
 		end
 		t_insert(lines, { h = 8 })
@@ -227,23 +239,26 @@ local function layoutMessage(msg, width, expanded)
 				detail = detail .. "\n--- result ---\n" .. sanitize(msg.result)
 			end
 			for raw in (detail .. "\n"):gmatch("(.-)\n") do
-				for _, w in ipairs(wrapLine(COLOR_TEXT .. raw, "FIXED", 13, width - 16)) do
-					t_insert(lines, { text = w, font = "FIXED", size = 13, h = 14, x = 10, codeBg = true })
+				local wl = wrapLine(COLOR_TEXT .. raw, "FIXED", 13, width - 16)
+				for i, w in ipairs(wl) do
+					t_insert(lines, { text = w, join = wl.joins[i], font = "FIXED", size = 13, h = 14, x = 10, codeBg = true })
 				end
 			end
 			t_insert(lines, { h = 4 })
 		end
 	elseif msg.role == "error" then
 		for raw in (text .. "\n"):gmatch("(.-)\n") do
-			for _, w in ipairs(wrapLine("^xE05050" .. raw, "VAR", 14, width - 4)) do
-				t_insert(lines, { text = w, font = "VAR", size = 14, h = 16, x = 0 })
+			local wl = wrapLine("^xE05050" .. raw, "VAR", 14, width - 4)
+			for i, w in ipairs(wl) do
+				t_insert(lines, { text = w, join = wl.joins[i], font = "VAR", size = 14, h = 16, x = 0 })
 			end
 		end
 		t_insert(lines, { h = 6 })
 	else
 		for raw in (text .. "\n"):gmatch("(.-)\n") do
-			for _, w in ipairs(wrapLine(COLOR_DIM .. raw, "VAR", 14, width - 4)) do
-				t_insert(lines, { text = w, font = "VAR", size = 14, h = 16, x = 0 })
+			local wl = wrapLine(COLOR_DIM .. raw, "VAR", 14, width - 4)
+			for i, w in ipairs(wl) do
+				t_insert(lines, { text = w, join = wl.joins[i], font = "VAR", size = 14, h = 16, x = 0 })
 			end
 		end
 		t_insert(lines, { h = 6 })
@@ -279,6 +294,174 @@ function ChatViewClass:GetLayout(msg, width)
 		msg._layoutKey = key
 	end
 	return msg._layoutLines, msg._layoutH
+end
+
+---------------------------------------------------------------------------------------------------
+-- Text selection. A position is { msg = msg, li = layout line index, ch = characters before the
+-- caret in that line's plain text }. Positions refer to messages rather than to layout tables, so a
+-- selection survives the relayout of a message that is still streaming. self.flat (rebuilt each
+-- frame) lists every layout line of the conversation in order, with its content-space y.
+---------------------------------------------------------------------------------------------------
+
+local function linePlain(l)
+	if not l.plain then
+		l.plain = l.text and StripEscapes(l.text) or ""
+	end
+	return l.plain
+end
+
+local function isWordChar(c)
+	return c:match("[%w_]") ~= nil
+end
+
+function ChatViewClass:FlatIndex(pos)
+	local start = self.msgStart and self.msgStart[pos.msg]
+	if not start then
+		return nil
+	end
+	return start + m_max(1, m_min(pos.li, #pos.msg._layoutLines)) - 1
+end
+
+-- Ordered selection: startIndex, startCh, endIndex, endCh into self.flat, or nil when empty
+function ChatViewClass:GetSelRange()
+	local a, b = self.selAnchor, self.selCaret
+	if not a or not b then
+		return
+	end
+	local ai, bi = self:FlatIndex(a), self:FlatIndex(b)
+	if not ai or not bi then
+		self.selAnchor, self.selCaret = nil, nil
+		return
+	end
+	local ach = m_min(a.ch, #linePlain(self.flat[ai].l))
+	local bch = m_min(b.ch, #linePlain(self.flat[bi].l))
+	if ai > bi or (ai == bi and ach > bch) then
+		ai, ach, bi, bch = bi, bch, ai, ach
+	end
+	if ai == bi and ach == bch then
+		return
+	end
+	return ai, ach, bi, bch
+end
+
+function ChatViewClass:GetSelText()
+	local si, sch, ei, ech = self:GetSelRange()
+	if not si then
+		return
+	end
+	local out = { }
+	local blank, prevMsg = false, nil
+	for i = si, ei do
+		local f = self.flat[i]
+		local l = f.l
+		local piece, join
+		if l.text then
+			local plain = linePlain(l)
+			local from = i == si and sch or 0
+			local to = i == ei and ech or #plain
+			piece = plain:sub(from + 1, to)
+			if from == 0 and l.copyPrefix then
+				piece = l.copyPrefix .. piece
+			end
+			join = l.join
+		elseif l.copyText then
+			piece = l.copyText
+		elseif l.h >= 6 then
+			-- Paragraph gap (smaller spacers only pad headings and expanded tool output)
+			blank = true
+		end
+		if piece then
+			if #out > 0 then
+				t_insert(out, (f.msg ~= prevMsg or blank) and "\n\n" or join or "\n")
+			end
+			t_insert(out, piece)
+			blank, prevMsg = false, f.msg
+		end
+	end
+	return table.concat(out)
+end
+
+-- Selection position under the mouse cursor (clamped to the conversation)
+function ChatViewClass:HitTest()
+	local flat = self.flat
+	if not flat or #flat == 0 then
+		return nil
+	end
+	local x, y = self:GetPos()
+	local cursorX, cursorY = GetCursorPos()
+	local cy = cursorY - y - 4 + self.panel.scrollBar.offset
+	local rel
+	local hit
+	if cy < 0 then
+		hit, rel = flat[1], -1
+	else
+		-- Binary search for the last line starting at or above cy
+		local lo, hi = 1, #flat
+		while lo < hi do
+			local mid = m_floor((lo + hi + 1) / 2)
+			if flat[mid].y <= cy then
+				lo = mid
+			else
+				hi = mid - 1
+			end
+		end
+		hit = flat[lo]
+		if cy >= hit.y + hit.l.h then
+			rel = math.huge
+		else
+			rel = cursorX - x - 6 - (hit.l.x or 0)
+		end
+	end
+	local l = hit.l
+	local plain = linePlain(l)
+	local ch = 0
+	if plain ~= "" and rel > 0 then
+		ch = #plain
+		local prevW = 0
+		for i = 1, #plain do
+			local w = DrawStringWidth(l.size, l.font, plain:sub(1, i))
+			if rel < (prevW + w) / 2 then
+				ch = i - 1
+				break
+			end
+			prevW = w
+		end
+	end
+	return { msg = hit.msg, li = hit.li, ch = ch }
+end
+
+function ChatViewClass:SelectWordAt(pos)
+	local plain = linePlain(pos.msg._layoutLines[pos.li])
+	local s, e = pos.ch, pos.ch
+	while s > 0 and isWordChar(plain:sub(s, s)) do
+		s = s - 1
+	end
+	while e < #plain and isWordChar(plain:sub(e + 1, e + 1)) do
+		e = e + 1
+	end
+	if s == e then
+		s, e = 0, #plain
+	end
+	self.selAnchor = { msg = pos.msg, li = pos.li, ch = s }
+	self.selCaret = { msg = pos.msg, li = pos.li, ch = e }
+end
+
+function ChatViewClass:SelectAll()
+	local flat = self.flat
+	if flat and #flat > 0 then
+		local last = flat[#flat]
+		self.selAnchor = { msg = flat[1].msg, li = flat[1].li, ch = 0 }
+		self.selCaret = { msg = last.msg, li = last.li, ch = #linePlain(last.l) }
+	end
+end
+
+function ChatViewClass:CopySelection()
+	local text = self:GetSelText()
+	if text and text ~= "" then
+		Copy(text)
+		self.copiedAt = GetTime()
+		return true
+	end
 end
 
 local HISTORY_ROW = 42
@@ -398,11 +581,17 @@ function ChatViewClass:Draw(viewPort)
 		end
 	end
 
+	local flat, msgStart = { }, { }
 	local total = 8
 	for _, msg in ipairs(messages) do
-		local _, h = self:GetLayout(msg, contentW)
-		total = total + h
+		local lines = self:GetLayout(msg, contentW)
+		msgStart[msg] = #flat + 1
+		for li, l in ipairs(lines) do
+			t_insert(flat, { msg = msg, li = li, l = l, y = total - 8 })
+			total = total + l.h
+		end
 	end
+	self.flat, self.msgStart = flat, msgStart
 	if harness.running then
 		total = total + 22
 	end
@@ -413,16 +602,32 @@ function ChatViewClass:Draw(viewPort)
 		self.forceBottom = nil
 	end
 
+	local cursorX, cursorY = GetCursorPos()
+	if self.selDragging then
+		if IsKeyDown("LEFTBUTTON") then
+			-- Auto-scroll while dragging past the top or bottom edge
+			if cursorY < y then
+				scrollBar:SetOffset(scrollBar.offset - m_min(40, m_floor((y - cursorY) / 2) + 4))
+			elseif cursorY > y + height then
+				scrollBar:SetOffset(scrollBar.offset + m_min(40, m_floor((cursorY - y - height) / 2) + 4))
+			end
+			self.selCaret = self:HitTest() or self.selCaret
+		else
+			self.selDragging = false
+		end
+	end
+	local si, sch, ei, ech = self:GetSelRange()
+
 	SetDrawColor(0.06, 0.06, 0.07)
 	DrawImage(nil, x, y, width, height)
 	SetViewport(x + 6, y, contentW, height)
-	local cursorX, cursorY = GetCursorPos()
 	local mx, my = cursorX - x - 6, cursorY - y
 	local mouseIn = self:IsMouseOver()
 	self.hoverMsg = nil
 	local lineY = 4 - scrollBar.offset
 	for _, msg in ipairs(messages) do
 		local lines, h = self:GetLayout(msg, contentW)
+		local fi = msgStart[msg] - 1
 		if lineY + h >= 0 and lineY <= height then
 			if mouseIn and my >= lineY and my < lineY + h and mx >= 0 then
 				self.hoverMsg = msg
@@ -432,14 +637,27 @@ function ChatViewClass:Draw(viewPort)
 				end
 			end
 			local ly = lineY
-			for _, l in ipairs(lines) do
+			for li, l in ipairs(lines) do
 				if ly + l.h >= 0 and ly <= height then
+					local selected = si and l.text and fi + li >= si and fi + li <= ei
 					if l.userBg then
 						SetDrawColor(0.13, 0.17, 0.25)
 						DrawImage(nil, 0, ly, contentW, l.h)
 					elseif l.codeBg then
 						SetDrawColor(0.12, 0.12, 0.13)
 						DrawImage(nil, (l.x or 0) - 4, ly, contentW - (l.x or 0) + 4, l.h)
+					end
+					if selected then
+						local plain = linePlain(l)
+						local from = fi + li == si and sch or 0
+						local to = fi + li == ei and ech or #plain
+						local x0 = (l.x or 0) + (from > 0 and DrawStringWidth(l.size, l.font, plain:sub(1, from)) or 0)
+						local x1 = (l.x or 0) + (to > 0 and DrawStringWidth(l.size, l.font, plain:sub(1, to)) or 0)
+						if fi + li ~= ei then
+							x1 = x1 + 4
+						end
+						SetDrawColor(0.2, 0.36, 0.62, 0.85)
+						DrawImage(nil, x0, ly, m_max(x1 - x0, 2), l.h)
 					end
 					if l.rule then
 						SetDrawColor(0.3, 0.3, 0.3)
@@ -483,8 +701,10 @@ function ChatViewClass:Draw(viewPort)
 			COLOR_DIM .. "own source (then press Reload).",
 			"",
 			COLOR_DIM .. "Enter: send   Shift+Enter: new line   Ctrl+K: toggle",
-			COLOR_DIM .. "Right-click a message to copy it. Click a tool",
-			COLOR_DIM .. "line to expand it. /help lists local commands.",
+			COLOR_DIM .. "Drag to select text, Ctrl+C to copy. Right-click",
+			COLOR_DIM .. "copies the selection, or the whole message.",
+			COLOR_DIM .. "Click a tool line to expand it. /help lists",
+			COLOR_DIM .. "local commands.",
 		}
 		for i, line in ipairs(hint) do
 			DrawString(4, 10 + (i - 1) * 18, "LEFT", 15, "VAR", line)
@@ -518,28 +738,68 @@ function ChatViewClass:OnKeyDown(key, doubleClick)
 		end
 		return nil
 	end
-	if key == "LEFTBUTTON" and self.hoverMsg and self.hoverMsg.role == "tool" then
-		self.expanded[self.hoverMsg] = not self.expanded[self.hoverMsg] or nil
-	elseif key == "RIGHTBUTTON" and self.hoverMsg then
-		local text = self.hoverMsg.text or ""
-		if self.hoverMsg.result then
-			text = text .. "\n" .. self.hoverMsg.result
-		end
-		Copy(text)
-		self.copiedAt = GetTime()
+	-- The chat view stays the selected control after a click so that Ctrl+C reaches it; a click
+	-- elsewhere deselects it (returning nil lets the host route that click on).
+	if key:match("BUTTON") and not self:IsMouseOver() then
+		return nil
 	end
-	return nil
+	if key == "LEFTBUTTON" then
+		local hit = self:HitTest()
+		self.pressMsg = hit and hit.msg
+		if hit and doubleClick then
+			self:SelectWordAt(hit)
+			self.selDragging = false
+		else
+			self.selAnchor, self.selCaret = hit, hit
+			self.selDragging = hit ~= nil
+		end
+		return self
+	elseif key == "RIGHTBUTTON" then
+		if not self:CopySelection() and self.hoverMsg then
+			local text = self.hoverMsg.text or ""
+			if self.hoverMsg.result then
+				text = text .. "\n" .. self.hoverMsg.result
+			end
+			Copy(text)
+			self.copiedAt = GetTime()
+		end
+		return self
+	elseif key:match("BUTTON") or key:match("WHEEL") or key == "CTRL" or key == "SHIFT" or key == "ALT" then
+		return self
+	elseif IsKeyDown("CTRL") then
+		if key == "c" or key == "INSERT" then
+			self:CopySelection()
+		elseif key == "a" then
+			self:SelectAll()
+		end
+		return self
+	end
+	-- Any other key returns focus to the input box and is handled there
+	if key == "ESCAPE" then
+		self.selAnchor, self.selCaret = nil, nil
+	end
+	return self.panel.edit:OnKeyDown(key, doubleClick)
 end
 
 function ChatViewClass:OnKeyUp(key)
 	local scrollBar = self.panel.scrollBar
 	if key == "WHEELDOWN" then
 		scrollBar:Scroll(1)
-		return self
 	elseif key == "WHEELUP" then
 		scrollBar:Scroll(-1)
-		return self
+	elseif key == "LEFTBUTTON" then
+		self.selDragging = false
+		-- A click without a drag: toggle a tool line's details
+		if not self:GetSelRange() and self.pressMsg and self.pressMsg == self.hoverMsg and self.pressMsg.role == "tool" then
+			self.expanded[self.pressMsg] = not self.expanded[self.pressMsg] or nil
+		end
+		self.pressMsg = nil
 	end
+	return self
+end
+
+function ChatViewClass:OnChar(key)
+	return self.panel.edit:OnChar(key)
 end
 
 ---------------------------------------------------------------------------------------------------
