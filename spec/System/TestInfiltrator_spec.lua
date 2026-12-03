@@ -88,9 +88,6 @@ describe("TestInfiltrator", function()
 			["Impales inflicted are Spectral"] = true,
 			["Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"] = true,
 			["Trigger Dart Traps when one of your Hazards detonate"] = true,
-			["+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour"] = true,
-			["+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour"] = true,
-			["Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation"] = true,
 			["Grants Item: Maligaro's Perfection"] = true,
 			["20% of Damage from Hits is taken from your nearest Shade's Life before you"] = true,
 		}
@@ -138,5 +135,54 @@ describe("TestInfiltrator", function()
 		alloc(spec, "The Grand Heist")
 		alloc(spec, "Izaro's Prototype")
 		assert.is_true(hasActiveSkill("Izaro's Prototype"))
+	end)
+
+	local function activeSkill(name)
+		for _, skill in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
+			if skill.activeEffect.grantedEffect.name == name then
+				return skill
+			end
+		end
+	end
+
+	local function equipBody(raw)
+		build.itemsTab:CreateDisplayItemFromRaw(raw)
+		local item = build.itemsTab.displayItem
+		build.itemsTab:AddDisplayItem()
+		build.itemsTab.slots["Body Armour"]:SetSelItemId(item.id)
+		build.buildFlag = true
+		runCallback("OnFrame")
+		return item
+	end
+
+	it("gives Cadigan's Forge Runic Ward from the body armour's defences", function()
+		local spec = selectInfiltrator()
+		local body = equipBody("Rarity: RARE\nForge Test\nChain Mail\nQuality: 0\n+200 to Armour\n+109 to Evasion Rating")
+		local armourEvasion = body.armourData.Armour + body.armourData.Evasion
+		local wardBefore = build.calcsTab.mainOutput.Ward or 0
+		alloc(spec, "Target: Cadigan's Forge")
+		assert.are.equals(wardBefore + math.floor(armourEvasion / 5), build.calcsTab.mainOutput.Ward)
+
+		local robe = equipBody("Rarity: RARE\nForge Test\nTattered Robe\nQuality: 0\n+72 to maximum Energy Shield")
+		local energyShield = robe.armourData.EnergyShield
+		assert.is_true(energyShield > 0)
+		assert.are.equals(math.floor(energyShield / 5) * 2, build.calcsTab.mainOutput.Ward)
+	end)
+
+	it("gives Cadigan's Forge's chosen skill no reservation and better Runic Ward cost efficiency", function()
+		local spec = selectInfiltrator()
+		alloc(spec, "Target: Cadigan's Forge")
+		alloc(spec, "Leylines")
+		local leylines = activeSkill("Leylines")
+		assert.is_true(leylines.skillCfg.skillCond.ChosenSkill)
+		assert.are.equals(0, leylines.skillData.spiritReservationFlat)
+		alloc(spec, "Conductive Runes")
+		local runes = activeSkill("Conductive Runes")
+		assert.are.equals(100, runes.skillModList:Sum("INC", runes.skillCfg, "WardCostEfficiency"))
+		-- the other choice node's options are not Cadigan's Forge's Chosen Skill
+		alloc(spec, "The Grand Heist")
+		alloc(spec, "Izaro's Prototype")
+		assert.is_nil(activeSkill("Izaro's Prototype").skillCfg.skillCond.ChosenSkill)
+		assert.are.equals(0, build.calcsTab.mainEnv.modDB:Sum("INC", activeSkill("Izaro's Prototype").skillCfg, "WardCostEfficiency"))
 	end)
 end)

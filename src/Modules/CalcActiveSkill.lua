@@ -718,6 +718,9 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		skillDist = env.mode_effective and effectiveRange,
 		slotName = activeSkill.slotName,
 	}
+	if activeEffect.srcInstance and activeEffect.srcInstance.chosenSkill then
+		activeSkill.skillCfg.skillCond["ChosenSkill"] = true
+	end
 	if skillFlags.weapon1Attack then
 		activeSkill.weapon1Cfg = copyTable(activeSkill.skillCfg, true)
 		activeSkill.weapon1Cfg.skillCond = setmetatable({ ["MainHandAttack"] = true }, { __index = activeSkill.skillCfg.skillCond })

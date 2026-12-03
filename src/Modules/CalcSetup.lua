@@ -1827,12 +1827,32 @@ function calcs.initEnv(build, mode, override, specEnv)
 	end
 
 	-- Find skills granted by tree nodes
+	-- A skill granted by a choice option is its parent's "Chosen Skill" when the parent has a line for it (Cadigan's Forge)
+	local function isChosenSkillOption(node)
+		if not node.isMultipleChoiceOption then
+			return false
+		end
+		for _, parent in ipairs(node.linked or { }) do
+			if parent.isMultipleChoice and env.allocNodes[parent.id] then
+				for _, mod in ipairs(parent.modList or { }) do
+					for _, tag in ipairs(mod) do
+						if tag.type == "Condition" and tag.var == "ChosenSkill" then
+							return true
+						end
+					end
+				end
+			end
+		end
+		return false
+	end
 	if not accelerate.nodeAlloc then
 		for _, node in pairs(env.allocNodes) do
 			if node.grantedSkills then
+				local chosenSkill = isChosenSkillOption(node)
 				for _, skill in ipairs(node.grantedSkills) do
 					local grantedSkill = copyTable(skill)
 					grantedSkill.sourceNode = node
+					grantedSkill.chosenSkill = chosenSkill or nil
 					t_insert(env.grantedSkillsNodes, grantedSkill)
 				end
 			end
@@ -1966,6 +1986,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				activeGemInstance.noSupports = grantedSkill.noSupports
 				group.noSupports = grantedSkill.noSupports
 				activeGemInstance.noReservation = grantedSkill.noReservation
+				activeGemInstance.chosenSkill = grantedSkill.chosenSkill
 				activeGemInstance.triggered = grantedSkill.triggered
 				activeGemInstance.triggerChance = grantedSkill.triggerChance
 				group.gemList[1] = activeGemInstance
