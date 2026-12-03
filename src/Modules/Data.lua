@@ -408,6 +408,7 @@ data.cursePriority = {
 data.keystones = {
 	"Acrobatics",
 	"Ancestral Bond",
+	"Arcane Archery",
 	"Avatar of Fire",
 	"Blackflame Covenant",
 	"Blood Magic",
@@ -418,11 +419,13 @@ data.keystones = {
 	"Dance with Death",
 	"Eldritch Battery",
 	"Elemental Equilibrium",
+	"Embrace the Darkness",
 	"Eternal Youth",
 	"Giant's Blood",
 	"Glancing Blows",
 	"Heartstopper",
 	"Hollow Palm Technique",
+	"Indomitable Will",
 	"Iron Reflexes",
 	"Lord of the Wilds",
 	"Mind Over Matter",
@@ -440,6 +443,7 @@ data.keystones = {
 	"Walker of the Wilds",
 	"Whispers of Doom",
 	"Wildsurge Incantation",
+	"Withering Disintegration",
 	"Zealot's Oath",
 }
 
