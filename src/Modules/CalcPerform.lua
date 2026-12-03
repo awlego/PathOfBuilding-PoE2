@@ -1509,7 +1509,11 @@ function calcs.perform(env, skipEHP)
 					activeSkill.infoMessage = "Disabled by Umbral Well"
 					activeSkill.minion.modDB:NewMod("DealNoDamage", "FLAG", 1, "Umbral Well")
 
-					local count = calcs.getActiveSkillCount(activeSkill)
+					-- Umbral Souls only come from skeleton groups usable in the active weapon set; groups pinned
+					-- to the other set are merged in as cross-set effects but grant no souls here
+					local group = activeSkill.socketGroup
+					local inWeaponSet = not group or (env.weaponSet == 2 and group.set2 ~= false) or (env.weaponSet ~= 2 and group.set1 ~= false)
+					local count = inWeaponSet and calcs.getActiveSkillCount(activeSkill) or 0
 					local minionName = activeSkill.activeEffect.gemData.name
 					local sourceName = "Umbral Well"
 					if variantId == "SkeletalWarrior" then
