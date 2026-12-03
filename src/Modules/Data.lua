@@ -1253,6 +1253,10 @@ table.sort(data.itemBaseTypeList)
 
 -- Rare templates
 data.rares = LoadModule("Data/Rares")
+-- templates for the predicted 1.0 weapon bases, which the generated list cannot have
+for _, raw in ipairs(LoadModule("Data/RaresPredicted")) do
+	t_insert(data.rares, raw)
+end
 
 -- Uniques (loaded after version-specific data because reasons)
 data.uniques = { }

@@ -137,4 +137,78 @@ Gain 7 Mana per enemy killed]])
 		assert.are.equals(top.weapon.AttackRateBase, expert.weapon.AttackRateBase)
 		assert.are.equals("+1 to Shade Limit", data.itemBases["Expert Phantom Kris"].implicit)
 	end)
+	it("offers endgame trap rare templates that throw trap skills", function()
+		local found = 0
+		for name, item in pairs(main.rareDB.list) do
+			if item.base and item.base.type == "TrapTool" then
+				found = found + 1
+				assert.are.equals("Expert Refined Trap", item.baseName, name)
+				-- every affix the template names rolls on the base and is understood
+				assert.are.equals(3, #item.prefixes, name)
+				assert.are.equals(3, #item.suffixes, name)
+				for _, line in ipairs(item.explicitModLines) do
+					assert.is_nil(line.extra, line.line)
+				end
+				newBuild()
+				build.itemsTab:CreateDisplayItemFromRaw(item:BuildRaw())
+				build.itemsTab:AddDisplayItem()
+				build.skillsTab:PasteSocketGroup("Fire Trap 20/0  1")
+				runCallback("OnFrame")
+				build.mainSocketGroup = #build.skillsTab.socketGroupList
+				build.buildFlag = true
+				runCallback("OnFrame")
+				local player = build.calcsTab.mainEnv.player
+				assert.are.equals("TrapTool", player.weaponData1.type, name)
+				assert.are.equals("Fire Trap", player.mainSkill.activeEffect.grantedEffect.name, name)
+				-- +4 to Level of all Trap Skill Gems
+				assert.are.equals(24, player.mainSkill.activeEffect.level, name)
+				assert.is_nil(player.mainSkill.disableReason, name)
+				assert.is_true(build.calcsTab.mainOutput.TotalDPS > 0, name)
+			end
+		end
+		assert.are.equals(3, found)
+	end)
+	it("offers endgame dagger rare templates that dagger skills can use", function()
+		local expected = {
+			["+4 Physical Dagger"] = { base = "Expert Cinquedea", level = 23 },
+			["+4 Elemental Dagger"] = { base = "Expert Cinquedea", level = 23 },
+			["Critical Dagger"] = { base = "Expert Phantom Kris", level = 20 },
+		}
+		local found = 0
+		for name, item in pairs(main.rareDB.list) do
+			if item.base and item.base.type == "Dagger" then
+				found = found + 1
+				local want = expected[item.title]
+				assert.is_not_nil(want, name)
+				assert.are.equals(want.base, item.baseName, name)
+				-- every affix the template names rolls on the base and is understood
+				assert.are.equals(3, #item.prefixes, name)
+				assert.are.equals(3, #item.suffixes, name)
+				for _, line in ipairs(item.explicitModLines) do
+					assert.is_nil(line.extra, line.line)
+				end
+				newBuild()
+				build.itemsTab:CreateDisplayItemFromRaw(item:BuildRaw())
+				build.itemsTab:AddDisplayItem()
+				build.skillsTab:PasteSocketGroup("Blade of Night 20/0  1")
+				runCallback("OnFrame")
+				-- the dagger's default attack (Dagger Stab) adds a group of its own after the pasted one
+				for index, group in ipairs(build.skillsTab.socketGroupList) do
+					if group.gemList[1] and group.gemList[1].nameSpec == "Blade of Night" then
+						build.mainSocketGroup = index
+					end
+				end
+				build.buildFlag = true
+				runCallback("OnFrame")
+				local player = build.calcsTab.mainEnv.player
+				assert.are.equals("Dagger", player.weaponData1.type, name)
+				assert.are.equals("Blade of Night", player.mainSkill.activeEffect.grantedEffect.name, name)
+				-- +3 to Level of all Melee Skills on the +4 templates
+				assert.are.equals(want.level, player.mainSkill.activeEffect.level, name)
+				assert.is_nil(player.mainSkill.disableReason, name)
+				assert.is_true(build.calcsTab.mainOutput.TotalDPS > 0, name)
+			end
+		end
+		assert.are.equals(3, found)
+	end)
 end)
