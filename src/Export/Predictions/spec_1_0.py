@@ -461,7 +461,9 @@ KNIGHT = {
     # Mirror of the Disciple of Varashta's spot, between the Mercenary ascendancies and the Ritualist
     "centre": (6319.0, 14194.0),
     "image_px": 1220,
-    "art_px": 1000,  # side of the PNG made from the screenshot
+    "art_px": 1000,  # side of the PNG made from the screenshot (make_ascendancy_art.py)
+    "frame": (610, 610, 600),  # the round frame in the screenshot: centre x, centre y, outer radius
+    "frame_art": "Tactician",  # node frames
     "start_px": (607, 1112),
     "first_id": 62052,  # a free run in 0.5 and the predicted tree; fixed so saved builds keep their nodes
     "nodes": [
@@ -521,6 +523,87 @@ KNIGHT = {
                                                "15% less Damage taken while Surrounded"]),
             ("Commanding Crusade (option 2)", ["15% more Damage while Surrounded",
                                                "15% less Damage taken while a Rare or Unique enemy is in your Presence"]),
+        ]),
+    ],
+    "choice_radius_px": 70,
+}
+
+
+# Infiltrator, a Shadow ascendancy. The Shadow shares the Monk's start (['Shadow', 'Monk'] in 0.5) and gets no class art.
+# Source: vaal.tools/release-1-0/infiltrator ("Preliminary"), from the official Infiltrator reveal video (0:25-2:45).
+# px = node centre in vaal.tools' 1200x1200 still of the tree (tree.webp; its node buttons' left/top are corners).
+# Three revealed notables (Expert Planning, Stolen Sight, Perfect Crime) have no known position: they fill three of the
+# four unrevealed notable slots (Perfect Crime's icon matches Scapegoat's; the other two are a guess). Small passives
+# and the fourth notable were not revealed and have no stats.
+INFILTRATOR = {
+    "class": {"name": "Shadow", "integerId": 3, "base_str": 7, "base_dex": 11, "base_int": 11},  # integerId: free id, a guess; Monk's attributes
+    "ascendancy": {"id": "Infiltrator", "internalId": "Shadow1", "art": "InfiltratorAscendancy.png"},
+    # Mirror of the Infernalist's spot, between the Disciple of Varashta and the Martial Artist
+    "centre": (9132.2814156951, -12569.507033218),
+    "image_px": 1200,
+    "art_px": 1000,
+    "frame": (598, 582, 585),
+    "frame_art": "Pathfinder",
+    "start_px": (1035, 326),
+    "first_id": 180,  # a free run in 0.5 and the predicted tree, below the ids the builder hands out
+    "nodes": [
+        # key, name, kind, px, stats, icon, evidence
+        ("s_top1", "Small Passive (not revealed)", "small", (783, 134), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("n_top", "Expert Planning", "notable", (600, 88), ["30% increased Cooldown Recovery Rate", "Non-Instant Skills have +1 Cooldown Use"],
+         "Invoker/InvokerGrantsMeditate", "tooltip, reveal 0:25; position a guess"),
+        ("s_top2", "Small Passive (not revealed)", "small", (423, 125), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("n_left", "Perfect Crime", "notable", (313, 187), [
+            "Grants Skill: Scapegoat",
+            "20% of Damage from Hits is taken from your nearest Shade's Life before you"],
+         "DeadEye/DeadeyeLingeringMirage", "tooltip, reveal 1:04; position from its icon"),
+        ("s_mid", "Small Passive (not revealed)", "small", (703, 186), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("n_mid", "Stolen Sight", "notable", (521, 187), [
+            "Enemies Blinded by you have 30% reduced Critical Hit Chance",
+            "You have Stolen Sight while a Blinded enemy is in your Presence"],
+         "DeadEye/DeadeyeMoreAccuracy", "tooltip, reveal 0:43; position a guess"),
+        ("s_right", "Small Passive (not revealed)", "small", (886, 307), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("n_right", "Unknown Notable", "notable", (885, 401), [], "AcolyteofChayula/AcolyteOfChayulaSpecialNode", "position seen, not revealed"),
+        ("s_maligaro", "Small Passive (not revealed)", "small", (848, 794), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("maligaro", "Target: Maligaro's Workshop", "notable", (735, 896), [
+            "Impales inflicted are Spectral",
+            "Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"],
+         "PathFinder/PathfinderBrewConcoctionPoison", "seen, reveal 1:45"),
+        ("s_maligaro2", "Small Passive (not revealed)", "small", (566, 981), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("s_labyrinth", "Small Passive (not revealed)", "small", (930, 842), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("labyrinth", "Target: The Lord's Labyrinth", "notable", (815, 945), [
+            "Grants Skill: Dart Traps",
+            "Trigger Dart Traps when one of your Hazards detonate"],
+         "DeadEye/DeadeyeGrantsTwoAdditionalProjectiles", "seen, reveal 2:21"),
+        ("s_labyrinth2", "Small Passive (not revealed)", "small", (649, 1031), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("s_cadigan", "Small Passive (not revealed)", "small", (1011, 888), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("cadigan", "Target: Cadigan's Forge", "choice", (900, 994), [
+            "+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
+            "+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour",
+            "Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation"],
+         "MartialArtist/MartialArtistExtraRunes", "seen, reveal 2:45"),
+        ("s_cadigan2", "Small Passive (not revealed)", "small", (731, 1079), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("heist", "The Grand Heist", "choice", (205, 796), [], "PathFinder/PathfinderMultichoicePath", "seen, reveal 1:39"),
+    ],
+    # Lines as drawn in the still ("start" = the ascendancy start)
+    "links": [
+        ("start", "s_top1"), ("s_top1", "n_top"), ("n_top", "s_top2"), ("s_top2", "n_left"),
+        ("start", "s_mid"), ("s_mid", "n_mid"),
+        ("start", "s_right"), ("s_right", "n_right"),
+        ("start", "s_maligaro"), ("s_maligaro", "maligaro"), ("maligaro", "s_maligaro2"), ("s_maligaro2", "heist"),
+        ("start", "s_labyrinth"), ("s_labyrinth", "labyrinth"), ("labyrinth", "s_labyrinth2"), ("s_labyrinth2", "heist"),
+        ("start", "s_cadigan"), ("s_cadigan", "cadigan"), ("cadigan", "s_cadigan2"), ("s_cadigan2", "heist"),
+    ],
+    "choices": [
+        ("heist", 180, [
+            ("Maligaro's Perfection", ["Grants Item: Maligaro's Perfection"]),
+            ("Izaro's Prototype", ["Grants Skill: Izaro's Prototype"]),
+            ("Cadigan's Masterwork", ["Grants Skill: Cadigan's Masterwork"]),
+        ]),
+        ("cadigan", 60, [
+            ("Leylines", ["Grants Skill: Leylines"]),
+            ("Remnants of Kalguur", ["Grants Skill: Remnants of Kalguur"]),
+            ("Conductive Runes", ["Grants Skill: Conductive Runes"]),
+            ("Fragments of the Past", ["Grants Skill: Fragments of the Past"]),
         ]),
     ],
     "choice_radius_px": 70,

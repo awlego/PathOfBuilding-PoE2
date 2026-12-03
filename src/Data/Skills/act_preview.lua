@@ -2101,7 +2101,7 @@ end
 -- listed for its name, types and description only. Their stat sets either deal nothing or are disabled as unknown.
 local KNIGHT = " (Preview, Knight ascendancy: "
 
-local function knightSkill(def)
+local function ascendancySkill(def)
 	previewSkill(def)
 	local effect = skills[def.id]
 	if not def.attack then
@@ -2111,7 +2111,7 @@ local function knightSkill(def)
 end
 
 -- Esteemed Mentor
-knightSkill({
+ascendancySkill({
 	id = "SummonSquirePlayer", name = "Summon Squire", color = 1, weaponTypes = nil,
 	types = { SkillType.Minion, SkillType.Companion, SkillType.Persistent, SkillType.CreatesMinion, SkillType.CreatesCompanion },
 	description = "Recruit a loyal Squire Companion who can be outfitted with weapons and armour and can use any melee Skill Gem." .. KNIGHT .. "granted by Esteemed Mentor. The Squire's equipment and skills are not modelled.)",
@@ -2120,7 +2120,7 @@ knightSkill({
 })
 
 -- Glorious Entrance
-knightSkill({
+ascendancySkill({
 	id = "LiberatorsChariotPlayer", name = "Liberator's Chariot", color = 1, weaponTypes = nil, attack = true,
 	types = { SkillType.Melee, SkillType.Area, SkillType.Travel, SkillType.Movement, SkillType.Physical },
 	description = "Requires Glory. Ride a chariot headlong into enemy ranks, scattering them, and Stunning them so that they wander in a drunken stupor, unable to act for a short time." .. KNIGHT .. "granted by Glorious Entrance. Glory cost, damage and stun duration were not shown.)",
@@ -2129,7 +2129,7 @@ knightSkill({
 })
 
 -- Honourbound
-knightSkill({
+ascendancySkill({
 	id = "HonourboundBladePlayer", name = "Honourbound Blade", color = 1, weaponTypes = nil, attack = true,
 	types = { SkillType.Melee, SkillType.Area },
 	description = "Granted by Honourbound, which also grants Valour: 5 every 2 seconds while a Rare or Unique monster is in your Presence, and 5 per 10 Glory consumed." .. KNIGHT .. "the skill's tooltip was not shown.)",
@@ -2157,7 +2157,46 @@ for _, def in ipairs({
 	if def[5] then
 		table.insert(statSets, unknownStatSet(def[5], { area = true }))
 	end
-	knightSkill({ id = def[1], name = def[2], color = 1, weaponTypes = nil, types = types, description = def[4], spec = { mana = 0 }, statSets = statSets })
+	ascendancySkill({ id = def[1], name = def[2], color = 1, weaponTypes = nil, types = types, description = def[4], spec = { mana = 0 }, statSets = statSets })
+end
+
+----------------------------------------------------------------------------------------- Infiltrator (Shadow ascendancy)
+-- Skills granted by the Infiltrator's notables (TreeData/1_0, spec_1_0.INFILTRATOR). Source: vaal.tools/release-1-0/infiltrator,
+-- from the official reveal video. Scapegoat and Dart Traps tooltips were shown at level 18; Izaro's Prototype and
+-- Cadigan's Masterwork were only named. Cadigan's Forge grants existing skills (Leylines, Remnants of Kalguur...).
+local INFILTRATOR = " (Preview, Infiltrator ascendancy: "
+
+-- Perfect Crime
+ascendancySkill({
+	id = "ScapegoatPlayer", name = "Scapegoat", color = 2, weaponTypes = nil,
+	types = { SkillType.Buff, SkillType.Persistent, SkillType.Triggers, SkillType.Duration, SkillType.Cooldown },
+	description = "When you're caught in a sticky situation, a decoy is the perfect tool to throw pursuers off the scent. While active, being Hit Triggers the creation of a Shade near you." .. INFILTRATOR .. "granted by Perfect Crime, which also takes 20% of Damage from Hits from your nearest Shade's Life before you. Level 18: Cooldown 3.00s, Shades have 1433 maximum Life. Neither the Shades nor the damage they take are modelled.)",
+	spec = { mana = 0, cooldown = 3 },
+	statSets = { silentStatSet("Scapegoat") },
+})
+
+-- Target: The Lord's Labyrinth (level 18: Cooldown 0.40s (5 uses), Attack Damage 120%)
+ascendancySkill({
+	id = "DartTrapsPlayer", name = "Dart Traps", color = 2, weaponTypes = nil, attack = true,
+	types = { SkillType.Projectile, SkillType.Triggered, SkillType.Hazard, SkillType.Cooldown },
+	description = "This skill is Triggered when your Hazards are activated, and fires Maiming and Poisoning darts in a cross pattern." .. INFILTRATOR .. "granted by Target: The Lord's Labyrinth. Level 18: Cooldown 0.40s (5 uses), Attack Damage 120%, Fires 4 Projectiles in a circle. Hits Poison; Maim is not modelled. It is calculated as if used directly, at most once per Cooldown.)",
+	spec = { damage = damageAt(18, 1.20), mana = 0, cooldown = 0.4, uses = 5 },
+	statSets = {
+		statSet("Dart Traps", { attack = true, projectile = true }, nil, { { "base_number_of_projectiles", 4 } }, { }, { mod("PoisonChance", "BASE", 100) }),
+	},
+})
+
+-- The Grand Heist: two of its three options
+for _, def in ipairs({
+	{ "IzarosPrototypePlayer", "Izaro's Prototype" },
+	{ "CadigansMasterworkPlayer", "Cadigan's Masterwork" },
+}) do
+	ascendancySkill({
+		id = def[1], name = def[2], color = 2, weaponTypes = nil, types = { },
+		description = "An option of The Grand Heist." .. INFILTRATOR .. "named only; its tooltip was not shown.)",
+		spec = { mana = 0 },
+		statSets = { silentStatSet(def[2]) },
+	})
 end
 
 end

@@ -819,76 +819,76 @@ still = sum(len(c) for c in comps) - sum(len(c) for c in comps if c <= reach)
 log.append("links    %d unreachable pieces joined to the nearest node (%d nodes left unreachable)" % (joined, still))
 log.extend(guessed_links)
 
-# ======================================================================= Knight
-# A new class on the shared Duelist/Mercenary start, with the Knight ascendancy laid out over its own screenshot.
-K = spec.KNIGHT
-kc = K["class"]
-assert not any(c["name"] == kc["name"] for c in tree["classes"]), "Duelist already in the source tree"
-merc = next(c for c in tree["classes"] if c["name"] == "Mercenary")
-duelist_start = next(k for k, v in nodes.items() if kc["name"] in (v.get("classesStart") or []))
-ka = K["ascendancy"]
-kx, ky = K["centre"]
-k_scale = 3000 / K["image_px"]  # tree units per screenshot pixel
-k_half = K["image_px"] / 2
-tree["classes"].append({
-    "name": kc["name"], "integerId": kc["integerId"], "base_str": kc["base_str"], "base_dex": kc["base_dex"], "base_int": kc["base_int"],
-    "background": copy.deepcopy(merc["background"]),  # no Duelist art; the start is shared with the Mercenary
-    "ascendancies": [{"id": ka["id"], "internalId": ka["internalId"], "name": ka["id"],
-                      "background": {"image": "Classes" + ka["id"], "section": "AscendancyBackground", "width": 1500, "height": 1500,
-                                     "x": kx, "y": ky}}],
-})
-# The screenshot (TreeData/1_0/<art>, vaal.tools' webp resized with a circular mask) is a sprite drawn 1500 wide like other ascendancy art
-tree.setdefault("spriteCoords", {})[ka["art"]] = {"Classes" + ka["id"]: {"x": 0, "y": 0, "w": K["art_px"], "h": K["art_px"]}}
+# ======================================================================= revealed ascendancies
+# A new class on a shared start (Duelist with the Mercenary, Shadow with the Monk), with one ascendancy laid out over
+# its own vaal.tools screenshot, which becomes the ascendancy background (make_ascendancy_art.py).
+def add_ascendancy(A, share_with, source):
+    ac = A["class"]
+    assert not any(c["name"] == ac["name"] for c in tree["classes"]), "%s already in the source tree" % ac["name"]
+    other = next(c for c in tree["classes"] if c["name"] == share_with)
+    start = next(k for k, v in nodes.items() if ac["name"] in (v.get("classesStart") or []))
+    aa = A["ascendancy"]
+    ax, ay = A["centre"]
+    a_scale = 3000 / A["image_px"]  # tree units per screenshot pixel
+    a_half = A["image_px"] / 2
+    prefix = "Ascendancy" + aa["internalId"]
+    tree["classes"].append({
+        "name": ac["name"], "integerId": ac["integerId"], "base_str": ac["base_str"], "base_dex": ac["base_dex"], "base_int": ac["base_int"],
+        "background": copy.deepcopy(other["background"]),  # no class art of its own; the start is shared
+        "ascendancies": [{"id": aa["id"], "internalId": aa["internalId"], "name": aa["id"],
+                          "background": {"image": "Classes" + aa["id"], "section": "AscendancyBackground", "width": 1500, "height": 1500,
+                                         "x": ax, "y": ay}}],
+    })
+    # The screenshot (TreeData/1_0/<art>, resized with a circular mask) is a sprite drawn 1500 wide like other ascendancy art
+    tree.setdefault("spriteCoords", {})[aa["art"]] = {"Classes" + aa["id"]: {"x": 0, "y": 0, "w": A["art_px"], "h": A["art_px"]}}
+    frames = {size: {"alloc": "%sFrame%sAllocated" % (A["frame_art"], size), "path": "%sFrame%sCanAllocate" % (A["frame_art"], size),
+                     "unalloc": "%sFrame%sNormal" % (A["frame_art"], size)} for size in ("Small", "Large")}
+    ids = iter(range(A["first_id"], A["first_id"] + 100))
+
+    def a_node(name, px, stats, icon, small, string_id, note, **flags):
+        nid = next(ids)
+        assert str(nid) not in nodes and nid not in used_ids, nid
+        used_ids.add(nid)
+        g = new_group(ax + (px[0] - a_half) * a_scale, ay + (px[1] - a_half) * a_scale)
+        n = {"ascendancyName": aa["id"], "connections": [], "group": g, "icon": icon, "name": name,
+             "nodeOverlay": copy.deepcopy(frames["Small" if small else "Large"]), "orbit": 0, "orbitIndex": 0, "skill": nid,
+             "stats": list(stats), "stringId": string_id, "predictionStatus": "new", "predictionNote": note, "predictionFrom": source}
+        n.update(flags)
+        nodes[str(nid)] = n
+        groups[g - 1]["nodes"].append(nid)
+        return str(nid)
+
+    key = {"start": a_node(aa["id"], A["start_px"], [], "Art/2DArt/SkillIcons/passives/damage.dds", True, prefix + "Start",
+                           "%s ascendancy start" % aa["id"], isAscendancyStart=True)}
+    groups[nodes[key["start"]]["group"] - 1]["isAscendancyStart"] = True
+    for i, (k, name, nkind, px, stats, icon, evidence) in enumerate(A["nodes"]):
+        flags = {}
+        if nkind in ("notable", "choice"):
+            flags["isNotable"] = True
+        if nkind == "choice":
+            flags["isMultipleChoice"] = True
+        key[k] = a_node(name, px, stats, "Art/2DArt/SkillIcons/passives/%s.dds" % icon, nkind == "small",
+                        "%s%s%d" % (prefix, "Small" if nkind == "small" else "Notable", i), "%s ascendancy: %s" % (aa["id"], evidence), **flags)
+    for a, b in A["links"]:
+        connect(key[a], key[b])
+    for parent, direction, options in A["choices"]:
+        p = nodes[key[parent]]
+        ppx = next(n[3] for n in A["nodes"] if n[0] == parent)
+        spread = 30 * (len(options) - 1)
+        for j, (name, stats) in enumerate(options):
+            angle = math.radians(direction - spread / 2 + 30 * j)
+            opx = (ppx[0] + math.cos(angle) * A["choice_radius_px"], ppx[1] + math.sin(angle) * A["choice_radius_px"])
+            o = a_node(name, opx, stats, p["icon"], True, "%s%sOption%d" % (prefix, parent.capitalize(), j + 1),
+                       "%s ascendancy: option %d of %s; placed beside it (options are not drawn on the screenshot)" % (aa["id"], j + 1, p["name"]),
+                       isMultipleChoiceOption=True)
+            connect(key[parent], o)
+    log.append("%-8s %s class on the %s start; %s ascendancy: %d nodes (%d choice options), %d links  [seen, %s]"
+               % (aa["id"].lower()[:8], ac["name"], nodes[start].get("name"), aa["id"], len(A["nodes"]) + 1,
+                  sum(len(c[2]) for c in A["choices"]), len(A["links"]) + sum(len(c[2]) for c in A["choices"]), source))
 
 
-def k_frames(size):
-    return {"alloc": "TacticianFrame%sAllocated" % size, "path": "TacticianFrame%sCanAllocate" % size, "unalloc": "TacticianFrame%sNormal" % size}
-
-
-k_ids = iter(range(K["first_id"], K["first_id"] + 100))
-
-
-def k_node(name, px, stats, icon, small, string_id, note, **flags):
-    nid = next(k_ids)
-    assert str(nid) not in nodes and nid not in used_ids, nid
-    used_ids.add(nid)
-    g = new_group(kx + (px[0] - k_half) * k_scale, ky + (px[1] - k_half) * k_scale)
-    n = {"ascendancyName": ka["id"], "connections": [], "group": g, "icon": icon, "name": name,
-         "nodeOverlay": k_frames("Small" if small else "Large"), "orbit": 0, "orbitIndex": 0, "skill": nid, "stats": list(stats),
-         "stringId": string_id, "predictionStatus": "new", "predictionNote": note, "predictionFrom": "vaal.tools/release-1-0/knight"}
-    n.update(flags)
-    nodes[str(nid)] = n
-    groups[g - 1]["nodes"].append(nid)
-    return str(nid)
-
-
-k_key = {"start": k_node(ka["id"], K["start_px"], [], "Art/2DArt/SkillIcons/passives/damage.dds", True, "AscendancyDuelist1Start",
-                         "Knight ascendancy start", isAscendancyStart=True)}
-groups[nodes[k_key["start"]]["group"] - 1]["isAscendancyStart"] = True
-for i, (key, name, nkind, px, stats, icon, evidence) in enumerate(K["nodes"]):
-    flags = {}
-    if nkind in ("notable", "choice"):
-        flags["isNotable"] = True
-    if nkind == "choice":
-        flags["isMultipleChoice"] = True
-    k_key[key] = k_node(name, px, stats, "Art/2DArt/SkillIcons/passives/%s.dds" % icon, nkind == "small",
-                        "AscendancyDuelist1%s%d" % ("Small" if nkind == "small" else "Notable", i), "Knight ascendancy: " + evidence, **flags)
-for a, b in K["links"]:
-    connect(k_key[a], k_key[b])
-for parent, direction, options in K["choices"]:
-    p = nodes[k_key[parent]]
-    ppx = next(n[3] for n in K["nodes"] if n[0] == parent)
-    spread = 30 * (len(options) - 1)
-    for j, (name, stats) in enumerate(options):
-        angle = math.radians(direction - spread / 2 + 30 * j)
-        opx = (ppx[0] + math.cos(angle) * K["choice_radius_px"], ppx[1] + math.sin(angle) * K["choice_radius_px"])
-        o = k_node(name, opx, stats, p["icon"], True, "AscendancyDuelist1%sOption%d" % (parent.capitalize(), j + 1),
-                   "Knight ascendancy: option %d of %s; placed beside it (options are not drawn on the screenshot)" % (j + 1, p["name"]),
-                   isMultipleChoiceOption=True)
-        connect(k_key[parent], o)
-log.append("knight   Duelist class on the %s start; Knight ascendancy: %d nodes (%d choice options), %d links  [seen, vaal.tools/release-1-0/knight]"
-           % (nodes[duelist_start].get("name"), len(K["nodes"]) + 1, sum(len(c[2]) for c in K["choices"]),
-              len(K["links"]) + sum(len(c[2]) for c in K["choices"])))
+add_ascendancy(spec.KNIGHT, "Mercenary", "vaal.tools/release-1-0/knight")
+add_ascendancy(spec.INFILTRATOR, "Monk", "vaal.tools/release-1-0/infiltrator")
 
 # ======================================================================= write
 tree["predictionRemoved"] = removed_ghosts

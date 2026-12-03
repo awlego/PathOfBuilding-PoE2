@@ -253,7 +253,7 @@ for _, name in ipairs({ "ViperStrike", "Shroud", "ContingencyPlan", "Detonate" }
 	gem.tags.intelligence = true
 end
 
--- Knight (Duelist ascendancy) skills, granted by its notables like other ascendancy skills: no gem item, no requirements.
+-- Knight (Duelist) and Infiltrator (Shadow) ascendancy skills, granted by their notables like other ascendancy skills: no gem item, no requirements.
 -- See the Knight section of Data/Skills/act_preview.lua.
 for _, def in ipairs({
 	{ "SummonSquire", "Summon Squire", "Minion", "Minion, Companion, Persistent", { "minion", "companion", "persistent" } },
@@ -264,6 +264,11 @@ for _, def in ipairs({
 	{ "VaalStandard", "Vaal Standard", "Buff", "Buff, Persistent, AoE, Duration", { "buff", "persistent", "area", "duration", "banner" } },
 	{ "EzomyteStandard", "Ezomyte Standard", "Buff", "Buff, Persistent, AoE, Duration", { "buff", "persistent", "area", "duration", "banner" } },
 	{ "KalguuranStandard", "Kalguuran Standard", "Buff", "Buff, Persistent, AoE, Duration", { "buff", "persistent", "area", "duration", "banner" } },
+	-- Infiltrator (Shadow ascendancy); see the Infiltrator section of act_preview.lua
+	{ "Scapegoat", "Scapegoat", "Buff", "Buff, Persistent, Trigger, Duration", { "buff", "persistent", "trigger", "duration" } },
+	{ "DartTraps", "Dart Traps", "Attack", "Attack, Trigger, Projectile, Hazard", { "attack", "trigger", "projectile", "hazard" } },
+	{ "IzarosPrototype", "Izaro's Prototype", "Buff", "", { } },
+	{ "CadigansMasterwork", "Cadigan's Masterwork", "Buff", "", { } },
 }) do
 	local tags = { grants_active_skill = true }
 	for _, tag in ipairs(def[5]) do

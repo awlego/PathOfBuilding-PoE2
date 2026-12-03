@@ -2654,6 +2654,7 @@ local specialModList = {
 	-- Predicted 1.0 trap notables (tooltips from the Act 5 demo). The Stealth, Rearm and Hazard lines stay unmodelled
 	["%+(%d+) to shade limit"] = function(num) return { mod("ShadeLimit", "BASE", num) } end,
 	["%+(%d+) to trap limit"] = function(num) return { mod("ActiveTrapLimit", "BASE", num) } end,
+	["non%-instant skills have %+(%d+) cooldown uses?"] = function(num) return { mod("AdditionalCooldownUses", "BASE", num, { type = "SkillType", skillType = SkillType.Instant, neg = true }) } end,
 	["skills which throw traps have %+(%d+) cooldown uses?"] = function(num) return { mod("AdditionalCooldownUses", "BASE", num, nil, 0, KeywordFlag.Trap) } end,
 	["gain armour equal to (%d+)%% of total strength requirements of equipped boots, gloves and helmet"] = function(num) return {
 		mod("Armour", "BASE", 1, { type = "PercentStat", stat = "StrRequirementsOnBoots", percent = num }),
@@ -3191,6 +3192,8 @@ local specialModList = {
 	["critical hits ignore enemy monster elemental resistances"] = { flag("IgnoreElementalResistances", { type = "Condition", var = "CriticalStrike" }) },
 	["non%-critical hits penetrate (%d+)%% of enemy elemental resistances"] = function(num) return { mod("ElementalPenetration", "BASE", num, { type = "Condition", var = "CriticalStrike", neg = true }) } end,
 	["consecrated ground you create applies (%d+)%% increased damage taken to enemies"] = function(num) return { mod("EnemyModifier", "LIST", { mod = mod("DamageTakenConsecratedGround", "INC", num, { type = "Condition", var = "OnConsecratedGround" }) }) } end,
+	-- Infiltrator (predicted 1.0): the Stolen Sight buff, with a Blinded enemy standing in for "a Blinded enemy is in your Presence"
+	["you have stolen sight while a blinded enemy is in your presence"] = { mod("Accuracy", "MORE", 20, { type = "ActorCondition", actor = "enemy", var = "Blinded" }), mod("Evasion", "MORE", 20, { type = "ActorCondition", actor = "enemy", var = "Blinded" }), mod("CritChance", "INC", 30, { type = "ActorCondition", actor = "enemy", var = "Blinded" }) },
 	["you have consecrated ground around you while stationary"] = { flag("Condition:OnConsecratedGround", { type = "Condition", var = "Stationary" }) },
 	["consecrated ground you create grants immun[ei]t?y? to elemental ailments to you and allies"] = { mod("ExtraAura", "LIST", { mod = flag("ElementalAilmentImmune", { type = "Condition", var = "OnConsecratedGround" }) }), },
 	["gain fanaticism for 4 seconds on reaching maximum fanatic charges"] = {
