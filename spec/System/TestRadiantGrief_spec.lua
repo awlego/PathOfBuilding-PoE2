@@ -32,7 +32,7 @@ describe("Radiant Grief (1.0 preview)", function()
 		assert.is_true(build.calcsTab.mainOutput.IgniteDPS > baseDPS)
 	end)
 
-	it("the 1.0 variant grants Radiance, which is listed but not calculated", function()
+	it("the 1.0 variant grants Radiance, which Ignites as though dealt a guessed 200 base Fire damage", function()
 		build.characterLevel = 90
 		build.characterLevelAutoMode = false
 		local raw
@@ -66,13 +66,19 @@ describe("Radiant Grief (1.0 preview)", function()
 		build.itemsTab:AddDisplayItem()
 		build.buildFlag = true
 		runCallback("OnFrame")
-		local found
-		for _, activeSkill in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
-			if activeSkill.activeEffect.grantedEffect.id == "RadiancePlayer" then
-				found = activeSkill
-			end
-		end
-		assert.is_not_nil(found)
-		assert.is_truthy(found.disableReason:match("^Preview"))
+		build.mainSocketGroup = 1
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local output, env = build.calcsTab.mainOutput, build.calcsTab.mainEnv
+		local radiance = env.player.mainSkill
+		assert.are.equals("RadiancePlayer", radiance.activeEffect.grantedEffect.id)
+		assert.is_nil(radiance.disableReason)
+		-- guessed: Ignite as though dealt 200 base Fire damage at level 19; the hit itself deals nothing
+		assert.are.equals(0, output.TotalDPS)
+		assert.are.equals(100, output.IgniteChance)
+		local fireResist = env.enemy.modDB:Sum("BASE", nil, "FireResist")
+		-- 20% per second, +30% Ignite Magnitude from the helmet's own 30% increased Light Radius
+		assert.are.near(200 * 0.2 * 1.3 * (1 - fireResist / 100), output.IgniteDPS, 0.01)
+		assert.are.equals(output.IgniteDPS, output.CombinedDPS)
 	end)
 end)

@@ -6464,6 +6464,13 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 
+	-- Skills whose hit only sources ailments (e.g. the guessed preview Radiance: Ignite "as though dealt" base damage)
+	if skillData.ailmentSourceOnly then
+		output.TotalDPS = 0
+		output.AverageDamage = 0
+		output.AverageHit = 0
+	end
+
 	-- Calculate combined DPS estimate, including DoTs
 	local baseDPS = output[(skillData.showAverage and "AverageDamage") or "TotalDPS"]
 	output.CombinedDPS = baseDPS

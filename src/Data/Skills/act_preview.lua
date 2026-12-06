@@ -2202,13 +2202,28 @@ end
 ----------------------------------------------------------------------------------------------------- Unique items
 -- Radiant Grief (1.0): "Grants Skill: Level 19 Radiance" replaces 0.5's "Enemies in your Presence are Ignited as though
 -- dealt 200 Base Fire Damage". Source: the item tooltip shown on ExileCon 2026 Day 1 (2:53:42), transcribed by poe2db as
--- the "Deferred" Radiant Grief. The skill's own tooltip was never shown, so nothing about it can be calculated.
+-- the "Deferred" Radiant Grief. The skill's own tooltip was never shown.
+-- GUESS (the user asked for a number to theorycraft with): Radiance keeps the 0.5 effect, Ignite enemies in your
+-- Presence as though dealt 200 base Fire damage at level 19, scaled to other levels by a spell base damage curve
+-- (Detonate Living's explosion, normalised to level 19). The "hit" only sources the Ignite; it deals no damage itself.
+local radianceSpellCurve = { 28, 32, 37, 42, 48, 54, 61, 68, 75, 82, 90, 98, 107, 116, 125, 135, 145, 155, 166, 177, 188, 200, 212, 224, 237, 250, 264, 277, 291, 306, 321, 336, 352, 367, 384, 400, 417, 434, 452, 470 }
+local radianceSet = statSet("Radiance (guessed)", { area = true, hit = true }, nil, { }, { "spell_minimum_base_fire_damage", "spell_maximum_base_fire_damage" }, {
+	mod("EnemyIgniteChance", "BASE", 100),
+	flag("NeverCrit"),
+	skill("ailmentSourceOnly", true),
+})
+for gemLevel, entry in ipairs(radianceSet.levels) do
+	local base = roundTo(200 * radianceSpellCurve[gemLevel] / radianceSpellCurve[19], 0)
+	entry[1] = base
+	entry[2] = base
+	entry.statInterpolation = { 1, 1 }
+end
 ascendancySkill({
 	id = "RadiancePlayer", name = "Radiance", color = 2, weaponTypes = nil, fromItem = true,
-	types = { SkillType.Fire, SkillType.Persistent },
-	description = "(Preview, granted by Radiant Grief at level 19. Only its name was shown. It presumably carries the Ignite in your Presence that the 0.5 helmet had as a modifier (as though dealt 200 Base Fire Damage), now as a skill that can be Supported, but its numbers are unknown, so it is not calculated. The helmet's 'Increases and Reductions to Light Radius also apply to Ignite Magnitude' line is calculated and scales all of your Ignites.)",
+	types = { SkillType.Fire, SkillType.Persistent, SkillType.Area, SkillType.Damage },
+	description = "(Preview, granted by Radiant Grief at level 19. Only its name was shown, so these numbers are a GUESS: it Ignites enemies in your Presence as though dealt 200 base Fire damage at level 19 (the 0.5 helmet's value), always Ignites, never Crits, and the triggering hit deals no damage, so its DPS is the Ignite alone. Fire, Area and Ignite modifiers and the helmet's Light Radius to Ignite Magnitude line scale it.)",
 	spec = { mana = 0 },
-	statSets = { unknownStatSet("Radiance", { area = true }) },
+	statSets = { radianceSet },
 })
 
 end
