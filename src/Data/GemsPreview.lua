@@ -291,4 +291,21 @@ for _, def in ipairs({
 	}
 end
 
+-- Radiance, granted by the 1.0 Radiant Grief (see the Unique items section of act_preview.lua)
+gems["Metadata/Items/Gems/SkillGemRadiance"] = {
+	name = "Radiance",
+	baseTypeName = "Radiance",
+	gameId = "Metadata/Items/Gems/SkillGemRadiance",
+	variantId = "Radiance",
+	grantedEffectId = "RadiancePlayer",
+	tags = { grants_active_skill = true, fire = true, persistent = true },
+	gemType = "Buff",
+	tagString = "Fire, Persistent",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
 return gems

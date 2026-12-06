@@ -2199,4 +2199,16 @@ for _, def in ipairs({
 	})
 end
 
+----------------------------------------------------------------------------------------------------- Unique items
+-- Radiant Grief (1.0): "Grants Skill: Level 19 Radiance" replaces 0.5's "Enemies in your Presence are Ignited as though
+-- dealt 200 Base Fire Damage". Source: the item tooltip shown on ExileCon 2026 Day 1 (2:53:42), transcribed by poe2db as
+-- the "Deferred" Radiant Grief. The skill's own tooltip was never shown, so nothing about it can be calculated.
+ascendancySkill({
+	id = "RadiancePlayer", name = "Radiance", color = 2, weaponTypes = nil, fromItem = true,
+	types = { SkillType.Fire, SkillType.Persistent },
+	description = "(Preview, granted by Radiant Grief at level 19. Only its name was shown. It presumably carries the Ignite in your Presence that the 0.5 helmet had as a modifier (as though dealt 200 Base Fire Damage), now as a skill that can be Supported, but its numbers are unknown, so it is not calculated. The helmet's 'Increases and Reductions to Light Radius also apply to Ignite Magnitude' line is calculated and scales all of your Ignites.)",
+	spec = { mana = 0 },
+	statSets = { unknownStatSet("Radiance", { area = true }) },
+})
+
 end
