@@ -3104,6 +3104,7 @@ local specialModList = {
 		flag("ColdCannotChill"),
 		flag("ColdCannotFreeze"),
 	},
+	["(%a+) damage from hits also contributes to flammability and ignite magnitudes"] = function(_, sourceType) return { flag(firstToUpper(sourceType) .. "CanIgnite") } end,
 	["lightning damage from hits contributes to freeze buildup instead of shock chance"] = {
 		flag("LightningCanFreeze"),
 		flag("LightningCannotShock"),

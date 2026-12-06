@@ -313,4 +313,21 @@ gems["Metadata/Items/Gems/SkillGemRadiance"] = {
 	naturalMaxLevel = 20,
 }
 
+-- Frostflame, granted by the 1.0 Blueflame Bracers (see the Unique items section of act_preview.lua)
+gems["Metadata/Items/Gems/SkillGemFrostflame"] = {
+	name = "Frostflame",
+	baseTypeName = "Frostflame",
+	gameId = "Metadata/Items/Gems/SkillGemFrostflame",
+	variantId = "Frostflame",
+	grantedEffectId = "FrostflamePlayer",
+	tags = { grants_active_skill = true, spell = true, buff = true, persistent = true, trigger = true, cold = true, fire = true, duration = true },
+	gemType = "Buff",
+	tagString = "Spell, Buff, Persistent, Trigger, Cold, Fire, Duration",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
 return gems

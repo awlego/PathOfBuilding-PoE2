@@ -2226,6 +2226,33 @@ ascendancySkill({
 	statSets = { radianceSet },
 })
 
+-- Blueflame Bracers (1.0): "Grants Skill: Level 19 Frostflame". Source: poe2db's "Deferred" Blueflame Bracers and its
+-- Frostflame page (level 19 only): Buff, Persistent, Trigger, Cold, Fire, Duration. "While active, ice latches onto enemies
+-- you Ignite, rapidly Freezing them but preventing them from being Ignited further until the Ignite expires. Trigger
+-- Volatile Ice on Enemies when you Ignite them." Volatile Ice: Instant, Critical Hit Chance 12%, Deals 70 to 105 Cold
+-- Damage, hits enemies every 0.5 seconds until the affected Ignite expires, 5% more Freeze Buildup for each 1% of the
+-- enemy's Ailment Threshold dealt by the affected Ignite per second.
+-- Calculated as Volatile Ice hitting an Ignited enemy twice per second. Other levels follow the spell curve used for
+-- Radiance above, normalised to level 19 (a guess). The Freeze Buildup bonus is not modelled.
+local volatileIceSet = statSet("Volatile Ice", { spell = true, hit = true }, nil, { }, { "spell_minimum_base_cold_damage", "spell_maximum_base_cold_damage" }, {
+	skill("hitTimeOverride", 0.5),
+})
+for gemLevel, entry in ipairs(volatileIceSet.levels) do
+	entry[1] = roundTo(70 * radianceSpellCurve[gemLevel] / radianceSpellCurve[19], 0)
+	entry[2] = roundTo(105 * radianceSpellCurve[gemLevel] / radianceSpellCurve[19], 0)
+	entry.statInterpolation = { 1, 1 }
+end
+local frostflame = ascendancySkill({
+	id = "FrostflamePlayer", name = "Frostflame", color = 3, weaponTypes = nil, fromItem = true,
+	types = { SkillType.Spell, SkillType.Cold, SkillType.Fire, SkillType.Persistent, SkillType.Duration, SkillType.Damage },
+	description = "While active, ice latches onto enemies you Ignite, rapidly Freezing them but preventing them from being Ignited further until the Ignite expires. (Preview, granted by Blueflame Bracers at level 19: Triggers Volatile Ice on Enemies when you Ignite them, which deals 70 to 105 Cold Damage with 12% Critical Hit Chance every 0.5 seconds until the Ignite expires. Calculated as Volatile Ice hitting an Ignited enemy twice per second; the 'more Freeze Buildup per Ignite threshold dealt' is not modelled. Only level 19 was shown, other levels are a guess.)",
+	spec = { mana = 0 },
+	statSets = { volatileIceSet },
+})
+for _, entry in ipairs(frostflame.levels) do
+	entry.critChance = 12
+end
+
 ------------------------------------------------------------------------------------------- Infernalist (Witch ascendancy)
 -- Skills granted by the reworked Infernalist (TreeData/1_0, spec_1_0.INFERNALIST). Source: vaal.tools/release-1-0/infernalist,
 -- tooltips at level 13 (Requires Level 52): Pyromantic Pact (Gingerhair 6:21), the Covenants (Apollo Play 0:19, Hax 8:00).

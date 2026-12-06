@@ -291,12 +291,19 @@ League: Dawn of the Hunt
 Blueflame Bracers
 Goldcast Cuffs
 Variant: Pre 0.1.1
-Variant: Current
+Variant: 0.1.1
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:3}Grants Skill: Level 19 Frostflame
+{variant:3}134% increased Armour and Energy Shield
 {variant:2}+20 to maximum Energy Shield
-+(10-20) to Intelligence
-+(5-15)% to Fire Resistance
-+(5-15)% to Cold Resistance
+{variant:1,2}+(10-20) to Intelligence
+{variant:1,2}+(5-15)% to Fire Resistance
+{variant:3}+23% to Fire Resistance
+{variant:1,2}+(5-15)% to Cold Resistance
+{variant:3}+21% to Cold Resistance
 100% of Fire Damage Converted to Cold Damage
+{variant:3}Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes
 ]],[[
 Gravebind
 Rope Cuffs
