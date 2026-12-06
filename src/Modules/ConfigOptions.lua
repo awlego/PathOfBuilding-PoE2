@@ -804,6 +804,12 @@ local configSettings = {
 	{ var = "conditionEmpowered", type = "check", label = "Is the skill Empowered?", ifCond = "Empowered", tooltip = "Skills can be temporarily Empowered by certain buff skills.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Empowered", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "conditionHighMana", type = "check", label = "Do you have High Mana?", ifCond = "HighMana", tooltip = "High Mana is a 1.0 mechanic whose threshold has not been revealed.\nPyromantic Pact's effects are doubled while you have High Mana.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:HighMana", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionInCovenant", type = "check", label = "Are you within your Covenant?", ifCond = "InCovenant", tooltip = "The Infernalist's Covenants grant their Covenant Buff to you and Allies within the Covenant.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:InCovenant", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "multiplierWoCExpiredDuration", type = "count", label = "% Wave of Conviction duration expired:", ifMod = "WaveOfConvictionDurationDotMulti", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:WoCDurationExpired", "BASE", m_min(val, 100), "Config", { type = "Condition", var = "Effective" })
 	end },

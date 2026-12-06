@@ -13734,7 +13734,6 @@ return {
 		},
 		[766]={
 			nodes={
-				[1]=18158
 			},
 			orbits={
 				[1]=0
@@ -13838,7 +13837,6 @@ return {
 		},
 		[774]={
 			nodes={
-				[1]=63484
 			},
 			orbits={
 				[1]=0
@@ -14075,25 +14073,20 @@ return {
 		[793]={
 			nodes={
 				[1]=36564,
-				[2]=17754,
-				[3]=24039,
-				[4]=46644,
-				[5]=18348,
-				[6]=25239,
-				[7]=61267,
-				[8]=13174,
-				[9]=34419,
-				[10]=19482,
-				[11]=39470,
-				[12]=770,
-				[13]=46016,
-				[14]=8854,
-				[15]=7793,
-				[16]=64379,
-				[17]=63894,
-				[18]=23880,
-				[19]=24135,
-				[20]=32699
+				[2]=24039,
+				[3]=46644,
+				[4]=18348,
+				[5]=25239,
+				[6]=61267,
+				[7]=19482,
+				[8]=39470,
+				[9]=46016,
+				[10]=8854,
+				[11]=7793,
+				[12]=64379,
+				[13]=63894,
+				[14]=24135,
+				[15]=32699
 			},
 			orbits={
 				[1]=6,
@@ -14680,7 +14673,6 @@ return {
 		},
 		[843]={
 			nodes={
-				[1]=10694
 			},
 			orbits={
 				[1]=0
@@ -34850,6 +34842,116 @@ return {
 			},
 			x=9836.99,
 			y=-11415.47
+		},
+		[2699]={
+			nodes={
+				[1]=206
+			},
+			orbits={
+				[1]=0
+			},
+			x=-8474.04,
+			y=-13728.34
+		},
+		[2700]={
+			nodes={
+				[1]=63484
+			},
+			orbits={
+				[1]=0
+			},
+			x=-9246.73,
+			y=-13525.94
+		},
+		[2701]={
+			nodes={
+				[1]=23880
+			},
+			orbits={
+				[1]=0
+			},
+			x=-9027.43,
+			y=-13522.76
+		},
+		[2702]={
+			nodes={
+				[1]=18158
+			},
+			orbits={
+				[1]=0
+			},
+			x=-9439.08,
+			y=-13374.95
+		},
+		[2703]={
+			nodes={
+				[1]=13174
+			},
+			orbits={
+				[1]=0
+			},
+			x=-8595.49,
+			y=-13509.9
+		},
+		[2704]={
+			nodes={
+				[1]=207
+			},
+			orbits={
+				[1]=0
+			},
+			x=-8845.19,
+			y=-13368.54
+		},
+		[2705]={
+			nodes={
+				[1]=208
+			},
+			orbits={
+				[1]=0
+			},
+			x=-9439.08,
+			y=-13089.06
+		},
+		[2706]={
+			nodes={
+				[1]=17754
+			},
+			orbits={
+				[1]=0
+			},
+			x=-9614.53,
+			y=-12857.74
+		},
+		[2707]={
+			nodes={
+				[1]=209
+			},
+			orbits={
+				[1]=0
+			},
+			x=-8474.04,
+			y=-13898.34
+		},
+		[2708]={
+			nodes={
+				[1]=210
+			},
+			orbits={
+				[1]=0
+			},
+			x=-8389.04,
+			y=-13875.56
+		},
+		[2709]={
+			nodes={
+				[1]=211
+			},
+			orbits={
+				[1]=0
+			},
+			x=-8326.82,
+			y=-13813.34
 		}
 	},
 	jewelSlots={
@@ -36090,6 +36192,164 @@ return {
 			},
 			stringId="AscendancyShadow1CadiganOption4"
 		},
+		[206]={
+			ascendancyName="Infernalist",
+			connections={
+				[1]={
+					id=209,
+					orbit=0
+				},
+				[2]={
+					id=210,
+					orbit=0
+				},
+				[3]={
+					id=211,
+					orbit=0
+				}
+			},
+			group=2699,
+			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
+			isMultipleChoice=true,
+			isNotable=true,
+			name="Infernal Covenant",
+			nodeOverlay={
+				alloc="InfernalistFrameLargeAllocated",
+				path="InfernalistFrameLargeCanAllocate",
+				unalloc="InfernalistFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: new for 1.0, Apollo Play 0:18; it takes Grinning Immolation's place",
+			predictionStatus="new",
+			skill=206,
+			stats={
+			},
+			stringId="AscendancyInfernalistPredicted2"
+		},
+		[207]={
+			ascendancyName="Infernalist",
+			connections={
+			},
+			group=2704,
+			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalistInfernalHeat.dds",
+			isNotable=true,
+			name="Vassal of K'Tash",
+			nodeOverlay={
+				alloc="InfernalistFrameLargeAllocated",
+				path="InfernalistFrameLargeCanAllocate",
+				unalloc="InfernalistFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: new for 1.0, Apollo Play 0:30; it takes the 0.5 Pyromantic Pact's place",
+			predictionStatus="new",
+			skill=207,
+			stats={
+				[1]="Grants Skill: Demon Magus"
+			},
+			stringId="AscendancyInfernalistPredicted11"
+		},
+		[208]={
+			ascendancyName="Infernalist",
+			connections={
+				[1]={
+					id=17754,
+					orbit=0
+				}
+			},
+			group=2705,
+			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalistNode.dds",
+			name="Small Passive (not revealed)",
+			nodeOverlay={
+				alloc="InfernalistFrameSmallAllocated",
+				path="InfernalistFrameSmallCanAllocate",
+				unalloc="InfernalistFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: position seen, stats not revealed; the link from Bringer of Flame is a guess",
+			predictionStatus="new",
+			skill=208,
+			stats={
+			},
+			stringId="AscendancyInfernalistPredicted13"
+		},
+		[209]={
+			ascendancyName="Infernalist",
+			connections={
+			},
+			group=2707,
+			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
+			isMultipleChoiceOption=true,
+			name="Covenant of Beidat",
+			nodeOverlay={
+				alloc="InfernalistFrameSmallAllocated",
+				path="InfernalistFrameSmallCanAllocate",
+				unalloc="InfernalistFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: option 1 of Infernal Covenant; placed beside it (options are not drawn on vaal.tools)",
+			predictionStatus="new",
+			skill=209,
+			stats={
+				[1]="Grants Skill: Covenant of Beidat"
+			},
+			stringId="AscendancyInfernalistCovenantOption1"
+		},
+		[210]={
+			ascendancyName="Infernalist",
+			connections={
+			},
+			group=2708,
+			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
+			isMultipleChoiceOption=true,
+			name="Covenant of Ghorr",
+			nodeOverlay={
+				alloc="InfernalistFrameSmallAllocated",
+				path="InfernalistFrameSmallCanAllocate",
+				unalloc="InfernalistFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: option 2 of Infernal Covenant; placed beside it (options are not drawn on vaal.tools)",
+			predictionStatus="new",
+			skill=210,
+			stats={
+				[1]="Grants Skill: Covenant of Ghorr"
+			},
+			stringId="AscendancyInfernalistCovenantOption2"
+		},
+		[211]={
+			ascendancyName="Infernalist",
+			connections={
+			},
+			group=2709,
+			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
+			isMultipleChoiceOption=true,
+			name="Covenant of K'Tash",
+			nodeOverlay={
+				alloc="InfernalistFrameSmallAllocated",
+				path="InfernalistFrameSmallCanAllocate",
+				unalloc="InfernalistFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: option 3 of Infernal Covenant; placed beside it (options are not drawn on vaal.tools)",
+			predictionStatus="new",
+			skill=211,
+			stats={
+				[1]="Grants Skill: Covenant of K'Tash"
+			},
+			stringId="AscendancyInfernalistCovenantOption3"
+		},
 		[229]={
 			connections={
 				[1]={
@@ -37002,30 +37262,6 @@ return {
 				[1]="Companions gain added Attack damage equal to 60% of your main hand Weapon's damage"
 			},
 			stringId="AscendancyHuntress2Notable4"
-		},
-		[770]={
-			ascendancyName="Infernalist",
-			connections={
-				[1]={
-					id=10694,
-					orbit=-7
-				}
-			},
-			group=793,
-			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalistNode.dds",
-			name="Mana",
-			nodeOverlay={
-				alloc="InfernalistFrameSmallAllocated",
-				path="InfernalistFrameSmallCanAllocate",
-				unalloc="InfernalistFrameSmallNormal"
-			},
-			orbit=6,
-			orbitIndex=7,
-			skill=770,
-			stats={
-				[1]="3% increased maximum Mana"
-			},
-			stringId="AscendancyWitch1Small11"
 		},
 		[857]={
 			activeEffectImage="Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryEnergyPattern",
@@ -47651,6 +47887,9 @@ return {
 			},
 			orbit=9,
 			orbitIndex=130,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: 0.5.5 node, same place",
+			predictionStatus="same",
 			skill=7793,
 			stats={
 				[1]="3% increased maximum Life"
@@ -49391,6 +49630,9 @@ return {
 			},
 			orbit=8,
 			orbitIndex=54,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: 0.5.5 node, same place",
+			predictionStatus="same",
 			skill=8854,
 			stats={
 				[1]="3% increased maximum Life"
@@ -52755,29 +52997,6 @@ return {
 				[1]="+4% to maximum Block chance"
 			},
 			stringId="shield18_"
-		},
-		[10694]={
-			ascendancyName="Infernalist",
-			connections={
-			},
-			group=843,
-			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalistInfernalHeat.dds",
-			isNotable=true,
-			name="Seething Body",
-			nodeOverlay={
-				alloc="InfernalistFrameLargeAllocated",
-				path="InfernalistFrameLargeCanAllocate",
-				unalloc="InfernalistFrameLargeNormal"
-			},
-			orbit=0,
-			orbitIndex=0,
-			skill=10694,
-			stats={
-				[1]="Gain Elemental Archon when you cast a Spell while on High Infernal Flame",
-				[2]="Elemental Archon does not expire while on High Infernal Flame",
-				[3]="Lose Elemental Archon on reaching maximum Infernal Flame"
-			},
-			stringId="AscendancyWitch1Notable11_"
 		},
 		[10727]={
 			connections={
@@ -56263,12 +56482,8 @@ return {
 		[13174]={
 			ascendancyName="Infernalist",
 			connections={
-				[1]={
-					id=770,
-					orbit=0
-				}
 			},
-			group=793,
+			group=2703,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/Fireblood.dds",
 			isNotable=true,
 			name="Pyromantic Pact",
@@ -56277,15 +56492,15 @@ return {
 				path="InfernalistFrameLargeCanAllocate",
 				unalloc="InfernalistFrameLargeNormal"
 			},
-			orbit=6,
-			orbitIndex=3,
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: changed for 1.0, Apollo Play 0:28; moved to Loyal Hellhound's place",
+			predictionStatus="spoiled",
 			skill=13174,
 			stats={
-				[1]="Maximum Mana is replaced by twice as much Maximum Infernal Flame",
-				[2]="Gain Infernal Flame instead of spending Mana for Skill costs",
-				[3]="Take maximum Life and Energy Shield as Fire Damage when Infernal Flame reaches maximum",
-				[4]="Lose all Infernal Flame on reaching maximum Infernal Flame",
-				[5]="25% of Infernal Flame lost per second if none was gained in the past 2 seconds"
+				[1]="Grants Skill: Pyromantic Pact",
+				[2]="Gain 5% of Damage as Extra Fire Damage"
 			},
 			stringId="AscendancyWitch1Notable7"
 		},
@@ -63656,20 +63871,23 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 			},
-			group=793,
+			group=2706,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalFamiliar.dds",
 			isNotable=true,
-			name="Loyal Hellhound",
+			name="Loyal Pack",
 			nodeOverlay={
 				alloc="InfernalistFrameLargeAllocated",
 				path="InfernalistFrameLargeCanAllocate",
 				unalloc="InfernalistFrameLargeNormal"
 			},
-			orbit=8,
-			orbitIndex=7,
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: tooltip, DEADRABB1T 7:11; its position is unconfirmed: put in the one unrevealed notable slot",
+			predictionStatus="guess",
 			skill=17754,
 			stats={
-				[1]="Grants Skill: Summon Infernal Hound"
+				[1]="Summon 2 additional Infernal Hounds"
 			},
 			stringId="AscendancyWitch1Notable10"
 		},
@@ -64281,8 +64499,12 @@ return {
 		[18158]={
 			ascendancyName="Infernalist",
 			connections={
+				[1]={
+					id=208,
+					orbit=0
+				}
 			},
-			group=766,
+			group=2702,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/FuryManifest.dds",
 			isNotable=true,
 			name="Bringer of Flame",
@@ -64293,6 +64515,9 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: 0.5.5 node, moved a little",
+			predictionStatus="moved",
 			skill=18158,
 			stats={
 				[1]="All Damage from you and Allies in your Presence",
@@ -64466,6 +64691,9 @@ return {
 			},
 			orbit=8,
 			orbitIndex=60,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: 0.5.5 node, same place",
+			predictionStatus="same",
 			skill=18348,
 			stats={
 				[1]="20% of Physical Damage taken as Chaos Damage",
@@ -66486,6 +66714,9 @@ return {
 			},
 			orbit=9,
 			orbitIndex=109,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: 0.5.5 node, same place",
+			predictionStatus="same",
 			skill=19482,
 			stats={
 				[1]="3% increased maximum Life"
@@ -72683,11 +72914,11 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 				[1]={
-					id=13174,
-					orbit=3
+					id=207,
+					orbit=0
 				}
 			},
-			group=793,
+			group=2701,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalistNode.dds",
 			name="Mana",
 			nodeOverlay={
@@ -72695,8 +72926,11 @@ return {
 				path="InfernalistFrameSmallCanAllocate",
 				unalloc="InfernalistFrameSmallNormal"
 			},
-			orbit=8,
+			orbit=0,
 			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: 0.5.5 node, moved; now leads to Vassal of K'Tash",
+			predictionStatus="moved",
 			skill=23880,
 			stats={
 				[1]="3% increased maximum Mana"
@@ -72989,9 +73223,12 @@ return {
 			},
 			orbit=5,
 			orbitIndex=51,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: changed for 1.0 (25% to 33% Life reserved), DEADRABB1T 7:05, Gingerhair 3:01",
+			predictionStatus="spoiled",
 			skill=24039,
 			stats={
-				[1]="Reserves 25% of Life",
+				[1]="Reserves 33% of Life",
 				[2]="+1 to Maximum Energy Shield per 8 Maximum Life"
 			},
 			stringId="AscendancyWitch1Notable2"
@@ -73064,7 +73301,7 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 				[1]={
-					id=34419,
+					id=206,
 					orbit=0
 				}
 			},
@@ -73078,6 +73315,9 @@ return {
 			},
 			orbit=9,
 			orbitIndex=6,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: 0.5.5 node, same place",
+			predictionStatus="same",
 			skill=24135,
 			stats={
 				[1]="12% increased Critical Hit Chance"
@@ -74744,6 +74984,9 @@ return {
 			},
 			orbit=8,
 			orbitIndex=66,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: 0.5.5 node, same place",
+			predictionStatus="same",
 			skill=25239,
 			stats={
 				[1]="Grants Skill: Demon Form"
@@ -86767,28 +87010,28 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 				[1]={
-					id=7793,
-					orbit=0
-				},
-				[2]={
-					id=23880,
-					orbit=0
-				},
-				[3]={
 					id=24135,
 					orbit=0
 				},
-				[4]={
-					id=39470,
-					orbit=4
+				[2]={
+					id=7793,
+					orbit=0
 				},
-				[5]={
+				[3]={
 					id=64379,
 					orbit=-9
 				},
-				[6]={
+				[4]={
 					id=63484,
-					orbit=-9
+					orbit=0
+				},
+				[5]={
+					id=23880,
+					orbit=0
+				},
+				[6]={
+					id=39470,
+					orbit=4
 				}
 			},
 			group=793,
@@ -86802,6 +87045,9 @@ return {
 			},
 			orbit=9,
 			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: start",
+			predictionStatus="same",
 			skill=32699,
 			stats={
 			},
@@ -89896,28 +90142,6 @@ return {
 				[1]="12% increased Physical Damage"
 			},
 			stringId="physical52"
-		},
-		[34419]={
-			ascendancyName="Infernalist",
-			connections={
-			},
-			group=793,
-			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
-			isNotable=true,
-			name="Grinning Immolation",
-			nodeOverlay={
-				alloc="InfernalistFrameLargeAllocated",
-				path="InfernalistFrameLargeCanAllocate",
-				unalloc="InfernalistFrameLargeNormal"
-			},
-			orbit=9,
-			orbitIndex=12,
-			skill=34419,
-			stats={
-				[1]="Become Ignited when you deal a Critical Hit, taking 15% of your maximum Life and Energy Shield as Fire Damage per second",
-				[2]="50% more Critical Damage Bonus"
-			},
-			stringId="AscendancyWitch1Notable9"
 		},
 		[34425]={
 			activeEffectImage="Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryChaosPattern",
@@ -93567,9 +93791,12 @@ return {
 			},
 			orbit=9,
 			orbitIndex=100,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: changed for 1.0 (25% to 33% Life reserved), DEADRABB1T 7:00, Gingerhair 3:01",
+			predictionStatus="spoiled",
 			skill=36564,
 			stats={
-				[1]="Reserves 25% of Life",
+				[1]="Reserves 33% of Life",
 				[2]="+1 to Maximum Mana per 6 Maximum Life"
 			},
 			stringId="AscendancyWitch1Notable1"
@@ -98543,8 +98770,8 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 				[1]={
-					id=17754,
-					orbit=-6
+					id=13174,
+					orbit=0
 				}
 			},
 			group=793,
@@ -98557,6 +98784,9 @@ return {
 			},
 			orbit=8,
 			orbitIndex=3,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: 0.5.5 node, same place; now leads to Pyromantic Pact",
+			predictionStatus="same",
 			skill=39470,
 			stats={
 				[1]="Minions have 12% increased maximum Life"
@@ -108969,6 +109199,9 @@ return {
 			},
 			orbit=6,
 			orbitIndex=54,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: 0.5.5 node, same place",
+			predictionStatus="same",
 			skill=46016,
 			stats={
 				[1]="3% increased maximum Life"
@@ -110135,9 +110368,12 @@ return {
 			},
 			orbit=8,
 			orbitIndex=48,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: changed for 1.0 (25% to 33% Life reserved), DEADRABB1T 7:02, Gingerhair 3:01",
+			predictionStatus="spoiled",
 			skill=46644,
 			stats={
-				[1]="Reserves 25% of Life",
+				[1]="Reserves 33% of Life",
 				[2]="+1 to Maximum Spirit per 25 Maximum Life"
 			},
 			stringId="AscendancyWitch1Notable3"
@@ -139128,6 +139364,9 @@ return {
 			},
 			orbit=6,
 			orbitIndex=60,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: 0.5.5 node, same place",
+			predictionStatus="same",
 			skill=61267,
 			stats={
 				[1]="Demonflame has no maximum"
@@ -155022,10 +155261,10 @@ return {
 			connections={
 				[1]={
 					id=18158,
-					orbit=7
+					orbit=0
 				}
 			},
-			group=774,
+			group=2700,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalistNode.dds",
 			name="Flammability Magnitude",
 			nodeOverlay={
@@ -155035,6 +155274,9 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: 0.5.5 node, moved",
+			predictionStatus="moved",
 			skill=63484,
 			stats={
 				[1]="40% increased Flammability Magnitude"
@@ -155768,6 +156010,9 @@ return {
 			},
 			orbit=6,
 			orbitIndex=64,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: 0.5.5 node, same place",
+			predictionStatus="same",
 			skill=63894,
 			stats={
 				[1]="12% increased Spell Damage"
@@ -156452,6 +156697,9 @@ return {
 			},
 			orbit=8,
 			orbitIndex=69,
+			predictionFrom="vaal.tools/release-1-0/infernalist",
+			predictionNote="Infernalist ascendancy: 0.5.5 node, same place",
+			predictionStatus="same",
 			skill=64379,
 			stats={
 				[1]="12% increased Spell Damage"

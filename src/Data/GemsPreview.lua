@@ -269,6 +269,11 @@ for _, def in ipairs({
 	{ "DartTraps", "Dart Traps", "Attack", "Attack, Trigger, Projectile, Hazard", { "attack", "trigger", "projectile", "hazard" } },
 	{ "IzarosPrototype", "Izaro's Prototype", "Buff", "", { } },
 	{ "CadigansMasterwork", "Cadigan's Masterwork", "Buff", "", { } },
+	-- Infernalist (Witch ascendancy, reworked for 1.0); see the Infernalist section of act_preview.lua
+	{ "PyromanticPact", "Pyromantic Pact", "Buff", "Buff, Persistent, Fire", { "buff", "persistent", "fire" } },
+	{ "CovenantOfBeidat", "Covenant of Beidat", "Spell", "Spell, AoE, Physical, Duration", { "spell", "area", "physical", "duration" } },
+	{ "CovenantOfGhorr", "Covenant of Ghorr", "Spell", "Spell, Minion, AoE, Duration", { "spell", "minion", "area", "duration" } },
+	{ "CovenantOfKTash", "Covenant of K'Tash", "Spell", "Spell, AoE, Duration", { "spell", "area", "duration" } },
 }) do
 	local tags = { grants_active_skill = true }
 	for _, tag in ipairs(def[5]) do

@@ -930,6 +930,95 @@ def add_ascendancy(A, share_with, source):
 add_ascendancy(spec.KNIGHT, "Mercenary", "vaal.tools/release-1-0/knight")
 add_ascendancy(spec.INFILTRATOR, "Monk", "vaal.tools/release-1-0/infiltrator")
 
+
+# A 0.5 ascendancy changed in place: nodes keep their ids where they are the same passive, move to the revealed layout,
+# get new stats, or go; the revealed links replace the 0.5 ones (a 0.5 link between two nodes that did not move keeps
+# its drawn arc). Removed ascendancy nodes get no ghost: the ghost overlay only covers the main tree.
+def rework_ascendancy(R, source):
+    an = R["ascendancy"]
+    asc = next(a for c in tree["classes"] for a in c["ascendancies"] if a["id"] == an)
+    ax, ay = asc["background"]["x"], asc["background"]["y"]
+    old_ids = {k for k, v in nodes.items() if v.get("ascendancyName") == an}
+    used = {v[0] for v in R["nodes"].values() if v[0]} | set(R["removed"])
+    assert used == old_ids, "every 0.5 %s node must be kept or removed: %s" % (an, sorted(old_ids ^ used))
+    old_links = {}
+    for k in old_ids:
+        for c in nodes[k].get("connections", []):
+            old_links[frozenset((k, str(c["id"])))] = (k, c["orbit"])
+    for k in old_ids:
+        nodes[k]["connections"] = []
+    for k, reason in R["removed"].items():
+        n = nodes.pop(k)
+        groups[n["group"] - 1]["nodes"] = [m for m in groups[n["group"] - 1]["nodes"] if str(m) != k]
+        log.append("%-8s removed %s (%s)" % (an.lower()[:8], n["name"], reason))
+    overlay = {size: next(v["nodeOverlay"] for k, v in nodes.items() if k in old_ids and bool(v.get("isNotable")) == (size == "Large"))
+               for size in ("Small", "Large")}
+    ids = iter(range(R["first_id"], R["first_id"] + 50))
+
+    def target(btn):
+        left, top, width = btn
+        return (ax + R["offset"][0] + (left + width / 2 - 50) * R["scale"], ay + R["offset"][1] + (top + width / 2 - 50) * R["scale"])
+
+    def new_node(name, xy, small, icon, string_id):
+        nid = next(ids)
+        assert str(nid) not in nodes and nid not in used_ids, nid
+        used_ids.add(nid)
+        g = new_group(*xy)
+        nodes[str(nid)] = {"ascendancyName": an, "connections": [], "group": g, "icon": icon, "name": name,
+                           "nodeOverlay": copy.deepcopy(overlay["Small" if small else "Large"]), "orbit": 0, "orbitIndex": 0,
+                           "skill": nid, "stats": [], "stringId": string_id}
+        groups[g - 1]["nodes"].append(nid)
+        return str(nid)
+
+    key, stayed = {}, set()
+    for i, (name, (old, btn, status, ch, evidence)) in enumerate(R["nodes"].items()):
+        xy = target(btn)
+        icon = ch.get("icon") and "Art/2DArt/SkillIcons/passives/%s/%s.dds" % (an, ch["icon"])
+        if old:
+            k = old
+            if math.dist(xy, pos(nodes[k])) <= R["keep_units"]:
+                stayed.add(k)
+            else:
+                detach_to(k, *xy)
+        else:
+            k = new_node(ch["name"], xy, ch["kind"] == "small", icon, "Ascendancy%sPredicted%d" % (an, i))
+        n = nodes[k]
+        n["name"] = ch.get("name", n["name"])
+        if "stats" in ch:
+            n["stats"] = list(ch["stats"])
+        if icon:
+            n["icon"] = icon
+        if ch.get("kind") in ("notable", "choice"):
+            n["isNotable"] = True
+        if ch.get("kind") == "choice":
+            n["isMultipleChoice"] = True
+        n.update(predictionStatus=status, predictionNote="%s ascendancy: %s" % (an, evidence), predictionFrom=source)
+        key[name] = k
+    for a, b in R["links"]:
+        a, b = key[a], key[b]
+        was = old_links.get(frozenset((a, b)))
+        if was and a in stayed and b in stayed:
+            connect(was[0], b if was[0] == a else a, was[1], as_drawn=True)
+        else:
+            connect(a, b)
+    for parent, direction, options in R["choices"]:
+        p = nodes[key[parent]]
+        px, py = pos(p)
+        spread = 30 * (len(options) - 1)
+        for j, (name, stats) in enumerate(options):
+            angle = math.radians(direction - spread / 2 + 30 * j)
+            o = new_node(name, (px + math.cos(angle) * R["choice_radius"], py + math.sin(angle) * R["choice_radius"]), True, p["icon"],
+                         "Ascendancy%s%sOption%d" % (an, parent.capitalize(), j + 1))
+            nodes[o].update(stats=list(stats), isMultipleChoiceOption=True, predictionStatus="new", predictionFrom=source,
+                            predictionNote="%s ascendancy: option %d of %s; placed beside it (options are not drawn on vaal.tools)" % (an, j + 1, p["name"]))
+            connect(key[parent], o)
+    counts = collections.Counter(nodes[k].get("predictionStatus") or "same" for k in key.values())
+    log.append("%-8s %s ascendancy reworked: %d nodes (%s), %d removed, %d links  [seen, %s]"
+               % (an.lower()[:8], an, len(key), dict(counts), len(R["removed"]), len(R["links"]), source))
+
+
+rework_ascendancy(spec.INFERNALIST, "vaal.tools/release-1-0/infernalist")
+
 # ======================================================================= write
 tree["predictionRemoved"] = removed_ghosts
 tree["predictionCoverage"] = [{"view": c["view"], "closeup": bool(c.get("closeup")), "poly": c["poly"]} for c in F["coverage"]]

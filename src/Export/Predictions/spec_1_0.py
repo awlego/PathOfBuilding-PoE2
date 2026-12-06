@@ -615,3 +615,91 @@ INFILTRATOR = {
     ],
     "choice_radius_px": 70,
 }
+
+
+# Infernalist (Witch) rework: the 0.5 ascendancy, changed in place. Source: vaal.tools/release-1-0/infernalist
+# ("Preliminary"), from Apollo Play (0:18-0:31, Portuguese client), Gingerhair's Infernalist video (3:01, 6:21), Hax's
+# Infernalist video (8:00) and DEADRABB1T's Act 5 video (7:00-7:11).
+# btn = vaal.tools' node button (left %, top %, width %) over the 1500x1500 Infernalist art, which is the same art PoB
+# draws: the 15 nodes that kept their place fit "tree offset = 36.63 x (centre % - 50)" from the ascendancy centre to
+# within 5 tree units. Nodes whose fitted spot is within KEEP_UNITS of their 0.5 spot keep their 0.5 orbit placement.
+INFERNALIST = {
+    "ascendancy": "Infernalist",
+    "scale": 36.63,  # tree units per % of the art
+    "offset": (-0.66, 2.41),  # tree units, from the fit
+    "keep_units": 10,
+    "first_id": 206,  # a free run in 0.5 and the predicted tree, after the Infiltrator's; fixed so saved builds keep their nodes
+    # key: (0.5 id or None for a new node, btn, status, changes, evidence)
+    # changes: name/stats/kind ("small", "notable", "choice")/icon (under Art/2DArt/SkillIcons/passives/Infernalist/)
+    "nodes": {
+        "start": ("32699", (48.600, 12.137, 2.850), "same", {}, "start"),
+        "crit": ("24135", (57.521, 12.981, 3.617), "same", {}, "0.5.5 node, same place"),
+        "covenant": (None, (65.138, 15.448, 5.700), "new", {
+            "name": "Infernal Covenant", "kind": "choice", "icon": "ScorchTheEarth"},
+            "new for 1.0, Apollo Play 0:18; it takes Grinning Immolation's place"),
+        "life_af": ("7793", (27.490, 18.331, 3.617), "same", {}, "0.5.5 node, same place"),
+        "spell1": ("64379", (40.571, 19.384, 3.617), "same", {}, "0.5.5 node, same place"),
+        "flamm": ("63484", (45.085, 22.015, 3.617), "moved", {}, "0.5.5 node, moved"),
+        "mana": ("23880", (51.072, 22.102, 3.617), "moved", {}, "0.5.5 node, moved; now leads to Vassal of K'Tash"),
+        "minion": ("39470", (55.862, 19.384, 3.617), "same", {}, "0.5.5 node, same place; now leads to Pyromantic Pact"),
+        "demonic": ("25239", (32.638, 21.434, 5.481), "same", {}, "0.5.5 node, same place"),
+        "bringer": ("18158", (38.902, 25.205, 5.481), "moved", {}, "0.5.5 node, moved a little"),
+        "pyromantic": ("13174", (61.932, 21.521, 5.481), "spoiled", {
+            "stats": ["Grants Skill: Pyromantic Pact", "Gain 5% of Damage as Extra Fire Damage"], "icon": "Fireblood"},
+            "changed for 1.0, Apollo Play 0:28; moved to Loyal Hellhound's place"),
+        "vassal": (None, (55.115, 25.380, 5.481), "new", {
+            "name": "Vassal of K'Tash", "kind": "notable", "stats": ["Grants Skill: Demon Magus"], "icon": "InfernalistInfernalHeat"},
+            "new for 1.0, Apollo Play 0:30; it takes the 0.5 Pyromantic Pact's place"),
+        "spell2": ("63894", (33.478, 30.259, 3.617), "same", {}, "0.5.5 node, same place"),
+        "s_middle": (None, (39.834, 33.942, 3.617), "new", {
+            "name": "Small Passive (not revealed)", "kind": "small", "icon": "InfernalistNode"},
+            "position seen, stats not revealed; the link from Bringer of Flame is a guess"),
+        "altered": ("18348", (21.676, 32.134, 5.481), "same", {}, "0.5.5 node, same place"),
+        "darkness": ("61267", (27.296, 35.466, 5.481), "same", {}, "0.5.5 node, same place"),
+        # The only unrevealed notable slot; Loyal Pack ("position unconfirmed") is the one revealed notable without a place.
+        # Reuses Loyal Hellhound's id.
+        "loyal": ("17754", (34.112, 39.325, 5.481), "guess", {
+            "name": "Loyal Pack", "stats": ["Summon 2 additional Infernal Hounds"]},
+            "tooltip, DEADRABB1T 7:11; its position is unconfirmed: put in the one unrevealed notable slot"),
+        "life_gaze": ("19482", (12.015, 46.221, 3.617), "same", {}, "0.5.5 node, same place"),
+        "life_will": ("8854", (18.739, 47.799, 3.617), "same", {}, "0.5.5 node, same place"),
+        "life_hand": ("46016", (25.187, 47.799, 3.617), "same", {}, "0.5.5 node, same place"),
+        "gaze": ("36564", (13.294, 59.322, 5.481), "spoiled", {
+            "stats": ["Reserves 33% of Life", "+1 to Maximum Mana per 6 Maximum Life"]},
+            "changed for 1.0 (25% to 33% Life reserved), DEADRABB1T 7:00, Gingerhair 3:01"),
+        "will": ("46644", (21.676, 61.602, 5.481), "spoiled", {
+            "stats": ["Reserves 33% of Life", "+1 to Maximum Spirit per 25 Maximum Life"]},
+            "changed for 1.0 (25% to 33% Life reserved), DEADRABB1T 7:02, Gingerhair 3:01"),
+        "hand": ("24039", (29.875, 51.516, 5.481), "spoiled", {
+            "stats": ["Reserves 33% of Life", "+1 to Maximum Energy Shield per 8 Maximum Life"]},
+            "changed for 1.0 (25% to 33% Life reserved), DEADRABB1T 7:05, Gingerhair 3:01"),
+    },
+    # 0.5 nodes gone from the 1.0 layout
+    "removed": {
+        "34419": "Grinning Immolation: not in the 1.0 layout (Infernal Covenant has its place)",
+        "10694": "Seething Body: not in the 1.0 layout",
+        "770": "Mana small before Seething Body: not in the 1.0 layout",
+    },
+    # vaal.tools names each small passive's art after the notable it leads to (covenant-path, magus-path, fire-path,
+    # left-path, upper-left-path, middle-left-path, middle-path, gaze/will/hand-path); the flammability small's art is
+    # "mana-path", taken to be a naming slip: it sits on the 0.5 Flammability -> Bringer of Flame line.
+    "links": [
+        ("start", "crit"), ("crit", "covenant"),
+        ("start", "life_af"), ("life_af", "altered"),
+        ("altered", "life_gaze"), ("life_gaze", "gaze"), ("altered", "life_will"), ("life_will", "will"),
+        ("altered", "life_hand"), ("life_hand", "hand"),
+        ("start", "spell1"), ("spell1", "demonic"), ("demonic", "spell2"), ("spell2", "darkness"),
+        ("start", "flamm"), ("flamm", "bringer"), ("bringer", "s_middle"), ("s_middle", "loyal"),
+        ("start", "mana"), ("mana", "vassal"),
+        ("start", "minion"), ("minion", "pyromantic"),
+    ],
+    # (parent, fan direction in degrees (0 = right, clockwise), [(name, stats)]); options are not drawn on vaal.tools
+    "choices": [
+        ("covenant", -60, [
+            ("Covenant of Beidat", ["Grants Skill: Covenant of Beidat"]),
+            ("Covenant of Ghorr", ["Grants Skill: Covenant of Ghorr"]),
+            ("Covenant of K'Tash", ["Grants Skill: Covenant of K'Tash"]),
+        ]),
+    ],
+    "choice_radius": 170,  # tree units
+}

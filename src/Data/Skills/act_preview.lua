@@ -2226,4 +2226,100 @@ ascendancySkill({
 	statSets = { radianceSet },
 })
 
+------------------------------------------------------------------------------------------- Infernalist (Witch ascendancy)
+-- Skills granted by the reworked Infernalist (TreeData/1_0, spec_1_0.INFERNALIST). Source: vaal.tools/release-1-0/infernalist,
+-- tooltips at level 13 (Requires Level 52): Pyromantic Pact (Gingerhair 6:21), the Covenants (Apollo Play 0:19, Hax 8:00).
+-- Demon Magus (Vassal of K'Tash) is the gem from the poe2db sweep above.
+local INFERNALIST = " (Preview, Infernalist ascendancy: "
+local notChannelledSpell = { { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell } }
+
+-- Pyromantic Pact: Archmage in Fire. Level 13: Non-Channelling Spells Gain 4% of Damage as extra Fire Damage per 100
+-- current Mana and cost an additional 6.8% of maximum Mana, both doubled while you have High Mana. 6.8% at level 13 is
+-- Archmage's cost at level 13, so Archmage's level curve (8% at level 1, -0.1% per level) is used. No reservation was shown.
+-- Current Mana is taken to be unreserved maximum Mana.
+do
+	local levels, setLevels = { }, { }
+	for level = 1, 40 do
+		levels[level] = { levelRequirement = levelRequirement[level] }
+		setLevels[level] = { 800 - 10 * (level - 1), statInterpolation = { 1 }, actorLevel = actorLevel[level] }
+	end
+	local function buff(name, value, ...)
+		return mod(name, "BASE", value, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, notChannelledSpell[1], notChannelledSpell[2], ...)
+	end
+	skills["PyromanticPactPlayer"] = {
+		name = "Pyromantic Pact",
+		baseTypeName = "Pyromantic Pact",
+		color = 3,
+		description = "Causes your Non-Channelling Spells to cost additional Mana based on your maximum Mana and deal extra Fire damage based on your current Mana, both doubled while you have High Mana." .. INFERNALIST .. "granted by Pyromantic Pact. Level 13: Non-Channelling Spells Gain 4% of Damage as extra Fire Damage for each 100 current Mana you have and cost an additional 6.8% of your maximum Mana; doubled while \"Do you have High Mana?\" is checked in the Configuration tab. Current Mana is taken as unreserved maximum Mana; other levels follow Archmage's curve.)",
+		skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.Fire] = true, [SkillType.AttackInPlace] = true, },
+		castTime = 1,
+		qualityStats = { },
+		altQualityStats = { },
+		levels = levels,
+		statSets = {
+			[1] = {
+				label = "Pyromantic Pact",
+				incrementalEffectiveness = 0.054999999701977,
+				statDescriptionScope = "skill_stat_descriptions",
+				statMap = {
+					["pyromantic_pact_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost"] = {
+						buff("ManaCostNoMult", nil, { type = "PercentStat", stat = "Mana", percent = 1 }),
+						buff("ManaCostNoMult", nil, { type = "PercentStat", stat = "Mana", percent = 1 }, { type = "Condition", var = "HighMana" }),
+						div = 100,
+					},
+					["pyromantic_pact_all_damage_%_to_gain_as_fire_to_grant_to_non_channelling_spells_per_100_current_mana"] = {
+						buff("DamageGainAsFire", nil, { type = "PerStat", stat = "ManaUnreserved", div = 100 }),
+						buff("DamageGainAsFire", nil, { type = "PerStat", stat = "ManaUnreserved", div = 100 }, { type = "Condition", var = "HighMana" }),
+					},
+				},
+				baseFlags = { },
+				constantStats = {
+					{ "pyromantic_pact_all_damage_%_to_gain_as_fire_to_grant_to_non_channelling_spells_per_100_current_mana", 4 },
+				},
+				stats = {
+					"pyromantic_pact_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost",
+					"base_deal_no_damage",
+				},
+				levels = setLevels,
+			},
+		},
+	}
+end
+
+-- Infernal Covenant: one Covenant per choice. Level 13 numbers; the level curves are unknown, so every level uses them.
+-- The Covenant Buff is applied while "Are you within your Covenant?" is checked. Costs (percentages of maximum Mana,
+-- Life or Energy Shield), recovery on kill, Tribute of Beidat, the Bloatfly Swarms and Souls are not modelled.
+local covenantTypes = { SkillType.Spell, SkillType.Area, SkillType.Duration, SkillType.Cooldown, SkillType.Buff }
+local function inCovenant(name, modType, value, flags)
+	return mod(name, modType, value, flags or 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "InCovenant" })
+end
+for _, def in ipairs({
+	{ "CovenantOfBeidatPlayer", "Covenant of Beidat", { SkillType.Physical }, 30,
+		"Forms a Covenant of Beidat, draining your Mana while active and sacrificing all your Undead Minions on Cast to grant you Tribute of Beidat. You and Allies deal more Spell Damage and recover Mana on Kill while within the Covenant.",
+		"Cost 25% Mana and 5% Mana per second, Cooldown 30.00s, Cast Time 0.60s. Sacrifices your Undead Minions when Cast to grant Tribute of Beidat for 13.6 seconds per Undead Minion Sacrificed; Covenant Buff grants 11% more Spell Damage and Recover 1% of maximum Mana on Kill; radius 4 metres, duration 8 seconds, Limit 1. Only the more Spell Damage is modelled.",
+		inCovenant("Damage", "MORE", 11, ModFlag.Spell) },
+	{ "CovenantOfGhorrPlayer", "Covenant of Ghorr", { SkillType.Minion, SkillType.CreatesMinion }, 15,
+		"Forms a Covenant of Ghorr that drains your Life while active to create a Swarm of Withering Bloatflies every few seconds. You and Allies deal more Damage over Time and recover Life on Kill while within the Covenant.",
+		"Cost 5% Life per second, Cooldown 15.00s, Cast Time 0.60s. Spawns a Swarm every 2 seconds (Cooldown Recovery Rate also applies), Swarm duration 6 seconds; Covenant Buff grants 11% more Damage over Time and Recover 1% of maximum Life on Kill; radius 4 metres, duration 10 seconds, Limit 1. Only the more Damage over Time is modelled.",
+		inCovenant("Damage", "MORE", 11, ModFlag.Dot) },
+	{ "CovenantOfKTashPlayer", "Covenant of K'Tash", { }, 15,
+		"Forms a Covenant of K'Tash that drains your Energy Shield and interrupts its Recharge while active. You and Allies deal more Minion Damage and recover Energy Shield on Kill while within the Covenant. All allied Minions within the Covenant gain a Soul when Allies within it Kill.",
+		"Cost 5% Energy Shield per second, Cooldown 15.00s, Cast Time 0.60s. Covenant Buff grants a Soul to all Minions within the Covenant on Kill, 11% more Minion Damage and Recover 1% of maximum Energy Shield on Kill; radius 4 metres, duration 10 seconds, Limit 1. Only the more Minion Damage is modelled.",
+		inCovenant("MinionModifier", "LIST", { mod = mod("Damage", "MORE", 11) }) },
+}) do
+	local types = { }
+	for _, skillType in ipairs(covenantTypes) do
+		table.insert(types, skillType)
+	end
+	for _, skillType in ipairs(def[3]) do
+		table.insert(types, skillType)
+	end
+	ascendancySkill({
+		id = def[1], name = def[2], color = 3, weaponTypes = nil, castTime = 0.6, types = types,
+		description = def[5] .. INFERNALIST .. "granted by an Infernal Covenant option. Level 13: " .. def[6] .. ")",
+		spec = { mana = 0, cooldown = def[4] },
+		statSets = { statSet(def[2], { }, nil, { }, { }, { def[7] }) },
+	})
+end
+
 end
