@@ -2546,6 +2546,165 @@ end
 -- modelled.
 skills["SupportVampirismPlayer"].description = skills["SupportVampirismPlayer"].description:gsub("What the Boost does was not shown%.", "vaal.tools: Vampirically Boosted Skills deal 30%% more Physical Damage and Leech 50%% of Physical Damage as Life.")
 
+------------------------------------------------------------------------------- 1.0 patch notes: gem gap-fill (round two)
+-- Package p10/gems2: a second, wider search (web search, poe2db.tw, vaal.tools/release-1-0, poe2wiki, maxroll, mtmmo,
+-- aoeah) for the preview gems above that still have no numbers. Almost none of them has been shown anywhere, so most
+-- stay as they are. What was found is applied here and in sup_dex.lua (Charge Inhibitor, Perfection, Tasalio's Rhythm).
+do
+	-- Lacerate: poe2db.tw's ActiveSkills page now ends its description with the default stance
+	skills["LaceratePlayer"].description = skills["LaceratePlayer"].description:gsub("Can be used with Axes and Swords%.", "Can be used with Axes and Swords. You are in Blood Stance by default.")
+
+	-- Break Endurance and Break Posture: "re-enabled" and "can now be obtained again" (Support Gem Changes). PoB's export
+	-- dropped both in 0.5 as unobtainable (commit 9c93232fb); these are the 0.5 definitions with their old ids.
+	-- Break Endurance's 1.0 chance is per point of the enemy's Power ("Energy" in the translation), which PoB has no
+	-- input for, and Endurance Charges gained this way are not modelled. The notes move Armour Break I-III into its
+	-- family, so it shares their category.
+	skills["SupportEnduranceChargeOnArmourBreak"] = {
+		name = "Break Endurance",
+		description = "Supports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when it Fully Breaks an enemy's Armour. (1.0 patch notes: re-enabled. When Supported Skills Fully Break an enemy's Armour, you have 10% chance per Power of that enemy to gain an Endurance Charge; this chance can Surpass 100%. 0.5 had a flat 40% chance. Not modelled: PoB has no enemy Power input.)",
+		color = 1,
+		support = true,
+		requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
+		addSkillTypes = { },
+		excludeSkillTypes = { },
+		gemFamily = { "ArmourBreak", },
+		levels = {
+			[1] = { levelRequirement = 0, },
+		},
+		statSets = {
+			[1] = {
+				label = "Break Endurance",
+				incrementalEffectiveness = 0.054999999701977,
+				statDescriptionScope = "gem_stat_descriptions",
+				baseFlags = { },
+				constantStats = { },
+				stats = { },
+				levels = {
+					[1] = { actorLevel = 1, },
+				},
+			},
+		},
+	}
+	skills["SupportDazedBreakPlayer"] = {
+		name = "Break Posture",
+		description = "Supports Attacks, causing them to Daze Enemies when they fully Break Armour. (1.0 patch notes: can be obtained again, with no other change. poe2db.tw: Supported Skills apply Daze when fully Breaking Armour; Daze lasts for 8 seconds. Daze is not modelled.)",
+		color = 2,
+		support = true,
+		requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
+		addSkillTypes = { },
+		excludeSkillTypes = { },
+		gemFamily = { "BreakPosture", },
+		levels = {
+			[1] = { levelRequirement = 0, },
+		},
+		statSets = {
+			[1] = {
+				label = "Break Posture",
+				incrementalEffectiveness = 0.054999999701977,
+				statDescriptionScope = "gem_stat_descriptions",
+				baseFlags = { },
+				constantStats = {
+					{ "support_daze_break_duration_ms", 8000 },
+				},
+				stats = {
+					"support_apply_daze_on_armour_break",
+				},
+				levels = {
+					[1] = { actorLevel = 1, },
+				},
+			},
+		},
+	}
+
+	-- Dreamer's Knell: a lineage support in the game files since 0.4 (poe2db.tw) that PoB's export never included. Its
+	-- Small Bell dealt 40% of Default Attack Damage; the 1.0 notes make it scale with the Supported Skill's level instead,
+	-- "dealing 40-125% of Weapon Damage at level 20", read as 40% at level 1 and 125% at level 20 (as Brambleslam's
+	-- "50-109%"). Levels 2-19 follow the shared attack damage curve (damageCurve) by a power law through both ends,
+	-- levels 21-40 keep its shape scaled from level 20. Like the other lineage supports' skills, the Small Bell takes
+	-- the Supported Skill's level (CalcSetup). How often Bells are created and struck is not modelled, so it shows
+	-- the average Hit of one shockwave.
+	skills["SupportDreamersKnellPlayer"] = {
+		name = "Dreamer's Knell",
+		description = "Supports Skills which build Combo, causing them to create Bells when expending Combo. Hitting a Bell with your Skills creates a damaging shockwave. (poe2db.tw: Supported Skills create a Bell for every 2 Combo expended; Bell duration 8 seconds, limit 8 Bells; the Small Bell's shockwave radius is 1 metre. 1.0 patch notes: the Small Bell's Attack Damage scales with the Supported Skill's level, 40% to 125% at level 20.)",
+		color = 2,
+		support = true,
+		requireSkillTypes = { SkillType.ComboStacking, },
+		addSkillTypes = { },
+		excludeSkillTypes = { },
+		gemFamily = { "DreamersKnell", },
+		isLineage = true,
+		flavourText = { "Each initiate hears a bell tolling in their dreams. It is the", "clarion call of the Benevolent Dreamer. From then on,", "they dedicate their lives to a singular purpose.", },
+		levels = {
+			[1] = { levelRequirement = 0, },
+		},
+		statSets = {
+			[1] = {
+				label = "Dreamer's Knell",
+				incrementalEffectiveness = 0.054999999701977,
+				statDescriptionScope = "gem_stat_descriptions",
+				baseFlags = { },
+				constantStats = { },
+				stats = { },
+				levels = {
+					[1] = { actorLevel = 1, },
+				},
+			},
+		},
+	}
+	local bellLevels = { }
+	local bellSetLevels = { }
+	local bellPower = math.log(1.25 / 0.40) / math.log(damageCurve[20] / damageCurve[1])
+	for level = 1, 40 do
+		local multiplier
+		if level <= 20 then
+			multiplier = 0.40 * (damageCurve[level] / damageCurve[1]) ^ bellPower
+		else
+			multiplier = 1.25 * damageCurve[level] / damageCurve[20]
+		end
+		bellLevels[level] = { baseMultiplier = roundTo(multiplier, 2), levelRequirement = 0, cost = { Mana = 0, }, }
+		bellSetLevels[level] = { actorLevel = actorLevel[level], }
+	end
+	skills["TriggeredDreamersKnellPlayer"] = {
+		name = "Small Bell",
+		hidden = true,
+		description = "Creates a Small Bell which can be Hit by your Skills, creating a damaging shockwave. (Preview: Dreamer's Knell's Bell, 1.0 patch notes and poe2db.tw. Shown as the average Hit of one shockwave.)",
+		skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Damage] = true, [SkillType.Area] = true, [SkillType.Attack] = true, [SkillType.Melee] = true, [SkillType.Duration] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, },
+		castTime = 1,
+		qualityStats = { },
+		levels = bellLevels,
+		statSets = {
+			[1] = {
+				label = "Small Bell",
+				incrementalEffectiveness = 0.054999999701977,
+				statDescriptionScope = "skill_stat_descriptions",
+				baseFlags = {
+					attack = true,
+					area = true,
+					duration = true,
+				},
+				constantStats = {
+					{ "active_skill_base_area_of_effect_radius", 10 },
+					{ "base_skill_effect_duration", 8000 },
+				},
+				stats = {
+					"is_area_damage",
+					"base_skill_show_average_damage_instead_of_dps",
+				},
+				levels = bellSetLevels,
+			},
+		},
+	}
+
+	-- Arctic Spark: "Empowered Spark II has been renamed to Arctic Spark and has been reworked. Generating a Power Charge
+	-- with the supported Skill now grants a Buff causing your next 3 Spells cast to Trigger Arctic Spark." The 0.5 gem
+	-- (Empowered Sparks II, poe2db.tw) was never in PoB's export. The reworked Arctic Spark has no published numbers.
+	previewSupport({
+		id = "SupportEmpoweredSparksPlayerTwo", name = "Arctic Spark", color = 3, family = "EmpoweredSparks",
+		description = "Supports Skills which generate Charges. When generating a Power Charge with Supported Skills, your next 3 Spells cast Trigger Arctic Spark. (1.0 patch notes: Empowered Spark II renamed and reworked. The triggered Arctic Spark has no published numbers, so it has no effect in PoB.)",
+		requireSkillTypes = { SkillType.GeneratesCharges },
+	})
+end
+
 ----------------------------------------------------------------------------------------------------- Unique items
 -- Radiant Grief (1.0): "Grants Skill: Level 19 Radiance" replaces 0.5's "Enemies in your Presence are Ignited as though
 -- dealt 200 Base Fire Damage". Source: the item tooltip shown on ExileCon 2026 Day 1 (2:53:42), transcribed by poe2db as
