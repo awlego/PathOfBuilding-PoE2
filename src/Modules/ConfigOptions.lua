@@ -1854,6 +1854,13 @@ Huge sets the radius to 11.
 	{ var = "multiplierPoisonOnEnemy", type = "count", label = "# of Poisons on enemy (if not average):", ifFlag = "PoisonCanStack", implyCond = "Poisoned", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:PoisonStacks", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
+	{ var = "enemyCorruptedBloodPercent", type = "count", label = "Enemy Corrupted Blood (% of max ^xE05030Life^7):", tooltip = "1.0 Corrupted Blood: a target builds up Corrupted Blood to at most half its maximum Life. Life lost from damage\nremoves an equal amount of Corrupted Blood and that Life loss is doubled.\n\nPoB applies this as 'more damage taken' averaged over killing the enemy from full Life: with X% of its Life\nas Corrupted Blood, only (100 - X)% of its Life has to be dealt as damage, i.e. X / (100 - X) more damage\n(50% = 100% more). Set 50 if you keep Corrupted Blood topped up, so the doubling is always active.\nCapped at 50. Not modelled: Energy Shield is not doubled, and the Hit that inflicts Corrupted Blood\ndoes not remove it. Corrupting Cry inflicts 21-1033 Corrupted Blood per Warcry (50% more against Unique\nenemies); compare that with the enemy's Life to pick a value.\n\nOn you, Corrupted Blood effectively removes that much from your Life pool; PoB's EHP does not subtract it.", apply = function(val, modList, enemyModList)
+		local pct = m_min(m_max(val, 0), 50)
+		if pct > 0 then
+			enemyModList:NewMod("Condition:CorruptedBlood", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+			enemyModList:NewMod("DamageTaken", "MORE", 100 * pct / (100 - pct), "Corrupted Blood", { type = "Condition", var = "Effective" })
+		end
+	end },
 	{ var = "multiplierCurseExpiredOnEnemy", type = "count", label = "#% of Curse Expired on enemy:", ifEnemyMult = "CurseExpired", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:CurseExpired", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
