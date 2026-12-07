@@ -466,6 +466,7 @@ local modNameList = {
 	["physical damage prevented recouped as life"] = "PhysicalDamageMitigatedLifeRecoup",
 	["ailment threshold"] = "AilmentThreshold",
 	["elemental ailment threshold"] = "AilmentThreshold",
+	["stun and ailment threshold"] = { "StunThreshold", "AilmentThreshold" },
 	-- Stun/knockback modifiers
 	["stun recovery"] = "StunRecovery",
 	["stun and block recovery"] = "StunRecovery",
