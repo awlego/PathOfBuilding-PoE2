@@ -6569,6 +6569,7 @@ local specialModList = {
 	["(%d+) gloves sockets?"] = {},
 	["(%d+) boots sockets?"] = {},
 	["raven%-touched"] = {},
+	["packleader"] = {}, -- 1.0 Alpha's Howl unique modifier; its effect is not known
 }
 for _, name in pairs(data.keystones) do
 	specialModList[name:lower()] = { mod("Keystone", "LIST", name), flag("Condition:Have"..firstToUpper(name):gsub(" %l", string.upper):gsub(" ", "")) }

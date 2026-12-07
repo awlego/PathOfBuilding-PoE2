@@ -2705,6 +2705,14 @@ do
 	})
 end
 
+
+------------------------------------------------------------------- 1.0 unique gap-fill (package p10/uniq2): rework skills
+-- Werewolf Pack (Alpha's Howl, "Polar Eye" in the notes): poe2db's "Deferred" level 19 tooltip (Minion, Companion,
+-- Persistent, Physical; Requires Level 84; Summons 4 Werewolves). Idle Hands (Idle Hands, "The Wasted Hours"): notes only.
+-- Neither has damage, reservation or buff numbers, so both are numberless stubs like the rework skills above.
+uniqueReworkSkill("WerewolfPackPlayer", "Werewolf Pack", 2, { "Minion", "Companion", "Persistent", "Physical", "CreatesMinion", "CreatesCompanion" }, "Alpha's Howl", "Activate to summon a Pack of Werewolf Companions. Werewolves explode dealing Cold Damage on death. Werewolves can be Buffed by Lunar Blessing. Summons 4 Werewolves (level 19 tooltip)")
+uniqueReworkSkill("IdleHandsPlayer", "Idle Hands", 3, { "Buff", "Persistent" }, "Idle Hands", "While the Skill is active, your hands act of their own accord, periodically creating a Puppet of you that casts one of your Spells from your first active weapon set. Each time the Puppet casts a different Spell, you gain a stack of a Buff that grants increased Skill Speed. The Puppet can only cast damaging Spells you are able to cast, which must be non-Channelling, non-Buff and have no Cooldown.")
+
 ----------------------------------------------------------------------------------------------------- Unique items
 -- Radiant Grief (1.0): "Grants Skill: Level 19 Radiance" replaces 0.5's "Enemies in your Presence are Ignited as though
 -- dealt 200 Base Fire Damage". Source: the item tooltip shown on ExileCon 2026 Day 1 (2:53:42), transcribed by poe2db as
