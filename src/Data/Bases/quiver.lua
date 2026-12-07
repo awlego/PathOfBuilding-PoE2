@@ -40,15 +40,15 @@ itemBases["Blunt Quiver"] = {
 itemBases["Toxic Quiver"] = {
 	type = "Quiver",
 	tags = { default = true, quiver = true, },
-	implicit = "(20-30)% chance to Poison on Hit with Attacks",
-	implicitModTypes = { { "poison", "chaos", "attack", "ailment" }, },
+	implicit = "(15-25)% increased Magnitude of Poison you inflict",
+	implicitModTypes = { { "poison", "chaos", "ailment" }, },
 	req = { level = 39, },
 }
 itemBases["Serrated Quiver"] = {
 	type = "Quiver",
 	tags = { default = true, quiver = true, },
-	implicit = "Attacks have (20-30)% chance to cause Bleeding",
-	implicitModTypes = { { "bleed", "physical", "attack", "ailment" }, },
+	implicit = "Attack Hits have (15-20)% chance to Maim Enemies",
+	implicitModTypes = { { "attack" }, },
 	req = { level = 44, },
 }
 itemBases["Primed Quiver"] = {
