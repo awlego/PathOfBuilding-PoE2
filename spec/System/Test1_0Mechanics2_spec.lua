@@ -68,4 +68,17 @@ describe("1.0 mechanics, second pass", function()
 		-- Unique enemy: three Freezes to Consume
 		assert.are.near(notFrozen * 1.25 * 1.75, skillModList:More(cfg, "AilmentMagnitude"), 0.01)
 	end)
+
+	it("charges the skill cost each time a Totem uses the skill", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nPlated Mace")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Shockwave Totem 20/0  1")
+		local output = rebuild()
+		assert.is_true(output.ManaCost > 0)
+		assert.are.near(output.ManaCost * output.Speed * output.TotemsSummoned, output.ManaPerSecondCost, 0.01)
+		build.configTab.input.TotemsSummoned = 3
+		local three = rebuild()
+		assert.are.equals(3, three.TotemsSummoned)
+		assert.are.near(three.ManaCost * three.Speed * 3, three.ManaPerSecondCost, 0.01)
+	end)
 end)

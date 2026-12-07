@@ -5471,7 +5471,12 @@ function calcs.offence(env, actor, activeSkill)
 
 				local activeTotems = env.modDB:Override(nil, "TotemsSummoned") or skillModList:Sum("BASE", skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit")
 				if skillFlags.totem then
-					ailmentStacks = ailmentStacks * activeTotems
+					if output.Cooldown then
+						-- 1.0: Totems share your cooldown, so together they cannot use the skill more often than it allows
+						ailmentStacks = ailmentStacks * m_min(activeTotems, m_max(output.Cooldown, (output.HitTime or output.Time)) / output.Cooldown)
+					else
+						ailmentStacks = ailmentStacks * activeTotems
+					end
 				end
 				if configStacks > 0 then
 					ailmentStacks = configStacks
@@ -6452,8 +6457,15 @@ function calcs.offence(env, actor, activeSkill)
 				useSpeed = (cooldown and cooldown > 0 and 1 / cooldown or preSpeed)
 				timeType = skillFlags.trap and "trap throwing" or "mine laying"
 			elseif skillFlags.totem then
-				useSpeed = (output.Cooldown and output.Cooldown > 0 and (output.TotemPlacementSpeed > 0 and output.TotemPlacementSpeed or 1 / output.Cooldown) or output.TotemPlacementSpeed) / repeats
-				timeType = "totem placement"
+				-- 1.0: you pay the cost each time a Totem uses the skill, and Totems share your cooldown, so a cooldown
+				-- caps the uses of all Totems together
+				local totems = output.TotemsSummoned or 1
+				useSpeed = output.Speed * totems
+				if output.Cooldown and output.Cooldown > 0 then
+					useSpeed = m_min(useSpeed, repeats / output.Cooldown)
+				end
+				useSpeed = useSpeed / repeats
+				timeType = s_format("use by %d totem%s", totems, totems == 1 and "" or "s")
 			elseif skillModList:Flag(nil, "HasSeals") and skillModList:Flag(nil, "DamageSeal") and skillModList:Flag(nil, "UseMaxUnleash") then
 				useSpeed = env.player.mainSkill.skillData.hitTimeOverride / repeats
 				timeType = "full unleash"
