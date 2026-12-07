@@ -106,4 +106,18 @@ describe("1.0 mechanics, second pass", function()
 		assert.are.equals(speedBefore + 10, env.player.modDB:Sum("INC", { flags = ModFlag.Attack }, "Speed"))
 		assert.are.equals(30, env.player.modDB:Sum("INC", nil, "LifeRegen"))
 	end)
+
+	it("splashes the Poisoned-target Impale explosion onto other nearby enemies", function()
+		build.configTab.input.impaleRemovedByOtherHits = true
+		build.configTab.input.conditionEnemyPoisoned = true
+		local output, env = slamWithMods("50% chance to Impale Enemies on Hit")
+		assert.is_true(output.ImpaleDPS > 0)
+		assert.is_nil(output.ImpaleExplosionSplashDPS)
+		-- the nearby-enemies config is offered once the explosion applies
+		assert.is_truthy(env.multipliersUsed["NearbyEnemies"])
+		build.configTab.input.multiplierNearbyEnemies = 3
+		output = rebuild()
+		-- half of the Impale damage is the explosion; two enemies besides the target take it
+		assert.are.near(output.ImpaleDPS * 0.5 * 2, output.ImpaleExplosionSplashDPS, 0.01)
+	end)
 end)
