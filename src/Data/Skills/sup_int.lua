@@ -38,8 +38,8 @@ skills["SupportAbidingHexPlayer"] = {
 	}
 }
 skills["SupportExplosiveGrowthPlayerTwo"] = {
-	name = "Accelerated Growth II",
-	description = "Supports Plant Skills, causing them to Trigger an explosion after they have been Overgrown, Blinding enemies Hit.",
+	name = "Malignant Growth",
+	description = "Supports Plant Skills, causing them to Trigger an explosion after they have been Overgrown.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Plant, },
@@ -51,7 +51,7 @@ skills["SupportExplosiveGrowthPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Accelerated Growth II",
+			label = "Malignant Growth",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -66,7 +66,7 @@ skills["SupportExplosiveGrowthPlayerTwo"] = {
 	}
 }
 skills["TriggeredExplosiveGrowthPlayerTwo"] = {
-	name = "Accelerated Growth",
+	name = "Malignant Growth",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/ExplosiveGrowth.dds",
 	description = "Spawn a verdant flower that grows and explodes.",
@@ -129,10 +129,9 @@ skills["TriggeredExplosiveGrowthPlayerTwo"] = {
 			},
 			constantStats = {
 				{ "triggered_by_support_explosive_growth_%", 100 },
-				{ "active_skill_base_area_of_effect_radius", 18 },
-				{ "support_explosive_growth_explosion_delay_X_ms", 1200 },
+				{ "active_skill_base_area_of_effect_radius", 25 },
+				{ "support_explosive_growth_explosion_delay_X_ms", 3000 },
 				{ "active_skill_base_secondary_area_of_effect_radius", 20 },
-				{ "global_chance_to_blind_on_hit_%", 100 },
 			},
 			stats = {
 				"spell_minimum_base_physical_damage",
@@ -144,46 +143,46 @@ skills["TriggeredExplosiveGrowthPlayerTwo"] = {
 				"spell_maximum_base_physical_damage",
 			},
 			levels = {
-				[1] = { 4, 6, statInterpolation = { 1, 1, }, actorLevel = 1, },
-				[2] = { 5, 8, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
-				[3] = { 7, 10, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
-				[4] = { 9, 13, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
-				[5] = { 11, 17, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
-				[6] = { 14, 21, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
-				[7] = { 17, 25, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
-				[8] = { 20, 30, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
-				[9] = { 24, 36, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
-				[10] = { 28, 42, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
-				[11] = { 32, 49, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
-				[12] = { 38, 57, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
-				[13] = { 44, 65, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
-				[14] = { 50, 75, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
-				[15] = { 58, 86, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
-				[16] = { 66, 99, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
-				[17] = { 75, 113, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
-				[18] = { 86, 129, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
-				[19] = { 98, 147, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
-				[20] = { 111, 167, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
-				[21] = { 127, 190, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
-				[22] = { 144, 216, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
-				[23] = { 164, 246, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
-				[24] = { 186, 279, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
-				[25] = { 211, 317, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
-				[26] = { 240, 360, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
-				[27] = { 272, 408, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
-				[28] = { 309, 464, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
-				[29] = { 351, 527, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
-				[30] = { 400, 599, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
-				[31] = { 454, 682, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
-				[32] = { 517, 776, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
-				[33] = { 589, 883, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
-				[34] = { 671, 1006, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
-				[35] = { 765, 1148, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
-				[36] = { 873, 1310, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
-				[37] = { 997, 1496, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
-				[38] = { 1140, 1710, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
-				[39] = { 1305, 1957, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
-				[40] = { 1494, 2241, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
+				[1] = { 5, 7, statInterpolation = { 1, 1, }, actorLevel = 1, },
+				[2] = { 6, 10, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 9, 13, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 13, 17, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 16, 24, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 21, 30, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 26, 37, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 32, 46, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 39, 57, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 46, 68, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 54, 81, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 66, 97, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 78, 113, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 90, 133, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 107, 156, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 124, 184, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 144, 214, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 168, 250, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 195, 291, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 225, 338, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 257, 385, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 292, 437, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 332, 498, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 377, 565, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 428, 642, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
+				[26] = { 486, 729, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 551, 826, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 626, 939, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 711, 1067, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 811, 1212, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 920, 1380, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 1048, 1571, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 1194, 1787, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 1360, 2036, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 1551, 2323, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 1770, 2651, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 2021, 3028, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 2311, 3461, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 2645, 3961, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 3028, 4536, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
 			},
 		},
 	}
@@ -294,46 +293,46 @@ skills["TriggeredExplosiveGrowthPlayer"] = {
 				"spell_maximum_base_physical_damage",
 			},
 			levels = {
-				[1] = { 4, 6, statInterpolation = { 1, 1, }, actorLevel = 1, },
-				[2] = { 5, 8, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
-				[3] = { 7, 10, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
-				[4] = { 9, 13, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
-				[5] = { 11, 17, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
-				[6] = { 14, 21, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
-				[7] = { 17, 25, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
-				[8] = { 20, 30, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
-				[9] = { 24, 36, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
-				[10] = { 28, 42, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
-				[11] = { 32, 49, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
-				[12] = { 38, 57, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
-				[13] = { 44, 65, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
-				[14] = { 50, 75, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
-				[15] = { 58, 86, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
-				[16] = { 66, 99, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
-				[17] = { 75, 113, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
-				[18] = { 86, 129, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
-				[19] = { 98, 147, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
-				[20] = { 111, 167, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
-				[21] = { 127, 190, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
-				[22] = { 144, 216, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
-				[23] = { 164, 246, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
-				[24] = { 186, 279, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
-				[25] = { 211, 317, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
-				[26] = { 240, 360, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
-				[27] = { 272, 408, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
-				[28] = { 309, 464, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
-				[29] = { 351, 527, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
-				[30] = { 400, 599, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
-				[31] = { 454, 682, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
-				[32] = { 517, 776, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
-				[33] = { 589, 883, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
-				[34] = { 671, 1006, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
-				[35] = { 765, 1148, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
-				[36] = { 873, 1310, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
-				[37] = { 997, 1496, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
-				[38] = { 1140, 1710, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
-				[39] = { 1305, 1957, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
-				[40] = { 1494, 2241, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
+				[1] = { 3, 5, statInterpolation = { 1, 1, }, actorLevel = 1, },
+				[2] = { 4, 7, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 6, 9, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 8, 12, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 10, 16, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 13, 21, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 16, 26, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 20, 32, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 25, 39, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 30, 46, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 35, 55, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 42, 66, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 50, 76, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 59, 90, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 70, 105, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 81, 124, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 95, 144, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 111, 167, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 130, 194, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 150, 225, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 172, 256, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 195, 291, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 222, 331, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 251, 376, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 285, 427, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
+				[26] = { 324, 485, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 368, 550, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 418, 625, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 474, 710, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 541, 807, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 614, 919, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 699, 1046, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 796, 1190, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 907, 1355, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 1034, 1547, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 1180, 1765, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 1347, 2016, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 1541, 2304, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 1764, 2637, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 2019, 3019, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
 			},
 		},
 	}
@@ -349,17 +348,23 @@ skills["SupportAcrimonyPlayer"] = {
 	gemFamily = { "Acrimony",},
 	ignoreMinionTypes = true,
 	levels = {
-		[1] = { levelRequirement = 0, manaMultiplier = 10, },
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
 	statSets = {
 		[1] = {
 			label = "Acrimony",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_acrimony_non_ailment_damage_over_time_+%_final"] = {
+					mod("Damage", "MORE", nil, ModFlag.Dot),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "skill_enemies_affected_by_non_ailment_damage_over_time_life_regeneration_rate_+%", -50 },
+				{ "skill_enemies_affected_by_non_ailment_damage_over_time_life_regeneration_rate_+%", -100 },
+				{ "support_acrimony_non_ailment_damage_over_time_+%_final", 20 },
 			},
 			stats = {
 			},
@@ -686,7 +691,6 @@ skills["SupportAtzirisAllurePlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_atziri_curse_effect_+%_final", -20 },
 			},
 			stats = {
 				"curses_reflected_to_self",
@@ -732,12 +736,12 @@ skills["SupportAtzirisCommunionPlayer"] = {
 }
 skills["SupportBhatairsVengeancePlayer"] = {
 	name = "Bhatair's Vengeance",
-	description = "Supports Attacks and Warcries you use yourself. Freezing an enemy with Supported Skills infuses you and your allies with Cold damage for a short time. ",
+	description = "Supports Attacks and Warcries you use or Trigger yourself. Freezing an enemy with Supported Skills infuses you and your allies with Cold damage for a short time. ",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, SkillType.Warcry, },
 	addSkillTypes = { SkillType.Duration, },
-	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Persistent, },
 	gemFamily = { "IceBite",},
 	isLineage = true,
 	flavourText = {"It is said that the Steward of Tales roams Wraeclast still,", "lost in the form of a Wyvern, full of sorrow and fury at", "the loss of his beloved pupils to the King in the Mists...", },
@@ -884,7 +888,6 @@ skills["SupportBitingFrostPlayer"] = {
 			},
 			constantStats = {
 				{ "support_active_skill_consume_enemy_freeze_to_gain_damage_+%_final", 40 },
-				{ "support_biting_frost_damage_+%_final_vs_frozen_unique_enemies", 20 },
 			},
 			stats = {
 				"never_freeze",
@@ -924,7 +927,6 @@ skills["SupportBitingFrostPlayerTwo"] = {
 			},
 			constantStats = {
 				{ "support_active_skill_consume_enemy_freeze_to_gain_damage_+%_final", 40 },
-				{ "support_biting_frost_damage_+%_final_vs_frozen_unique_enemies", 20 },
 			},
 			stats = {
 				"never_freeze",
@@ -1709,6 +1711,7 @@ skills["SupportCatharsisPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Catharsis",
@@ -2012,6 +2015,7 @@ skills["SupportColdPenetrationPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Cold Penetration",
@@ -2200,7 +2204,7 @@ skills["SupportControlledDestructionPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_controlled_destruction_spell_damage_+%_final", 25 },
+				{ "support_controlled_destruction_spell_damage_+%_final", 30 },
 			},
 			stats = {
 				"global_cannot_crit",
@@ -2441,7 +2445,7 @@ skills["SupportCrazedMinionsPlayer"] = {
 	excludeSkillTypes = { SkillType.MinionsAreUndamagable, },
 	gemFamily = { "CrazedMinions",},
 	levels = {
-		[1] = { levelRequirement = 0, manaMultiplier = 15, },
+		[1] = { levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
@@ -2451,7 +2455,7 @@ skills["SupportCrazedMinionsPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_crazed_minions_minion_damage_+%_final_if_revived_recently", 30 },
+				{ "support_crazed_minions_minion_damage_+%_final_if_revived_recently", 40 },
 			},
 			stats = {
 			},
@@ -2652,14 +2656,14 @@ skills["SupportCrescendoPlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_crescendo_non_final_strike_attack_speed_+%_final"] = {
-					mod("Speed", "MORE", nil, ModFlag.Attack, 0, { type = "Condition", var = "FinalStrike", neg = true})
+				["support_crescendo_non_final_strike_attack_speed_+%"] = {
+					mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "Condition", var = "FinalStrike", neg = true})
 				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_crescendo_non_final_strike_attack_speed_+%_final", 15 },
+				{ "support_crescendo_non_final_strike_attack_speed_+%", 25 },
 			},
 			stats = {
 				"repeat_last_step_of_combo_attack",
@@ -2671,7 +2675,7 @@ skills["SupportCrescendoPlayerTwo"] = {
 	}
 }
 skills["SupportCrescendoPlayerThree"] = {
-	name = "Crescendo III",
+	name = "Ancestral Crescendo",
 	description = "Supports Strikes that perform a Final Strike at the end of a combination of attacks, causing the Final Strike to be Ancestrally Boosted.",
 	color = 3,
 	support = true,
@@ -2684,7 +2688,7 @@ skills["SupportCrescendoPlayerThree"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Crescendo III",
+			label = "Ancestral Crescendo",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -3020,12 +3024,12 @@ skills["SupportLastingFrostPlayer"] = {
 }
 skills["SupportDerangePlayer"] = {
 	name = "Derange",
-	description = "Supports Skills which you use yourself which can deal damage. Supported Skills gain an Energy Shield cost equal to your Intelligence, while also dealing more non-Ailment Damage over time based off of your Intelligence. Cannot support Channelling Skills.",
+	description = "Supports Skills which you use yourself which can deal damage. Supported Skills additionally Cost Energy Shield equal to their Mana Cost, and deal more non-Ailment Damage over time.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.DamageOverTime, SkillType.DegenOnlySpellDamage, SkillType.CrossbowAmmoSkill, SkillType.CrossbowSkill, },
 	addSkillTypes = { },
-	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, SkillType.Channel, },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
 	gemFamily = { "Derange",},
 	ignoreMinionTypes = true,
 	levels = {
@@ -3037,18 +3041,21 @@ skills["SupportDerangePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_shield_sacrifice_damage_over_time_+%_final_per_100_intelligence"] = {
-					mod("Damage", "MORE", nil, ModFlag.Dot, 0, { type = "PerStat", stat = "Int", div = 100 }),
+				["support_derange_non_ailment_damage_over_time_+%_final"] = {
+					mod("Damage", "MORE", nil, ModFlag.Dot),
+				},
+				["support_derange_energy_shield_cost_%_of_mana_cost"] = {
+					mod("ManaCostAsEnergyShieldCost", "BASE", nil),
 				},
 			},
 
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_shield_sacrifice_damage_over_time_+%_final_per_100_intelligence", 8 },
+				{ "support_derange_non_ailment_damage_over_time_+%_final", 30 },
+				{ "support_derange_energy_shield_cost_%_of_mana_cost", 100 },
 			},
 			stats = {
-				"gain_energy_shield_cost_equal_to_intelligence",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -3826,7 +3833,7 @@ skills["SupportEmbitterPlayer"] = {
 	excludeSkillTypes = { SkillType.DegenOnlySpellDamage, },
 	gemFamily = { "Embitter",},
 	levels = {
-		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+		[1] = { levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
@@ -3850,8 +3857,8 @@ skills["SupportEmbitterPlayer"] = {
 	}
 }
 skills["SupportEmpoweredSparksPlayer"] = {
-	name = "Empowered Sparks I",
-	description = "Supports Skills which generate Charges. When generating Power Charge with Supported Skills, Empower some of your Attacks to Trigger Spark Projectiles on use.",
+	name = "Charged Spark",
+	description = "Supports Skills which generate Charges. When generating a Power Charge with Supported Skills, your next 3 Spells cast Trigger Charged Spark.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.GeneratesCharges, },
@@ -3863,7 +3870,7 @@ skills["SupportEmpoweredSparksPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Empowered Sparks I",
+			label = "Charged Spark",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -4533,6 +4540,7 @@ skills["SupportExcisePlayer"] = {
 	levels = {
 		[1] = { cooldown = 8, levelRequirement = 0, storedUses = 1, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Excise",
@@ -4773,8 +4781,8 @@ skills["SupportFeedingFrenzyPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "feeding_frenzy_minion_damage_taken_+%_final", 15 },
-				{ "feeding_frenzy_minion_damage_+%_final", 30 },
+				{ "feeding_frenzy_minion_damage_taken_+%_final", 30 },
+				{ "feeding_frenzy_minion_damage_+%_final", 35 },
 			},
 			stats = {
 			},
@@ -5055,7 +5063,6 @@ skills["SupportWallFortressPlayerTwo"] = {
 			constantStats = {
 				{ "wall_maximum_length_+%", 100 },
 				{ "support_wall_fortress_hit_damage_+%_final", -30 },
-				{ "support_wall_fortress_area_of_effect_+%_final", -20 },
 			},
 			stats = {
 				"wall_is_created_in_a_circle_instead",
@@ -5251,7 +5258,7 @@ skills["SupportFleetingRemnantsPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "remnant_pickup_range_+%", 35 },
+				{ "remnant_pickup_range_+%", 40 },
 			},
 			stats = {
 			},
@@ -5263,7 +5270,7 @@ skills["SupportFleetingRemnantsPlayer"] = {
 }
 skills["SupportFleetingRemnantsPlayerTwo"] = {
 	name = "Harmonic Remnants II",
-	description = "Supports Skills which create Remnants, allowing those Remnants to be collected from further away, with a chance to create an additional Remnant.",
+	description = "Supports Skills which create Remnants, allowing those Remnants to be collected from further away. ",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.GeneratesRemnants, },
@@ -5281,8 +5288,7 @@ skills["SupportFleetingRemnantsPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "remnant_pickup_range_+%", 35 },
-				{ "chance_%_to_create_additional_remnant", 20 },
+				{ "remnant_pickup_range_+%", 60 },
 			},
 			stats = {
 			},
@@ -5302,7 +5308,7 @@ skills["SupportGambleshotPlayer"] = {
 	excludeSkillTypes = { SkillType.GroundTargetedProjectile, },
 	gemFamily = { "Gambleshot",},
 	levels = {
-		[1] = { levelRequirement = 0, },
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
 	statSets = {
 		[1] = {
@@ -5317,7 +5323,6 @@ skills["SupportGambleshotPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_gambleshot_projectile_damage_+%_final", -15 },
 			},
 			stats = {
 				"projectile_randomly_fork_chain_or_pierce",
@@ -5695,12 +5700,12 @@ skills["SupportHulkingMinionsPlayer"] = {
 }
 skills["SupportIceBitePlayer"] = {
 	name = "Ice Bite I",
-	description = "Supports damaging skills and Warcries you use yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.",
+	description = "Supports damaging skills and Warcries you use or Trigger yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, SkillType.Warcry, SkillType.Damage, },
 	addSkillTypes = { SkillType.Duration, },
-	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Persistent, },
 	gemFamily = { "IceBite",},
 	ignoreMinionTypes = true,
 	levels = {
@@ -5724,7 +5729,7 @@ skills["SupportIceBitePlayer"] = {
 			},
 			constantStats = {
 				{ "support_ice_bite_buff_grant_%_added_cold_attack_damage", 25 },
-				{ "support_ice_bite_base_buff_duration", 5000 },
+				{ "support_ice_bite_base_buff_duration", 6000 },
 			},
 			stats = {
 			},
@@ -5736,12 +5741,12 @@ skills["SupportIceBitePlayer"] = {
 }
 skills["SupportIceBitePlayerTwo"] = {
 	name = "Ice Bite II",
-	description = "Supports damaging skills and Warcries you use yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.",
+	description = "Supports damaging skills and Warcries you use or Trigger yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, SkillType.Warcry, SkillType.Damage, },
 	addSkillTypes = { SkillType.Duration, },
-	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Persistent, },
 	gemFamily = { "IceBite",},
 	ignoreMinionTypes = true,
 	levels = {
@@ -5812,7 +5817,7 @@ skills["SupportIciclePlayer"] = {
 }
 skills["ViciousHexSupportPlayer"] = {
 	name = "Impending Doom",
-	description = "Supports Curse skills you cast yourself, causing them to trigger Doom Blast on Cursed enemies when the Curse expires.",
+	description = "Supports Curse skills you cast yourself, causing them to trigger Doom Blast when a Cursed enemy is killed.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.AppliesCurse, },
@@ -5974,6 +5979,7 @@ skills["SupportInevitableCriticalsPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Inexorable Critical I",
@@ -6015,6 +6021,7 @@ skills["SupportInevitableCriticalsPlayerTwo"] = {
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Inexorable Critical II",
@@ -6786,7 +6793,7 @@ skills["SupportManaFlarePlayer"] = {
 	description = "Supports any Spell that Hits enemies, causing it to trigger a Mana Flare on Critical Hit. The Mana Flare consumes your Mana to deal Fire damage. Cannot support the skills of Minions.",
 	color = 3,
 	support = true,
-	requireSkillTypes = { SkillType.Spell, SkillType.Damage, SkillType.AND, },
+	requireSkillTypes = { SkillType.Spell, SkillType.Damage, SkillType.AND, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.SkillGrantedBySupport, },
 	gemFamily = { "ManaFlare",},

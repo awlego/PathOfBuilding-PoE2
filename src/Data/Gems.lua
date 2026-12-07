@@ -1258,7 +1258,7 @@ return {
 		naturalMaxLevel = 20,
 	},
 	["Metadata/Items/Gems/SkillGemBlindSupport"] = {
-		name = "Blind I",
+		name = "Ambush",
 		gameId = "Metadata/Items/Gems/SupportGemBlind",
 		variantId = "BlindSupport",
 		grantedEffectId = "SupportBlindPlayer",
@@ -1275,7 +1275,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemBlindSupportTwo"] = {
-		name = "Blind II",
+		name = "Blind Efficacy",
 		gameId = "Metadata/Items/Gems/SupportGemBlindTwo",
 		variantId = "BlindSupportTwo",
 		grantedEffectId = "SupportBlindPlayerTwo",
@@ -2862,7 +2862,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemBrutalitySupportThree"] = {
-		name = "Brutality III",
+		name = "Brute Force",
 		gameId = "Metadata/Items/Gems/SupportGemBrutalityThree",
 		variantId = "BrutalitySupportThree",
 		grantedEffectId = "SupportBrutalityPlayerThree",
@@ -5219,7 +5219,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemIgniteDurationSupportThree"] = {
-		name = "Eternal Flame III",
+		name = "Conflagration",
 		gameId = "Metadata/Items/Gems/SupportGemEternalFlameThree",
 		variantId = "IgniteDurationSupportThree",
 		grantedEffectId = "SupportIgniteDurationPlayerThree",
@@ -5228,7 +5228,7 @@ return {
 			fire = true,
 		},
 		gemType = "Support",
-		gemFamily = "Eternal Flame",
+		gemFamily = "Conflagration",
 		tagString = "Fire",
 		reqStr = 100,
 		reqDex = 0,
@@ -9891,7 +9891,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemCrescendoSupportThree"] = {
-		name = "Crescendo III",
+		name = "Ancestral Crescendo",
 		gameId = "Metadata/Items/Gems/SupportGemCrescendoThree",
 		variantId = "CrescendoSupportThree",
 		grantedEffectId = "SupportCrescendoPlayerThree",
@@ -11871,7 +11871,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemFreshClipSupport"] = {
-		name = "Fresh Clip I",
+		name = "Fresh Clip",
 		gameId = "Metadata/Items/Gem/SupportGemFreshClip",
 		variantId = "FreshClipSupport",
 		grantedEffectId = "SupportFreshClipPlayer",
@@ -11888,7 +11888,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemFreshClipSupportTwo"] = {
-		name = "Fresh Clip II",
+		name = "Rapid Clip",
 		gameId = "Metadata/Items/Gem/SupportGemFreshClipTwo",
 		variantId = "FreshClipSupportTwo",
 		grantedEffectId = "SupportFreshClipPlayerTwo",
@@ -15677,7 +15677,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemChargeInhibitionSupport"] = {
-		name = "Inhibitor",
+		name = "Charge Inhibitor",
 		gameId = "Metadata/Items/Gem/SupportGemInhibitor",
 		variantId = "ChargeInhibitionSupport",
 		grantedEffectId = "SupportChargeInhibitionPlayer",
@@ -17519,7 +17519,7 @@ return {
 			conditional = true,
 		},
 		gemType = "Support",
-		gemFamily = "Garukhan's Resolve",
+		gemFamily = "Combo Finisher",
 		tagString = "Lineage, Attack, Conditional",
 		reqStr = 0,
 		reqDex = 100,
@@ -18440,7 +18440,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemExplosiveGrowthSupportTwo"] = {
-		name = "Accelerated Growth II",
+		name = "Malignant Growth",
 		gameId = "Metadata/Items/Gems/SupportGemExplosiveGrowthTwo",
 		variantId = "ExplosiveGrowthSupportTwo",
 		grantedEffectId = "SupportExplosiveGrowthPlayerTwo",
@@ -18708,7 +18708,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemEmpoweredSparksSupport"] = {
-		name = "Empowered Sparks I",
+		name = "Charged Spark",
 		gameId = "Metadata/Items/Gems/SupportGemEmpoweredSparks",
 		variantId = "EmpoweredSparksSupport",
 		grantedEffectId = "SupportEmpoweredSparksPlayer",

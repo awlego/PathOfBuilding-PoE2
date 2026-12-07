@@ -203,7 +203,7 @@ skills["SupportAncestralCallPlayerTwo"] = {
 }
 skills["SupportArmourBreakPlayer"] = {
 	name = "Armour Break I",
-	description = "Supports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt.",
+	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have a chance to gain an Endurance Charge.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -213,6 +213,7 @@ skills["SupportArmourBreakPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Armour Break I",
@@ -221,7 +222,6 @@ skills["SupportArmourBreakPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "armour_break_physical_damage_%_dealt_as_armour_break", 15 },
 			},
 			stats = {
 			},
@@ -233,7 +233,7 @@ skills["SupportArmourBreakPlayer"] = {
 }
 skills["SupportArmourBreakPlayerTwo"] = {
 	name = "Armour Break II",
-	description = "Supports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.",
+	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have a chance to gain an Endurance Charge.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -243,6 +243,7 @@ skills["SupportArmourBreakPlayerTwo"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Armour Break II",
@@ -251,7 +252,6 @@ skills["SupportArmourBreakPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "armour_break_physical_damage_%_dealt_as_armour_break", 15 },
 				{ "chance_to_gain_endurance_charge_on_armour_break_%", 15 },
 			},
 			stats = {
@@ -264,7 +264,7 @@ skills["SupportArmourBreakPlayerTwo"] = {
 }
 skills["SupportArmourBreakPlayerThree"] = {
 	name = "Armour Break III",
-	description = "Supports Skills that Hit Enemies, causing those Hits to Break Armour based on a portion of Physical Damage dealt. On Fully Breaking Armour with Supported Skills, you have a chance to gain an Endurance Charge.",
+	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have a chance to gain an Endurance Charge.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -274,6 +274,7 @@ skills["SupportArmourBreakPlayerThree"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Armour Break III",
@@ -282,7 +283,6 @@ skills["SupportArmourBreakPlayerThree"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "armour_break_physical_damage_%_dealt_as_armour_break", 20 },
 				{ "chance_to_gain_endurance_charge_on_armour_break_%", 20 },
 			},
 			stats = {
@@ -295,10 +295,10 @@ skills["SupportArmourBreakPlayerThree"] = {
 }
 skills["SupportArmourDemolisherPlayer"] = {
 	name = "Armour Demolisher I",
-	description = "Supports any skill, causing Armour Break it inflicts to be stronger.",
+	description = "Supports Skills that can Hit enemies, causing Armour Break they inflict to be stronger.",
 	color = 1,
 	support = true,
-	requireSkillTypes = { },
+	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "ArmourDemolisher",},
@@ -330,10 +330,10 @@ skills["SupportArmourDemolisherPlayer"] = {
 }
 skills["SupportArmourDemolisherPlayerTwo"] = {
 	name = "Armour Demolisher II",
-	description = "Supports any skill, causing Armour Break it inflicts to be stronger.",
+	description = "Supports Skills that can Hit enemies, causing Armour Break they inflict to be stronger.",
 	color = 1,
 	support = true,
-	requireSkillTypes = { },
+	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "ArmourDemolisher",},
@@ -402,7 +402,46 @@ skills["ArmourExplosionPlayer"] = {
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { levelRequirement = 0, cost = { Mana = 0, }, },
+		[1] = { baseMultiplier = 0.75, levelRequirement = 0, cost = { Mana = 0, }, },
+		[2] = { baseMultiplier = 0.83, levelRequirement = 0, cost = { Mana = 0, }, },
+		[3] = { baseMultiplier = 0.94, levelRequirement = 0, cost = { Mana = 0, }, },
+		[4] = { baseMultiplier = 1.04, levelRequirement = 0, cost = { Mana = 0, }, },
+		[5] = { baseMultiplier = 1.14, levelRequirement = 0, cost = { Mana = 0, }, },
+		[6] = { baseMultiplier = 1.24, levelRequirement = 0, cost = { Mana = 0, }, },
+		[7] = { baseMultiplier = 1.36, levelRequirement = 0, cost = { Mana = 0, }, },
+		[8] = { baseMultiplier = 1.47, levelRequirement = 0, cost = { Mana = 0, }, },
+		[9] = { baseMultiplier = 1.58, levelRequirement = 0, cost = { Mana = 0, }, },
+		[10] = { baseMultiplier = 1.69, levelRequirement = 0, cost = { Mana = 0, }, },
+		[11] = { baseMultiplier = 1.81, levelRequirement = 0, cost = { Mana = 0, }, },
+		[12] = { baseMultiplier = 1.95, levelRequirement = 0, cost = { Mana = 0, }, },
+		[13] = { baseMultiplier = 2.09, levelRequirement = 0, cost = { Mana = 0, }, },
+		[14] = { baseMultiplier = 2.26, levelRequirement = 0, cost = { Mana = 0, }, },
+		[15] = { baseMultiplier = 2.43, levelRequirement = 0, cost = { Mana = 0, }, },
+		[16] = { baseMultiplier = 2.64, levelRequirement = 0, cost = { Mana = 0, }, },
+		[17] = { baseMultiplier = 2.85, levelRequirement = 0, cost = { Mana = 0, }, },
+		[18] = { baseMultiplier = 3.1, levelRequirement = 0, cost = { Mana = 0, }, },
+		[19] = { baseMultiplier = 3.36, levelRequirement = 0, cost = { Mana = 0, }, },
+		[20] = { baseMultiplier = 3.65, levelRequirement = 0, cost = { Mana = 0, }, },
+		[21] = { baseMultiplier = 3.94, levelRequirement = 0, cost = { Mana = 0, }, },
+		[22] = { baseMultiplier = 4.24, levelRequirement = 0, cost = { Mana = 0, }, },
+		[23] = { baseMultiplier = 4.56, levelRequirement = 0, cost = { Mana = 0, }, },
+		[24] = { baseMultiplier = 4.92, levelRequirement = 0, cost = { Mana = 0, }, },
+		[25] = { baseMultiplier = 5.3, levelRequirement = 0, cost = { Mana = 0, }, },
+		[26] = { baseMultiplier = 5.71, levelRequirement = 0, cost = { Mana = 0, }, },
+		[27] = { baseMultiplier = 6.16, levelRequirement = 0, cost = { Mana = 0, }, },
+		[28] = { baseMultiplier = 6.63, levelRequirement = 0, cost = { Mana = 0, }, },
+		[29] = { baseMultiplier = 7.14, levelRequirement = 0, cost = { Mana = 0, }, },
+		[30] = { baseMultiplier = 7.7, levelRequirement = 0, cost = { Mana = 0, }, },
+		[31] = { baseMultiplier = 8.28, levelRequirement = 0, cost = { Mana = 0, }, },
+		[32] = { baseMultiplier = 8.93, levelRequirement = 0, cost = { Mana = 0, }, },
+		[33] = { baseMultiplier = 9.62, levelRequirement = 0, cost = { Mana = 0, }, },
+		[34] = { baseMultiplier = 10.36, levelRequirement = 0, cost = { Mana = 0, }, },
+		[35] = { baseMultiplier = 11.17, levelRequirement = 0, cost = { Mana = 0, }, },
+		[36] = { baseMultiplier = 12.02, levelRequirement = 0, cost = { Mana = 0, }, },
+		[37] = { baseMultiplier = 12.96, levelRequirement = 0, cost = { Mana = 0, }, },
+		[38] = { baseMultiplier = 13.95, levelRequirement = 0, cost = { Mana = 0, }, },
+		[39] = { baseMultiplier = 15.04, levelRequirement = 0, cost = { Mana = 0, }, },
+		[40] = { baseMultiplier = 16.2, levelRequirement = 0, cost = { Mana = 0, }, },
 	},
 	statSets = {
 		[1] = {
@@ -414,10 +453,9 @@ skills["ArmourExplosionPlayer"] = {
 				area = true,
 			},
 			constantStats = {
-				{ "active_skill_base_area_of_effect_radius", 14 },
+				{ "active_skill_base_area_of_effect_radius", 16 },
 				{ "trigger_on_armour_break_%_chance", 100 },
 				{ "active_skill_base_physical_damage_%_to_convert_to_fire", 100 },
-				{ "active_skill_has_%_standard_scaling_attack_damage", 30 },
 			},
 			stats = {
 				"is_area_damage",
@@ -425,6 +463,45 @@ skills["ArmourExplosionPlayer"] = {
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
+				[2] = { actorLevel = 3.4519999027252, },
+				[3] = { actorLevel = 6.7670001983643, },
+				[4] = { actorLevel = 10.307999610901, },
+				[5] = { actorLevel = 14.074999809265, },
+				[6] = { actorLevel = 18.068000793457, },
+				[7] = { actorLevel = 22.287000656128, },
+				[8] = { actorLevel = 26.732000350952, },
+				[9] = { actorLevel = 31.40299987793, },
+				[10] = { actorLevel = 36.299999237061, },
+				[11] = { actorLevel = 41.423000335693, },
+				[12] = { actorLevel = 46.771999359131, },
+				[13] = { actorLevel = 52.34700012207, },
+				[14] = { actorLevel = 58.147998809814, },
+				[15] = { actorLevel = 64.175003051758, },
+				[16] = { actorLevel = 70.428001403809, },
+				[17] = { actorLevel = 76.906997680664, },
+				[18] = { actorLevel = 83.611999511719, },
+				[19] = { actorLevel = 90.542999267578, },
+				[20] = { actorLevel = 97.699996948242, },
+				[21] = { actorLevel = 105.08300018311, },
+				[22] = { actorLevel = 112.69200134277, },
+				[23] = { actorLevel = 120.52700042725, },
+				[24] = { actorLevel = 128.58799743652, },
+				[25] = { actorLevel = 136.875, },
+				[26] = { actorLevel = 145.38800048828, },
+				[27] = { actorLevel = 154.12699890137, },
+				[28] = { actorLevel = 163.09199523926, },
+				[29] = { actorLevel = 172.28300476074, },
+				[30] = { actorLevel = 181.69999694824, },
+				[31] = { actorLevel = 191.34300231934, },
+				[32] = { actorLevel = 201.21200561523, },
+				[33] = { actorLevel = 211.30700683594, },
+				[34] = { actorLevel = 221.62800598145, },
+				[35] = { actorLevel = 232.17500305176, },
+				[36] = { actorLevel = 242.94799804688, },
+				[37] = { actorLevel = 253.94700622559, },
+				[38] = { actorLevel = 265.17199707031, },
+				[39] = { actorLevel = 276.62298583984, },
+				[40] = { actorLevel = 288.29998779297, },
 			},
 		},
 	}
@@ -819,7 +896,7 @@ skills["SupportBeheadPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_executioner_gain_one_rare_monster_mod_on_kill_ms", 20000 },
+				{ "support_executioner_gain_one_rare_monster_mod_on_kill_ms", 30000 },
 			},
 			stats = {
 			},
@@ -871,6 +948,7 @@ skills["SupportBleedPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Bleed I",
@@ -901,6 +979,7 @@ skills["SupportBleedPlayerTwo"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Bleed II",
@@ -931,6 +1010,7 @@ skills["SupportBleedPlayerThree"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Bleed III",
@@ -961,6 +1041,7 @@ skills["SupportBleedPlayerFour"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Bleed IV",
@@ -1066,7 +1147,46 @@ skills["TriggeredBrambleslamPlayer"] = {
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[1] = { baseMultiplier = 0.5, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[2] = { baseMultiplier = 0.53, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[3] = { baseMultiplier = 0.56, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[4] = { baseMultiplier = 0.59, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[5] = { baseMultiplier = 0.62, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[6] = { baseMultiplier = 0.64, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[7] = { baseMultiplier = 0.67, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[8] = { baseMultiplier = 0.7, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[9] = { baseMultiplier = 0.72, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[10] = { baseMultiplier = 0.75, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[11] = { baseMultiplier = 0.77, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[12] = { baseMultiplier = 0.8, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[13] = { baseMultiplier = 0.83, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[14] = { baseMultiplier = 0.86, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[15] = { baseMultiplier = 0.89, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[16] = { baseMultiplier = 0.93, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[17] = { baseMultiplier = 0.97, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[18] = { baseMultiplier = 1, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[19] = { baseMultiplier = 1.05, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[20] = { baseMultiplier = 1.09, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[21] = { baseMultiplier = 1.18, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[22] = { baseMultiplier = 1.27, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[23] = { baseMultiplier = 1.36, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[24] = { baseMultiplier = 1.47, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[25] = { baseMultiplier = 1.58, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[26] = { baseMultiplier = 1.7, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[27] = { baseMultiplier = 1.84, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[28] = { baseMultiplier = 1.98, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[29] = { baseMultiplier = 2.13, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[30] = { baseMultiplier = 2.3, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[31] = { baseMultiplier = 2.47, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[32] = { baseMultiplier = 2.67, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[33] = { baseMultiplier = 2.87, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[34] = { baseMultiplier = 3.09, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[35] = { baseMultiplier = 3.34, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[36] = { baseMultiplier = 3.59, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[37] = { baseMultiplier = 3.87, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[38] = { baseMultiplier = 4.17, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[39] = { baseMultiplier = 4.49, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
+		[40] = { baseMultiplier = 4.84, cooldown = 0.15, levelRequirement = 0, storedUses = 6, cost = { Mana = 0, }, },
 	},
 	statSets = {
 		[1] = {
@@ -1081,7 +1201,6 @@ skills["TriggeredBrambleslamPlayer"] = {
 				{ "triggered_by_briarpatch_support_on_slam_%", 100 },
 				{ "base_skill_effect_duration", 8000 },
 				{ "briarpatches_arming_time_ms", 400 },
-				{ "active_skill_has_%_standard_scaling_attack_damage", 35 },
 				{ "hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self", -80 },
 				{ "plant_skill_damage_+%_final_when_wet", 50 },
 			},
@@ -1092,6 +1211,45 @@ skills["TriggeredBrambleslamPlayer"] = {
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
+				[2] = { actorLevel = 3.4519999027252, },
+				[3] = { actorLevel = 6.7670001983643, },
+				[4] = { actorLevel = 10.307999610901, },
+				[5] = { actorLevel = 14.074999809265, },
+				[6] = { actorLevel = 18.068000793457, },
+				[7] = { actorLevel = 22.287000656128, },
+				[8] = { actorLevel = 26.732000350952, },
+				[9] = { actorLevel = 31.40299987793, },
+				[10] = { actorLevel = 36.299999237061, },
+				[11] = { actorLevel = 41.423000335693, },
+				[12] = { actorLevel = 46.771999359131, },
+				[13] = { actorLevel = 52.34700012207, },
+				[14] = { actorLevel = 58.147998809814, },
+				[15] = { actorLevel = 64.175003051758, },
+				[16] = { actorLevel = 70.428001403809, },
+				[17] = { actorLevel = 76.906997680664, },
+				[18] = { actorLevel = 83.611999511719, },
+				[19] = { actorLevel = 90.542999267578, },
+				[20] = { actorLevel = 97.699996948242, },
+				[21] = { actorLevel = 105.08300018311, },
+				[22] = { actorLevel = 112.69200134277, },
+				[23] = { actorLevel = 120.52700042725, },
+				[24] = { actorLevel = 128.58799743652, },
+				[25] = { actorLevel = 136.875, },
+				[26] = { actorLevel = 145.38800048828, },
+				[27] = { actorLevel = 154.12699890137, },
+				[28] = { actorLevel = 163.09199523926, },
+				[29] = { actorLevel = 172.28300476074, },
+				[30] = { actorLevel = 181.69999694824, },
+				[31] = { actorLevel = 191.34300231934, },
+				[32] = { actorLevel = 201.21200561523, },
+				[33] = { actorLevel = 211.30700683594, },
+				[34] = { actorLevel = 221.62800598145, },
+				[35] = { actorLevel = 232.17500305176, },
+				[36] = { actorLevel = 242.94799804688, },
+				[37] = { actorLevel = 253.94700622559, },
+				[38] = { actorLevel = 265.17199707031, },
+				[39] = { actorLevel = 276.62298583984, },
+				[40] = { actorLevel = 288.29998779297, },
 			},
 		},
 	}
@@ -1108,6 +1266,7 @@ skills["SupportBranchingFissuresPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Branching Fissures I",
@@ -1140,6 +1299,7 @@ skills["SupportBranchingFissuresPlayerTwo"] = {
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Branching Fissures II",
@@ -1224,7 +1384,7 @@ skills["SupportBrinkPlayerTwo"] = {
 }
 skills["SupportBrutalityPlayer"] = {
 	name = "Brutality I",
-	description = "Supports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.",
+	description = "Supports any skill that deals damage, causing it to Gain extra Physical damage but deal less Elemental damage.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.DamageOverTime, SkillType.CrossbowAmmoSkill, },
@@ -1240,18 +1400,20 @@ skills["SupportBrutalityPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_brutality_physical_damage_+%_final"] = {
-					mod("PhysicalDamage", "MORE", nil),
+				["support_brutality_damage_%_to_gain_as_physical"] = {
+					mod("DamageGainAsPhysical", "BASE", nil),
+				},
+				["support_brutality_elemental_damage_+%_final"] = {
+					mod("ElementalDamage", "MORE", nil),
 				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_brutality_physical_damage_+%_final", 25 },
+				{ "support_brutality_damage_%_to_gain_as_physical", 25 },
+				{ "support_brutality_elemental_damage_+%_final", -50 },
 			},
 			stats = {
-				"deal_no_elemental_damage",
-				"base_deal_no_chaos_damage",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -1261,7 +1423,7 @@ skills["SupportBrutalityPlayer"] = {
 }
 skills["SupportBrutalityPlayerTwo"] = {
 	name = "Brutality II",
-	description = "Supports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.",
+	description = "Supports any skill that deals damage, causing it to Gain extra Physical damage but deal less Elemental damage.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.DamageOverTime, SkillType.CrossbowAmmoSkill, },
@@ -1277,18 +1439,20 @@ skills["SupportBrutalityPlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_brutality_physical_damage_+%_final"] = {
-					mod("PhysicalDamage", "MORE", nil),
+				["support_brutality_damage_%_to_gain_as_physical"] = {
+					mod("DamageGainAsPhysical", "BASE", nil),
+				},
+				["support_brutality_elemental_damage_+%_final"] = {
+					mod("ElementalDamage", "MORE", nil),
 				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_brutality_physical_damage_+%_final", 30 },
+				{ "support_brutality_damage_%_to_gain_as_physical", 30 },
+				{ "support_brutality_elemental_damage_+%_final", -50 },
 			},
 			stats = {
-				"deal_no_elemental_damage",
-				"base_deal_no_chaos_damage",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -1297,8 +1461,8 @@ skills["SupportBrutalityPlayerTwo"] = {
 	}
 }
 skills["SupportBrutalityPlayerThree"] = {
-	name = "Brutality III",
-	description = "Supports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types, as well as giving Hits from that skill a chance to ignore Physical Damage reduction.",
+	name = "Brute Force",
+	description = "Supports any skill that deals damage, boosting its Physical damage at the expense of all other Damage Types.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.DamageOverTime, SkillType.CrossbowAmmoSkill, },
@@ -1310,7 +1474,7 @@ skills["SupportBrutalityPlayerThree"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Brutality III",
+			label = "Brute Force",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -1322,7 +1486,6 @@ skills["SupportBrutalityPlayerThree"] = {
 			},
 			constantStats = {
 				{ "support_brutality_physical_damage_+%_final", 30 },
-				{ "hits_ignore_enemy_monster_physical_damage_reduction_%_chance", 20 },
 			},
 			stats = {
 				"deal_no_elemental_damage",
@@ -1348,6 +1511,7 @@ skills["SupportBrutusBrainPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Brutus' Brain",
@@ -2079,7 +2243,46 @@ skills["TriggeredCraterPlayer"] = {
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { levelRequirement = 0, cost = { Mana = 0, }, },
+		[1] = { baseMultiplier = 0.5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[2] = { baseMultiplier = 0.53, levelRequirement = 0, cost = { Mana = 0, }, },
+		[3] = { baseMultiplier = 0.56, levelRequirement = 0, cost = { Mana = 0, }, },
+		[4] = { baseMultiplier = 0.59, levelRequirement = 0, cost = { Mana = 0, }, },
+		[5] = { baseMultiplier = 0.62, levelRequirement = 0, cost = { Mana = 0, }, },
+		[6] = { baseMultiplier = 0.64, levelRequirement = 0, cost = { Mana = 0, }, },
+		[7] = { baseMultiplier = 0.67, levelRequirement = 0, cost = { Mana = 0, }, },
+		[8] = { baseMultiplier = 0.7, levelRequirement = 0, cost = { Mana = 0, }, },
+		[9] = { baseMultiplier = 0.72, levelRequirement = 0, cost = { Mana = 0, }, },
+		[10] = { baseMultiplier = 0.75, levelRequirement = 0, cost = { Mana = 0, }, },
+		[11] = { baseMultiplier = 0.77, levelRequirement = 0, cost = { Mana = 0, }, },
+		[12] = { baseMultiplier = 0.8, levelRequirement = 0, cost = { Mana = 0, }, },
+		[13] = { baseMultiplier = 0.83, levelRequirement = 0, cost = { Mana = 0, }, },
+		[14] = { baseMultiplier = 0.86, levelRequirement = 0, cost = { Mana = 0, }, },
+		[15] = { baseMultiplier = 0.89, levelRequirement = 0, cost = { Mana = 0, }, },
+		[16] = { baseMultiplier = 0.93, levelRequirement = 0, cost = { Mana = 0, }, },
+		[17] = { baseMultiplier = 0.97, levelRequirement = 0, cost = { Mana = 0, }, },
+		[18] = { baseMultiplier = 1, levelRequirement = 0, cost = { Mana = 0, }, },
+		[19] = { baseMultiplier = 1.05, levelRequirement = 0, cost = { Mana = 0, }, },
+		[20] = { baseMultiplier = 1.09, levelRequirement = 0, cost = { Mana = 0, }, },
+		[21] = { baseMultiplier = 1.18, levelRequirement = 0, cost = { Mana = 0, }, },
+		[22] = { baseMultiplier = 1.27, levelRequirement = 0, cost = { Mana = 0, }, },
+		[23] = { baseMultiplier = 1.36, levelRequirement = 0, cost = { Mana = 0, }, },
+		[24] = { baseMultiplier = 1.47, levelRequirement = 0, cost = { Mana = 0, }, },
+		[25] = { baseMultiplier = 1.58, levelRequirement = 0, cost = { Mana = 0, }, },
+		[26] = { baseMultiplier = 1.7, levelRequirement = 0, cost = { Mana = 0, }, },
+		[27] = { baseMultiplier = 1.84, levelRequirement = 0, cost = { Mana = 0, }, },
+		[28] = { baseMultiplier = 1.98, levelRequirement = 0, cost = { Mana = 0, }, },
+		[29] = { baseMultiplier = 2.13, levelRequirement = 0, cost = { Mana = 0, }, },
+		[30] = { baseMultiplier = 2.3, levelRequirement = 0, cost = { Mana = 0, }, },
+		[31] = { baseMultiplier = 2.47, levelRequirement = 0, cost = { Mana = 0, }, },
+		[32] = { baseMultiplier = 2.67, levelRequirement = 0, cost = { Mana = 0, }, },
+		[33] = { baseMultiplier = 2.87, levelRequirement = 0, cost = { Mana = 0, }, },
+		[34] = { baseMultiplier = 3.09, levelRequirement = 0, cost = { Mana = 0, }, },
+		[35] = { baseMultiplier = 3.34, levelRequirement = 0, cost = { Mana = 0, }, },
+		[36] = { baseMultiplier = 3.59, levelRequirement = 0, cost = { Mana = 0, }, },
+		[37] = { baseMultiplier = 3.87, levelRequirement = 0, cost = { Mana = 0, }, },
+		[38] = { baseMultiplier = 4.17, levelRequirement = 0, cost = { Mana = 0, }, },
+		[39] = { baseMultiplier = 4.49, levelRequirement = 0, cost = { Mana = 0, }, },
+		[40] = { baseMultiplier = 4.84, levelRequirement = 0, cost = { Mana = 0, }, },
 	},
 	statSets = {
 		[1] = {
@@ -2095,10 +2298,9 @@ skills["TriggeredCraterPlayer"] = {
 			constantStats = {
 				{ "triggered_by_fissure_on_landing_support_%", 100 },
 				{ "support_fissure_on_landing_maximum_fissure_count", 9 },
-				{ "active_skill_has_%_standard_scaling_attack_damage", 35 },
 				{ "active_skill_base_physical_damage_%_to_convert_to_fire", 80 },
 				{ "active_skill_base_area_of_effect_radius", 15 },
-				{ "base_skill_effect_duration", 6000 },
+				{ "base_skill_effect_duration", 10000 },
 			},
 			stats = {
 				"is_area_damage",
@@ -2107,6 +2309,45 @@ skills["TriggeredCraterPlayer"] = {
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
+				[2] = { actorLevel = 3.4519999027252, },
+				[3] = { actorLevel = 6.7670001983643, },
+				[4] = { actorLevel = 10.307999610901, },
+				[5] = { actorLevel = 14.074999809265, },
+				[6] = { actorLevel = 18.068000793457, },
+				[7] = { actorLevel = 22.287000656128, },
+				[8] = { actorLevel = 26.732000350952, },
+				[9] = { actorLevel = 31.40299987793, },
+				[10] = { actorLevel = 36.299999237061, },
+				[11] = { actorLevel = 41.423000335693, },
+				[12] = { actorLevel = 46.771999359131, },
+				[13] = { actorLevel = 52.34700012207, },
+				[14] = { actorLevel = 58.147998809814, },
+				[15] = { actorLevel = 64.175003051758, },
+				[16] = { actorLevel = 70.428001403809, },
+				[17] = { actorLevel = 76.906997680664, },
+				[18] = { actorLevel = 83.611999511719, },
+				[19] = { actorLevel = 90.542999267578, },
+				[20] = { actorLevel = 97.699996948242, },
+				[21] = { actorLevel = 105.08300018311, },
+				[22] = { actorLevel = 112.69200134277, },
+				[23] = { actorLevel = 120.52700042725, },
+				[24] = { actorLevel = 128.58799743652, },
+				[25] = { actorLevel = 136.875, },
+				[26] = { actorLevel = 145.38800048828, },
+				[27] = { actorLevel = 154.12699890137, },
+				[28] = { actorLevel = 163.09199523926, },
+				[29] = { actorLevel = 172.28300476074, },
+				[30] = { actorLevel = 181.69999694824, },
+				[31] = { actorLevel = 191.34300231934, },
+				[32] = { actorLevel = 201.21200561523, },
+				[33] = { actorLevel = 211.30700683594, },
+				[34] = { actorLevel = 221.62800598145, },
+				[35] = { actorLevel = 232.17500305176, },
+				[36] = { actorLevel = 242.94799804688, },
+				[37] = { actorLevel = 253.94700622559, },
+				[38] = { actorLevel = 265.17199707031, },
+				[39] = { actorLevel = 276.62298583984, },
+				[40] = { actorLevel = 288.29998779297, },
 			},
 		},
 	}
@@ -2231,45 +2472,45 @@ skills["TriggeredDeadlyResolvePlayer"] = {
 	},
 	levels = {
 		[1] = { baseMultiplier = 0.9, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[2] = { baseMultiplier = 0.99, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[3] = { baseMultiplier = 1.1, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[4] = { baseMultiplier = 1.2, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[5] = { baseMultiplier = 1.31, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[6] = { baseMultiplier = 1.41, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[7] = { baseMultiplier = 1.53, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[8] = { baseMultiplier = 1.64, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[9] = { baseMultiplier = 1.74, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[10] = { baseMultiplier = 1.85, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[11] = { baseMultiplier = 1.97, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[12] = { baseMultiplier = 2.1, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[13] = { baseMultiplier = 2.24, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[14] = { baseMultiplier = 2.4, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[15] = { baseMultiplier = 2.56, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[16] = { baseMultiplier = 2.75, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[17] = { baseMultiplier = 2.95, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[18] = { baseMultiplier = 3.17, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[19] = { baseMultiplier = 3.41, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[20] = { baseMultiplier = 3.67, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[21] = { baseMultiplier = 3.96, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[22] = { baseMultiplier = 4.26, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[23] = { baseMultiplier = 4.59, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[24] = { baseMultiplier = 4.95, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[25] = { baseMultiplier = 5.33, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[26] = { baseMultiplier = 5.74, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[27] = { baseMultiplier = 6.19, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[28] = { baseMultiplier = 6.67, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[29] = { baseMultiplier = 7.18, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[30] = { baseMultiplier = 7.74, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[31] = { baseMultiplier = 8.33, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[32] = { baseMultiplier = 8.98, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[33] = { baseMultiplier = 9.67, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[34] = { baseMultiplier = 10.42, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[35] = { baseMultiplier = 11.23, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[36] = { baseMultiplier = 12.09, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[37] = { baseMultiplier = 13.03, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[38] = { baseMultiplier = 14.03, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[39] = { baseMultiplier = 15.12, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
-		[40] = { baseMultiplier = 16.29, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[2] = { baseMultiplier = 1, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[3] = { baseMultiplier = 1.13, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[4] = { baseMultiplier = 1.24, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[5] = { baseMultiplier = 1.37, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[6] = { baseMultiplier = 1.49, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[7] = { baseMultiplier = 1.64, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[8] = { baseMultiplier = 1.77, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[9] = { baseMultiplier = 1.89, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[10] = { baseMultiplier = 2.03, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[11] = { baseMultiplier = 2.17, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[12] = { baseMultiplier = 2.34, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[13] = { baseMultiplier = 2.51, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[14] = { baseMultiplier = 2.72, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[15] = { baseMultiplier = 2.92, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[16] = { baseMultiplier = 3.16, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[17] = { baseMultiplier = 3.43, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[18] = { baseMultiplier = 3.71, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[19] = { baseMultiplier = 4.03, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[20] = { baseMultiplier = 4.38, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[21] = { baseMultiplier = 4.73, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[22] = { baseMultiplier = 5.08, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[23] = { baseMultiplier = 5.48, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[24] = { baseMultiplier = 5.91, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[25] = { baseMultiplier = 6.36, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[26] = { baseMultiplier = 6.85, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[27] = { baseMultiplier = 7.39, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[28] = { baseMultiplier = 7.96, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[29] = { baseMultiplier = 8.57, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[30] = { baseMultiplier = 9.24, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[31] = { baseMultiplier = 9.94, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[32] = { baseMultiplier = 10.72, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[33] = { baseMultiplier = 11.54, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[34] = { baseMultiplier = 12.44, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[35] = { baseMultiplier = 13.4, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[36] = { baseMultiplier = 14.43, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[37] = { baseMultiplier = 15.55, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[38] = { baseMultiplier = 16.74, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[39] = { baseMultiplier = 18.05, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
+		[40] = { baseMultiplier = 19.44, critChance = 5, levelRequirement = 0, cost = { Mana = 0, }, },
 	},
 	statSets = {
 		[1] = {
@@ -2570,7 +2811,7 @@ skills["SupportDoubleBarrelPlayer"] = {
 	excludeSkillTypes = { },
 	gemFamily = { "DoubleBarrel",},
 	levels = {
-		[1] = { levelRequirement = 0, manaMultiplier = 10, },
+		[1] = { levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
@@ -2610,7 +2851,7 @@ skills["SupportDoubleBarrelPlayerTwo"] = {
 	excludeSkillTypes = { },
 	gemFamily = { "DoubleBarrel",},
 	levels = {
-		[1] = { levelRequirement = 0, manaMultiplier = 10, },
+		[1] = { levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
@@ -2630,7 +2871,6 @@ skills["SupportDoubleBarrelPlayerTwo"] = {
 			},
 			constantStats = {
 				{ "support_double_barrel_number_of_crossbow_bolts_+", 1 },
-				{ "support_double_barrel_crossbow_reload_speed_-%_final", 20 },
 			},
 			stats = {
 			},
@@ -2650,7 +2890,7 @@ skills["SupportDoubleBarrelPlayerThree"] = {
 	excludeSkillTypes = { },
 	gemFamily = { "DoubleBarrel",},
 	levels = {
-		[1] = { levelRequirement = 0, manaMultiplier = 10, },
+		[1] = { levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
@@ -3048,7 +3288,7 @@ skills["SupportEnragedWarcryPlayerTwo"] = {
 }
 skills["SupportIgniteDurationPlayer"] = {
 	name = "Eternal Flame I",
-	description = "Supports any skill that Hits enemies, causing its Ignites to be inflicted less often but last longer.",
+	description = "Supports any skill that Hits enemies, causing its Ignites to last longer.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
@@ -3071,8 +3311,7 @@ skills["SupportIgniteDurationPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "ignite_duration_+%", 100 },
-				{ "support_eternal_flame_chance_to_ignite_+%_final", -25 },
+				{ "ignite_duration_+%", 75 },
 			},
 			stats = {
 			},
@@ -3113,20 +3352,20 @@ skills["SupportIgniteDurationPlayerTwo"] = {
 	}
 }
 skills["SupportIgniteDurationPlayerThree"] = {
-	name = "Eternal Flame III",
+	name = "Conflagration",
 	description = "Supports any skill that Hits enemies, causing it to refresh Ignites on Critical Hit.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
-	gemFamily = { "EternalFlame",},
+	gemFamily = { "Conflagration",},
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
 	statSets = {
 		[1] = {
-			label = "Eternal Flame III",
+			label = "Conflagration",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -3261,7 +3500,7 @@ skills["SupportExploitWeaknessPlayer"] = {
 	excludeSkillTypes = { SkillType.ConsumesFullyBrokenArmour, SkillType.SupportedByExploitWeakness, SkillType.NOT, SkillType.AND, },
 	gemFamily = { "ExploitWeakness",},
 	levels = {
-		[1] = { levelRequirement = 0, manaMultiplier = 30, },
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
 	statSets = {
 		[1] = {
@@ -3357,46 +3596,46 @@ skills["TriggeredFanTheFlamesPlayer"] = {
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { baseMultiplier = 0.45, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[2] = { baseMultiplier = 0.49, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[3] = { baseMultiplier = 0.54, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[4] = { baseMultiplier = 0.6, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[5] = { baseMultiplier = 0.64, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[6] = { baseMultiplier = 0.7, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[7] = { baseMultiplier = 0.75, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[8] = { baseMultiplier = 0.8, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[9] = { baseMultiplier = 0.84, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[10] = { baseMultiplier = 0.89, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[11] = { baseMultiplier = 0.94, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[12] = { cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[13] = { baseMultiplier = 1.06, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[14] = { baseMultiplier = 1.12, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[15] = { baseMultiplier = 1.19, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[16] = { baseMultiplier = 1.27, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[17] = { baseMultiplier = 1.35, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[18] = { baseMultiplier = 1.43, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[19] = { baseMultiplier = 1.53, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[20] = { baseMultiplier = 1.63, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[21] = { baseMultiplier = 1.74, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[22] = { baseMultiplier = 1.85, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[23] = { baseMultiplier = 1.98, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[24] = { baseMultiplier = 2.11, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[25] = { baseMultiplier = 2.25, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[26] = { baseMultiplier = 2.4, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[27] = { baseMultiplier = 2.56, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[28] = { baseMultiplier = 2.73, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[29] = { baseMultiplier = 2.91, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[30] = { baseMultiplier = 3.11, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[31] = { baseMultiplier = 3.31, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[32] = { baseMultiplier = 3.53, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[33] = { baseMultiplier = 3.77, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[34] = { baseMultiplier = 4.02, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[35] = { baseMultiplier = 4.29, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[36] = { baseMultiplier = 4.57, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[37] = { baseMultiplier = 4.88, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[38] = { baseMultiplier = 5.2, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[39] = { baseMultiplier = 5.55, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[40] = { baseMultiplier = 5.92, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
+		[1] = { baseMultiplier = 0.45, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[2] = { baseMultiplier = 0.49, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[3] = { baseMultiplier = 0.54, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[4] = { baseMultiplier = 0.6, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[5] = { baseMultiplier = 0.64, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[6] = { baseMultiplier = 0.7, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[7] = { baseMultiplier = 0.75, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[8] = { baseMultiplier = 0.8, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[9] = { baseMultiplier = 0.84, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[10] = { baseMultiplier = 0.89, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[11] = { baseMultiplier = 0.94, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[12] = { cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[13] = { baseMultiplier = 1.06, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[14] = { baseMultiplier = 1.12, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[15] = { baseMultiplier = 1.19, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[16] = { baseMultiplier = 1.27, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[17] = { baseMultiplier = 1.35, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[18] = { baseMultiplier = 1.43, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[19] = { baseMultiplier = 1.53, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[20] = { baseMultiplier = 1.63, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[21] = { baseMultiplier = 1.74, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[22] = { baseMultiplier = 1.85, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[23] = { baseMultiplier = 1.98, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[24] = { baseMultiplier = 2.11, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[25] = { baseMultiplier = 2.25, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[26] = { baseMultiplier = 2.4, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[27] = { baseMultiplier = 2.56, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[28] = { baseMultiplier = 2.73, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[29] = { baseMultiplier = 2.91, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[30] = { baseMultiplier = 3.11, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[31] = { baseMultiplier = 3.31, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[32] = { baseMultiplier = 3.53, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[33] = { baseMultiplier = 3.77, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[34] = { baseMultiplier = 4.02, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[35] = { baseMultiplier = 4.29, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[36] = { baseMultiplier = 4.57, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[37] = { baseMultiplier = 4.88, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[38] = { baseMultiplier = 5.2, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[39] = { baseMultiplier = 5.55, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[40] = { baseMultiplier = 5.92, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
 	},
 	statSets = {
 		[1] = {
@@ -3506,46 +3745,46 @@ skills["TriggeredFanTheFlamesPlayerTwo"] = {
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { baseMultiplier = 0.45, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[2] = { baseMultiplier = 0.49, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[3] = { baseMultiplier = 0.54, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[4] = { baseMultiplier = 0.6, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[5] = { baseMultiplier = 0.64, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[6] = { baseMultiplier = 0.7, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[7] = { baseMultiplier = 0.75, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[8] = { baseMultiplier = 0.8, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[9] = { baseMultiplier = 0.84, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[10] = { baseMultiplier = 0.89, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[11] = { baseMultiplier = 0.94, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[12] = { cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[13] = { baseMultiplier = 1.06, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[14] = { baseMultiplier = 1.12, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[15] = { baseMultiplier = 1.19, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[16] = { baseMultiplier = 1.27, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[17] = { baseMultiplier = 1.35, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[18] = { baseMultiplier = 1.43, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[19] = { baseMultiplier = 1.53, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[20] = { baseMultiplier = 1.63, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[21] = { baseMultiplier = 1.74, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[22] = { baseMultiplier = 1.85, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[23] = { baseMultiplier = 1.98, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[24] = { baseMultiplier = 2.11, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[25] = { baseMultiplier = 2.25, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[26] = { baseMultiplier = 2.4, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[27] = { baseMultiplier = 2.56, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[28] = { baseMultiplier = 2.73, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[29] = { baseMultiplier = 2.91, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[30] = { baseMultiplier = 3.11, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[31] = { baseMultiplier = 3.31, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[32] = { baseMultiplier = 3.53, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[33] = { baseMultiplier = 3.77, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[34] = { baseMultiplier = 4.02, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[35] = { baseMultiplier = 4.29, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[36] = { baseMultiplier = 4.57, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[37] = { baseMultiplier = 4.88, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[38] = { baseMultiplier = 5.2, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[39] = { baseMultiplier = 5.55, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
-		[40] = { baseMultiplier = 5.92, cooldown = 0.5, critChance = 7, levelRequirement = 0, storedUses = 5, cost = { Mana = 0, }, },
+		[1] = { baseMultiplier = 0.45, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[2] = { baseMultiplier = 0.49, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[3] = { baseMultiplier = 0.54, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[4] = { baseMultiplier = 0.6, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[5] = { baseMultiplier = 0.64, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[6] = { baseMultiplier = 0.7, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[7] = { baseMultiplier = 0.75, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[8] = { baseMultiplier = 0.8, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[9] = { baseMultiplier = 0.84, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[10] = { baseMultiplier = 0.89, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[11] = { baseMultiplier = 0.94, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[12] = { cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[13] = { baseMultiplier = 1.06, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[14] = { baseMultiplier = 1.12, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[15] = { baseMultiplier = 1.19, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[16] = { baseMultiplier = 1.27, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[17] = { baseMultiplier = 1.35, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[18] = { baseMultiplier = 1.43, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[19] = { baseMultiplier = 1.53, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[20] = { baseMultiplier = 1.63, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[21] = { baseMultiplier = 1.74, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[22] = { baseMultiplier = 1.85, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[23] = { baseMultiplier = 1.98, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[24] = { baseMultiplier = 2.11, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[25] = { baseMultiplier = 2.25, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[26] = { baseMultiplier = 2.4, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[27] = { baseMultiplier = 2.56, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[28] = { baseMultiplier = 2.73, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[29] = { baseMultiplier = 2.91, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[30] = { baseMultiplier = 3.11, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[31] = { baseMultiplier = 3.31, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[32] = { baseMultiplier = 3.53, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[33] = { baseMultiplier = 3.77, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[34] = { baseMultiplier = 4.02, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[35] = { baseMultiplier = 4.29, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[36] = { baseMultiplier = 4.57, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[37] = { baseMultiplier = 4.88, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[38] = { baseMultiplier = 5.2, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[39] = { baseMultiplier = 5.55, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
+		[40] = { baseMultiplier = 5.92, cooldown = 0.2, critChance = 7, levelRequirement = 0, storedUses = 10, cost = { Mana = 0, }, },
 	},
 	statSets = {
 		[1] = {
@@ -3696,6 +3935,7 @@ skills["SupportFirePenetrationPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Fire Penetration I",
@@ -3726,6 +3966,7 @@ skills["SupportFirePenetrationPlayerTwo"] = {
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Fire Penetration II",
@@ -3833,7 +4074,7 @@ skills["FistOfWarSupportPlayerThree"] = {
 			},
 			constantStats = {
 				{ "support_ancestral_slam_big_hit_max_count", 1 },
-				{ "ancestral_slam_interval_duration", 14000 },
+				{ "ancestral_slam_interval_duration", 10000 },
 			},
 			stats = {
 				"double_ancestral_boost_effect",
@@ -3985,42 +4226,7 @@ skills["SupportBloodFountainPlayer"] = {
 	}
 }
 skills["SupportFreshClipPlayer"] = {
-	name = "Fresh Clip I",
-	description = "Supports Crossbow Skills, granting them more damage for each bolt reloaded by that Skill in the last 6 seconds.",
-	color = 1,
-	support = true,
-	requireSkillTypes = { SkillType.CrossbowAmmoSkill, SkillType.CrossbowSkill, },
-	addSkillTypes = { },
-	excludeSkillTypes = { },
-	gemFamily = { "FreshClip",},
-	levels = {
-		[1] = { levelRequirement = 0, },
-	},
-	statSets = {
-		[1] = {
-			label = "Fresh Clip I",
-			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastSixSeconds" } ),
-				},
-			},
-			baseFlags = {
-			},
-			constantStats = {
-				{ "support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds", 1 },
-			},
-			stats = {
-			},
-			levels = {
-				[1] = { actorLevel = 1, },
-			},
-		},
-	}
-}
-skills["SupportFreshClipPlayerTwo"] = {
-	name = "Fresh Clip II",
+	name = "Fresh Clip",
 	description = "Supports Crossbow Skills, granting them more damage for each bolt reloaded by that Skill in the last 8 seconds.",
 	color = 1,
 	support = true,
@@ -4033,7 +4239,7 @@ skills["SupportFreshClipPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Fresh Clip II",
+			label = "Fresh Clip",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -4045,6 +4251,41 @@ skills["SupportFreshClipPlayerTwo"] = {
 			},
 			constantStats = {
 				{ "support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds", 1 },
+			},
+			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportFreshClipPlayerTwo"] = {
+	name = "Rapid Clip",
+	description = "Supports Crossbow Skills, granting them more damage for each bolt reloaded by that Skill in the last 4 seconds.",
+	color = 1,
+	support = true,
+	requireSkillTypes = { SkillType.CrossbowAmmoSkill, SkillType.CrossbowSkill, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "FreshClip",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Rapid Clip",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastFourSeconds" } ),
+				},
+			},
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds", 2 },
 			},
 			stats = {
 			},
@@ -4403,7 +4644,7 @@ skills["SupportHolyDescentPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_holy_descent_consecrated_ground_base_duration_ms", 4000 },
+				{ "support_holy_descent_consecrated_ground_base_duration_ms", 8000 },
 				{ "support_holy_descent_consecrated_ground_on_landing_radius", 22 },
 			},
 			stats = {
@@ -4417,7 +4658,7 @@ skills["SupportHolyDescentPlayer"] = {
 }
 skills["SupportIgnitePlayer"] = {
 	name = "Ignite I",
-	description = "Supports any skill that Hits enemies, making it more likely to Ignite.",
+	description = "Supports any skill that Hits enemies, making it more likely to Ignite and causing inflicted Ignites to deal their damage more quickly.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
@@ -4436,11 +4677,15 @@ skills["SupportIgnitePlayer"] = {
 				["support_ignition_chance_to_ignite_+%_final"] = {
 					mod("EnemyIgniteChance", "MORE", nil),
 				},
+				["faster_burn_%"] = {
+					mod("IgniteFaster", "INC", nil)
+				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_ignition_chance_to_ignite_+%_final", 100 },
+				{ "support_ignition_chance_to_ignite_+%_final", 30 },
+				{ "faster_burn_%", 20 },
 			},
 			stats = {
 			},
@@ -4452,7 +4697,7 @@ skills["SupportIgnitePlayer"] = {
 }
 skills["SupportIgnitePlayerTwo"] = {
 	name = "Ignite II",
-	description = "Supports any skill that Hits enemies, making it more likely to Ignite.",
+	description = "Supports any skill that Hits enemies, making it more likely to Ignite and causing inflicted Ignites to deal their damage more quickly.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
@@ -4471,11 +4716,15 @@ skills["SupportIgnitePlayerTwo"] = {
 				["support_ignition_chance_to_ignite_+%_final"] = {
 					mod("EnemyIgniteChance", "MORE", nil),
 				},
+				["faster_burn_%"] = {
+					mod("IgniteFaster", "INC", nil)
+				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_ignition_chance_to_ignite_+%_final", 150 },
+				{ "support_ignition_chance_to_ignite_+%_final", 40 },
+				{ "faster_burn_%", 25 },
 			},
 			stats = {
 			},
@@ -4513,8 +4762,8 @@ skills["SupportIgnitePlayerThree"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_ignition_chance_to_ignite_+%_final", 200 },
-				{ "faster_burn_%", 15 },
+				{ "support_ignition_chance_to_ignite_+%_final", 50 },
+				{ "faster_burn_%", 30 },
 			},
 			stats = {
 			},
@@ -4598,6 +4847,7 @@ skills["SupportIncisionPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 15, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Incision",
@@ -4722,7 +4972,6 @@ skills["SupportInfernalLegionPlayerThree"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
-	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Infernal Legion III",
@@ -4742,8 +4991,8 @@ skills["SupportInfernalLegionPlayerThree"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "minion_fire_damage_%_of_maximum_life_taken_per_minute", 600 },
-				{ "support_minions_ignite_for_%_max_life", 10 },
+				{ "minion_fire_damage_%_of_maximum_life_taken_per_minute", 1200 },
+				{ "support_minions_ignite_for_%_max_life", 15 },
 				{ "infernal_legion_minion_burning_effect_radius", 20 },
 				{ "minion_fire_damage_resistance_%", 20 },
 			},
