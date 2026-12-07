@@ -2984,6 +2984,12 @@ return function(mod, flag, skill)
 	flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
 	mod("ArmourBreakPerHit", "BASE", nil),
 },
+["armour_break_amount_+%"] = {
+	mod("ArmourBreakPerHit", "INC", nil),
+},
+["armour_break_amount_+%_final"] = {
+	mod("ArmourBreakPerHit", "MORE", nil),
+},
 ["apply_X_incision_on_hit"] = {
 	flag("Condition:CanInflictIncision", { type = "GlobalEffect", effectType = "Buff", effectName = "Incision" }),
 },
