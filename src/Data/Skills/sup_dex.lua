@@ -3341,7 +3341,7 @@ skills["SupportNovaProjectilesPlayer"] = {
 	}
 }
 skills["SupportNovaProjectilesTwoPlayer"] = {
-	name = "Nova Projectiles II",
+	name = "Projectile Burst",
 	description = "Supports Projectile Skills, making them fire extra Projectiles in a circle, at the cost of Damage and gaining a cooldown. Does not Support Skills which rain down Projectiles from above. Cannot Support Skills which already have a cooldown.",
 	color = 2,
 	support = true,
@@ -3350,11 +3350,11 @@ skills["SupportNovaProjectilesTwoPlayer"] = {
 	excludeSkillTypes = { SkillType.Cooldown, SkillType.SupportedByNovaProjectiles, SkillType.NOT, SkillType.AND, SkillType.SummonsTotem, SkillType.UsedByTotem, SkillType.Trapped, SkillType.RemoteMined, SkillType.Persistent, SkillType.Vaal, SkillType.Rain, SkillType.ProjectilesNumberModifiersNotApplied, },
 	gemFamily = { "AdditionalProjectiles","NovaProjectiles",},
 	levels = {
-		[1] = { cooldown = 8, levelRequirement = 0, storedUses = 1, },
+		[1] = { cooldown = 4, levelRequirement = 0, storedUses = 1, },
 	},
 	statSets = {
 		[1] = {
-			label = "Nova Projectiles II",
+			label = "Projectile Burst",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -3450,7 +3450,7 @@ skills["SupportIncreaseLimitPlayerTwo"] = {
 	}
 }
 skills["SupportOverchargePlayer"] = {
-	name = "Overcharge",
+	name = "Overamplify",
 	description = "Supports any skill that Hits enemies, making its Shocks more effective but reflecting them back to you as well.",
 	color = 2,
 	support = true,
@@ -3463,7 +3463,7 @@ skills["SupportOverchargePlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Overcharge",
+			label = "Overamplify",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -3746,7 +3746,7 @@ skills["SupportPiercePlayerThree"] = {
 	}
 }
 skills["SupportPinPlayer"] = {
-	name = "Pin I",
+	name = "Pin",
 	description = "Supports any skill that Hits enemies, allowing its Physical damage to Pin enemies but making it unable to Stun.",
 	color = 2,
 	support = true,
@@ -3759,7 +3759,7 @@ skills["SupportPinPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Pin I",
+			label = "Pin",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -3980,46 +3980,46 @@ skills["TriggeredPoisonSporesPustule"] = {
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[2] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[3] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[4] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[5] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[6] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[7] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[8] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[9] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[10] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[11] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[12] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[13] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[14] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[15] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[16] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[17] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[18] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[19] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[20] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[21] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[22] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[23] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[24] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[25] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[26] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[27] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[28] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[29] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[30] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[31] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[32] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[33] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[34] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[35] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[36] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[37] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[38] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[39] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
-		[40] = { cooldown = 0.1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[1] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[2] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[3] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[4] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[5] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[6] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[7] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[8] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[9] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[10] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[11] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[12] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[13] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[14] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[15] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[16] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[17] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[18] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[19] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[20] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[21] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[22] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[23] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[24] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[25] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[26] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[27] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[28] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[29] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[30] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[31] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[32] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[33] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[34] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[35] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[36] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[37] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[38] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[39] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[40] = { cooldown = 1, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
 	},
 	statSets = {
 		[1] = {
@@ -4109,44 +4109,44 @@ skills["TriggeredPoisonSporesPustule"] = {
 			levels = {
 				[1] = { 25, 2, 1, 17, baseMultiplier = 0.38, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 1, },
 				[2] = { 25, 3, 1, 31, baseMultiplier = 0.42, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 3.4519999027252, },
-				[3] = { 50, 5, 2, 53, baseMultiplier = 0.46, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 6.7670001983643, },
-				[4] = { 100, 9, 4, 85, baseMultiplier = 0.5, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 10.307999610901, },
-				[5] = { 150, 12, 6, 127, baseMultiplier = 0.54, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 14.074999809265, },
-				[6] = { 200, 19, 8, 182, baseMultiplier = 0.58, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 18.068000793457, },
-				[7] = { 300, 26, 12, 258, baseMultiplier = 0.62, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 22.287000656128, },
-				[8] = { 425, 36, 17, 359, baseMultiplier = 0.66, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 26.732000350952, },
-				[9] = { 600, 49, 24, 491, baseMultiplier = 0.69, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 31.40299987793, },
-				[10] = { 825, 66, 33, 667, baseMultiplier = 0.73, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 36.299999237061, },
-				[11] = { 1075, 89, 43, 895, baseMultiplier = 0.76, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 41.423000335693, },
-				[12] = { 1425, 119, 57, 1190, baseMultiplier = 0.8, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 46.771999359131, },
-				[13] = { 1900, 157, 76, 1574, baseMultiplier = 0.84, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 52.34700012207, },
-				[14] = { 2475, 206, 99, 2064, baseMultiplier = 0.88, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 58.147998809814, },
-				[15] = { 3225, 270, 129, 2697, baseMultiplier = 0.93, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 64.175003051758, },
-				[16] = { 4200, 351, 168, 3512, baseMultiplier = 0.98, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 70.428001403809, },
-				[17] = { 5450, 455, 218, 4552, baseMultiplier = 1.02, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 76.906997680664, },
-				[18] = { 7050, 588, 282, 5872, baseMultiplier = 1.08, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 83.611999511719, },
-				[19] = { 9075, 755, 363, 7555, baseMultiplier = 1.13, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 90.542999267578, },
-				[20] = { 11650, 969, 466, 9691, baseMultiplier = 1.19, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 97.699996948242, },
-				[21] = { 12375, 1032, 495, 10308, baseMultiplier = 1.24, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 105.08300018311, },
-				[22] = { 13675, 1141, 547, 11402, baseMultiplier = 1.31, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 112.69200134277, },
-				[23] = { 15900, 1324, 636, 13248, baseMultiplier = 1.37, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 120.52700042725, },
-				[24] = { 18650, 1555, 746, 15550, baseMultiplier = 1.44, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 128.58799743652, },
-				[25] = { 22100, 1843, 884, 18423, baseMultiplier = 1.51, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 136.875, },
-				[26] = { 23650, 1971, 946, 19703, baseMultiplier = 1.59, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 145.38800048828, },
-				[27] = { 25300, 2107, 1012, 21065, baseMultiplier = 1.67, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 154.12699890137, },
-				[28] = { 27025, 2252, 1081, 22513, baseMultiplier = 1.75, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 163.09199523926, },
-				[29] = { 28850, 2405, 1154, 24053, baseMultiplier = 1.84, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 172.28300476074, },
-				[30] = { 30825, 2568, 1233, 25691, baseMultiplier = 1.93, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 181.69999694824, },
-				[31] = { 32625, 2721, 1305, 27203, baseMultiplier = 2.03, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 191.34300231934, },
-				[32] = { 34550, 2880, 1382, 28804, baseMultiplier = 2.13, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 201.21200561523, },
-				[33] = { 36600, 3049, 1464, 30496, baseMultiplier = 2.23, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 211.30700683594, },
-				[34] = { 38725, 3229, 1549, 32285, baseMultiplier = 2.35, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 221.62800598145, },
-				[35] = { 41000, 3417, 1640, 34180, baseMultiplier = 2.46, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 232.17500305176, },
-				[36] = { 43400, 3619, 1736, 36179, baseMultiplier = 2.59, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 242.94799804688, },
-				[37] = { 45950, 3829, 1838, 38296, baseMultiplier = 2.72, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 253.94700622559, },
-				[38] = { 48625, 4053, 1945, 40530, baseMultiplier = 2.85, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 265.17199707031, },
-				[39] = { 51500, 4290, 2060, 42896, baseMultiplier = 2.99, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 276.62298583984, },
-				[40] = { 54450, 4540, 2178, 45395, baseMultiplier = 3.14, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 288.29998779297, },
+				[3] = { 50, 5, 2, 53, baseMultiplier = 0.45, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 100, 9, 4, 85, baseMultiplier = 0.49, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 150, 12, 6, 127, baseMultiplier = 0.52, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 200, 19, 8, 182, baseMultiplier = 0.56, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 300, 26, 12, 258, baseMultiplier = 0.59, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 425, 36, 17, 359, baseMultiplier = 0.63, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 600, 49, 24, 491, baseMultiplier = 0.66, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 825, 66, 33, 667, baseMultiplier = 0.69, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 1075, 89, 43, 895, baseMultiplier = 0.72, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 1425, 119, 57, 1190, baseMultiplier = 0.75, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 1900, 157, 76, 1574, baseMultiplier = 0.79, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 2475, 206, 99, 2064, baseMultiplier = 0.82, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 3225, 270, 129, 2697, baseMultiplier = 0.87, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 4200, 351, 168, 3512, baseMultiplier = 0.91, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 5450, 455, 218, 4552, baseMultiplier = 0.95, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 7050, 588, 282, 5872, baseMultiplier = 1.00, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 9075, 755, 363, 7555, baseMultiplier = 1.05, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 11650, 969, 466, 9691, baseMultiplier = 1.10, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 12375, 1032, 495, 10308, baseMultiplier = 1.14, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 13675, 1141, 547, 11402, baseMultiplier = 1.21, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 15900, 1324, 636, 13248, baseMultiplier = 1.26, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 18650, 1555, 746, 15550, baseMultiplier = 1.32, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 22100, 1843, 884, 18423, baseMultiplier = 1.38, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 136.875, },
+				[26] = { 23650, 1971, 946, 19703, baseMultiplier = 1.46, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 25300, 2107, 1012, 21065, baseMultiplier = 1.53, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 27025, 2252, 1081, 22513, baseMultiplier = 1.60, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 28850, 2405, 1154, 24053, baseMultiplier = 1.68, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 30825, 2568, 1233, 25691, baseMultiplier = 1.76, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 32625, 2721, 1305, 27203, baseMultiplier = 1.85, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 34550, 2880, 1382, 28804, baseMultiplier = 1.94, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 36600, 3049, 1464, 30496, baseMultiplier = 2.02, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 38725, 3229, 1549, 32285, baseMultiplier = 2.13, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 41000, 3417, 1640, 34180, baseMultiplier = 2.23, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 43400, 3619, 1736, 36179, baseMultiplier = 2.34, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 45950, 3829, 1838, 38296, baseMultiplier = 2.46, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 48625, 4053, 1945, 40530, baseMultiplier = 2.58, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 51500, 4290, 2060, 42896, baseMultiplier = 2.70, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 54450, 4540, 2178, 45395, baseMultiplier = 2.83, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 288.29998779297, },
 			},
 		},
 	}
@@ -4171,7 +4171,7 @@ skills["SupportPracticedComboPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "additional_combo_gain_chance_%", 40 },
+				{ "additional_combo_gain_chance_%", 50 },
 			},
 			stats = {
 			},
@@ -4270,14 +4270,14 @@ skills["SupportProjectileAccelerationPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_faster_projectiles_projectile_speed_+%_final"] = {
-					mod("ProjectileSpeed", "MORE", nil),
+				["support_faster_projectiles_projectile_speed_+%"] = {
+					mod("ProjectileSpeed", "INC", nil),
 				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_faster_projectiles_projectile_speed_+%_final", 40 },
+				{ "support_faster_projectiles_projectile_speed_+%", 40 },
 			},
 			stats = {
 			},
@@ -4288,8 +4288,8 @@ skills["SupportProjectileAccelerationPlayer"] = {
 	}
 }
 skills["SupportProjectileAccelerationPlayerTwo"] = {
-	name = "Projectile Acceleration II",
-	description = "Supports Projectile skills, making those Projectiles travel faster, and granting them a chance to Pierce Enemies.",
+	name = "Phasing",
+	description = "Supports Projectile skills, making those Projectiles travel faster and not collide with enemies within 6 metres.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileSpeed, },
@@ -4301,20 +4301,20 @@ skills["SupportProjectileAccelerationPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Projectile Acceleration II",
+			label = "Phasing",
 			baseEffectiveness = 0,
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_faster_projectiles_projectile_speed_+%_final"] = {
-					mod("ProjectileSpeed", "MORE", nil),
+				["support_faster_projectiles_projectile_speed_+%"] = {
+					mod("ProjectileSpeed", "INC", nil),
 				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_faster_projectiles_projectile_speed_+%_final", 40 },
-				{ "base_chance_to_pierce_%", 40 },
+				{ "support_faster_projectiles_projectile_speed_+%", 40 },
+				{ "projectiles_do_not_collide_with_enemies_within_X_metres", 6 },
 			},
 			stats = {
 			},
@@ -4362,8 +4362,8 @@ skills["SupportProjectileAccelerationPlayerThree"] = {
 	}
 }
 skills["SupportProjectileDecelerationPlayer"] = {
-	name = "Projectile Deceleration I",
-	description = "Supports Projectile skills, making those Projectiles travel more slowly.",
+	name = "Heavy Projectiles I",
+	description = "Supports Projectile skills, making those Projectiles travel more slowly but deal more damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileSpeed, },
@@ -4375,17 +4375,21 @@ skills["SupportProjectileDecelerationPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Projectile Deceleration I",
+			label = "Heavy Projectiles I",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
 				["support_slower_projectiles_projectile_speed_+%_final"] = {
 					mod("ProjectileSpeed", "MORE", nil),
 				},
+				["support_slower_projectiles_damage_+%_final"] = {
+					mod("Damage", "MORE", nil, ModFlag.Projectile),
+				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
+				{ "support_slower_projectiles_damage_+%_final", 10 },
 				{ "support_slower_projectiles_projectile_speed_+%_final", -25 },
 			},
 			stats = {
@@ -4397,8 +4401,8 @@ skills["SupportProjectileDecelerationPlayer"] = {
 	}
 }
 skills["SupportProjectileDecelerationPlayerTwo"] = {
-	name = "Projectile Deceleration II",
-	description = "Supports Projectile skills, making those Projectiles travel more slowly.",
+	name = "Heavy Projectiles II",
+	description = "Supports Projectile skills, making those Projectiles travel more slowly but deal more damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, SkillType.ProjectileSpeed, },
@@ -4410,17 +4414,21 @@ skills["SupportProjectileDecelerationPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Projectile Deceleration II",
+			label = "Heavy Projectiles II",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
 				["support_slower_projectiles_projectile_speed_+%_final"] = {
 					mod("ProjectileSpeed", "MORE", nil),
 				},
+				["support_slower_projectiles_damage_+%_final"] = {
+					mod("Damage", "MORE", nil, ModFlag.Projectile),
+				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
+				{ "support_slower_projectiles_damage_+%_final", 15 },
 				{ "support_slower_projectiles_projectile_speed_+%_final", -30 },
 			},
 			stats = {
@@ -4451,7 +4459,7 @@ skills["SupportPunchThroughPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "apply_attack_projectile_weakness_%_per_1m_knockback", 3 },
+				{ "apply_attack_projectile_weakness_%_on_knockback", 15 },
 			},
 			stats = {
 			},
@@ -4541,7 +4549,7 @@ skills["SupportPursuitPlayerTwo"] = {
 }
 skills["SupportPursuitPlayerThree"] = {
 	name = "Pursuit III",
-	description = "Supports Melee Attacks. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last two seconds, but cannot themselves deal Projectile Damage.",
+	description = "Supports Melee Attacks. Supported Skills deal more Melee damage if you have Hit and Damaged an enemy with a Projectile Attack Recently, but cannot themselves deal Projectile Damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Melee, SkillType.Attack, SkillType.AND, },
@@ -4567,7 +4575,7 @@ skills["SupportPursuitPlayerThree"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_2_seconds", 30 },
+				{ "support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_2_seconds", 35 },
 				{ "support_advancing_assault_projectile_damage_+%_final", -100 },
 			},
 			stats = {
@@ -4661,7 +4669,7 @@ skills["SupportRapidAttacksPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "attack_speed_+%", 25 },
+				{ "attack_speed_+%", 20 },
 			},
 			stats = {
 			},
@@ -4709,13 +4717,13 @@ skills["SupportRapidAttacksPlayerThree"] = {
 }
 skills["SupportCombatReloadPlayer"] = {
 	name = "Ratha's Assault",
-	description = "Supports Crossbow Ammunition Skills, causing them to load multiple extra bolts and attack faster. Supported Skills cannot reload normally, instead loading bolts when you Dodge.",
+	description = "Supports Crossbow Ammunition Skills, causing them to load multiple extra bolts. Supported Skills cannot reload normally, instead loading bolts when you Dodge.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.CrossbowAmmoSkill, SkillType.CrossbowSkill, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
-	gemFamily = { "DoubleBarrel","RapidAttacks",},
+	gemFamily = { "DoubleBarrel",},
 	isLineage = true,
 	flavourText = {"\"No plan. No stealth. I want shock. Awe. I want them to", "know who did it, and I want them telling tales. That's the", "only way for us to earn their respect... and their fear.\"", },
 	levels = {
@@ -4731,7 +4739,6 @@ skills["SupportCombatReloadPlayer"] = {
 			constantStats = {
 				{ "crossbow_load_x_bolts_on_dodge", 4 },
 				{ "support_double_barrel_number_of_crossbow_bolts_+", 3 },
-				{ "attack_speed_+%", 10 },
 			},
 			stats = {
 				"active_skill_cannot_manually_reload",
@@ -4762,7 +4769,7 @@ skills["SupportRearmPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "hazard_rearm_%_chance", 20 },
+				{ "hazard_rearm_%_chance", 25 },
 			},
 			stats = {
 			},
@@ -4792,7 +4799,7 @@ skills["SupportRearmPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "hazard_rearm_%_chance", 30 },
+				{ "hazard_rearm_%_chance", 35 },
 			},
 			stats = {
 			},
@@ -4882,7 +4889,7 @@ skills["SupportRetreatPlayerTwo"] = {
 }
 skills["SupportRetreatPlayerThree"] = {
 	name = "Retreat III",
-	description = "Supports Skills which create Projectiles. Supported Skills deal more damage with Projectiles if you have struck with a Melee Hit in the last two seconds, but cannot themselves deal Melee Damage.",
+	description = "Supports Skills which create Projectiles. Supported Skills deal more damage with Projectiles if you have dealt a Melee Hit to an enemy Recently, but cannot themselves deal Melee Damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Projectile, },
@@ -4908,7 +4915,7 @@ skills["SupportRetreatPlayerThree"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_2_seconds", 30 },
+				{ "support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_2_seconds", 35 },
 				{ "support_retreating_assault_melee_damage_+%_final", -100 },
 			},
 			stats = {
@@ -4929,7 +4936,7 @@ skills["SupportRicochetPlayer"] = {
 	excludeSkillTypes = { SkillType.CannotChain, SkillType.CannotTerrainChain, },
 	gemFamily = { "Ricochet",},
 	levels = {
-		[1] = { levelRequirement = 0, },
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
 	statSets = {
 		[1] = {
@@ -4939,7 +4946,7 @@ skills["SupportRicochetPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "projectile_chance_to_chain_1_extra_time_from_terrain_%", 40 },
+				{ "projectile_chance_to_chain_1_extra_time_from_terrain_%", 75 },
 			},
 			stats = {
 			},
@@ -4959,7 +4966,7 @@ skills["SupportRicochetPlayerTwo"] = {
 	excludeSkillTypes = { SkillType.CannotChain, SkillType.CannotTerrainChain, },
 	gemFamily = { "Ricochet",},
 	levels = {
-		[1] = { levelRequirement = 0, },
+		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
 	statSets = {
 		[1] = {
@@ -4969,7 +4976,7 @@ skills["SupportRicochetPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "projectile_chance_to_chain_1_extra_time_from_terrain_%", 50 },
+				{ "projectile_chance_to_chain_1_extra_time_from_terrain_%", 100 },
 			},
 			stats = {
 			},
@@ -5290,7 +5297,7 @@ skills["SupportManaOnCullPlayer"] = {
 }
 skills["SupportSpectralVolleyPlayer"] = {
 	name = "Spectral Volley",
-	description = "Supports Bow or Spear Projectile Attacks you use yourself. Supported Skills deal lower damage initially, but generate Spectral Projectiles, which deal more damage when they fire. Spectral Projectiles linger and will fire a short duration after no new Spectral Projectiles have been created. Cannot support Channelling Skills, Leaping skills, or skills which rain Projectiles from above.",
+	description = "Supports Bow or Spear Projectile Attacks you use yourself. Supported Skills generate Spectral Projectiles, which deal less damage when they fire. Spectral Projectiles linger and will fire a short duration after no new Spectral Projectiles have been created. Cannot support Channelling Skills, Leaping skills, or skills which rain Projectiles from above.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Bow, SkillType.Attack, SkillType.AND, SkillType.Spear, SkillType.Projectile, SkillType.AND, SkillType.Attack, SkillType.AND, SkillType.OR, },
@@ -5309,8 +5316,7 @@ skills["SupportSpectralVolleyPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_spectral_arrows_damage_+%_final_with_spectral_projectiles", 20 },
-				{ "support_spectral_arrows_damage_+%_final_with_non_spectral_projectiles", -60 },
+				{ "support_spectral_arrows_damage_+%_final_with_spectral_projectiles", -20 },
 				{ "support_spectral_arrows_base_duration_ms", 3000 },
 				{ "support_spectral_arrows_delay_between_projectiles_ms", 100 },
 				{ "support_spectral_arrows_maximum_spectral_arrows", 5 },
@@ -5389,9 +5395,9 @@ skills["SupportStreamlinedRoundsPlayer"] = {
 			constantStats = {
 				{ "support_double_barrel_number_of_crossbow_bolts_+", 5 },
 				{ "support_auto_shotgun_attack_speed_+%_final", 50 },
-				{ "support_auto_shotgun_damage_+%_final", -60 },
+				{ "support_auto_shotgun_damage_+%_final", -50 },
 				{ "support_auto_shotgun_projectile_count_+%_final", 0 },
-				{ "support_auto_shotgun_reload_speed_+%_final", -50 },
+				{ "support_auto_shotgun_reload_speed_+%_final", -30 },
 			},
 			stats = {
 			},
@@ -5422,10 +5428,16 @@ skills["SupportSwiftAfflictionPlayer"] = {
 				["support_rapid_decay_damage_over_time_+%_final"] = {
 					mod("Damage", "MORE", nil, ModFlag.Dot),
 				},
+				["support_swift_affliction_damaging_ailment_magnitude_+%_final"] = {
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Bleed),
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Poison),
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
+				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
+				{ "support_swift_affliction_damaging_ailment_magnitude_+%_final", 30 },
 				{ "support_rapid_decay_damage_over_time_+%_final", 30 },
 				{ "support_swift_affliction_skill_effect_and_damaging_ailment_duration_+%_final", -20 },
 			},
@@ -5458,10 +5470,16 @@ skills["SupportSwiftAfflictionPlayerTwo"] = {
 				["support_rapid_decay_damage_over_time_+%_final"] = {
 					mod("Damage", "MORE", nil, ModFlag.Dot),
 				},
+				["support_swift_affliction_damaging_ailment_magnitude_+%_final"] = {
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Bleed),
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Poison),
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
+				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
+				{ "support_swift_affliction_damaging_ailment_magnitude_+%_final", 30 },
 				{ "support_rapid_decay_damage_over_time_+%_final", 30 },
 				{ "support_swift_affliction_skill_effect_and_damaging_ailment_duration_+%_final", -10 },
 			},
@@ -5474,7 +5492,7 @@ skills["SupportSwiftAfflictionPlayerTwo"] = {
 	}
 }
 skills["SupportSwiftAfflictionPlayerThree"] = {
-	name = "Swift Affliction III",
+	name = "Sudden Torment",
 	description = "Supports any skill that deals damage, causing effects with a duration of one second or less to deal more non-Ailment damage over time.",
 	color = 2,
 	support = true,
@@ -5487,7 +5505,7 @@ skills["SupportSwiftAfflictionPlayerThree"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Swift Affliction III",
+			label = "Sudden Torment",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -5685,7 +5703,7 @@ skills["SupportUntouchablePlayer"] = {
 }
 skills["SupportVoltPlayer"] = {
 	name = "Volt",
-	description = "Supports Projectile Attack Skills you use yourself. Supported Skills gain Voltaic Charge as you move, up to a maximum. When used, Supported Skills expend that Charge to gain extra Lightning Damage.",
+	description = "Supports Projectile Attack Skills you use yourself. Supported Skills gain Voltaic Charge as you move, up to a maximum. When used, Supported Skills expend that Charge to gain extra Lightning Damage, and Chain an additional time for every 40 Voltaic Charge.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Projectile, SkillType.AND, },
@@ -5704,9 +5722,9 @@ skills["SupportVoltPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_static_charge_charge_gain_per_metre", 2 },
+				{ "support_static_charge_charge_gain_per_metre", 4 },
 				{ "support_static_charge_%_damage_gained_as_lightning_per_10_charge", 10 },
-				{ "support_static_charge_maximum_charge", 30 },
+				{ "support_static_charge_maximum_charge", 40 },
 			},
 			stats = {
 			},
@@ -5855,7 +5873,7 @@ skills["SupportWindowOfOpportunityPlayer"] = {
 }
 skills["SupportWindowOfOpportunityPlayerTwo"] = {
 	name = "Window of Opportunity II",
-	description = "Supports Channelling skills that have special effects if released with Perfect Timing, causing them to deal much more damage and grant Perfect Deflection if released with Perfect Timing but reducing the Perfect Timing window.",
+	description = "Supports Channelling skills that have special effects if released with Perfect Timing, causing them to deal much more damage if released with Perfect Timing but reducing the Perfect Timing window.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.PerfectTiming, },
@@ -5874,16 +5892,12 @@ skills["SupportWindowOfOpportunityPlayerTwo"] = {
 				["support_window_of_opportunity_perfect_timing_damage_+%_final"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "PerfectTiming" }),
 				},
-				["gain_%_of_evasion_as_deflection_rating_on_perfect_timing_for_8_seconds"] = {
-					mod("EvasionGainAsDeflection", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Window of Opportunity II" }),
-				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
 				{ "perfect_timing_window_ms_+%", -35 },
-				{ "support_window_of_opportunity_perfect_timing_damage_+%_final", 35 },
-				{ "gain_%_of_evasion_as_deflection_rating_on_perfect_timing_for_8_seconds", 15 },
+				{ "support_window_of_opportunity_perfect_timing_damage_+%_final", 45 },
 			},
 			stats = {
 			},
