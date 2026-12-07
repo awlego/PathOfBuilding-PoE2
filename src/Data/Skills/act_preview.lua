@@ -2334,6 +2334,65 @@ ascendancySkill({
 	statSets = { statSet("Executioner", { }, nil, { }, { }, { mod("CullPercent", "INC", 100, 0, 0, { type = "GlobalEffect", effectType = "Buff" }) }) },
 })
 
+----------------------------------------------------------------------------------- 1.0 patch notes: ascendancy changes
+-- Skills granted by the ascendancy notables the 1.0 patch notes add or rework (poe2db.tw/us/Version_1.0.0, translated
+-- from the Tencent notes; TreeData/1_0, spec_1_0.ASCENDANCY_PATCHES). The notes describe each skill but give no
+-- numbers, so every part that would deal damage or grant a buff is a numberless stat set, disabled with a "Preview:"
+-- reason. The Infernal Pact skills of the notes are the Covenants in the Infernalist section below (vaal.tools names).
+local PATCH_NOTES = " (Preview, 1.0 patch notes: "
+
+-- Blood Mage: Blood Dominion
+ascendancySkill({
+	id = "DominationPlayer", name = "Domination", color = 3, weaponTypes = nil,
+	types = { SkillType.Spell, SkillType.Area, SkillType.AppliesCurse, SkillType.Minion, SkillType.CreatesMinion, SkillType.Duration },
+	description = "After a short delay, Curses all targets in an area. Cursed monsters are summoned under your control for a short duration when defeated." .. PATCH_NOTES .. "granted by Blood Dominion. The Curse's effect, the delay and the summoned monsters have no known numbers.)",
+	spec = { mana = 0 },
+	statSets = { unknownStatSet("Domination", { spell = true, area = true, curse = true }) },
+})
+
+-- Blood Mage: Blood Barbs (reworked) grants Exsanguinate. The notes' description (chaining tendrils of blood in a cone,
+-- Physical Damage) matches 0.5's exported Exsanguinate (Data/Skills/act_int.lua), so that skill is granted; the notes say
+-- the tendrils inflict Corrupted Blood rather than Bleeding, which is not modelled. The notes' name is a translation of
+-- the Chinese one and may not be GGG's English name.
+
+-- Blood Mage: Sanguine Tides ("Tide of Blood", reworked)
+ascendancySkill({
+	id = "BloodVesselPlayer", name = "Blood Vessel", color = 3, weaponTypes = nil,
+	types = { SkillType.Spell, SkillType.Damage, SkillType.Physical, SkillType.Area, SkillType.Duration, SkillType.Buff },
+	description = "While active, stores blood equal to a portion of the Life you recover from Leech. When used, violently sprays out the stored blood, damaging nearby enemies over a short duration." .. PATCH_NOTES .. "granted by Sanguine Tides (\"Tide of Blood\"). The stored portion and the damage have no known numbers.)",
+	spec = { mana = 0 },
+	statSets = { unknownStatSet("Blood Spray", { spell = true, area = true, duration = true }) },
+})
+
+-- Infernalist: Loyal Hellhound's Infernal Hounds are no longer Companions and have a Command Skill (granted with Summon
+-- Infernal Hound, see Data/Gems.lua). The skill's name is not in the notes.
+local houndCommand = ascendancySkill({
+	id = "CommandInfernalHoundChargePlayer", name = "Command: Infernal Hound", color = 3, weaponTypes = nil,
+	types = { SkillType.CommandsMinions, SkillType.Fire, SkillType.Area },
+	description = "Commands your Infernal Hounds to charge at a target and explode, dealing Fire Damage." .. PATCH_NOTES .. "granted with Summon Infernal Hound by Loyal Hellhound. Its name, cost and damage are not known.)",
+	spec = { mana = 0 },
+	statSets = { unknownStatSet("Charge and explode", { area = true }) },
+})
+houndCommand.hidden = true
+
+-- Acolyte of Chayula: Order of the Guardians
+ascendancySkill({
+	id = "FlamekeeperPlayer", name = "Flamekeeper", color = 2, weaponTypes = nil,
+	types = { SkillType.Minion, SkillType.Companion, SkillType.Persistent, SkillType.CreatesMinion, SkillType.CreatesCompanion },
+	description = "Summons the Flamekeeper Companion, which attacks using the Quarterstaff socketed in this Skill." .. PATCH_NOTES .. "granted by Order of the Guardians. The Flamekeeper, its reservation and its socketed Quarterstaff are not modelled.)",
+	spec = { mana = 0 },
+	statSets = { silentStatSet("Flamekeeper"), unknownStatSet("Flamekeeper Quarterstaff attacks", { attack = true, melee = true }) },
+})
+
+-- Acolyte of Chayula: Shared Teachings
+ascendancySkill({
+	id = "WayOfTheDreamerPlayer", name = "Way of the Dreamer", color = 2, weaponTypes = nil,
+	types = { SkillType.Travel, SkillType.Area, SkillType.Chaos, SkillType.Damage },
+	description = "Take the place of the Flamekeeper and detonate the body you leave behind. Melee Hits from you and the Flamekeeper grant each other Flame-Forged, each stack of which causes Attacks to gain extra Chaos Damage." .. PATCH_NOTES .. "granted by Shared Teachings. The detonation and Flame-Forged have no known numbers.)",
+	spec = { mana = 0 },
+	statSets = { unknownStatSet("Body detonation", { area = true }), unknownStatSet("Flame-Forged", { }) },
+})
+
 ----------------------------------------------------------------------------------------------------- Unique items
 -- Radiant Grief (1.0): "Grants Skill: Level 19 Radiance" replaces 0.5's "Enemies in your Presence are Ignited as though
 -- dealt 200 Base Fire Damage". Source: the item tooltip shown on ExileCon 2026 Day 1 (2:53:42), transcribed by poe2db as

@@ -3567,6 +3567,10 @@ local specialModList = {
 	-- Druid -- Oracle
 	["inevitable critical hits"] = { flag("InevitableCriticalHits") },
 	["walk the paths not taken"] = { },
+	-- 1.0 ascendancy changes (predicted tree): Forced Outcome's roll-down penalty, and lines PoB has nothing to model with
+	["inevitable critical hits have (%d+)%% less critical damage bonus for each time you failed to critically hit"] = function(num) return { mod("InevitableCritBonusLessPerFail", "MAX", num) } end,
+	["skills can store up to twice their maximum glory"] = { },
+	["summon (%d+) additional infernal hounds"] = { },
 	["gain the benefits of bonded modifiers on runes and idols"] = {
 		flag("CanUseBonded"),
 	},
