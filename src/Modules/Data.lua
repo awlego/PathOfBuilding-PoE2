@@ -739,6 +739,16 @@ data.jewelRadii = {
 	}
 }
 
+-- Predicted 1.0: "All Jewels that affect Passive Skills in a radius now have 30% reduced radius",
+-- uniques included. Same indices and labels as 0_1; picked for trees at version 1_0 and later.
+do
+	local radii = { }
+	for index, radius in ipairs(data.jewelRadii["0_1"]) do
+		radii[index] = { inner = radius.inner * 0.7, outer = radius.outer * 0.7, col = radius.col, label = radius.label }
+	end
+	data.jewelRadii["1_0"] = radii
+end
+
 -- Maps a base Time-Lost Jewel radius index to the upgraded index granted by
 -- "Non-Unique Time-Lost Jewels have X% increased radius" effects. Keyed by
 -- percentage so additional tiers can be added later.

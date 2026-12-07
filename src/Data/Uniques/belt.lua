@@ -8,7 +8,7 @@ Double Belt
 League: Dawn of the Hunt
 Implicits: 3
 Grants Skill: Level (1-20) Cast on Charm Use
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 (20-30)% increased Charm Charges gained
 +(50-100) to maximum Mana
 (10-50)% reduced Charm Effect Duration
@@ -19,7 +19,7 @@ Has (1-3) Charm Slot
 Birthright Buckle
 Wide Belt
 Implicits: 2
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 (20-30)% increased Flask Charges gained
 +(100-150) to Armour
 (10-15)% reduced Flask Charges used
@@ -32,7 +32,7 @@ Wide Belt
 Variant: Pre 0.1.1
 Variant: Current
 Implicits: 2
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 (20-30)% increased Flask Charges gained
 +(40-60) to maximum Mana
 {variant:1}+(20-30)% to Lightning Resistance
@@ -44,7 +44,7 @@ Cat O' Nine Tails
 Utility Belt
 League: Runes of Aldur
 Implicits: 2
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 20% of Flask Recovery applied Instantly
 +(120-200) to maximum Life
 Regenerate 5% of maximum Life per second if you have been Hit Recently
@@ -58,7 +58,7 @@ Variant: Current
 Variant: 1.0 (Preview)
 Implicits: 2
 (10-15)% reduced Flask Charges used
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 -(20-10) to Strength
 +(20-30) to Dexterity
 (30-40)% increased Life and Mana Recovery from Flasks
@@ -77,7 +77,7 @@ Variant: Boots
 Variant: Shield
 Sockets: S S
 Implicits: 2
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 Flasks gain 0.17 charges per Second
 (50-100)% increased effect of Socketed Augment Items
 {variant:2}This item gains bonuses from Socketed Items as though it was a Body Armour
@@ -91,7 +91,7 @@ Wide Belt
 League: Dawn of the Hunt
 Requires Level 60
 Implicits: 2
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 (20-30)% increased Flask Charges gained
 (15-35)% increased Flask Life Recovery rate
 +(17-23)% to Chaos Resistance
@@ -106,7 +106,7 @@ Variant: Current
 Implicits: 3
 {variant:2}+(140-180) to Armour
 {variant:1}+(100-140) to Armour
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 +(20-30) to Strength
 (10-20) Life Regeneration per second
 Defend with 200% of Armour
@@ -118,7 +118,7 @@ Variant: Current
 Variant: 1.0 (Preview)
 Implicits: 2
 (20-30)% increased Stun Threshold
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 +(40-60) to maximum Life
 {variant:1}+(20-40) to Strength
 {variant:2}+(10-20) to Strength
@@ -135,7 +135,7 @@ Variant: Current
 Implicits: 3
 {variant:3}+(140-180) to Armour
 {variant:1,2}+(100-140) to Armour
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 +(100-150) to Armour
 +(10-20) to Strength
 +(3-5)% to Maximum Fire Resistance
@@ -149,7 +149,7 @@ Variant: Pre 0.2.0
 Variant: Pre 0.2.0F
 Variant: Current
 Implicits: 2
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 20% of Flask Recovery applied Instantly
 {variant:2}+(1-2) Charm Slot
 {variant:2,3}(-20-20)% reduced Charm Charges gained
@@ -164,7 +164,7 @@ Variant: Pre 0.1.1
 Variant: Current
 Implicits: 2
 (20-30)% increased Mana Recovery from Flasks
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 (-25-25)% reduced Flask Life Recovery rate
 (-25-25)% reduced Flask Mana Recovery rate
 {variant:1}Life Flasks gain (0-0.25) charges per Second
@@ -198,7 +198,7 @@ Variant: Legacy of Sulphur
 Variant: Legacy of Topaz
 League: Runes of Aldur
 Implicits: 2
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 20% of Flask Recovery applied Instantly
 {variant:1}Legacy of Amethyst
 {variant:2}Legacy of Basalt
@@ -220,7 +220,7 @@ Meginord's Girdle
 Rawhide Belt
 Implicits: 2
 (20-30)% increased Life Recovery from Flasks
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 +(40-50) to Strength
 +(10-15)% to Cold Resistance
 50% increased Flask Charges used
@@ -230,7 +230,7 @@ Midnight Braid
 Rawhide Belt
 Implicits: 2
 (20-30)% increased Life Recovery from Flasks
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 +(30-50) to maximum Mana
 +(5-10)% to all Elemental Resistances
 50% of Damage taken Recouped as Mana
@@ -238,7 +238,7 @@ Has (1-3) Charm Slot
 Ryslatha's Coil
 Ornate Belt
 Implicits: 2
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 (10-15)% reduced Charm Charges used
 +(80-100) to maximum Life
 (30-50)% increased Flask Life Recovery rate
@@ -248,7 +248,7 @@ Has (1-3) Charm Slot
 Shavronne's Satchel
 Fine Belt
 Implicits: 2
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 Flasks gain 0.17 charges per Second
 (20-30)% reduced Flask Life Recovery rate
 +(20-30) to Intelligence
@@ -259,7 +259,7 @@ Soul Tether
 Long Belt
 Implicits: 2
 (15-20)% increased Charm Effect Duration
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 +(40-60) to maximum Energy Shield
 +(20-30) to Intelligence
 You lose 5% of maximum Energy Shield per second
@@ -271,7 +271,7 @@ League: Rise of the Abyssal
 Requires Level 24
 Implicits: 2
 (20-30)% increased Mana Recovery from Flasks
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 (30-40)% reduced Flask Effect Duration
 +(20-30) to Intelligence
 Minions have (20-30)% increased maximum Life
@@ -284,7 +284,7 @@ Heavy Belt
 League: Dawn of the Hunt
 Implicits: 2
 (20-30)% increased Stun Threshold
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 +(50-80) to maximum Life
 +(50-80) to maximum Mana
 (20-30)% increased Flask Life Recovery rate
@@ -300,7 +300,7 @@ Source: Drops from unique{Trialmaster} in normal{The Trial of Chaos}
 Requires Level 56
 Implicits: 2
 (20-30)% increased Stun Threshold
-Has (1-3) Charm Slot
+Has (1-2) Charm Slot
 {variant:3}(25-50)% increased Corrupted Charms effect duration
 50% of Charges consumed by used Charms are granted to your Life Flasks
 {variant:3}50% of Charges consumed by used Life Flasks are granted to your Charms

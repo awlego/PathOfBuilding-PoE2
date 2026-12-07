@@ -117,22 +117,27 @@ describe("TestIdolatry", function()
 		assert.are.equals("MinionModifier", minionMod[1].name)
 	end)
 
-	it("enables only Idol Bonded modifiers from Fox Idol locally", function()
+	-- 1.0: the Fox Idol's unlock no longer applies the Fox Idol's own Bonded modifier.
+	it("enables only other Idols' Bonded modifiers from Fox Idol locally", function()
 		local item = new("Item"):Item([[
 			Test Body
 			Rusted Cuirass
 		]])
-		item.itemSocketCount = 2
-		item.runes = { "Fox Idol", "Lesser Body Rune" }
+		item.itemSocketCount = 3
+		item.runes = { "Fox Idol", "Hawk Idol", "Lesser Body Rune" }
 		item:UpdateRunes()
 		item:BuildAndParseRaw()
 		assert.is_true(item.socketedIdolsUseBondedModifiers)
 
 		local foxBondedLine
+		local hawkBondedLine
 		local bodyRuneBondedLife
 		for _, modLine in ipairs(item.runeModLines) do
 			if modLine.line == "Bonded: +5% to Quality of all Skills" then
 				foxBondedLine = modLine
+			end
+			if modLine.line == "Bonded: +12% to Cold Resistance" then
+				hawkBondedLine = modLine
 			end
 			if modLine.line == "Bonded: +20 to maximum Life" then
 				bodyRuneBondedLife = modLine
@@ -140,6 +145,7 @@ describe("TestIdolatry", function()
 		end
 		assert.is_not_nil(foxBondedLine)
 		assert.are.equals("GemProperty", foxBondedLine.modList[1].name)
+		assert.is_not_nil(hawkBondedLine)
 		assert.is_not_nil(bodyRuneBondedLife)
 		assert.are.equals("Life", bodyRuneBondedLife.modList[1].name)
 
@@ -148,15 +154,17 @@ describe("TestIdolatry", function()
 		runCallback("OnFrame")
 
 		local modDB = build.calcsTab.mainEnv.itemModDB
-		local foxBondedQuality
 		for _, mod in ipairs(modDB.mods.GemProperty or { }) do
-			if mod.value.value == 5 and mod.source == item.modSource then
-				foxBondedQuality = mod
-				break
+			assert.is_false(mod.value.value == 5 and mod.source == item.modSource)
+		end
+		local hawkBondedResist
+		for _, mod in ipairs(modDB.mods.ColdResist or { }) do
+			if mod.type == "BASE" and mod.value == 12 and mod.source == item.modSource then
+				hawkBondedResist = mod
 			end
 		end
-		assert.is_not_nil(foxBondedQuality)
-		assert.is_not_nil(foxBondedLine.bondedModList)
+		assert.is_not_nil(hawkBondedResist)
+		assert.is_not_nil(hawkBondedLine.bondedModList)
 
 		for _, mod in ipairs(modDB.mods.Life or { }) do
 			assert.is_false(mod.type == "BASE" and mod.value == 20 and mod.source == item.modSource)

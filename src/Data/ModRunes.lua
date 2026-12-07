@@ -1527,9 +1527,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 8% of Damage as Extra Fire Damage",
+				"Gain 14% of Damage as Extra Fire Damage",
 				statOrder = { 863 },
-				tradeHashes = { [3015669065] = { "Gain 8% of Damage as Extra Fire Damage" },  },
+				tradeHashes = { [3015669065] = { "Gain 14% of Damage as Extra Fire Damage" },  },
 				bonded = {
 					"30% increased Ignite Magnitude",
 					statOrder = { 1077 },
@@ -1543,9 +1543,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 8% of Damage as Extra Fire Damage",
+				"Gain 14% of Damage as Extra Fire Damage",
 				statOrder = { 863 },
-				tradeHashes = { [3015669065] = { "Gain 8% of Damage as Extra Fire Damage" },  },
+				tradeHashes = { [3015669065] = { "Gain 14% of Damage as Extra Fire Damage" },  },
 				bonded = {
 					"30% increased Ignite Magnitude",
 					statOrder = { 1077 },
@@ -1594,9 +1594,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 8% of Damage as Extra Cold Damage",
+				"Gain 14% of Damage as Extra Cold Damage",
 				statOrder = { 866 },
-				tradeHashes = { [2505884597] = { "Gain 8% of Damage as Extra Cold Damage" },  },
+				tradeHashes = { [2505884597] = { "Gain 14% of Damage as Extra Cold Damage" },  },
 				bonded = {
 					"30% increased Freeze Buildup",
 					statOrder = { 1057 },
@@ -1610,9 +1610,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 8% of Damage as Extra Cold Damage",
+				"Gain 14% of Damage as Extra Cold Damage",
 				statOrder = { 866 },
-				tradeHashes = { [2505884597] = { "Gain 8% of Damage as Extra Cold Damage" },  },
+				tradeHashes = { [2505884597] = { "Gain 14% of Damage as Extra Cold Damage" },  },
 				bonded = {
 					"30% increased Freeze Buildup",
 					statOrder = { 1057 },
@@ -1661,9 +1661,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 8% of Damage as Extra Lightning Damage",
+				"Gain 14% of Damage as Extra Lightning Damage",
 				statOrder = { 869 },
-				tradeHashes = { [3278136794] = { "Gain 8% of Damage as Extra Lightning Damage" },  },
+				tradeHashes = { [3278136794] = { "Gain 14% of Damage as Extra Lightning Damage" },  },
 				bonded = {
 					"30% increased Magnitude of Shock you inflict",
 					statOrder = { 9847 },
@@ -1677,9 +1677,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 8% of Damage as Extra Lightning Damage",
+				"Gain 14% of Damage as Extra Lightning Damage",
 				statOrder = { 869 },
-				tradeHashes = { [3278136794] = { "Gain 8% of Damage as Extra Lightning Damage" },  },
+				tradeHashes = { [3278136794] = { "Gain 14% of Damage as Extra Lightning Damage" },  },
 				bonded = {
 					"30% increased Magnitude of Shock you inflict",
 					statOrder = { 9847 },
@@ -1727,12 +1727,12 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"25% increased Spell Damage",
+				"40% increased Spell Damage",
 				statOrder = { 871 },
-				tradeHashes = { [2974417149] = { "25% increased Spell Damage" },  },
+				tradeHashes = { [2974417149] = { "40% increased Spell Damage" },  },
 				bonded = {
-					"Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
-					statOrder = { 4411 },
+					"15% increased Immobilisation buildup",
+					statOrder = { 7194 },
 				},
 				canSocketInUniqueItems = true,
 				canSocketInJewellery = true,
@@ -1742,12 +1742,12 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"25% increased Spell Damage",
+				"40% increased Spell Damage",
 				statOrder = { 871 },
-				tradeHashes = { [2974417149] = { "25% increased Spell Damage" },  },
+				tradeHashes = { [2974417149] = { "40% increased Spell Damage" },  },
 				bonded = {
-					"Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
-					statOrder = { 4411 },
+					"15% increased Immobilisation buildup",
+					statOrder = { 7194 },
 				},
 				canSocketInUniqueItems = true,
 				canSocketInJewellery = true,
@@ -1775,9 +1775,9 @@ return {
 		["weapon"] = {
 				type = "Rune",
 				localMod = true,
-				"Leeches 4% of Physical Damage as Life",
+				"Leeches 6% of Physical Damage as Life",
 				statOrder = { 1039 },
-				tradeHashes = { [55876295] = { "Leeches 4% of Physical Damage as Life" },  },
+				tradeHashes = { [55876295] = { "Leeches 6% of Physical Damage as Life" },  },
 				bonded = {
 					"5% increased maximum Life",
 					statOrder = { 889 },
@@ -1791,9 +1791,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"+40 to maximum Energy Shield",
+				"+45 to maximum Energy Shield",
 				statOrder = { 885 },
-				tradeHashes = { [3489782002] = { "+40 to maximum Energy Shield" },  },
+				tradeHashes = { [3489782002] = { "+45 to maximum Energy Shield" },  },
 				bonded = {
 					"5% increased maximum Life",
 					statOrder = { 889 },
@@ -1807,9 +1807,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"+40 to maximum Energy Shield",
+				"+45 to maximum Energy Shield",
 				statOrder = { 885 },
-				tradeHashes = { [3489782002] = { "+40 to maximum Energy Shield" },  },
+				tradeHashes = { [3489782002] = { "+45 to maximum Energy Shield" },  },
 				bonded = {
 					"5% increased maximum Life",
 					statOrder = { 889 },
@@ -1823,9 +1823,9 @@ return {
 		["armour"] = {
 				type = "Rune",
 				localMod = false,
-				"+45 to maximum Life",
+				"+60 to maximum Life",
 				statOrder = { 887 },
-				tradeHashes = { [3299347043] = { "+45 to maximum Life" },  },
+				tradeHashes = { [3299347043] = { "+60 to maximum Life" },  },
 				bonded = {
 					"+20 to maximum Life",
 					"+20 to maximum Mana",
@@ -1842,9 +1842,9 @@ return {
 		["weapon"] = {
 				type = "Rune",
 				localMod = true,
-				"Leeches 3% of Physical Damage as Mana",
+				"Leeches 6% of Physical Damage as Mana",
 				statOrder = { 1045 },
-				tradeHashes = { [669069897] = { "Leeches 3% of Physical Damage as Mana" },  },
+				tradeHashes = { [669069897] = { "Leeches 6% of Physical Damage as Mana" },  },
 				bonded = {
 					"5% increased maximum Mana",
 					statOrder = { 894 },
@@ -2091,9 +2091,9 @@ return {
 		["armour"] = {
 				type = "Rune",
 				localMod = false,
-				"+75 to Stun Threshold",
+				"+80 to Stun and Ailment Threshold",
 				statOrder = { 1061 },
-				tradeHashes = { [915769802] = { "+75 to Stun Threshold" },  },
+				tradeHashes = { [915769802] = { "+80 to Stun and Ailment Threshold" },  },
 				bonded = {
 					"+20 to maximum Life",
 					"+20 to maximum Mana",
@@ -2193,9 +2193,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 6% of Damage as Extra Fire Damage",
+				"Gain 12% of Damage as Extra Fire Damage",
 				statOrder = { 863 },
-				tradeHashes = { [3015669065] = { "Gain 6% of Damage as Extra Fire Damage" },  },
+				tradeHashes = { [3015669065] = { "Gain 12% of Damage as Extra Fire Damage" },  },
 				bonded = {
 					"30% increased Ignite Magnitude",
 					statOrder = { 1077 },
@@ -2209,9 +2209,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 6% of Damage as Extra Fire Damage",
+				"Gain 12% of Damage as Extra Fire Damage",
 				statOrder = { 863 },
-				tradeHashes = { [3015669065] = { "Gain 6% of Damage as Extra Fire Damage" },  },
+				tradeHashes = { [3015669065] = { "Gain 12% of Damage as Extra Fire Damage" },  },
 				bonded = {
 					"30% increased Ignite Magnitude",
 					statOrder = { 1077 },
@@ -2260,9 +2260,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 6% of Damage as Extra Cold Damage",
+				"Gain 12% of Damage as Extra Cold Damage",
 				statOrder = { 866 },
-				tradeHashes = { [2505884597] = { "Gain 6% of Damage as Extra Cold Damage" },  },
+				tradeHashes = { [2505884597] = { "Gain 12% of Damage as Extra Cold Damage" },  },
 				bonded = {
 					"30% increased Freeze Buildup",
 					statOrder = { 1057 },
@@ -2276,9 +2276,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 6% of Damage as Extra Cold Damage",
+				"Gain 12% of Damage as Extra Cold Damage",
 				statOrder = { 866 },
-				tradeHashes = { [2505884597] = { "Gain 6% of Damage as Extra Cold Damage" },  },
+				tradeHashes = { [2505884597] = { "Gain 12% of Damage as Extra Cold Damage" },  },
 				bonded = {
 					"30% increased Freeze Buildup",
 					statOrder = { 1057 },
@@ -2327,9 +2327,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 6% of Damage as Extra Lightning Damage",
+				"Gain 12% of Damage as Extra Lightning Damage",
 				statOrder = { 869 },
-				tradeHashes = { [3278136794] = { "Gain 6% of Damage as Extra Lightning Damage" },  },
+				tradeHashes = { [3278136794] = { "Gain 12% of Damage as Extra Lightning Damage" },  },
 				bonded = {
 					"30% increased Magnitude of Shock you inflict",
 					statOrder = { 9847 },
@@ -2343,9 +2343,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 6% of Damage as Extra Lightning Damage",
+				"Gain 12% of Damage as Extra Lightning Damage",
 				statOrder = { 869 },
-				tradeHashes = { [3278136794] = { "Gain 6% of Damage as Extra Lightning Damage" },  },
+				tradeHashes = { [3278136794] = { "Gain 12% of Damage as Extra Lightning Damage" },  },
 				bonded = {
 					"30% increased Magnitude of Shock you inflict",
 					statOrder = { 9847 },
@@ -2393,12 +2393,12 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"20% increased Spell Damage",
+				"25% increased Spell Damage",
 				statOrder = { 871 },
-				tradeHashes = { [2974417149] = { "20% increased Spell Damage" },  },
+				tradeHashes = { [2974417149] = { "25% increased Spell Damage" },  },
 				bonded = {
-					"Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
-					statOrder = { 4411 },
+					"15% increased Immobilisation buildup",
+					statOrder = { 7194 },
 				},
 				canSocketInUniqueItems = true,
 				canSocketInJewellery = true,
@@ -2408,12 +2408,12 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"20% increased Spell Damage",
+				"25% increased Spell Damage",
 				statOrder = { 871 },
-				tradeHashes = { [2974417149] = { "20% increased Spell Damage" },  },
+				tradeHashes = { [2974417149] = { "25% increased Spell Damage" },  },
 				bonded = {
-					"Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
-					statOrder = { 4411 },
+					"15% increased Immobilisation buildup",
+					statOrder = { 7194 },
 				},
 				canSocketInUniqueItems = true,
 				canSocketInJewellery = true,
@@ -2441,9 +2441,9 @@ return {
 		["weapon"] = {
 				type = "Rune",
 				localMod = true,
-				"Leeches 3% of Physical Damage as Life",
+				"Leeches 5% of Physical Damage as Life",
 				statOrder = { 1039 },
-				tradeHashes = { [55876295] = { "Leeches 3% of Physical Damage as Life" },  },
+				tradeHashes = { [55876295] = { "Leeches 5% of Physical Damage as Life" },  },
 				bonded = {
 					"5% increased maximum Life",
 					statOrder = { 889 },
@@ -2508,9 +2508,9 @@ return {
 		["weapon"] = {
 				type = "Rune",
 				localMod = true,
-				"Leeches 2% of Physical Damage as Mana",
+				"Leeches 5% of Physical Damage as Mana",
 				statOrder = { 1045 },
-				tradeHashes = { [669069897] = { "Leeches 2% of Physical Damage as Mana" },  },
+				tradeHashes = { [669069897] = { "Leeches 5% of Physical Damage as Mana" },  },
 				bonded = {
 					"5% increased maximum Mana",
 					statOrder = { 894 },
@@ -2757,9 +2757,9 @@ return {
 		["armour"] = {
 				type = "Rune",
 				localMod = false,
-				"+50 to Stun Threshold",
+				"+50 to Stun and Ailment Threshold",
 				statOrder = { 1061 },
-				tradeHashes = { [915769802] = { "+50 to Stun Threshold" },  },
+				tradeHashes = { [915769802] = { "+50 to Stun and Ailment Threshold" },  },
 				bonded = {
 					"+20 to maximum Life",
 					"+20 to maximum Mana",
@@ -2859,9 +2859,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 10% of Damage as Extra Fire Damage",
+				"Gain 16% of Damage as Extra Fire Damage",
 				statOrder = { 863 },
-				tradeHashes = { [3015669065] = { "Gain 10% of Damage as Extra Fire Damage" },  },
+				tradeHashes = { [3015669065] = { "Gain 16% of Damage as Extra Fire Damage" },  },
 				bonded = {
 					"30% increased Ignite Magnitude",
 					statOrder = { 1077 },
@@ -2875,9 +2875,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 10% of Damage as Extra Fire Damage",
+				"Gain 16% of Damage as Extra Fire Damage",
 				statOrder = { 863 },
-				tradeHashes = { [3015669065] = { "Gain 10% of Damage as Extra Fire Damage" },  },
+				tradeHashes = { [3015669065] = { "Gain 16% of Damage as Extra Fire Damage" },  },
 				bonded = {
 					"30% increased Ignite Magnitude",
 					statOrder = { 1077 },
@@ -2926,9 +2926,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 10% of Damage as Extra Cold Damage",
+				"Gain 16% of Damage as Extra Cold Damage",
 				statOrder = { 866 },
-				tradeHashes = { [2505884597] = { "Gain 10% of Damage as Extra Cold Damage" },  },
+				tradeHashes = { [2505884597] = { "Gain 16% of Damage as Extra Cold Damage" },  },
 				bonded = {
 					"30% increased Freeze Buildup",
 					statOrder = { 1057 },
@@ -2942,9 +2942,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 10% of Damage as Extra Cold Damage",
+				"Gain 16% of Damage as Extra Cold Damage",
 				statOrder = { 866 },
-				tradeHashes = { [2505884597] = { "Gain 10% of Damage as Extra Cold Damage" },  },
+				tradeHashes = { [2505884597] = { "Gain 16% of Damage as Extra Cold Damage" },  },
 				bonded = {
 					"30% increased Freeze Buildup",
 					statOrder = { 1057 },
@@ -2993,9 +2993,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 10% of Damage as Extra Lightning Damage",
+				"Gain 16% of Damage as Extra Lightning Damage",
 				statOrder = { 869 },
-				tradeHashes = { [3278136794] = { "Gain 10% of Damage as Extra Lightning Damage" },  },
+				tradeHashes = { [3278136794] = { "Gain 16% of Damage as Extra Lightning Damage" },  },
 				bonded = {
 					"30% increased Magnitude of Shock you inflict",
 					statOrder = { 9847 },
@@ -3009,9 +3009,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 10% of Damage as Extra Lightning Damage",
+				"Gain 16% of Damage as Extra Lightning Damage",
 				statOrder = { 869 },
-				tradeHashes = { [3278136794] = { "Gain 10% of Damage as Extra Lightning Damage" },  },
+				tradeHashes = { [3278136794] = { "Gain 16% of Damage as Extra Lightning Damage" },  },
 				bonded = {
 					"30% increased Magnitude of Shock you inflict",
 					statOrder = { 9847 },
@@ -3059,12 +3059,12 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"30% increased Spell Damage",
+				"50% increased Spell Damage",
 				statOrder = { 871 },
-				tradeHashes = { [2974417149] = { "30% increased Spell Damage" },  },
+				tradeHashes = { [2974417149] = { "50% increased Spell Damage" },  },
 				bonded = {
-					"Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
-					statOrder = { 4411 },
+					"15% increased Immobilisation buildup",
+					statOrder = { 7194 },
 				},
 				canSocketInUniqueItems = true,
 				canSocketInJewellery = true,
@@ -3074,12 +3074,12 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"30% increased Spell Damage",
+				"50% increased Spell Damage",
 				statOrder = { 871 },
-				tradeHashes = { [2974417149] = { "30% increased Spell Damage" },  },
+				tradeHashes = { [2974417149] = { "50% increased Spell Damage" },  },
 				bonded = {
-					"Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
-					statOrder = { 4411 },
+					"15% increased Immobilisation buildup",
+					statOrder = { 7194 },
 				},
 				canSocketInUniqueItems = true,
 				canSocketInJewellery = true,
@@ -3107,9 +3107,9 @@ return {
 		["weapon"] = {
 				type = "Rune",
 				localMod = true,
-				"Leeches 5% of Physical Damage as Life",
+				"Leeches 7% of Physical Damage as Life",
 				statOrder = { 1039 },
-				tradeHashes = { [55876295] = { "Leeches 5% of Physical Damage as Life" },  },
+				tradeHashes = { [55876295] = { "Leeches 7% of Physical Damage as Life" },  },
 				bonded = {
 					"5% increased maximum Life",
 					statOrder = { 889 },
@@ -3123,9 +3123,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"+50 to maximum Energy Shield",
+				"+60 to maximum Energy Shield",
 				statOrder = { 885 },
-				tradeHashes = { [3489782002] = { "+50 to maximum Energy Shield" },  },
+				tradeHashes = { [3489782002] = { "+60 to maximum Energy Shield" },  },
 				bonded = {
 					"5% increased maximum Life",
 					statOrder = { 889 },
@@ -3139,9 +3139,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"+50 to maximum Energy Shield",
+				"+60 to maximum Energy Shield",
 				statOrder = { 885 },
-				tradeHashes = { [3489782002] = { "+50 to maximum Energy Shield" },  },
+				tradeHashes = { [3489782002] = { "+60 to maximum Energy Shield" },  },
 				bonded = {
 					"5% increased maximum Life",
 					statOrder = { 889 },
@@ -3155,9 +3155,9 @@ return {
 		["armour"] = {
 				type = "Rune",
 				localMod = false,
-				"+60 to maximum Life",
+				"+75 to maximum Life",
 				statOrder = { 887 },
-				tradeHashes = { [3299347043] = { "+60 to maximum Life" },  },
+				tradeHashes = { [3299347043] = { "+75 to maximum Life" },  },
 				bonded = {
 					"+20 to maximum Life",
 					"+20 to maximum Mana",
@@ -3174,9 +3174,9 @@ return {
 		["weapon"] = {
 				type = "Rune",
 				localMod = true,
-				"Leeches 4% of Physical Damage as Mana",
+				"Leeches 7% of Physical Damage as Mana",
 				statOrder = { 1045 },
-				tradeHashes = { [669069897] = { "Leeches 4% of Physical Damage as Mana" },  },
+				tradeHashes = { [669069897] = { "Leeches 7% of Physical Damage as Mana" },  },
 				bonded = {
 					"5% increased maximum Mana",
 					statOrder = { 894 },
@@ -3423,9 +3423,9 @@ return {
 		["armour"] = {
 				type = "Rune",
 				localMod = false,
-				"+100 to Stun Threshold",
+				"+110 to Stun and Ailment Threshold",
 				statOrder = { 1061 },
-				tradeHashes = { [915769802] = { "+100 to Stun Threshold" },  },
+				tradeHashes = { [915769802] = { "+110 to Stun and Ailment Threshold" },  },
 				bonded = {
 					"+20 to maximum Life",
 					"+20 to maximum Mana",
@@ -3525,9 +3525,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 12% of Damage as Extra Fire Damage",
+				"Gain 18% of Damage as Extra Fire Damage",
 				statOrder = { 863 },
-				tradeHashes = { [3015669065] = { "Gain 12% of Damage as Extra Fire Damage" },  },
+				tradeHashes = { [3015669065] = { "Gain 18% of Damage as Extra Fire Damage" },  },
 				bonded = {
 					"30% increased Ignite Magnitude",
 					statOrder = { 1077 },
@@ -3541,9 +3541,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 12% of Damage as Extra Fire Damage",
+				"Gain 18% of Damage as Extra Fire Damage",
 				statOrder = { 863 },
-				tradeHashes = { [3015669065] = { "Gain 12% of Damage as Extra Fire Damage" },  },
+				tradeHashes = { [3015669065] = { "Gain 18% of Damage as Extra Fire Damage" },  },
 				bonded = {
 					"30% increased Ignite Magnitude",
 					statOrder = { 1077 },
@@ -3592,9 +3592,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 12% of Damage as Extra Cold Damage",
+				"Gain 18% of Damage as Extra Cold Damage",
 				statOrder = { 866 },
-				tradeHashes = { [2505884597] = { "Gain 12% of Damage as Extra Cold Damage" },  },
+				tradeHashes = { [2505884597] = { "Gain 18% of Damage as Extra Cold Damage" },  },
 				bonded = {
 					"30% increased Freeze Buildup",
 					statOrder = { 1057 },
@@ -3608,9 +3608,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 12% of Damage as Extra Cold Damage",
+				"Gain 18% of Damage as Extra Cold Damage",
 				statOrder = { 866 },
-				tradeHashes = { [2505884597] = { "Gain 12% of Damage as Extra Cold Damage" },  },
+				tradeHashes = { [2505884597] = { "Gain 18% of Damage as Extra Cold Damage" },  },
 				bonded = {
 					"30% increased Freeze Buildup",
 					statOrder = { 1057 },
@@ -3659,9 +3659,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 12% of Damage as Extra Lightning Damage",
+				"Gain 18% of Damage as Extra Lightning Damage",
 				statOrder = { 869 },
-				tradeHashes = { [3278136794] = { "Gain 12% of Damage as Extra Lightning Damage" },  },
+				tradeHashes = { [3278136794] = { "Gain 18% of Damage as Extra Lightning Damage" },  },
 				bonded = {
 					"30% increased Magnitude of Shock you inflict",
 					statOrder = { 9847 },
@@ -3675,9 +3675,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"Gain 12% of Damage as Extra Lightning Damage",
+				"Gain 18% of Damage as Extra Lightning Damage",
 				statOrder = { 869 },
-				tradeHashes = { [3278136794] = { "Gain 12% of Damage as Extra Lightning Damage" },  },
+				tradeHashes = { [3278136794] = { "Gain 18% of Damage as Extra Lightning Damage" },  },
 				bonded = {
 					"30% increased Magnitude of Shock you inflict",
 					statOrder = { 9847 },
@@ -3725,12 +3725,12 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"35% increased Spell Damage",
+				"60% increased Spell Damage",
 				statOrder = { 871 },
-				tradeHashes = { [2974417149] = { "35% increased Spell Damage" },  },
+				tradeHashes = { [2974417149] = { "60% increased Spell Damage" },  },
 				bonded = {
-					"Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
-					statOrder = { 4411 },
+					"15% increased Immobilisation buildup",
+					statOrder = { 7194 },
 				},
 				canSocketInUniqueItems = true,
 				canSocketInJewellery = true,
@@ -3740,12 +3740,12 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"35% increased Spell Damage",
+				"60% increased Spell Damage",
 				statOrder = { 871 },
-				tradeHashes = { [2974417149] = { "35% increased Spell Damage" },  },
+				tradeHashes = { [2974417149] = { "60% increased Spell Damage" },  },
 				bonded = {
-					"Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
-					statOrder = { 4411 },
+					"15% increased Immobilisation buildup",
+					statOrder = { 7194 },
 				},
 				canSocketInUniqueItems = true,
 				canSocketInJewellery = true,
@@ -3773,9 +3773,9 @@ return {
 		["weapon"] = {
 				type = "Rune",
 				localMod = true,
-				"Leeches 6% of Physical Damage as Life",
+				"Leeches 8% of Physical Damage as Life",
 				statOrder = { 1039 },
-				tradeHashes = { [55876295] = { "Leeches 6% of Physical Damage as Life" },  },
+				tradeHashes = { [55876295] = { "Leeches 8% of Physical Damage as Life" },  },
 				bonded = {
 					"5% increased maximum Life",
 					statOrder = { 889 },
@@ -3789,9 +3789,9 @@ return {
 		["wand"] = {
 				type = "Rune",
 				localMod = false,
-				"+60 to maximum Energy Shield",
+				"+75 to maximum Energy Shield",
 				statOrder = { 885 },
-				tradeHashes = { [3489782002] = { "+60 to maximum Energy Shield" },  },
+				tradeHashes = { [3489782002] = { "+75 to maximum Energy Shield" },  },
 				bonded = {
 					"5% increased maximum Life",
 					statOrder = { 889 },
@@ -3805,9 +3805,9 @@ return {
 		["staff"] = {
 				type = "Rune",
 				localMod = false,
-				"+60 to maximum Energy Shield",
+				"+75 to maximum Energy Shield",
 				statOrder = { 885 },
-				tradeHashes = { [3489782002] = { "+60 to maximum Energy Shield" },  },
+				tradeHashes = { [3489782002] = { "+75 to maximum Energy Shield" },  },
 				bonded = {
 					"5% increased maximum Life",
 					statOrder = { 889 },
@@ -3821,9 +3821,9 @@ return {
 		["armour"] = {
 				type = "Rune",
 				localMod = false,
-				"+75 to maximum Life",
+				"+90 to maximum Life",
 				statOrder = { 887 },
-				tradeHashes = { [3299347043] = { "+75 to maximum Life" },  },
+				tradeHashes = { [3299347043] = { "+90 to maximum Life" },  },
 				bonded = {
 					"+20 to maximum Life",
 					"+20 to maximum Mana",
@@ -3840,9 +3840,9 @@ return {
 		["weapon"] = {
 				type = "Rune",
 				localMod = true,
-				"Leeches 5% of Physical Damage as Mana",
+				"Leeches 8% of Physical Damage as Mana",
 				statOrder = { 1045 },
-				tradeHashes = { [669069897] = { "Leeches 5% of Physical Damage as Mana" },  },
+				tradeHashes = { [669069897] = { "Leeches 8% of Physical Damage as Mana" },  },
 				bonded = {
 					"5% increased maximum Mana",
 					statOrder = { 894 },
@@ -4089,9 +4089,9 @@ return {
 		["armour"] = {
 				type = "Rune",
 				localMod = false,
-				"+125 to Stun Threshold",
+				"+140 to Stun and Ailment Threshold",
 				statOrder = { 1061 },
-				tradeHashes = { [915769802] = { "+125 to Stun Threshold" },  },
+				tradeHashes = { [915769802] = { "+140 to Stun and Ailment Threshold" },  },
 				bonded = {
 					"+20 to maximum Life",
 					"+20 to maximum Mana",
@@ -5355,9 +5355,9 @@ return {
 				type = "Rune",
 				limit = 1,
 				localMod = false,
-				"Gain 5% of Damage as Extra Damage of all Elements",
+				"Gain 7% of Damage as Extra Damage of all Elements",
 				statOrder = { 9264 },
-				tradeHashes = { [731403740] = { "Gain 5% of Damage as Extra Damage of all Elements" },  },
+				tradeHashes = { [731403740] = { "Gain 7% of Damage as Extra Damage of all Elements" },  },
 				bonded = {
 					"12% chance when collecting an Elemental Infusion to gain an",
 					"additional Elemental Infusion of the same type",
@@ -5373,9 +5373,9 @@ return {
 				type = "Rune",
 				limit = 1,
 				localMod = false,
-				"Gain 5% of Damage as Extra Damage of all Elements",
+				"Gain 7% of Damage as Extra Damage of all Elements",
 				statOrder = { 9264 },
-				tradeHashes = { [731403740] = { "Gain 5% of Damage as Extra Damage of all Elements" },  },
+				tradeHashes = { [731403740] = { "Gain 7% of Damage as Extra Damage of all Elements" },  },
 				bonded = {
 					"12% chance when collecting an Elemental Infusion to gain an",
 					"additional Elemental Infusion of the same type",
@@ -6795,14 +6795,14 @@ return {
 				levelReq = 15,
 		},
 	},
-	["Rune of Acrobatics"] = {
+	["Liberation Rune"] = {
 		["weapon"] = {
 				type = "Rune",
 				limit = 1,
 				localMod = false,
-				"Flasks gain 0.2 charges per Second",
+				"+1 Charm Slot",
 				statOrder = { 6886 },
-				tradeHashes = { [731781020] = { "Flasks gain 0.2 charges per Second" },  },
+				tradeHashes = { [731781020] = { "+1 Charm Slot" },  },
 				bonded = {
 					"Charms gain 0.25 charges per Second",
 					statOrder = { 6887 },
@@ -6817,9 +6817,9 @@ return {
 				type = "Rune",
 				limit = 1,
 				localMod = false,
-				"Flasks gain 0.2 charges per Second",
+				"+1 Charm Slot",
 				statOrder = { 6886 },
-				tradeHashes = { [731781020] = { "Flasks gain 0.2 charges per Second" },  },
+				tradeHashes = { [731781020] = { "+1 Charm Slot" },  },
 				bonded = {
 					"Charms gain 0.25 charges per Second",
 					statOrder = { 6887 },
@@ -7512,8 +7512,7 @@ return {
 				limit = 1,
 				limitId = "AldursLegacyLimit1",
 				localMod = false,
-				"50% chance to inflict Bleeding on Hit",
-				"50% reduced Slowing Potency of Debuffs on You",
+				"120 to 160 Physical Thorns damage",
 				statOrder = { 4671, 4746 },
 				tradeHashes = { [2174054121] = { "50% chance to inflict Bleeding on Hit" }, [924253255] = { "50% reduced Slowing Potency of Debuffs on You" },  },
 				bonded = {
@@ -7552,7 +7551,7 @@ return {
 				limitId = "AldursLegacyLimit1",
 				localMod = false,
 				"Gain 5 Rage when Hit by an Enemy",
-				"Gain 10 Rage when Critically Hit by an Enemy",
+				"Every Rage also grants 1 Life Regeneration per second",
 				statOrder = { 6873, 6874 },
 				tradeHashes = { [3292710273] = { "Gain 5 Rage when Hit by an Enemy" }, [1466716929] = { "Gain 10 Rage when Critically Hit by an Enemy" },  },
 				bonded = {
@@ -7834,11 +7833,11 @@ return {
 				limit = 1,
 				limitId = "AldursLegacyLimit1",
 				localMod = false,
-				"Aggravate Bleeding on targets you Critically Hit with Attacks",
+				"50% chance to Aggravate Bleeding on targets you Critically Hit with Attacks",
 				statOrder = { 4239 },
-				tradeHashes = { [2438634449] = { "Aggravate Bleeding on targets you Critically Hit with Attacks" },  },
+				tradeHashes = { [2438634449] = { "50% chance to Aggravate Bleeding on targets you Critically Hit with Attacks" },  },
 				bonded = {
-					"20% increased Critical Hit Chance",
+					"15% increased Critical Hit Chance",
 					statOrder = { 976 },
 				},
 				canSocketInChakraSlots = true,
@@ -8274,10 +8273,10 @@ return {
 				limit = 1,
 				limitId = "AldursLegacyLimit1",
 				localMod = true,
-				"+5% to Critical Hit Chance",
+				"+3% to Critical Hit Chance",
 				"Maim on Critical Hit",
 				statOrder = { 944, 7615 },
-				tradeHashes = { [518292764] = { "+5% to Critical Hit Chance" }, [2895144208] = { "Maim on Critical Hit" },  },
+				tradeHashes = { [518292764] = { "+3% to Critical Hit Chance" }, [2895144208] = { "Maim on Critical Hit" },  },
 				bonded = {
 					"25% increased Attack Damage against Maimed Enemies",
 					statOrder = { 4528 },
@@ -8466,12 +8465,11 @@ return {
 				limit = 1,
 				limitId = "AldursLegacyLimit1",
 				localMod = true,
-				"Adds 4 to 8 Physical Damage",
-				"Causes Bleeding on Hit",
+				"Adds 10 to 17 Physical Damage",
 				statOrder = { 831, 2261 },
-				tradeHashes = { [2091621414] = { "Causes Bleeding on Hit" }, [1940865751] = { "Adds 4 to 8 Physical Damage" },  },
+				tradeHashes = { [2091621414] = { "Causes Bleeding on Hit" }, [1940865751] = { "Adds 10 to 17 Physical Damage" },  },
 				bonded = {
-					"10% increased Magnitude of Bleeding you inflict",
+					"+5% to Thorns Critical Hit Chance",
 					statOrder = { 4807 },
 				},
 				canSocketInChakraSlots = true,
@@ -8618,7 +8616,7 @@ return {
 				levelReq = 65,
 		},
 	},
-	["Legacy of A Worthy Foe"] = {
+	["Legacy of the Runefather's Eye"] = {
 		["shield"] = {
 				type = "Rune",
 				limit = 1,
@@ -8662,9 +8660,9 @@ return {
 				limit = 1,
 				limitId = "AldursLegacyLimit1",
 				localMod = true,
-				"75% increased effect of Socketed Runes",
+				"65% increased effect of Socketed Runes",
 				statOrder = { 176 },
-				tradeHashes = { [704409219] = { "75% increased effect of Socketed Runes" },  },
+				tradeHashes = { [704409219] = { "65% increased effect of Socketed Runes" },  },
 				bonded = {
 					"+100 to maximum Mana",
 					statOrder = { 892 },
@@ -9506,6 +9504,7 @@ return {
 				"Idols socketed in this item gain the benefits of their Bonded modifiers",
 				statOrder = { 7734 },
 				tradeHashes = { [3843204282] = { "" }, [726496846] = { "Idols socketed in this item gain the benefits of their Bonded modifiers" },  },
+				bondedType = "IdolSelfExcluded",
 				bonded = {
 					"+5% to Quality of all Skills",
 					statOrder = { 975 },

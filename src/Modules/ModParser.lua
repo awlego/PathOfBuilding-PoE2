@@ -467,6 +467,7 @@ local modNameList = {
 	["physical damage prevented recouped as life"] = "PhysicalDamageMitigatedLifeRecoup",
 	["ailment threshold"] = "AilmentThreshold",
 	["elemental ailment threshold"] = "AilmentThreshold",
+	["stun and ailment threshold"] = { "StunThreshold", "AilmentThreshold" },
 	-- Stun/knockback modifiers
 	["stun recovery"] = "StunRecovery",
 	["stun and block recovery"] = "StunRecovery",
@@ -7384,6 +7385,15 @@ local jewelOtherFuncs = {
 			if node and node.type == "Normal" and not node.isAttribute then
 				out:NewMod("JewelSmallPassiveSkillEffect", "INC", tonumber(num), data.modSource, { type = "GlobalEffect", effectType = "Global", unscalable = true })
 				out[#out].parsedLine = num.."% increased Effect"
+			end
+		end
+	end,
+	-- Predicted 1.0: Ancient Potent Liquid Melancholy adds "25% reduced Effect of Small Passive Skills in Radius"
+	["(%d+)%% reduced Effect of Small Passive Skills in Radius$"] = function(num)
+		return function(node, out, data)
+			if node and node.type == "Normal" and not node.isAttribute then
+				out:NewMod("JewelSmallPassiveSkillEffect", "INC", -tonumber(num), data.modSource, { type = "GlobalEffect", effectType = "Global", unscalable = true })
+				out[#out].parsedLine = num.."% reduced Effect"
 			end
 		end
 	end,

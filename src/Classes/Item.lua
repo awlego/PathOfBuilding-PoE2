@@ -1553,7 +1553,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 							if existingRune then
 								existingRune.values = addRuneValueSets(existingRune.values, values)
 							else
-								local rune = { name = runeName, type = slotMod.type, values = values, effectApplied = effectModifier ~= 0 }
+								local rune = { name = runeName, type = line:match("^Bonded: ") and slotMod.bondedType or slotMod.type, values = values, effectApplied = effectModifier ~= 0 }
 								groupedRunes[runeName] = rune
 								t_insert(groupedRunes, rune)
 							end
@@ -2158,7 +2158,9 @@ function ItemClass:UpdateRunes()
 	local addModLine = function(mod, line, order, bonded)
 		local orderValue = order or 0
 		local displayLine = bonded and "Bonded: " .. line or line
-		local orderKey = mod.type .. ":" .. (bonded and "Bonded:" or "") .. orderValue
+		-- bondedType lets an augment's Bonded lines opt out of the Idol-only unlock (1.0 Fox Idol in body armour)
+		local augmentType = bonded and mod.bondedType or mod.type
+		local orderKey = augmentType .. ":" .. (bonded and "Bonded:" or "") .. orderValue
 		if statOrder[orderKey] then
 			-- Combine stats
 			local start = 1
@@ -2173,7 +2175,7 @@ function ItemClass:UpdateRunes()
 			statOrder[orderKey].extra = extra
 		else
 			local modList, extra = modLib.parseMod(line)
-			local modLine = { line = displayLine, order = orderValue, modList = modList or { }, extra = extra, rune = true, enchant = true, augmentType = mod.type }
+			local modLine = { line = displayLine, order = orderValue, modList = modList or { }, extra = extra, rune = true, enchant = true, augmentType = augmentType }
 			if bonded then
 				modLine.bonded = true
 			end
