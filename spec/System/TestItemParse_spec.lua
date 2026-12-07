@@ -667,7 +667,7 @@ describe("TestItemParse", function()
 			Item Level: 81
 			--------
 			Adds 9 to 15 Cold Damage (rune)
-			Leeches 3% of Physical Damage as Life (rune)
+			Leeches 5% of Physical Damage as Life (rune)
 			Bonded: 5% increased maximum Life (rune)
 			Bonded: 30% increased Freeze Buildup (rune)
 			--------
@@ -688,7 +688,7 @@ describe("TestItemParse", function()
 		end
 		assert.are.equals(4, #item.runeModLines)
 		assert.is_true(runeLines["Adds 9 to 15 Cold Damage"])
-		assert.is_true(runeLines["Leeches 3% of Physical Damage as Life"])
+		assert.is_true(runeLines["Leeches 5% of Physical Damage as Life"])
 		assert.is_true(runeLines["Bonded: 5% increased maximum Life"])
 		assert.is_true(runeLines["Bonded: 30% increased Freeze Buildup"])
 		for _, rune in ipairs(item.runes) do
@@ -721,7 +721,7 @@ describe("TestItemParse", function()
 			Sockets: S
 			Rune: Lesser Desert Rune
 			Implicits: 1
-			{enchant}{rune}Gain 6% of Damage as Extra Fire Damage
+			{enchant}{rune}Gain 12% of Damage as Extra Fire Damage
 			200% increased effect of Socketed Runes
 		]])
 		item:BuildAndParseRaw()
@@ -732,8 +732,8 @@ describe("TestItemParse", function()
 				damageGainAsFire = damageGainAsFire + mod.value
 			end
 		end
-		assert.are.equals(18, damageGainAsFire)
-		assert.is_not_nil(item:BuildRaw():match("{enchant}{rune}Gain 18%% of Damage as Extra Fire Damage"))
+		assert.are.equals(36, damageGainAsFire)
+		assert.is_not_nil(item:BuildRaw():match("{enchant}{rune}Gain 36%% of Damage as Extra Fire Damage"))
 	end)
 
 	it("applies increased effect of socketed augment items", function()
@@ -743,7 +743,7 @@ describe("TestItemParse", function()
 			Sockets: S
 			Rune: Lesser Desert Rune
 			Implicits: 1
-			{enchant}{rune}Gain 6% of Damage as Extra Fire Damage
+			{enchant}{rune}Gain 12% of Damage as Extra Fire Damage
 			100% increased effect of Socketed Augment Items
 		]])
 		item:BuildAndParseRaw()
@@ -754,8 +754,8 @@ describe("TestItemParse", function()
 				damageGainAsFire = damageGainAsFire + mod.value
 			end
 		end
-		assert.are.equals(12, damageGainAsFire)
-		assert.is_not_nil(item:BuildRaw():match("{enchant}{rune}Gain 12%% of Damage as Extra Fire Damage"))
+		assert.are.equals(24, damageGainAsFire)
+		assert.is_not_nil(item:BuildRaw():match("{enchant}{rune}Gain 24%% of Damage as Extra Fire Damage"))
 	end)
 
 	it("does not double-scale imported socketed rune text", function()
@@ -774,7 +774,7 @@ describe("TestItemParse", function()
 			Rune: Legacy of Lifesprig
 			LevelReq: 90
 			Implicits: 11
-			{enchant}{rune}210% increased Spell Damage
+			{enchant}{rune}360% increased Spell Damage
 			{enchant}{rune}+9 to Level of all Spell Skills
 			{enchant}{rune}84% increased Critical Hit Chance for Spells
 			{enchant}{rune}Gain 15% of Damage as Extra Damage of all Elements
@@ -797,9 +797,9 @@ describe("TestItemParse", function()
 				spellDamage = spellDamage + mod.value
 			end
 		end
-		assert.are.equals(210, spellDamage)
+		assert.are.equals(360, spellDamage)
 		local rawItem = item:BuildRaw()
-		assert.is_not_nil(rawItem:match("{enchant}{rune}210%% increased Spell Damage"))
+		assert.is_not_nil(rawItem:match("{enchant}{rune}360%% increased Spell Damage"))
 		assert.is_not_nil(rawItem:match("{enchant}{rune}%+9 to Level of all Spell Skills"))
 	end)
 
@@ -818,7 +818,7 @@ describe("TestItemParse", function()
 			--------
 			Item Level: 86
 			--------
-			Gain 120% of Damage as Extra Lightning Damage (rune)
+			Gain 192% of Damage as Extra Lightning Damage (rune)
 			Remnants you create have 75% reduced effect (rune)
 			Remnants can be collected from 150% further away (rune)
 			--------
@@ -844,7 +844,7 @@ describe("TestItemParse", function()
 				damageGainAsLightning = damageGainAsLightning + mod.value
 			end
 		end
-		assert.are.equals(120, damageGainAsLightning)
+		assert.are.equals(192, damageGainAsLightning)
 
 		item:BuildAndParseRaw()
 		assert.are.equals(90, item.requirements.level)
@@ -861,9 +861,9 @@ describe("TestItemParse", function()
 				damageGainAsLightning = damageGainAsLightning + mod.value
 			end
 		end
-		assert.are.equals(120, damageGainAsLightning)
+		assert.are.equals(192, damageGainAsLightning)
 		local rawItem = item:BuildRaw()
-		assert.is_not_nil(rawItem:match("{enchant}{rune}Gain 120%% of Damage as Extra Lightning Damage"))
+		assert.is_not_nil(rawItem:match("{enchant}{rune}Gain 192%% of Damage as Extra Lightning Damage"))
 		assert.is_not_nil(rawItem:match("{enchant}{rune}Remnants you create have 75%% reduced effect"))
 		assert.is_not_nil(rawItem:match("{enchant}{rune}Remnants can be collected from 150%% further away"))
 
@@ -1678,15 +1678,15 @@ describe("TestAdvancedItemParse #item", function()
 			Prefix: ChaosDamagePercent6
 			Suffix: DestructionInfluenceChaosModifierEffect
 			Implicits: 0
-			{tags:chaos,damage}{prefix}{range:1}(27-30)% increased Chaos Damage
+			{tags:chaos,damage}{prefix}{range:1}(35-40)% increased Chaos Damage
 			{tags:chaos}{suffix}{range:1}(15-20)% increased Explicit Chaos Modifier magnitudes
 		]])
 			item.prefixes[1].range = 1
 			item.suffixes[1].range = 1
 			item:Craft()
-			assert.are.equals(42, item.baseModList:Sum("INC", nil, "ChaosDamage"))
+			assert.are.equals(56, item.baseModList:Sum("INC", nil, "ChaosDamage"))
 			item:BuildAndParseRaw()
-			assert.are.equals(42, item.baseModList:Sum("INC", nil, "ChaosDamage"))
+			assert.are.equals(56, item.baseModList:Sum("INC", nil, "ChaosDamage"))
 		end)
 
 		-- actually a ring so we don't have to allocate a socket
