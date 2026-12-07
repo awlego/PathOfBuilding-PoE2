@@ -2218,12 +2218,20 @@ for _, gem in ipairs(gems) do
 	local gemName = grantedEffect.fromItem and grantedEffect.baseTypeName and grantedEffect.baseTypeName:lower() or gemData.name:lower()
 	gemIdLookup[gemName] = grantedEffect.id
 end
+-- Skills granted by 1.0 uniques whose tooltips have not been seen, so they have no skill definition yet: display-only
+local unseenGrantedSkills = {
+	["siege of sands"] = true, ["perfect squall"] = true, ["bunkerbuster"] = true, ["infernal step"] = true,
+	["fangs of agnar"] = true, ["tear through reality"] = true, ["mountain's wake"] = true, ["tasalio's charge"] = true,
+	["abyssal pact"] = true, ["lightless stalker"] = true, ["burning effigy"] = true, ["spirits of ngamahu"] = true,
+}
 local function grantedExtraSkill(name, level, noSupports)
 	name = name:gsub(" skill","")
 	if gemIdLookup[name] then
 		return {
 			mod("ExtraSkill", "LIST", { skillId = gemIdLookup[name], level = tonumber(level), noSupports = noSupports })
 		}
+	elseif unseenGrantedSkills[name] then
+		return { }
 	end
 end
 local function triggerExtraSkill(name, level, options)
@@ -3646,6 +3654,23 @@ local specialModList = {
 	["your skills deal you (%d+)%% of mana cost as (.+) damage"] = function(dmgMult, _, dmgType) return {
 		mod("ScoldsBridleSelfDamage", "LIST", {dmgMult = dmgMult, damageType = dmgType})
 	} end,
+	-- 1.0 new uniques
+	["every rage also grants (%d+)%% increased damage taken"] = function(num) return { mod("DamageTaken", "INC", num, { type = "Multiplier", var = "Rage" }) } end,
+	["every rage also grants (%d+) to (%d+) added physical damage to melee attacks"] = function(_, min, max) return {
+		mod("PhysicalMin", "BASE", tonumber(min), nil, bor(ModFlag.Attack, ModFlag.Melee), { type = "Multiplier", var = "Rage" }),
+		mod("PhysicalMax", "BASE", tonumber(max), nil, bor(ModFlag.Attack, ModFlag.Melee), { type = "Multiplier", var = "Rage" }),
+	} end,
+	["every rage also grants (%d+) life gained per enemy killed"] = function(num) return { mod("LifeOnKill", "BASE", num, { type = "Multiplier", var = "Rage" }) } end,
+	["hits with this weapon always ignite targets that are on full life"] = { mod("EnemyIgniteChance", "BASE", 100, { type = "Condition", var = "{Hand}Attack" }, { type = "ActorCondition", actor = "enemy", var = "FullLife" }) },
+	["hits with this weapon penetrate (%d+)%% cold resistance against frozen enemies"] = function(num) return { mod("ColdPenetration", "BASE", num, { type = "Condition", var = "{Hand}Attack" }, { type = "ActorCondition", actor = "enemy", var = "Frozen" }) } end,
+	["gain (%d+)%% of damage as extra cold damage against frozen targets"] = function(num) return { mod("DamageGainAsCold", "BASE", num, { type = "ActorCondition", actor = "enemy", var = "Frozen" }) } end,
+	["(%d+)%% increased experience gain"] = { }, -- Display-only
+	["(%d+)%% reduced experience gained per (%d+) player levels"] = { }, -- Display-only
+	["you cannot increase the rarity of items found"] = { }, -- Display-only
+	["you have no lightning resistance"] = { mod("LightningResist", "OVERRIDE", 0) },
+	["enemies in your presence gain (%d+)%% of their physical damage as extra fire damage"] = { }, -- Display-only
+	["(%d+)%% of fire damage prevented recouped as life"] = { }, -- Display-only; only physical damage recoup is modelled
+	["hits break (%d+) armour"] = { }, -- Display-only
 	-- Extra skill/support
 	["grants skill: spear throw"] = { }, -- Display-only; granted by CharacterMeleeSkills.
 	["grants skill: shrapnel trap"] = { }, -- Display-only; predicted 1.0 trap bases grant it through CharacterMeleeSkills (Modules/Data.lua).
