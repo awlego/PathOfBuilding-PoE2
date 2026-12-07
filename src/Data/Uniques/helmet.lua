@@ -49,16 +49,21 @@ Variant: Current
 (20-30)% increased Warcry Speed
 Warcries Explode Corpses dealing 10% of their Life as Physical Damage
 Warcry Skills have (20-30)% increased Area of Effect
-]],[[
+]],
+-- Ezomyte Peak ("Ezomyr's Glory" in the translated 1.0 notes). 1.0 (Preview) matches poe2db's "Deferred" tooltip.
+[[
 Ezomyte Peak
 Soldier Greathelm
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
 (50-100)% increased Armour
 {variant:1}+(30-50) to maximum Life
-{variant:2}+(50-80) to maximum Life
-{variant:2}(3-6) Life Regeneration per second
-(10-20)% increased Area of Effect
+{variant:2,3}+(50-80) to maximum Life
+{variant:2,3}(3-6) Life Regeneration per second
+{variant:3}+(100-160) to Stun Threshold
+{variant:1,2}(10-20)% increased Area of Effect
+{variant:3}(15-25)% increased Area of Effect
 Unwavering Stance
 ]],[[
 Horns of Bynden
@@ -86,13 +91,21 @@ Gain 1 Rage on Melee Hit
 Every Rage also grants 1% increased Stun Threshold
 ]],
 -- Helmet: Evasion
+-- Alpha's Howl ("Polar Eye" in the translated 1.0 notes; poe2db's Chinese name is the notes' one). 1.0 (Preview) is
+-- poe2db's "Deferred" tooltip: Werewolf Pack, +60 Spirit, [Packleader]. Its 1.0 base is the new Plumed Cap (level 61,
+-- 86 Dex, 538 Evasion shown), which PoB lacks, so the item keeps Armoured Cap.
 [[
 Alpha's Howl
 Armoured Cap
+Variant: Current
+Variant: 1.0 (Preview)
+{variant:2}Grants Skill: Level 19 Werewolf Pack
 (80-100)% increased Evasion Rating
-+100 to Spirit
+{variant:1}+100 to Spirit
+{variant:2}+60 to Spirit
 +(50-75)% to Cold Resistance
 Presence Radius is doubled
+{variant:2}Packleader
 ]],[[
 The Black Insignia
 Corsair Cap

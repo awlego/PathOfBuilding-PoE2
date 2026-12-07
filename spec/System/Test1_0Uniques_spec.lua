@@ -68,12 +68,17 @@ local newLines = {
 	["Myris Uxor"] = { },
 	["Obern's Bastion"] = { },
 	["Edyrn's Tusks"] = { },
+	-- the notes' "Polar Eye", "Ezomyr's Glory" and "The Wasted Hours"
+	["Alpha's Howl"] = { "+60 to Spirit", "Packleader" },
+	["Ezomyte Peak"] = { "+(100-160) to Stun Threshold", "(15-25)% increased Area of Effect" },
+	["Idle Hands"] = { "12% increased Skill Speed while on Full Mana" },
 }
 
 local grants = {
 	["Birth of Fury"] = "FirewalkerPlayer", ["Candlemaker"] = "ChandlersFlamePlayer", ["Gloomform"] = "ShadowIllusionPlayer",
 	["The Infinite Pursuit"] = "BoneSpearThicketPlayer", ["Obern's Bastion"] = "BastionOfLightPlayer", ["Quatl's Molt"] = "VenomousSerpentPlayer",
 	["Thunderstep"] = "ThunderousImpactPlayer", ["Tidebreaker"] = "PlummetingAnchorPlayer", ["Myris Uxor"] = "ExecutionerPlayer",
+	["Alpha's Howl"] = "WerewolfPackPlayer", ["Idle Hands"] = "IdleHandsPlayer",
 }
 
 describe("1.0 unique changes (preview)", function()
@@ -138,6 +143,9 @@ describe("1.0 unique changes (preview)", function()
 		assert.is_nil(activeLines(newItem("Venopuncture"))["(10-20)% chance to inflict Bleeding on Hit"])
 		assert.is_nil(activeLines(newItem("Myris Uxor"))["100% increased Culling Strike Threshold"])
 		assert.is_nil(activeLines(newItem("The Knight-errant"))["Iron Reflexes"])
+		assert.is_nil(activeLines(newItem("Idle Hands"))["25% increased Attack Speed while on Full Mana"])
+		assert.is_nil(activeLines(newItem("Alpha's Howl"))["+100 to Spirit"])
+		assert.is_nil(activeLines(newItem("Ezomyte Peak"))["(10-20)% increased Area of Effect"])
 	end)
 
 	it("models the new Biting Gale deflection, Runic Surge and total cast time lines", function()

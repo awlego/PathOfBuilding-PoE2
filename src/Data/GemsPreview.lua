@@ -612,4 +612,37 @@ gems["Metadata/Items/Gems/SkillGemExecutioner"] = {
 	naturalMaxLevel = 20,
 }
 
+-- 1.0 unique gap-fill (package p10/uniq2): Werewolf Pack (Alpha's Howl) and Idle Hands (Idle Hands), see act_preview.lua
+gems["Metadata/Items/Gems/SkillGemWerewolfPack"] = {
+	name = "Werewolf Pack",
+	baseTypeName = "Werewolf Pack",
+	gameId = "Metadata/Items/Gems/SkillGemWerewolfPack",
+	variantId = "WerewolfPack",
+	grantedEffectId = "WerewolfPackPlayer",
+	tags = { grants_active_skill = true, minion = true, companion = true, persistent = true, physical = true },
+	gemType = "Minion",
+	tagString = "Minion, Companion, Persistent, Physical",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemIdleHands"] = {
+	name = "Idle Hands",
+	baseTypeName = "Idle Hands",
+	gameId = "Metadata/Items/Gems/SkillGemIdleHands",
+	variantId = "IdleHands",
+	grantedEffectId = "IdleHandsPlayer",
+	tags = { grants_active_skill = true, buff = true, persistent = true },
+	gemType = "Buff",
+	tagString = "Buff, Persistent",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
 return gems

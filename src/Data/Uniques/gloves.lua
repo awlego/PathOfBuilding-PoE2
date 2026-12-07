@@ -110,13 +110,21 @@ Grants Skill: Level (1-20) Crushing Fear
 Adds (19-23) to (31-37) Chaos Damage to Attacks
 Gain 1 Fear Incarnate when you Cull a target
 Raven-Touched
-]],[[
+]],
+-- Idle Hands ("The Wasted Hours" in the translated 1.0 notes; poe2db's Chinese name is the notes' one). 1.0 (Preview)
+-- from the notes: Grants Skill: Idle Hands (level not given), 12% increased Skill Speed while on Full Mana replaces
+-- 25% increased Attack Speed while on Full Mana.
+[[
 Idle Hands
 Sectioned Bracers
+Variant: Current
+Variant: 1.0 (Preview)
+{variant:2}Grants Skill: Level (1-20) Idle Hands
 (40-60)% increased Evasion Rating
 +(60-100) to Accuracy Rating
 +(5-10) to Intelligence
-25% increased Attack Speed while on Full Mana
+{variant:1}25% increased Attack Speed while on Full Mana
+{variant:2}12% increased Skill Speed while on Full Mana
 You count as on Full Mana while at 90% of maximum Mana or above
 ]],[[
 Maligaro's Virtuosity
