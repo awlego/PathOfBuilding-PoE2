@@ -1072,6 +1072,15 @@ do
 	end
 end
 data.characterMeleeSkills = LoadModule("Data/CharacterMeleeSkills")
+-- PREVIEW: every predicted 1.0 trap base has "Grants Skill: Shrapnel Trap" (Data/Bases/predicted.lua). Grant it the
+-- way Spear Throw is granted by spears, until the export has trap weapons in CharacterMeleeSkills.
+if not data.characterMeleeSkills["TrapTool"] then
+	data.characterMeleeSkills["TrapTool"] = {
+		["Unarmed"] = {
+			"Metadata/Items/Gem/SkillGemShrapnelTrap",
+		},
+	}
+end
 data.assets = LoadModule("Data/Assets")
 data.skillAssets = LoadModule("Data/Skills/SkillAssets")
 data.gemForSkill = { }

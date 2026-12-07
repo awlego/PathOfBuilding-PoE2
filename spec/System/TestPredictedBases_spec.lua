@@ -154,7 +154,12 @@ Gain 7 Mana per enemy killed]])
 				build.itemsTab:AddDisplayItem()
 				build.skillsTab:PasteSocketGroup("Fire Trap 20/0  1")
 				runCallback("OnFrame")
-				build.mainSocketGroup = #build.skillsTab.socketGroupList
+				-- the trap's granted Shrapnel Trap group comes first
+				for index, group in ipairs(build.skillsTab.socketGroupList) do
+					if group.gemList[1].skillId == "FireTrapPlayer" then
+						build.mainSocketGroup = index
+					end
+				end
 				build.buildFlag = true
 				runCallback("OnFrame")
 				local player = build.calcsTab.mainEnv.player

@@ -101,6 +101,27 @@ describe("TestPreviewShadowSkills", function()
 		assert.are.equals(3, output.Cooldown)
 	end)
 
+	it("grants Shrapnel Trap from an equipped trap's implicit", function()
+		build.characterLevel = 30
+		build.characterLevelAutoMode = false
+		build.controls.characterLevel:SetText(30)
+		equip("New Item\nBladed Trap\nQuality: 0\nImplicits: 1\nGrants Skill: Shrapnel Trap")
+		local group = build.skillsTab.socketGroupList[1]
+		assert.is_not_nil(group)
+		assert.are.equals("Default Attack", group.source)
+		assert.are.equals("Weapon 1", group.slot)
+		assert.are.equals("ShrapnelTrapPlayer", group.gemList[1].skillId)
+		build.mainSocketGroup = 1
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local skill = build.calcsTab.mainEnv.player.mainSkill
+		assert.are.equals("ShrapnelTrapPlayer", skill.activeEffect.grantedEffect.id)
+		assert.is_nil(skill.disableReason)
+		-- levels with the character, like other weapon-granted skills
+		assert.are.equals(8, skill.activeEffect.level)
+		assert.is_true(build.calcsTab.mainOutput.MainHand.PhysicalHitAverage > 0)
+	end)
+
 	it("has a gem for every skill the footage shows", function()
 		for _, name in ipairs({ "Fire Trap", "Electrocution Trap", "Concussive Trap", "Poison Trap", "Shrapnel Trap", "Freezing Trap", "Cluster Trap",
 			"Ethereal Knives", "Pestilent Volley", "Blade Vortex", "Blade of Night", "Shadow Extraction", "Dagger Parry", "Viper Strike", "Shroud",
