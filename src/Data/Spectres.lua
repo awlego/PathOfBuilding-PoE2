@@ -22935,7 +22935,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/MiniBosses/SoulCoreQuadrillaBoss/S
 	attackTime = 1.995,
 	attackRange = 27,
 	accuracy = 1,
-	critChance = 25,
+	critChance = 15, -- 1.0 (was 25)
 	baseMovementSpeed = 55,
 	spectreReservation = 84,
 	companionReservation = 42.3,
@@ -22955,7 +22955,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/MiniBosses/SoulCoreQuadrillaBoss/S
 		"CTS1BossFightStart",
 	},
 	modList = {
-		mod("CritMultiplier", "INC", 150, 0, 0), -- TamedMonsterCritDamage [base_critical_strike_multiplier_+ = 150]
+		-- 1.0: no longer has additional Critical Damage Bonus (TamedMonsterCritDamage, base_critical_strike_multiplier_+ = 150)
 		-- set_corpse_cannot_be_destroyed [set_corpse_cannot_be_destroyed = 1]
 		mod("StunDuration", "OVERRIDE", 4, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 4000]
 		-- set_use_boss_incremental_stats [set_use_boss_incremental_stats = 1]
@@ -23962,7 +23962,7 @@ minions["Metadata/Monsters/Quadrilla/QuadrillaBossMinion1"] = {
 	attackTime = 1.995,
 	attackRange = 27,
 	accuracy = 1,
-	critChance = 25,
+	critChance = 15, -- 1.0 (was 25)
 	baseMovementSpeed = 55,
 	spectreReservation = 99,
 	companionReservation = 47.4,
@@ -23981,7 +23981,7 @@ minions["Metadata/Monsters/Quadrilla/QuadrillaBossMinion1"] = {
 		"DTTQuadrillaCommandoRoll",
 	},
 	modList = {
-		mod("CritMultiplier", "INC", 150, 0, 0), -- TamedMonsterCritDamage [base_critical_strike_multiplier_+ = 150]
+		-- 1.0: no longer has additional Critical Damage Bonus (TamedMonsterCritDamage, base_critical_strike_multiplier_+ = 150)
 		-- set_corpse_cannot_be_destroyed [set_corpse_cannot_be_destroyed = 1]
 		mod("StunDuration", "OVERRIDE", 4, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 4000]
 		-- set_use_boss_incremental_stats [set_use_boss_incremental_stats = 1]
@@ -24010,7 +24010,7 @@ minions["Metadata/Monsters/Quadrilla/QuadrillaBossMinion2"] = {
 	attackTime = 1.995,
 	attackRange = 27,
 	accuracy = 1,
-	critChance = 25,
+	critChance = 15, -- 1.0 (was 25)
 	baseMovementSpeed = 55,
 	spectreReservation = 99,
 	companionReservation = 47.4,
@@ -24029,7 +24029,7 @@ minions["Metadata/Monsters/Quadrilla/QuadrillaBossMinion2"] = {
 		"DTTQuadrillaCommandoRoll",
 	},
 	modList = {
-		mod("CritMultiplier", "INC", 150, 0, 0), -- TamedMonsterCritDamage [base_critical_strike_multiplier_+ = 150]
+		-- 1.0: no longer has additional Critical Damage Bonus (TamedMonsterCritDamage, base_critical_strike_multiplier_+ = 150)
 		-- set_corpse_cannot_be_destroyed [set_corpse_cannot_be_destroyed = 1]
 		mod("StunDuration", "OVERRIDE", 4, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 4000]
 		-- set_use_boss_incremental_stats [set_use_boss_incremental_stats = 1]
