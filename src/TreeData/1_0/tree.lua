@@ -139508,16 +139508,17 @@ return {
 				}
 			},
 			group=1869,
-			icon="Art/2DArt/SkillIcons/passives/firedamage.dds",
+			icon="Art/2DArt/SkillIcons/passives/flaskstr.dds",
 			isNotable=true,
-			name="Unknown Notable (Cremating Cries?)",
+			name="Hale Traveller",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). Stats are a guess copied from Cremating Cries, whose art it looks like",
-			predictionStatus="new",
+			predictionNote="Changed by the 1.0 patch notes (said, 1.0 patch notes (Hardy Traveller)) but not seen on the tree. Assigned to the nearest unidentified new notable to the 0.5 Staunching cluster; which node it is, is a guess",
+			predictionStatus="guess",
 			skill=61012,
 			stats={
-				[1]="Empowered Attacks Gain 15% of Physical Damage as Extra Fire damage"
+				[1]="25% increased Life Flask Charges gained",
+				[2]="Life Flasks gain 0.25 charges per Second"
 			},
 			stringId="predicted_notable_3425"
 		},
