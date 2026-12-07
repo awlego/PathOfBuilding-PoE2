@@ -7298,6 +7298,15 @@ local jewelOtherFuncs = {
 			end
 		end
 	end,
+	-- Predicted 1.0: Ancient Potent Liquid Melancholy adds "25% reduced Effect of Small Passive Skills in Radius"
+	["(%d+)%% reduced Effect of Small Passive Skills in Radius$"] = function(num)
+		return function(node, out, data)
+			if node and node.type == "Normal" and not node.isAttribute then
+				out:NewMod("JewelSmallPassiveSkillEffect", "INC", -tonumber(num), data.modSource, { type = "GlobalEffect", effectType = "Global", unscalable = true })
+				out[#out].parsedLine = num.."% reduced Effect"
+			end
+		end
+	end,
 	["(%d+)%% increased Effect of Notable Passive Skills in Radius$"] = function(num)
 		return function(node, out, data)
 			if node and node.type == "Notable" then

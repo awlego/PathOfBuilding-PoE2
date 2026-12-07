@@ -20,10 +20,10 @@ describe("BaryanicLeylines", function()
 	it("resolveTimeLostRadiusIndex returns upgraded tier at 40% and falls back otherwise", function()
 		-- Each base tier (Small..Very Large) maps to a +40% counterpart whose outer
 		-- radius is base * 1.4 (Small 1000 -> 1400).
-		assert.are.equals(1400, data.jewelRadius[data.resolveTimeLostRadiusIndex(1, 40)].outer)
-		assert.are.equals(1610, data.jewelRadius[data.resolveTimeLostRadiusIndex(2, 40)].outer)
-		assert.are.equals(1820, data.jewelRadius[data.resolveTimeLostRadiusIndex(3, 40)].outer)
-		assert.are.equals(2100, data.jewelRadius[data.resolveTimeLostRadiusIndex(4, 40)].outer)
+		-- Relative check: the predicted 1.0 tree shrinks every radius by 30%.
+		for base = 1, 4 do
+			assert.are.near(data.jewelRadius[base].outer * 1.4, data.jewelRadius[data.resolveTimeLostRadiusIndex(base, 40)].outer, 0.001)
+		end
 
 		-- No upgrade tier exists below 40%, so the base index is returned unchanged.
 		assert.are.equals(1, data.resolveTimeLostRadiusIndex(1, 0))
