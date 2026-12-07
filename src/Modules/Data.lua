@@ -287,6 +287,7 @@ data.misc = { -- magic numbers
 	MineAuraRadiusBase = 35,
 	SurroundedRadiusBase = 30,
 	MinionRevivalTimeBase = data.characterConstants["global_resummon_time_ms"] / 1000,
+	CompanionRevivalTimeBase = 15, -- 1.0: Companions Revive after 15 seconds
 	BrandAttachmentRangeBase = 30,
 	ProjectileDistanceCap = 150,
 	MinStunChanceNeeded = 20,
@@ -322,6 +323,8 @@ data.misc = { -- magic numbers
 	PvpNonElemental1 = 0.57,
 	PvpNonElemental2 = 90,
 	SpectreBeastDamageFixup = 1.25, -- 25% more damage server side mod added in 0.3
+	-- 1.0: Sundered Armour (Sunder) makes Fully Broken targets take this much more Physical Damage
+	SunderedArmourPhysicalDamageTakenMore = 25,
 	-- Archon Buffs: base duration and the recovery period after losing one (seconds)
 	ArchonBuffBaseDuration = 10,
 	ArchonBuffBaseRecoveryPeriod = 20,
@@ -339,10 +342,12 @@ data.misc = { -- magic numbers
 }
 
 -- Buff stat lines, parsed at calc time and scaled by buff effect (and Puppet Master stack count)
+-- 1.0: the more Damage and the Cooldown Recovery only apply to Undead Minions, and the Cooldown Recovery is 100% increased (was 200% more).
+-- The player-side Command Skill line is not restricted to Undead Minions' Command Skills.
 data.archonOfUndeathStats = {
-	"Minions deal 25% more Damage",
-	"Minions have 200% more Cooldown Recovery Rate for Command Skills",
-	"200% more Cooldown Recovery Rate for Command Skills",
+	"Undead Minions deal 25% more Damage",
+	"Undead Minions have 100% increased Cooldown Recovery Rate for Command Skills",
+	"100% increased Cooldown Recovery Rate for Command Skills",
 	"Temporary Minion Skills have 100% more Limit of Minions summoned",
 }
 -- The buff also has "10% reduced Movement Speed Penalty with Command Skills", which has no calculation

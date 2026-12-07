@@ -891,7 +891,7 @@ Huge sets the radius to 11.
 	{ var = "nebulochCritUptime", type = "countAllowZero", label = "Nebuloch Crit Uptime %:", ifFlag = "Condition:HaveNebulochCrit", defaultPlaceholderState = 100, tooltip = "Nebuloch's \"Attacks consume an Endurance Charge to Critically Hit\".\nPercentage of Attacks for which an Endurance Charge is available to be consumed.\nDefaults to 100% (always available); set to 0 to disable. While active, replaces normal Crit Chance with this value for Attacks made with Nebuloch.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:NebulochCritUptime", "BASE", m_max(m_min(val, 100), 0), "Config")
 	end },
-	{ var = "conditionArchonOfUndeath", type = "check", label = "Do you gain Archon of Undeath?", ifFlag = "CanGainArchonOfUndeath", tooltip = "Archon of Undeath is an Archon Buff:\n\t25% more Minion Damage\n\t200% more Cooldown Recovery Rate for Command Skills\n\tTemporary Minion Skills have 100% more Limit of Minions summoned\nScaled by increased effect of Archon Buffs on you, and also applies your \"Archon Buffs also grant\" modifiers.\nIt lasts 10 seconds (modified by Archon Buff duration), followed by a 20 second recovery period.\nThe buff is averaged over its uptime: duration / (duration + recovery period + expected time to regain it).\n\"While affected by an Archon Buff\" modifiers only apply at 100% uptime.", apply = function(val, modList, enemyModList)
+	{ var = "conditionArchonOfUndeath", type = "check", label = "Do you gain Archon of Undeath?", ifFlag = "CanGainArchonOfUndeath", tooltip = "Archon of Undeath is an Archon Buff:\n\t25% more Damage for Undead Minions\n\tUndead Minions have 100% increased Cooldown Recovery Rate for Command Skills\n\tTemporary Minion Skills have 100% more Limit of Minions summoned\nScaled by increased effect of Archon Buffs on you, and also applies your \"Archon Buffs also grant\" modifiers.\nIt lasts 10 seconds (modified by Archon Buff duration), followed by a 20 second recovery period.\nThe buff is averaged over its uptime: duration / (duration + recovery period + expected time to regain it).\n\"While affected by an Archon Buff\" modifiers only apply at 100% uptime.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ArchonOfUndeath", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "usePuppetMaster", type = "check", label = "Do you gain Puppet Master stacks?", ifFlag = "CanGainPuppetMaster", tooltip = "Each Puppet Master stack grants:\n\tMinions deal 10% increased Damage with Command Skills\n\tMinions have 3% increased Skill Speed\n\tMinions have 2% increased Movement Speed\n\t10% increased Skill Speed with Command Skills\nScaled by increased effect of Puppet Master. Maximum 5 stacks, each lasting 8 seconds.\nThe average number of stacks is calculated from your chance to gain a stack per Command Skill use,\nCommand Skill uses per second and stack duration, capped at maximum stacks.", apply = function(val, modList, enemyModList)
@@ -1073,7 +1073,7 @@ Huge sets the radius to 11.
 	end },
 	{ var = "multiplierMinionRage", type = "count", label = "Minion ^xFF9922Rage:", ifMinionFlag = "Condition:CanGainRage", tooltip = "Sets the Minion's current Rage.\nRage is capped at Minion's Maximum Rage.", apply = function(val, modList, enemyModList) modList:NewMod("MinionModifier", "LIST", { mod = modLib.createMod("Multiplier:RageStack", "BASE", val, "Config", { type = "IgnoreCond" }, { type = "Condition", var = "Combat" }, { type = "Condition", var = "CanGainRage" }) }, "Config")
 	end },
-	{ var = "multiplierCombo", type = "count", label = "Combo:", ifMult = "ComboStacks", tooltip = "Some skills and effects require a certain Combo count to use.\nCombo is built by successfully Striking Enemies.", apply = function(val, modList, enemyModList)
+	{ var = "multiplierCombo", type = "count", label = "Combo:", ifMult = "ComboStacks", tooltip = "Some skills and effects require a certain Combo count to use.\nCombo is built by successfully Striking Enemies.\nCombo starts to decay after 6 seconds.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:ComboStacks", "BASE", val, "Config", { type = "IgnoreCond" }, { type = "Condition", var = "Combat" })
 	end },
 	{ var = "conditionLeeching", type = "check", label = "Are you Leeching?", ifCond = "Leeching", tooltip = "You will automatically be considered to be Leeching if you have '^xE05030Life ^7Leech effects are not removed at Full ^xE05030Life^7',\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
@@ -1207,7 +1207,7 @@ Huge sets the radius to 11.
 	{ var = "multiplierPoisonOnSelf", type = "count", label = "# of Poison on You:", ifMult = "PoisonStacks", implyCond = "Poisoned", tooltip = "This also implies that you are Poisoned.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:PoisonStacks", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
-	{ var = "multiplierWitheredStackCountSelf", type = "countAllowZero", label = "# of Withered Stacks on you:", ifFlag = "Condition:CanBeWithered", tooltip = "Withered applies 5% increased ^xD02090Chaos ^7Damage Taken to the self, up to 10 stacks.", defaultPlaceholderState = 15, apply = function(val, modList, enemyModList)
+	{ var = "multiplierWitheredStackCountSelf", type = "countAllowZero", label = "# of Withered Stacks on you:", ifFlag = "Condition:CanBeWithered", tooltip = "Withered applies 5% increased Damage over Time taken to you, up to 10 stacks.", defaultPlaceholderState = 15, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:WitheredStack", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
 	{ var = "multiplierNearbyEnemies", type = "count", label = "# of nearby Enemies:", ifMult = "NearbyEnemies", apply = function(val, modList, enemyModList)
@@ -1697,6 +1697,9 @@ Huge sets the radius to 11.
 	{ var = "multiplierImpalesOnEnemy", type = "countAllowZero", label = "# of Impales Extracted on enemy:", ifFlag = "impale", defaultPlaceholderState = 1, apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:ImpaleStacks", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "impaleRemovedByOtherHits", type = "check", label = "Impales removed by your other Hits?", ifFlag = "impale", tooltip = "Hits that can inflict Impale can never remove Impale (1.0).\nBy default only this skill's Hits that cannot Impale (e.g. non-Critical Hits when only Critical Hits Impale)\nrelease its Impales. Enable this to count the full stored damage on this skill, as if your other Hits remove them.\nIf the enemy is Poisoned, removing an Impale also explodes for its stored damage.", apply = function(val, modList, enemyModList)
+		modList:NewMod("ImpaleRemovedByOtherHits", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "multiplierFragileRegrowth", type = "count", label = "# of Fragile Regrowth Stacks:", ifMult = "FragileRegrowthCount", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:FragileRegrowthCount", "BASE", m_min(val,10), "Config", { type = "Condition", var = "Combat" })
 	end },
@@ -1798,7 +1801,7 @@ Huge sets the radius to 11.
 	{ var = "conditionEnemyLowLife", type = "check", label = "Is the enemy on Low ^xE05030Life?", ifEnemyCond = "LowLife", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:LowLife", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
-	{ var = "conditionEnemyArmourBroken", type = "check", label = "Is enemy Armour Broken?", ifFlag = "Condition:CanArmourBreak", tooltip = "Some Skills, Items, Support Gems and other effects can Break Armour, which lowers a target's Armour by a specified amount.\nIf this brings the target's Armour value to 0, their Armour is Fully Broken for 12 seconds.", apply = function(val, modList, enemyModList)
+	{ var = "conditionEnemyArmourBroken", type = "check", label = "Is enemy Armour Broken?", ifFlag = "Condition:CanArmourBreak", tooltip = "Some Skills, Items, Support Gems and other effects can Break Armour, which lowers a target's Armour by a specified amount.\nIf this brings the target's Armour value to 0, their Armour is Fully Broken for 15 seconds.\nFully Broken Armour causes the target to take 25% increased Physical Damage.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:ArmourFullyBroken", "FLAG", true, "ArmourBreak", { type = "Condition", var = "Effective" })
 		enemyModList:NewMod("Condition:ArmourBrokenBelowZeroMax", "FLAG", true, "ArmourBreak", { type = "Condition", var = "Effective" }, { type = "ActorCondition", actor = "enemy", var = "CanArmourBreakBelowZero" })
 		enemyModList:NewMod("Armour", "OVERRIDE", 0, "ArmourBreak", { type = "Condition", var = "ArmourFullyBroken" }, { type = "GlobalEffect", effectType= "Debuff", effectName = "ArmourBreak" }, { type = "ActorCondition", actor = "enemy", var = "CanArmourBreakBelowZero", neg = true })
@@ -1809,6 +1812,9 @@ Huge sets the radius to 11.
 		enemyModList:ReplaceMod("Condition:ArmourBrokenBelowZeroMax", "FLAG", val < 1, "ArmourBreak", { type = "Condition", var = "Effective" }, { type = "ActorCondition", actor = "enemy", var = "CanArmourBreakBelowZero" })
 		enemyModList:NewMod("Multiplier:ArmourBreakStack", "BASE", val, "ArmourBreak", { type = "Condition", var = "ArmourBroken" })
 		enemyModList:NewMod("Armour", "BASE", -1, "ArmourBreak", { type = "Multiplier", var = "ArmourBreakStack" }, { type = "GlobalEffect", effectType= "Debuff", effectName = "ArmourBreak" })
+	end },
+	{ var = "conditionEnemySunderedArmour", type = "check", label = "Is enemy Armour Sundered?", ifSkill = "Sunder", tooltip = "Sunder inflicts Sundered Armour on hitting targets with Fully Broken Armour.\nSundered Armour causes the target to take 25% more Physical Damage from Hits.\nIt only applies while the enemy's Armour is also Fully Broken (see above).", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Condition:SunderedArmour", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
 	{ var = "conditionEnemyCursed", type = "check", label = "Is the enemy Cursed?", ifEnemyCond = "Cursed", tooltip = "The enemy will automatically be considered to be Cursed if you have at least one curse enabled,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Cursed", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
@@ -1851,7 +1857,7 @@ Huge sets the radius to 11.
 	{ var = "multiplierCurseDurationExpiredOnEnemy", type = "count", label = "Curse Duration Expired on enemy:", ifEnemyMult = "CurseDurationExpired", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:CurseDurationExpired", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
-	{ var = "multiplierWitheredStackCount", type = "count", label = "# of Withered Stacks:", ifFlag = "Condition:CanWither", tooltip = "Withered applies 5% increased ^xD02090Chaos ^7Damage Taken to the enemy, up to 10 stacks.", apply = function(val, modList, enemyModList)
+	{ var = "multiplierWitheredStackCount", type = "count", label = "# of Withered Stacks:", ifFlag = "Condition:CanWither", tooltip = "Withered applies 5% increased Damage over Time taken to the enemy, up to 10 stacks.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:WitheredStack", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
 	{ var = "multiplierCorrosionStackCount", type = "count", label = "# of Corrosion Stacks:", ifFlag = "Condition:CanCorrode", tooltip = "Each stack of Corrosion applies -5000 to total Armour and -1000 to total ^x33FF77Evasion Rating ^7to the enemy.\nCorrosion lasts 4 seconds and refreshes the duration of existing Corrosion stacks\nCorrosion has no stack limit", apply = function(val, modList, enemyModList)
@@ -2022,11 +2028,12 @@ Huge sets the radius to 11.
 	{ var = "conditionEnemyUnnerved", type = "check", label = "Is the enemy Unnerved?", tooltip = "Unnerved enemies take 10% increased Spell Damage.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Unnerved", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
-	{ var = "conditionEnemyCriticalWeakness", type = "check", label = "Is the enemy Critically Weak", ifFlag = "ApplyCriticalWeakness", tooltip = "Hits against Critically Weak enemies have up to +10% Critical Strike Chance.\nThis option will also allow you to input the effect of Critical Weakness.", apply = function(val, modList, enemyModList)
+	{ var = "conditionEnemyCriticalWeakness", type = "check", label = "Is the enemy Critically Weak", ifFlag = "ApplyCriticalWeakness", tooltip = "Hits against Critically Weak enemies have up to +10% Critical Hit Chance.\nThis is added after the Hit's increased/more Critical Hit Chance modifiers (1.0).\nThis option will also allow you to input the effect of Critical Weakness.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:ApplyCriticalWeakness", "FLAG", val, "Config", { type = "Condition", var = "Effective" })
 	end },
-	{ var = "enemyCriticalWeaknessStacks", type = "count", label = "Critical weakness stacks:", ifOption = "conditionEnemyCriticalWeakness", tooltip = "Each stack of critical weakness applies +0.5% to critical strike chance against the affected target", defaultPlaceholderState = 20, apply = function(val, modList, enemyModList)
-		enemyModList:NewMod("SelfCritChance", "BASE", m_max(m_min(val or 20, 20), 0) / 2, "Critical Weakness", { type = "Condition", var = "ApplyCriticalWeakness" })
+	{ var = "enemyCriticalWeaknessStacks", type = "count", label = "Critical weakness stacks:", ifOption = "conditionEnemyCriticalWeakness", tooltip = "Each stack of Critical Weakness grants +1% to Critical Hit Chance against the affected target, up to 10 stacks.\nIt lasts 8 seconds by default.", defaultPlaceholderState = 10, apply = function(val, modList, enemyModList)
+		-- 1.0: +1% to (not base) Critical Hit Chance per stack, up to 10 stacks; not scaled by the Hit's percentage modifiers
+		enemyModList:NewMod("SelfCritChanceUnscaled", "BASE", m_max(m_min(val or 10, 10), 0), "Critical Weakness", { type = "Condition", var = "ApplyCriticalWeakness" })
 	end },
 	{ var = "conditionEnemyCoveredInAsh", type = "check", label = "Is the enemy covered in Ash?", tooltip = "Covered in Ash applies the following to the enemy:\n\t20% increased ^xB97123Fire ^7Damage taken\n\t20% less Movement Speed", apply = function(val, modList, enemyModList)
 		modList:NewMod("CoveredInAshEffect", "BASE", 20, "Covered in Ash")

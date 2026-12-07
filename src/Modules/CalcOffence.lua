@@ -1689,7 +1689,9 @@ function calcs.offence(env, actor, activeSkill)
 	end
 	if skillModList:Flag(skillCfg, "RevivingMinion") then
 		local MinionRevivalSpeedMod = calcLib.mod(skillModList, skillCfg, "MinionRevivalSpeed")
-		local baseMinionRevivalTime = skillModList:Override(skillCfg, "BaseReviveTime") or data.misc.MinionRevivalTimeBase
+		-- 1.0: Companions have their own Revive timer (15s); other Minions still Revive after 7.5s
+		local isCompanion = activeSkill.activeEffect.grantedEffect.name:match("^Companion") ~= nil
+		local baseMinionRevivalTime = skillModList:Override(skillCfg, "BaseReviveTime") or (isCompanion and data.misc.CompanionRevivalTimeBase) or data.misc.MinionRevivalTimeBase
 		output.MinionRevivalSpeed = baseMinionRevivalTime * (1 / MinionRevivalSpeedMod)
 		if breakdown then
 			breakdown.MinionRevivalSpeed = {
@@ -3356,17 +3358,23 @@ function calcs.offence(env, actor, activeSkill)
 				}
 			end
 		elseif skillFlags.bothWeaponAttack then
+			-- 1.0: attacks that hit with both weapons at once always use the average Attack Speed of both weapons;
+			-- attacks that alternate weapons use each weapon's speed in turn (harmonic mean above)
+			if (skillData.combinesHitsWhenDualWielding or skillData.doubleHitsWhenDualWielding) and output.MainHand.Speed > 0 and output.OffHand.Speed > 0 then
+				output.Speed = (output.MainHand.Speed + output.OffHand.Speed) / 2
+				output.Time = 1 / output.Speed
+			end
 			if breakdown then
 				if skillData.combinesHitsWhenDualWielding then
 					breakdown.Speed = {
-						"Combined hit from both weapons:",
-						s_format("1 / (1 / %.2f + 1 / %.2f)", output.MainHand.Speed, output.OffHand.Speed),
+						"Combined hit from both weapons, average Attack Speed:",
+						s_format("(%.2f + %.2f) / 2", output.MainHand.Speed, output.OffHand.Speed),
 						s_format("= %.2f", output.Speed),
 					}
 				elseif skillData.doubleHitsWhenDualWielding then
 					breakdown.Speed = {
-						"Simultaneous hits from each weapon:",
-						s_format("2 / (1 / %.2f + 1 / %.2f)", output.MainHand.Speed, output.OffHand.Speed),
+						"Simultaneous hits from each weapon, average Attack Speed:",
+						s_format("(%.2f + %.2f) / 2", output.MainHand.Speed, output.OffHand.Speed),
 						s_format("%.2f ^8(hits twice per attack)", output.Speed),
 						s_format("= %.2f", output.Speed),
 					}
@@ -4042,8 +4050,10 @@ function calcs.offence(env, actor, activeSkill)
 					inc = skillModList:Sum("INC", cfg, "CritChance") + (env.mode_effective and enemyDB:Sum("INC", nil, "SelfCritChance") or 0)
 					more = skillModList:More(cfg, "CritChance")
 				end
+				-- 1.0: Critical Weakness adds to Critical Hit Chance after the Hit's percentage modifiers
+				local unscaled = (not critOverride and env.mode_effective) and enemyDB:Sum("BASE", nil, "SelfCritChanceUnscaled") or 0
 				-- The game uses an integer permyriad chance for each critical strike roll.
-				output.CritChance = round((baseCrit + base) * (1 + inc / 100) * more * 100) / 100
+				output.CritChance = round(((baseCrit + base) * (1 + inc / 100) * more + unscaled) * 100) / 100
 				local preCapCritChance = output.CritChance
 				output.CritChance = m_min(output.CritChance, skillModList:Override(nil, "CritChanceCap") or skillModList:Sum("BASE", cfg, "CritChanceCap"))
 				if (baseCrit + base) > 0 then
@@ -4110,6 +4120,9 @@ function calcs.offence(env, actor, activeSkill)
 					end
 					if more ~= 1 then
 						t_insert(breakdown.CritChance, s_format("x %.2f", more).." ^8(more/less)")
+					end
+					if unscaled ~= 0 then
+						t_insert(breakdown.CritChance, s_format("+ %g ^8(Critical Weakness)", unscaled))
 					end
 					t_insert(breakdown.CritChance, s_format("= %.2f%% ^8(crit chance)", output.PreEffectiveCritChance))
 					if preCapCritChance > 100 then
@@ -6109,7 +6122,19 @@ function calcs.offence(env, actor, activeSkill)
 			local impaleTakenCfg = { flags = ModFlag.Hit }
 			local impaleTaken = (1 + enemyDB:Sum("INC", impaleTakenCfg, "DamageTaken", "PhysicalDamageTaken", "ReflectedDamageTaken") / 100)
 								* enemyDB:More(impaleTakenCfg, "DamageTaken", "PhysicalDamageTaken", "ReflectedDamageTaken")
-			local impaleDMGModifier = impaleHitDamageMod * (1 - impaleResist / 100) * impaleChance * impaleTaken
+			-- 1.0: Hits that can inflict Impale can never remove Impale, so only this skill's Hits with no chance to Impale
+			-- release the stored damage, unless the Impales are configured as removed by your other Hits
+			local impaleRemoveFraction = 1
+			if not skillModList:Flag(cfg, "ImpaleRemovedByOtherHits") then
+				impaleRemoveFraction = (output.ImpaleChance > 0 and 0 or (1 - critChance)) + (output.ImpaleChanceOnCrit > 0 and 0 or critChance)
+			end
+			local impaleDMGModifier = impaleHitDamageMod * (1 - impaleResist / 100) * impaleChance * impaleTaken * impaleRemoveFraction
+			-- 1.0: removing Impale from a Poisoned target explodes for the stored damage again, not affected by damage modifiers
+			local impaleExplosionModifier = 0
+			if enemyDB:Flag(nil, "Condition:Poisoned") then
+				impaleExplosionModifier = impaleHitDamageMod * (1 - impaleResist / 100) * impaleChance * impaleRemoveFraction
+				impaleDMGModifier = impaleDMGModifier + impaleExplosionModifier
+			end
 
 			globalOutput.ImpaleStacksMax = maxStacks
 			globalOutput.ImpaleStacks = impaleStacks
@@ -6131,6 +6156,12 @@ function calcs.offence(env, actor, activeSkill)
 				t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale enemy physical damage reduction)", (1 - impaleResist / 100)))
 				if impaleTaken ~= 1 then
 					t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale enemy damage taken)", impaleTaken))
+				end
+				if impaleRemoveFraction ~= 1 then
+					t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(portion of Hits that can remove Impale; Hits that can Impale cannot)", impaleRemoveFraction))
+				end
+				if impaleExplosionModifier ~= 0 then
+					t_insert(breakdown.ImpaleModifier, s_format("+ %.3f ^8(explosion on removing Impale from a Poisoned target)", impaleExplosionModifier))
 				end
 				t_insert(breakdown.ImpaleModifier, s_format("= %.3f ^8(impale damage multiplier)", impaleDMGModifier))
 			end
@@ -6380,7 +6411,9 @@ function calcs.offence(env, actor, activeSkill)
 
 	-- "Other modifiers to Attack speed also affect this Skill's cost" (attack_speed_modifiers_apply_to_over_time_cost):
 	-- a channelled attack's cost per second rises and falls with its increased and more attack speed
-	if skillFlags.attack and output.AttackSpeedModifier and output.AttackSpeedModifier ~= 1 and skillModList:Flag(skillCfg, "AttackSpeedScalesCost") then
+	-- 1.0 bug fix: these Channelling Attacks' costs are now also affected by Attack Speed modifiers
+	local attackSpeedScalesCostFixed = { ["Gathering Storm"] = true, ["Perfect Strike"] = true, ["Shield Charge"] = true, ["Oil Barrage"] = true }
+	if skillFlags.attack and output.AttackSpeedModifier and output.AttackSpeedModifier ~= 1 and (skillModList:Flag(skillCfg, "AttackSpeedScalesCost") or attackSpeedScalesCostFixed[activeSkill.activeEffect.grantedEffect.name]) then
 		for _, resource in ipairs(costs.order) do
 			if not costs[resource].upfront then
 				local costName = resource:gsub("Minute", "Second") .. "Cost"
