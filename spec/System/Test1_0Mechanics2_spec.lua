@@ -96,4 +96,14 @@ describe("1.0 mechanics, second pass", function()
 			end
 		end
 	end)
+
+	it("counts flask passive bonuses as up after a recent Flask use without an active Flask", function()
+		local _, env = slamWithMods("10% increased Attack Speed during any Flask Effect\n30% increased Life Regeneration rate during Effect of any Life Flask")
+		assert.are.equals(0, env.player.modDB:Sum("INC", nil, "LifeRegen"))
+		local speedBefore = env.player.modDB:Sum("INC", { flags = ModFlag.Attack }, "Speed")
+		build.configTab.input.conditionUsedLifeFlaskRecently = true
+		_, env = rebuild()
+		assert.are.equals(speedBefore + 10, env.player.modDB:Sum("INC", { flags = ModFlag.Attack }, "Speed"))
+		assert.are.equals(30, env.player.modDB:Sum("INC", nil, "LifeRegen"))
+	end)
 end)

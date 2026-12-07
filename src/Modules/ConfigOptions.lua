@@ -1098,6 +1098,14 @@ Huge sets the radius to 11.
 	{ var = "conditionUsingFlask", type = "check", label = "Do you have a Flask active?", ifCond = "UsingFlask", tooltip = "This is automatically enabled if you have a flask active,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:UsingFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "conditionUsedLifeFlaskRecently", type = "check", label = "Used a Life Flask recently?", ifCond = { "UsingLifeFlask", "UsingFlask" }, tooltip = "1.0: Passive Skills that granted bonuses 'during (Life) Flask Effect' now grant them for a fixed duration\nafter you use a Flask (the notes do not give the duration), so they no longer end when your Life is full.\nPoB reads them from the same condition as an active Life Flask. Enable this to count them as up without\ntoggling a Life Flask on in the Items tab, i.e. if you use a Life Flask often enough to keep them up.\nThis also enables 'if you've used a Life Flask in the past N seconds' and item 'during Flask Effect' lines.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:UsingLifeFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+		modList:NewMod("Condition:UsingFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionUsedManaFlaskRecently", type = "check", label = "Used a Mana Flask recently?", ifCond = { "UsingManaFlask", "UsingFlask" }, tooltip = "1.0: Passive Skills that granted bonuses 'during (Mana) Flask Effect' now grant them for a fixed duration\nafter you use a Flask (the notes do not give the duration), so they no longer end when your Mana is full.\nPoB reads them from the same condition as an active Mana Flask. Enable this to count them as up without\ntoggling a Mana Flask on in the Items tab, i.e. if you use a Mana Flask often enough to keep them up.\nThis also enables 'if you've used a Mana Flask in the past N seconds' and item 'during Flask Effect' lines.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:UsingManaFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+		modList:NewMod("Condition:UsingFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionNoLifeFlaskUsesLeft", type = "check", label = "Are you out of Life Flask uses?", ifCond = "NoLifeFlaskUsesLeft", tooltip = "This is automatically enabled if you have a flask active,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:NoLifeFlaskUsesLeft", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
