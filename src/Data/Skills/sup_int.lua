@@ -5166,7 +5166,7 @@ skills["SupportChillingIcePlayer"] = {
 }
 skills["SupportFrostfirePlayer"] = {
 	name = "Frostfire",
-	description = "Supports any skill that Hits enemies, causing it to Consume Freeze on Igniting a Frozen enemy to boost the effect of the Ignite. Cannot support skills that Consume Freeze or Ignite.",
+	description = "Supports any skill that Hits enemies, causing it to Consume all consumable Freezes on Igniting a Frozen enemy to boost the effect of the Ignite. Cannot support skills that Consume Freeze or Ignite.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -5185,12 +5185,16 @@ skills["SupportFrostfirePlayer"] = {
 				["ignite_effect_+%_final_against_frozen_enemies"] = {
 					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
 				},
+				-- 1.0: Consumes every remaining use of the Freeze (1 Normal/Magic, 2 Rare, 3 Unique), assumed unconsumed so far
+				["support_frostfire_ignite_effect_+%_final_per_freeze_consumed"] = {
+					mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite, { type = "ActorCondition", actor = "enemy", var = "Frozen" }, { type = "Multiplier", actor = "enemy", var = "FreezeConsumeLimit" }),
+				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "ignite_effect_+%_final_against_frozen_enemies", 50 },
-				{ "support_frostfire_ignite_effect_+%_final_vs_frozen_unique_enemies", 25 },
+				{ "ignite_effect_+%_final_against_frozen_enemies", 25 },
+				{ "support_frostfire_ignite_effect_+%_final_per_freeze_consumed", 25 },
 			},
 			stats = {
 				"never_freeze",
