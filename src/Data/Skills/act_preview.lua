@@ -2392,6 +2392,160 @@ ascendancySkill({
 	statSets = { unknownStatSet("Body detonation", { area = true }), unknownStatSet("Flame-Forged", { }) },
 })
 
+
+------------------------------------------------------------------------------- 1.0 patch notes: new support gems
+-- Every "Added a new (Lineage) Support Gem" line of the 1.0.0 patch notes (poe2db.tw/us/Version_1.0.0, translated from
+-- the Tencent notes) is a selectable support. The poe2db sweep above already has 14 of them, and the export has Excise,
+-- Impending Doom, Bloodlust and Pin I (renamed Pin in 1.0). The rest are here.
+-- Names: a gem shown in English footage keeps that name (vaal.tools links its own translation of the notes to the gem
+-- page: "Open Wounds" is Open Wound, "Windblade" is Wind Blades, "Amplify" is Amplification). Every other gem keeps the
+-- poe2db translation, and its description gives vaal.tools' translation as well.
+-- Colours and attributes: from a tooltip's "Support Requirements" where one was seen; otherwise a guess from the gem's
+-- theme, which only decides the socket colour.
+-- Calculated: Amplification, Open Wound, Open Wound II. Every other gem here is text only: no tooltip numbers were
+-- seen, or the mechanic (Buried Blades, Shades, object durability, triggered blades) is not modelled.
+local NEW_1_0 = " (1.0 patch notes: new support gem"
+local NO_TOOLTIP = ". No tooltip has been seen yet, so it has no effect in PoB.)"
+local ANY_SKILL = { SkillType.Attack, SkillType.Spell, SkillType.Damage, SkillType.Buff, SkillType.Minion, SkillType.Warcry, SkillType.Persistent }
+local HITS = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill }
+
+-- def: previewSupport's fields, plus lineage
+local function newSupport(def)
+	previewSupport(def)
+	if def.lineage then
+		skills[def.id].isLineage = true
+	end
+end
+
+-- Calculated
+newSupport({
+	id = "SupportAmplificationPreviewPlayer", name = "Amplification", color = 2, manaMultiplier = 20,
+	description = "Supports any Skill that Hits, making its Shocks more effective." .. NEW_1_0 .. "; \"Amplify\" in the poe2db translation. vaal.tools, notawheel gameplay preview: Cost Multiplier 120%, 30% increased Magnitude of Shocks inflicted with Supported Skills.)",
+	requireSkillTypes = HITS,
+	constantStats = { { "shock_effect_+%", 30 } },
+})
+newSupport({
+	id = "SupportOpenWoundPreviewPlayer", name = "Open Wound", color = 1, manaMultiplier = 20, family = "OpenWound",
+	description = "Supports Attacks that Hit, causing targets to take increased Physical damage from all sources while inflicted with Bleeding from those skills." .. NEW_1_0 .. "; \"Open Wounds\" in the poe2db translation. poe2db.tw: Cost Multiplier 120%, Targets take 15% increased Physical Damage while they are Bleeding from Supported Skills. Applied as a Debuff while the enemy is Bleeding (\"Is the enemy Bleeding?\").)",
+	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill },
+	baseMods = {
+		mod("PhysicalDamageTaken", "INC", 15, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Open Wound" }, { type = "Condition", var = "Bleeding" }),
+	},
+})
+newSupport({
+	id = "SupportOpenWoundPreviewPlayerTwo", name = "Open Wound II", color = 1, manaMultiplier = 20, family = "OpenWound",
+	description = "Supports Attacks that Hit, increasing the duration of Bleeding they inflict and making targets take increased Physical damage from all sources for as long as that Bleed lasts." .. NEW_1_0 .. "; \"Open Wounds II\" in the poe2db translation. poe2db.tw: Cost Multiplier 120%, Supported Attacks have 15% increased Bleeding duration, Targets take 15% increased Physical Damage while they are Bleeding from Supported Skills. Applied as a Debuff while the enemy is Bleeding (\"Is the enemy Bleeding?\").)",
+	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill },
+	constantStats = { { "base_bleed_duration_+%", 15 } },
+	baseMods = {
+		mod("PhysicalDamageTaken", "INC", 15, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Open Wound" }, { type = "Condition", var = "Bleeding" }),
+	},
+})
+
+-- Text only, with a tooltip
+newSupport({
+	id = "SupportWindBladesPreviewPlayer", name = "Wind Blades", color = 2, manaMultiplier = 20,
+	description = "Supports Melee Attacks that Hit and are made with Bladed weapons, causing them to inflict Wind Blades on Hit." .. NEW_1_0 .. "; \"Windblade\" in the poe2db translation. poe2db.tw: Cost Multiplier 120%, Hits from Supported Skills inflict 1 Wind Blade. Wind Blades are not modelled.)",
+	requireSkillTypes = { SkillType.Melee },
+})
+newSupport({
+	id = "SupportDurabilityPreviewPlayerTwo", name = "Durability II", color = 2, family = "Durability",
+	description = "Supports Skills which create objects that are destroyed after being Hit a number of times, allowing them to last for additional Hits. Cannot Support Skills used by Minions." .. NEW_1_0 .. ". vaal.tools, Spicysushi playtest: Reservation Multiplier 110%, Objects created by Supported Skills can be Hit +3 times. Object durability is not modelled.)",
+	requireSkillTypes = { SkillType.ObjectDurability },
+})
+newSupport({
+	id = "SupportFontOfRagePreviewPlayer", name = "Font of Rage", color = 1,
+	description = "Supports Skills which create Totems. Totems created by supported Skills generate a Font of Rage which will Leech Rage to Allies within it." .. NEW_1_0 .. "; disabled since 0.4. poe2db.tw: font radius 4 metres; \"You are regenerating Rage while nearby a Font of Rage\". The amount is hidden, so it is not modelled.)",
+	requireSkillTypes = { SkillType.SummonsTotem },
+	excludeSkillTypes = { SkillType.Minion, SkillType.Persistent, SkillType.AND },
+})
+newSupport({
+	id = "SupportAncestralAdvantagePreviewPlayer", name = "Ancestral Advantage", color = 1,
+	description = "Supports Skills which can Consume Parried, causing your next Strike or Slam after doing so to be Ancestrally Boosted." .. NEW_1_0 .. ". vaal.tools, r/pathofexile2builds post: Consuming Parried with a Supported Skill causes your next Strike or Slam to be Ancestrally Boosted, no more than once every 2 seconds. Not modelled: the boost lands on another Skill.)",
+	requireSkillTypes = { SkillType.SkillConsumesParried },
+})
+newSupport({
+	id = "SupportImpalingBladePreviewPlayerThree", name = "Impaling Blade III", color = 2, family = "Impaling Blade",
+	description = "Supports Strikes you use yourself, causing a gigantic sword to periodically erupt from the earth on Hitting a target in front of you, Impaling them." .. NEW_1_0 .. "; \"Impaling Blades III\" in the poe2db translation. vaal.tools, at level 14: Cooldown 10.00s, Attack Damage 256%, Impales 5 times on Hit, blade length 4.5 metres. The triggered blade is not modelled.)",
+	requireSkillTypes = { SkillType.MeleeSingleTarget },
+})
+newSupport({
+	id = "SupportImpalingBladePreviewPlayer", name = "Impaling Blade I", color = 2, family = "Impaling Blade",
+	description = "Supports Strikes you use yourself, causing a gigantic sword to periodically erupt from the earth on Hitting a target in front of you." .. NEW_1_0 .. "; \"Impaling Blades I\" in the poe2db translation. It may be the gem poe2db shows as Rending Blade (Cooldown 5.00s, Attack Damage 143% at level 2). The triggered blade is not modelled.)",
+	requireSkillTypes = { SkillType.MeleeSingleTarget },
+})
+newSupport({
+	id = "SupportGalvanisingBladesPreviewPlayerTwo", name = "Galvanising Blades II", color = 2, manaMultiplier = 30, family = "Galvanising Blades",
+	description = "Supports Skills which create Buried Blades, causing you and Allies to gain more damage the more Buried Blades are nearby." .. NEW_1_0 .. "; \"Galvanic Blades II\" in the poe2db translation. Only Galvanising Blades (I) has been seen: 3% more damage with Melee weapons per Buried Blade within 2 metres, up to 5. Its own numbers are unknown, and Buried Blades are not modelled.)",
+	requireSkillTypes = { SkillType.CreatesFissure },
+})
+
+-- Text only, name only: { id, name, color, requireSkillTypes, vaal.tools translation, family, lineage }
+for _, def in ipairs({
+	{ "SupportAbundantRemnantsPreviewPlayerTwo", "Abundant Remnants II", 3, { SkillType.GeneratesRemnants }, nil, "Abundant Remnants" },
+	{ "SupportAncestralInfernoPreviewPlayer", "Ancestral Inferno", 1, { SkillType.Melee }, nil },
+	{ "SupportArmourImplosionPreviewPlayer", "Armour Implosion", 1, HITS, nil },
+	{ "SupportAtmosphericManaPreviewPlayer", "Atmospheric Mana", 3, ANY_SKILL, nil },
+	{ "SupportBladeBurstPreviewPlayer", "Blade Burst", 2, { SkillType.Attack }, nil },
+	{ "SupportBloodHarvestPreviewPlayer", "Blood Harvest", 1, { SkillType.Attack }, nil },
+	{ "SupportBreakingPinPreviewPlayer", "Breaking Pin", 2, HITS, "Disruptive Pin" },
+	{ "SupportCleavingStancePreviewPlayer", "Cleaving Stance", 1, { SkillType.Melee }, nil },
+	{ "SupportColdInhibitorPreviewPlayer", "Cold Inhibitor", 2, ANY_SKILL, "Frost Inhibitor" },
+	{ "SupportCombustPreviewPlayer", "Combust", 1, HITS, "Burning" },
+	{ "SupportCorrodePreviewPlayer", "Corrode", 3, HITS, "Decay" },
+	{ "SupportDefensiveStancePreviewPlayer", "Defensive Stance", 1, { SkillType.Melee }, nil },
+	{ "SupportDismemberPreviewPlayer", "Dismember I", 1, { SkillType.Attack }, nil, "Dismember" },
+	{ "SupportDismemberPreviewPlayerTwo", "Dismember II", 1, { SkillType.Attack }, nil, "Dismember" },
+	{ "SupportEnhancedTotemsPreviewPlayer", "Enhanced Totems", 1, { SkillType.SummonsTotem }, "Empowered Totems" },
+	{ "SupportExplosiveRetreatPreviewPlayer", "Explosive Retreat", 2, ANY_SKILL, nil },
+	{ "SupportFireInhibitorPreviewPlayer", "Fire Inhibitor", 2, ANY_SKILL, nil },
+	{ "SupportLightningRodPillarPreviewPlayer", "Lightning Rod Pillar", 2, HITS, nil },
+	{ "SupportSwellingStormPreviewPlayer", "Swelling Storm", 3, ANY_SKILL, nil },
+	{ "SupportInfusionInhibitorPreviewPlayer", "Infusion Inhibitor", 2, ANY_SKILL, nil },
+	{ "SupportLightningInhibitorPreviewPlayer", "Lightning Inhibitor", 2, ANY_SKILL, nil },
+	{ "SupportLunarBarragePreviewPlayer", "Lunar Barrage", 2, { SkillType.Projectile }, "Lunar Bombardment" },
+	{ "SupportMultitrapPreviewPlayer", "Multitrap", 2, { SkillType.Trapped }, "Multiple Traps" },
+	{ "SupportParamountFuryPreviewPlayer", "Paramount Fury", 1, ANY_SKILL, "Supreme Fury" },
+	{ "SupportPresetFusePreviewPlayer", "Preset Fuse", 1, { SkillType.Grenade, SkillType.DetonatesAfterTime }, nil },
+	{ "SupportProlongedElectrocutionPreviewPlayer", "Prolonged Electrocution", 2, HITS, "Lasting Electrocution" },
+	{ "SupportPuppetMasterPreviewPlayer", "Puppet Master I", 3, { SkillType.CommandableMinion, SkillType.CommandsMinions }, nil, "Puppet Master" },
+	{ "SupportPuppetMasterPreviewPlayerTwo", "Puppet Master II", 3, { SkillType.CommandableMinion, SkillType.CommandsMinions }, nil, "Puppet Master" },
+	{ "SupportQuenchPreviewPlayer", "Quench", 3, ANY_SKILL, nil },
+	{ "SupportRescuePreviewPlayer", "Rescue", 1, ANY_SKILL, nil },
+	{ "SupportResilientShadesPreviewPlayer", "Resilient Shades I", 3, { SkillType.Attack }, nil, "Resilient Shades" },
+	{ "SupportResilientShadesPreviewPlayerTwo", "Resilient Shades II", 3, { SkillType.Attack }, nil, "Resilient Shades" },
+	{ "SupportSearingFlamePreviewPlayerThree", "Searing Flame III", 1, HITS, nil, "SearingFlame" },
+	{ "SupportSharpenedBladePreviewPlayer", "Sharpened Blade", 2, { SkillType.Attack }, nil },
+	{ "SupportEasyTargetPreviewPlayer", "Easy Target", 2, HITS, "Living Target" },
+	{ "SupportSpectralFusilladePreviewPlayer", "Spectral Fusillade", 2, { SkillType.Projectile }, "Spectral Barrage" },
+	{ "SupportSpectralTwinshotPreviewPlayer", "Spectral Twinshot", 2, { SkillType.Projectile }, "Spectral Doubleshot" },
+	{ "SupportSplinteringIcePreviewPlayer", "Splintering Ice", 3, HITS, "Shattering Ice" },
+	{ "SupportStaggeringGroundPreviewPlayer", "Staggering Ground", 1, { SkillType.Slam, SkillType.Attack }, "Shaking Ground" },
+	-- Lineage Supports
+	{ "SupportBlacktonguesLessonPreviewPlayer", "Blacktongue's Lesson", 3, ANY_SKILL, "Blacktongue's Teachings", nil, true },
+	{ "SupportWolfbanePreviewPlayer", "Wolfbane", 1, ANY_SKILL, nil, nil, true },
+	{ "SupportSirisLurePreviewPlayer", "Siri's Lure", 2, ANY_SKILL, "Siri's Guidance", nil, true },
+	{ "SupportInnocencesAmbitionPreviewPlayer", "Innocence's Ambition", 3, ANY_SKILL, "Innocent Ambition", nil, true },
+	{ "SupportLanrasHurricanePreviewPlayer", "Lanra's Hurricane", 2, ANY_SKILL, "Ranla's Hurricane", nil, true },
+	{ "SupportMeginordsHubrisPreviewPlayer", "Meginord's Hubris", 1, ANY_SKILL, "Meginord's Arrogance", nil, true },
+	{ "SupportNgamahusFlamePreviewPlayer", "Ngamahu's Flame", 1, ANY_SKILL, nil, nil, true },
+	{ "SupportSevirasDevotionPreviewPlayer", "Sevira's Devotion", 3, ANY_SKILL, nil, nil, true },
+	{ "SupportSevirasMalicePreviewPlayer", "Sevira's Malice", 3, ANY_SKILL, nil, nil, true },
+	{ "SupportShirasThirstPreviewPlayer", "Shiras' Thirst", 1, ANY_SKILL, "Siras' Hunger", nil, true },
+	{ "SupportSoreisWrathPreviewPlayer", "Sorei's Wrath", 2, ANY_SKILL, "Soli's Wrath", nil, true },
+	{ "SupportVerdantLurePreviewPlayer", "Verdant Lure", 2, ANY_SKILL, "Verdant Guidance", nil, true },
+}) do
+	local kind = def[7] and "lineage support gem" or "support gem"
+	newSupport({
+		id = def[1], name = def[2], color = def[3], requireSkillTypes = def[4], family = def[6], lineage = def[7],
+		description = "(1.0 patch notes: new " .. kind .. (def[5] and ("; vaal.tools translates the name as \"" .. def[5] .. "\"") or "") .. NO_TOOLTIP,
+	})
+end
+
+-- Vampirism (poe2db sweep above): vaal.tools now shows what the Boost does. One Boosted Hit every 6 seconds is not
+-- modelled.
+skills["SupportVampirismPlayer"].description = skills["SupportVampirismPlayer"].description:gsub("What the Boost does was not shown%.", "vaal.tools: Vampirically Boosted Skills deal 30%% more Physical Damage and Leech 50%% of Physical Damage as Life.")
+
 ----------------------------------------------------------------------------------------------------- Unique items
 -- Radiant Grief (1.0): "Grants Skill: Level 19 Radiance" replaces 0.5's "Enemies in your Presence are Ignited as though
 -- dealt 200 Base Fire Damage". Source: the item tooltip shown on ExileCon 2026 Day 1 (2:53:42), transcribed by poe2db as
