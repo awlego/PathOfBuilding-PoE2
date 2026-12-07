@@ -6790,7 +6790,7 @@ skills["SupportMagnifiedAreaPlayerTwo"] = {
 }
 skills["SupportManaFlarePlayer"] = {
 	name = "Mana Flare",
-	description = "Supports any Spell that Hits enemies, causing it to trigger a Mana Flare on Critical Hit. The Mana Flare consumes your Mana to deal Fire damage. Cannot support the skills of Minions.",
+	description = "Supports any Spell that Hits enemies that you use yourself, causing it to trigger a Mana Flare on Critical Hit. The Mana Flare consumes your Mana to deal Fire damage. Cannot support the skills of Minions.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Spell, SkillType.Damage, SkillType.AND, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
@@ -7118,9 +7118,6 @@ skills["SupportMorganasTempestPlayer"] = {
 				["support_approaching_storms_area_of_effect_+%_final"] = {
 					mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Storm }),
 				},
-				["support_approaching_storms_damage_+%_final"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Storm }),
-				},
 			},
 			baseFlags = {
 			},
@@ -7128,7 +7125,6 @@ skills["SupportMorganasTempestPlayer"] = {
 				{ "support_storm_base_movement_speed", 25 },
 				{ "support_approaching_storms_movement_speed_+%_final", 60 },
 				{ "support_approaching_storms_area_of_effect_+%_final", -25 },
-				{ "support_approaching_storms_damage_+%_final", -35 },
 				{ "support_storm_skill_limit_+", 1 },
 			},
 			stats = {
@@ -7143,7 +7139,7 @@ skills["SupportMorganasTempestPlayer"] = {
 }
 skills["SupportMusterPlayer"] = {
 	name = "Muster",
-	description = "Supports Skills which summon Minions. Supported Minions deal more Damage the more different kinds of Reviving Minions you have summoned.",
+	description = "Supports Skills which summon Minions. Supported Undead Minions deal more Damage the more different kinds of Reviving Undead Minions you have summoned.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.CreatesMinion, },
@@ -7160,7 +7156,7 @@ skills["SupportMusterPlayer"] = {
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
 				["support_varied_troops_damage_+%_final_per_different_persistent_ominion"] = {
-					mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", actor = "parent", var = "PersistentMinionTypes" }) }),
+					mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "SkillType", skillType = SkillType.CreatesUndeadMinion }, { type = "Multiplier", actor = "parent", var = "PersistentMinionTypes" }) }),
 				},
 			},
 			baseFlags = {
@@ -7178,7 +7174,7 @@ skills["SupportMusterPlayer"] = {
 }
 skills["SupportMysticismPlayer"] = {
 	name = "Mysticism I",
-	description = "Supports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.",
+	description = "Supports Persistent Buff Skills. While the Supported Skill is active, you gain Mysticism if your Energy Shield is full. This Buff grants more Spell Damage and converts Mana Costs to Energy Shield Costs.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Persistent, SkillType.Buff, SkillType.AND, },
@@ -7194,14 +7190,14 @@ skills["SupportMysticismPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_spell_damage_spirit_cost_spell_damage_+%_on_full_energy_shield"] = {
-					mod("Damage", "INC", nil, ModFlag.Spell, 0, { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism I" }),
+				["support_spell_damage_spirit_cost_spell_damage_+%_final_on_full_energy_shield"] = {
+					mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism I" }),
 				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_spell_damage_spirit_cost_spell_damage_+%_on_full_energy_shield", 30 },
+				{ "support_spell_damage_spirit_cost_spell_damage_+%_final_on_full_energy_shield", 15 },
 			},
 			stats = {
 			},
@@ -7213,7 +7209,7 @@ skills["SupportMysticismPlayer"] = {
 }
 skills["SupportMysticismPlayerTwo"] = {
 	name = "Mysticism II",
-	description = "Supports Persistent Buff Skills, causing you to deal increased Spell Damage while on full Energy Shield while the Supported Skill is active.",
+	description = "Supports Persistent Buff Skills. While the Supported Skill is active, you gain Mysticism if your Energy Shield is full. While the Supported Skill is active, Mysticism has increased effect.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Persistent, SkillType.Buff, SkillType.AND, },
@@ -7229,14 +7225,18 @@ skills["SupportMysticismPlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_spell_damage_spirit_cost_spell_damage_+%_on_full_energy_shield"] = {
-					mod("Damage", "INC", nil, ModFlag.Spell, 0, { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism II" }),
+				["support_spell_damage_spirit_cost_spell_damage_+%_final_on_full_energy_shield"] = {
+					mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism II" }),
+				},
+				["mysticism_buff_effect_+%"] = {
+					mod("BuffEffect", "INC", nil),
 				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_spell_damage_spirit_cost_spell_damage_+%_on_full_energy_shield", 40 },
+				{ "support_spell_damage_spirit_cost_spell_damage_+%_final_on_full_energy_shield", 15 },
+				{ "mysticism_buff_effect_+%", 35 },
 			},
 			stats = {
 			},
@@ -7431,7 +7431,7 @@ skills["SupportPotentExposurePlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "exposure_effect_+%", 20 },
+				{ "exposure_effect_+%", 30 },
 			},
 			stats = {
 			},
@@ -7443,7 +7443,7 @@ skills["SupportPotentExposurePlayer"] = {
 }
 skills["SupportPracticalMagicPlayer"] = {
 	name = "Practical Magic I",
-	description = "Supports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills increases your Spell damage for a duration.",
+	description = "Supports Skills which Hit enemies. Heavy Stunning an enemy with Supported Skills grants you more Spell damage for a duration.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -7461,7 +7461,7 @@ skills["SupportPracticalMagicPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_stunning_magic_grant_spell_damage_+%_buff_on_heavy_stunning", 30 },
+				{ "support_stunning_magic_grant_spell_damage_+%_buff_on_heavy_stunning", 15 },
 				{ "support_stunning_magic_buff_duration_ms", 8000 },
 			},
 			stats = {
@@ -7537,7 +7537,7 @@ skills["SupportProfanityPlayer"] = {
 	}
 }
 skills["SupportProfanityPlayerTwo"] = {
-	name = "Profanity II",
+	name = "Pervasive Profanity",
 	description = "Supports Skills you use yourself. Supported Skills consume many Corpses on use, dealing more Chaos Damage per Corpse consumed.",
 	color = 3,
 	support = true,
@@ -7551,7 +7551,7 @@ skills["SupportProfanityPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Profanity II",
+			label = "Pervasive Profanity",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -7632,7 +7632,7 @@ skills["SupportRapidCastingPlayerTwo"] = {
 	}
 }
 skills["SupportRapidCastingPlayerThree"] = {
-	name = "Rapid Casting III",
+	name = "Fluctuating Rapid Casting",
 	description = "Supports Spells, causing them to cast faster for each different Spell you've cast in the last eight seconds.",
 	color = 3,
 	support = true,
@@ -7645,7 +7645,7 @@ skills["SupportRapidCastingPlayerThree"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Rapid Casting III",
+			label = "Fluctuating Rapid Casting",
 			baseEffectiveness = 0,
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
@@ -7664,7 +7664,7 @@ skills["SupportRapidCastingPlayerThree"] = {
 }
 skills["SupportTempestuousTempoPlayer"] = {
 	name = "Rising Tempest",
-	description = "Supports Skills which deal Damage, raising Elemental Damage dealt for each Skill used Recently of a different Elemental type. Cannot support Minion Skills.",
+	description = "Supports Skills which deal Damage, raising Elemental Damage dealt for each Elemental type of Skill you have used in the past 8 seconds. Cannot support Minion Skills.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
@@ -8262,7 +8262,7 @@ skills["SupportStormfirePlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_stormfire_targets_shocked_by_this_take_%_of_damage_from_ignite_as_lightning_damage", 20 },
+				{ "support_stormfire_targets_shocked_by_this_take_%_of_damage_from_ignite_as_lightning_damage", 25 },
 			},
 			stats = {
 			},
@@ -8333,7 +8333,7 @@ skills["SupportIncreasedCriticalDamagePlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "base_critical_strike_multiplier_+", 100 },
+				{ "base_critical_strike_multiplier_+", 75 },
 				{ "support_critical_damage_critical_strike_chance_+%_final", -20 },
 			},
 			stats = {
@@ -8379,8 +8379,8 @@ skills["SupportTecrodsRevengePlayer"] = {
 	}
 }
 skills["SupportThrillOfTheKillPlayer"] = {
-	name = "Thrill of the Kill",
-	description = "Supports Skills you use yourself which Hit enemies. Culling a Shocked enemy with Supported Skills infuses all of your Attacks with Lightning damage for a short time.",
+	name = "Thrill of the Kill I",
+	description = "Supports Skills you use yourself which Hit enemies. Culling a Shocked enemy with Supported Skills infuses all of your damage with Lightning damage for a short time.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -8393,7 +8393,7 @@ skills["SupportThrillOfTheKillPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Thrill of the Kill",
+			label = "Thrill of the Kill I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -8412,7 +8412,7 @@ skills["SupportThrillOfTheKillPlayer"] = {
 }
 skills["SupportThrillOfTheKillPlayerTwo"] = {
 	name = "Thrill of the Kill II",
-	description = "Supports Skills you use yourself which Hit enemies. Culling a Shocked enemy with Supported Skills infuses all of your Attacks with Lightning damage and grants an increased chance to Shock for a short time.",
+	description = "Supports Skills you use yourself which Hit enemies. Culling a Shocked enemy with Supported Skills infuses all of your damage with Lightning damage and grants an increased chance to Shock for a short time.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -8784,15 +8784,9 @@ skills["SupportWitheringTouchPlayer"] = {
 			label = "Withering Touch",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_withering_touch_damage_+%_final"] = {
-					mod("Damage", "MORE", nil),
-				},
-			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_withering_touch_damage_+%_final", -25 },
 				{ "support_withered_base_duration_ms", 4000 },
 				{ "withered_on_hit_chance_%_for_every_100%_target_ailment_threshold_dealt_as_chaos_damage", 175 },
 			},
@@ -8859,9 +8853,9 @@ skills["TriggeredXibaquasRendingPlayer"] = {
 			constantStats = {
 				{ "triggered_by_vaal_lineage_detonate_on_landing_support_%_chance", 100 },
 				{ "detonate_on_landing_maximum_number_of_corpses_to_detonate", 100 },
-				{ "corpse_explosion_monster_life_permillage_fire", 60 },
+				{ "corpse_explosion_monster_life_permillage_fire", 100 },
 				{ "active_skill_base_secondary_area_of_effect_radius", 35 },
-				{ "active_skill_base_area_of_effect_radius", 15 },
+				{ "active_skill_base_area_of_effect_radius", 20 },
 				{ "explosion_delay_ms", 400 },
 			},
 			stats = {

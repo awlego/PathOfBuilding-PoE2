@@ -298,7 +298,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemProjectileAccelerationSupportTwo"] = {
-		name = "Projectile Acceleration II",
+		name = "Phasing",
 		gameId = "Metadata/Items/Gems/SupportGemAccelerationTwo",
 		variantId = "ProjectileAccelerationSupportTwo",
 		grantedEffectId = "SupportProjectileAccelerationPlayerTwo",
@@ -869,7 +869,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemRapidCastingSupportThree"] = {
-		name = "Rapid Casting III",
+		name = "Fluctuating Rapid Casting",
 		gameId = "Metadata/Items/Gems/SupportGemArcaneTempoThree",
 		variantId = "RapidCastingSupportThree",
 		grantedEffectId = "SupportRapidCastingPlayerThree",
@@ -1597,7 +1597,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemProjectileDecelerationSupport"] = {
-		name = "Projectile Deceleration I",
+		name = "Heavy Projectiles I",
 		gameId = "Metadata/Items/Gems/SupportGemDeceleration",
 		variantId = "ProjectileDecelerationSupport",
 		grantedEffectId = "SupportProjectileDecelerationPlayer",
@@ -1615,7 +1615,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemProjectileDecelerationSupportTwo"] = {
-		name = "Projectile Deceleration II",
+		name = "Heavy Projectiles II",
 		gameId = "Metadata/Items/Gems/SupportGemDecelerationTwo",
 		variantId = "ProjectileDecelerationSupportTwo",
 		grantedEffectId = "SupportProjectileDecelerationPlayerTwo",
@@ -3811,7 +3811,7 @@ return {
 		naturalMaxLevel = 20,
 	},
 	["Metadata/Items/Gems/SkillGemOverchargeSupport"] = {
-		name = "Overcharge",
+		name = "Overamplify",
 		gameId = "Metadata/Items/Gems/SupportGemOvercharge",
 		variantId = "OverchargeSupport",
 		grantedEffectId = "SupportOverchargePlayer",
@@ -4280,7 +4280,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemJaggedGroundSupportTwo"] = {
-		name = "Jagged Ground II",
+		name = "Fractured Ground",
 		gameId = "Metadata/Items/Gems/SupportGemJaggedGroundTwo",
 		variantId = "JaggedGroundSupportTwo",
 		grantedEffectId = "SupportJaggedGroundPlayerTwo",
@@ -7249,7 +7249,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemStunSupportThree"] = {
-		name = "Stun III",
+		name = "Relentless Stun",
 		gameId = "Metadata/Items/Gems/SupportGemOverpowerThree",
 		variantId = "StunSupportThree",
 		grantedEffectId = "SupportStunPlayerThree",
@@ -7283,7 +7283,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemPinSupport"] = {
-		name = "Pin I",
+		name = "Pin",
 		gameId = "Metadata/Items/Gems/SupportGemPin",
 		variantId = "PinSupport",
 		grantedEffectId = "SupportPinPlayer",
@@ -8637,7 +8637,7 @@ return {
 			warcry = true,
 		},
 		gemType = "Support",
-		gemFamily = "Raging Cry",
+		gemFamily = "Wrathful Cry",
 		tagString = "Warcry",
 		reqStr = 100,
 		reqDex = 0,
@@ -10395,7 +10395,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemSwiftAfflictionSupportThree"] = {
-		name = "Swift Affliction III",
+		name = "Sudden Torment",
 		gameId = "Metadata/Items/Gem/SupportGemSwiftAfflictionThree",
 		variantId = "SwiftAfflictionSupportThree",
 		grantedEffectId = "SupportSwiftAfflictionPlayerThree",
@@ -12391,7 +12391,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemUpheavalSupportTwo"] = {
-		name = "Upheaval II",
+		name = "Seismic Upheaval",
 		gameId = "Metadata/Items/Gem/SupportGemUpheavalTwo",
 		variantId = "UpheavalSupportTwo",
 		grantedEffectId = "SupportUpheavalPlayerTwo",
@@ -13541,7 +13541,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemProfanitySupportTwo"] = {
-		name = "Profanity II",
+		name = "Pervasive Profanity",
 		gameId = "Metadata/Items/Gem/SupportGemProfanityTwo",
 		variantId = "ProfanitySupportTwo",
 		grantedEffectId = "SupportProfanityPlayerTwo",
@@ -13939,7 +13939,7 @@ return {
 		reqStr = 100,
 		reqDex = 0,
 		reqInt = 0,
-		Tier = 2,
+		Tier = 3,
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemPersistentGroundSupportTwo"] = {
@@ -13956,7 +13956,7 @@ return {
 		reqStr = 100,
 		reqDex = 0,
 		reqInt = 0,
-		Tier = 3,
+		Tier = 5,
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemPersistentGroundSupportThree"] = {
@@ -13991,7 +13991,7 @@ return {
 		reqStr = 100,
 		reqDex = 0,
 		reqInt = 0,
-		Tier = 2,
+		Tier = 5,
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemRemnantPotencySupport"] = {
@@ -14009,11 +14009,11 @@ return {
 		reqStr = 100,
 		reqDex = 0,
 		reqInt = 0,
-		Tier = 2,
+		Tier = 3,
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemRemnantPotencySupportTwo"] = {
-		name = "Remnant Potency II",
+		name = "Remnant Resonance",
 		gameId = "Metadata/Items/Gem/SupportGemInterludeTwo",
 		variantId = "RemnantPotencySupportTwo",
 		grantedEffectId = "SupportInterludePlayerTwo",
@@ -14027,7 +14027,7 @@ return {
 		reqStr = 100,
 		reqDex = 0,
 		reqInt = 0,
-		Tier = 3,
+		Tier = 5,
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemRemnantPotencySupportThree"] = {
@@ -15003,7 +15003,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemRefractionSupportThree"] = {
-		name = "Refraction III",
+		name = "Subjugation",
 		gameId = "Metadata/Items/Gem/SupportGemRefractionThree",
 		variantId = "RefractionSupportThree",
 		grantedEffectId = "SupportRefractionPlayerThree",
@@ -15362,7 +15362,7 @@ return {
 		reqStr = 0,
 		reqDex = 100,
 		reqInt = 0,
-		Tier = 3,
+		Tier = 1,
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemRearmSupportTwo"] = {
@@ -18342,7 +18342,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemThrillOfTheKillSupport"] = {
-		name = "Thrill of the Kill",
+		name = "Thrill of the Kill I",
 		gameId = "Metadata/Items/Gems/SupportGemThrillOfTheKill",
 		variantId = "ThrillOfTheKillSupport",
 		grantedEffectId = "SupportThrillOfTheKillPlayer",
@@ -18911,7 +18911,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemNovaProjectilesTwoSupport"] = {
-		name = "Nova Projectiles II",
+		name = "Projectile Burst",
 		gameId = "Metadata/Items/Gems/SupportGemNovaProjectilesTwo",
 		variantId = "NovaProjectilesTwoSupport",
 		grantedEffectId = "SupportNovaProjectilesTwoPlayer",
@@ -20053,10 +20053,10 @@ return {
 			spell = true,
 			minion = true,
 			duration = true,
-			repeatable = true,
+			cold = true,
 		},
 		gemType = "Spell",
-		tagString = "Minion, Duration, Repeatable",
+		tagString = "Minion, Duration, Cold",
 		reqStr = 0,
 		reqDex = 0,
 		reqInt = 0,

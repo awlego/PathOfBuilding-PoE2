@@ -5025,7 +5025,7 @@ skills["SupportJaggedGroundPlayer"] = {
 			},
 			constantStats = {
 				{ "support_consume_X_endurance_charges_on_use", 1 },
-				{ "support_jagged_ground_base_duration_ms", 4000 },
+				{ "support_jagged_ground_base_duration_ms", 8000 },
 				{ "support_create_jagged_ground_if_consumed_endurance_charge", 1 },
 			},
 			stats = {
@@ -5038,7 +5038,7 @@ skills["SupportJaggedGroundPlayer"] = {
 	}
 }
 skills["SupportJaggedGroundPlayerTwo"] = {
-	name = "Jagged Ground II",
+	name = "Fractured Ground",
 	description = "Supports Slam skills. Aftershocks caused by Supported Slam Skills always create patches of Jagged Ground.",
 	color = 1,
 	support = true,
@@ -5051,7 +5051,7 @@ skills["SupportJaggedGroundPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Jagged Ground II",
+			label = "Fractured Ground",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -5333,7 +5333,6 @@ skills["SupportLongFusePlayer"] = {
 				{ "skill_detonation_time_+%", 50 },
 			},
 			stats = {
-				"skill_grenade_detonate_only_at_end_of_duration",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -5365,7 +5364,6 @@ skills["SupportLongFusePlayerTwo"] = {
 				{ "skill_detonation_time_+%", 70 },
 			},
 			stats = {
-				"skill_grenade_detonate_only_at_end_of_duration",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -5375,7 +5373,7 @@ skills["SupportLongFusePlayerTwo"] = {
 }
 skills["SupportMarkForDeathPlayer"] = {
 	name = "Mark for Death",
-	description = "Supports Mark Skills. Enemies affected by Supported Marks will have their Armour Broken by Physical Damage they take.",
+	description = "Supports Mark Skills. Enemies affected by Supported Marks take increased Armour Break.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Mark, },
@@ -5391,14 +5389,14 @@ skills["SupportMarkForDeathPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["marked_target_%_physical_damage_taken_as_armour_break"] = {
-					flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" } ),
+				["marked_target_armour_break_taken_+%"] = {
+					mod("ArmourBreakPerHit", "INC", nil),
 				},
 			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "marked_target_%_physical_damage_taken_as_armour_break", 10 },
+				{ "marked_target_armour_break_taken_+%", 30 },
 			},
 			stats = {
 			},
@@ -5410,7 +5408,7 @@ skills["SupportMarkForDeathPlayer"] = {
 }
 skills["SupportMarkForDeathPlayerTwo"] = {
 	name = "Mark for Death II",
-	description = "Supports Mark Skills. Enemies affected by Supported Marks will have their Armour Broken by Physical Damage they take.",
+	description = "Supports Mark Skills. Enemies affected by Supported Marks take increased Armour Break.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Mark, },
@@ -5425,10 +5423,15 @@ skills["SupportMarkForDeathPlayerTwo"] = {
 			label = "Mark for Death II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["marked_target_armour_break_taken_+%"] = {
+					mod("ArmourBreakPerHit", "INC", nil),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "marked_target_%_physical_damage_taken_as_armour_break", 15 },
+				{ "marked_target_armour_break_taken_+%", 40 },
 			},
 			stats = {
 			},
@@ -6194,7 +6197,7 @@ skills["SupportRagingCryPlayer"] = {
 	requireSkillTypes = { SkillType.Warcry, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
-	gemFamily = { "RagingCry",},
+	gemFamily = { "WrathfulCry",},
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
@@ -6299,7 +6302,7 @@ skills["SupportRefractionPlayerTwo"] = {
 	}
 }
 skills["SupportRefractionPlayerThree"] = {
-	name = "Refraction III",
+	name = "Subjugation",
 	description = "Supports Banner Skills, causing Enemies within their area to gain Refractive Dissolution, a Debuff which lowers Elemental Resistances.",
 	color = 1,
 	support = true,
@@ -6312,14 +6315,14 @@ skills["SupportRefractionPlayerThree"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Refraction III",
+			label = "Subjugation",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
 				["support_tempered_valour_banner_applies_%_elemental_exposure_per_1000_armour"] = {
-					mod("FireExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
-					mod("ColdExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
-					mod("LightningExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
+					mod("FireExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 50, limitTotal = true }),
+					mod("ColdExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 50, limitTotal = true }),
+					mod("LightningExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 50, limitTotal = true }),
 				},
 			},
 			baseFlags = {
@@ -6449,7 +6452,7 @@ skills["SupportInterludePlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "remnant_effect_+%", 20 },
+				{ "remnant_effect_+%", 25 },
 			},
 			stats = {
 			},
@@ -6460,7 +6463,7 @@ skills["SupportInterludePlayer"] = {
 	}
 }
 skills["SupportInterludePlayerTwo"] = {
-	name = "Remnant Potency II",
+	name = "Remnant Resonance",
 	description = "Supports Skills which create Remnants, making those Remnants more powerful, but delaying their effect.",
 	color = 1,
 	support = true,
@@ -6473,14 +6476,14 @@ skills["SupportInterludePlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Remnant Potency II",
+			label = "Remnant Resonance",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
 			},
 			constantStats = {
-				{ "remnant_delay_X_ms", 4000 },
-				{ "remnant_effect_+%", 30 },
+				{ "remnant_delay_X_ms", 5000 },
+				{ "remnant_effect_+%", 40 },
 			},
 			stats = {
 			},
@@ -6553,7 +6556,7 @@ skills["SupportRendingApexPlayer"] = {
 }
 skills["SupportRetaliatePlayer"] = {
 	name = "Retaliate I",
-	description = "Supports Melee Attack Skills you use yourself. Supported Skills gain much more damage the closer you are to being Heavily Stunned.",
+	description = "Supports Melee Attack Skills you use yourself. Supported Skills deal more Attack damage while you have Stun buildup.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Melee, },
@@ -6569,10 +6572,15 @@ skills["SupportRetaliatePlayer"] = {
 			label = "Retaliate I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_attack_damage_+%_final_while_have_stun_buildup"] = {
+					mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "Condition", var = "HaveStunBuildup" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_max_attack_damage_+%_final_from_current_poise", 40 },
+				{ "support_attack_damage_+%_final_while_have_stun_buildup", 35 },
 			},
 			stats = {
 			},
@@ -6584,7 +6592,7 @@ skills["SupportRetaliatePlayer"] = {
 }
 skills["SupportRetaliatePlayerTwo"] = {
 	name = "Retaliate II",
-	description = "Supports Melee Attack Skills you use yourself. Supported Skills gain much more damage and are more capable of Stunning Enemies the closer you are to being Heavily Stunned.",
+	description = "Supports Melee Attack Skills you use yourself. Supported Skills deal more Attack damage while you have Stun buildup, and are more capable of Stunning Enemies the closer you are to being Heavily Stunned.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Melee, },
@@ -6600,10 +6608,15 @@ skills["SupportRetaliatePlayerTwo"] = {
 			label = "Retaliate II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_attack_damage_+%_final_while_have_stun_buildup"] = {
+					mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "Condition", var = "HaveStunBuildup" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_max_attack_damage_+%_final_from_current_poise", 40 },
+				{ "support_attack_damage_+%_final_while_have_stun_buildup", 40 },
 				{ "support_hit_damage_stun_multiplier_+%_final_from_current_poise", 100 },
 			},
 			stats = {
@@ -6668,7 +6681,7 @@ skills["SupportRipPlayer"] = {
 				{ "create_life_remnant_on_melee_kill_bleeding_enemy_%", 100 },
 				{ "rip_support_life_remnant_creation_radius", 15 },
 				{ "base_remnant_duration_ms", 8000 },
-				{ "rip_support_buff_base_duration", 5000 },
+				{ "rip_support_buff_base_duration", 8000 },
 				{ "rip_support_life_regeneration_rate_+%", 10 },
 			},
 			stats = {
@@ -6804,8 +6817,8 @@ skills["SupportDeadlyIgnitesPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_stronger_ignites_hit_damage_+%_final", -25 },
-				{ "support_stronger_ignites_ignite_effect_+%_final", 75 },
+				{ "support_stronger_ignites_hit_damage_+%_final", -10 },
+				{ "support_stronger_ignites_ignite_effect_+%_final", 50 },
 			},
 			stats = {
 			},
@@ -6843,8 +6856,8 @@ skills["SupportDeadlyIgnitesPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_stronger_ignites_hit_damage_+%_final", -30 },
-				{ "support_stronger_ignites_ignite_effect_+%_final", 100 },
+				{ "support_stronger_ignites_hit_damage_+%_final", -20 },
+				{ "support_stronger_ignites_ignite_effect_+%_final", 75 },
 			},
 			stats = {
 			},
@@ -6958,7 +6971,7 @@ skills["SupportShortFusePlayerTwo"] = {
 }
 skills["SupportSkitteringStonePlayer"] = {
 	name = "Skittering Stone I",
-	description = "Supports Skills which create shatterable earthen objects. After killing enough Enemies in range of these objects, they will shatter, releasing skittering stone Minions.",
+	description = "Supports Skills which create shatterable earthen objects. When these objects shatter, they release skittering stone Minions.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.CanCreateStoneElementals, },
@@ -6977,7 +6990,6 @@ skills["SupportSkitteringStonePlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_hatching_elementals_hatch_after_X_deaths_in_radius", 5 },
 				{ "support_hatching_elementals_base_radius", 40 },
 				{ "support_chance_to_trigger_hatching_elementals_%", 100 },
 			},
@@ -7018,7 +7030,7 @@ skills["TriggeredSkitteringStonePlayer"] = {
 			},
 			constantStats = {
 				{ "triggered_by_support_hatching_elementals_%", 100 },
-				{ "base_skill_effect_duration", 10000 },
+				{ "base_skill_effect_duration", 20000 },
 				{ "support_hatching_elementals_number_of_elementals_per_hatch", 1 },
 				{ "maximum_hatching_elementals_allowed", 8 },
 				{ "minion_1%_damage_+%_per_X_player_strength", 1 },
@@ -7034,7 +7046,7 @@ skills["TriggeredSkitteringStonePlayer"] = {
 }
 skills["SupportSkitteringStonePlayerTwo"] = {
 	name = "Skittering Stone II",
-	description = "Supports Skills which create shatterable earthen objects. After killing enough Enemies in range of these objects, they will shatter, releasing skittering stone Minions.",
+	description = "Supports Skills which create shatterable earthen objects. When these objects shatter, they release skittering stone Minions.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.CanCreateStoneElementals, },
@@ -7053,7 +7065,6 @@ skills["SupportSkitteringStonePlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_hatching_elementals_hatch_after_X_deaths_in_radius", 5 },
 				{ "support_hatching_elementals_base_radius", 40 },
 				{ "support_chance_to_trigger_hatching_elementals_%", 100 },
 			},
@@ -7095,7 +7106,7 @@ skills["TriggeredSkitteringStonePlayerTwo"] = {
 			constantStats = {
 				{ "triggered_by_support_hatching_elementals_%", 100 },
 				{ "base_skill_effect_duration", 20000 },
-				{ "support_hatching_elementals_number_of_elementals_per_hatch", 2 },
+				{ "support_hatching_elementals_number_of_elementals_per_hatch", 1 },
 				{ "maximum_hatching_elementals_allowed", 12 },
 				{ "minion_1%_damage_+%_per_X_player_strength", 1 },
 			},
@@ -7161,9 +7172,7 @@ skills["SupportSplinteringTotemPlayer"] = {
 			constantStats = {
 				{ "support_splinter_totem_X_times", 2 },
 				{ "support_splinter_totem_splinter_after_X_actions", 1 },
-				{ "support_splinter_totem_skill_speed_+%_final_each_splinter", -10 },
 				{ "support_splinter_totem_damage_+%_final_each_splinter", -20 },
-				{ "support_splinter_totem_maximum_life_+%_final_each_splinter", -20 },
 				{ "support_splinter_totem_area_of_effect_+%_final_each_splinter", -20 },
 			},
 			stats = {
@@ -7198,9 +7207,7 @@ skills["SupportSplinteringTotemPlayerTwo"] = {
 			constantStats = {
 				{ "support_splinter_totem_X_times", 2 },
 				{ "support_splinter_totem_splinter_after_X_actions", 1 },
-				{ "support_splinter_totem_skill_speed_+%_final_each_splinter", -7 },
 				{ "support_splinter_totem_damage_+%_final_each_splinter", -15 },
-				{ "support_splinter_totem_maximum_life_+%_final_each_splinter", -15 },
 				{ "support_splinter_totem_area_of_effect_+%_final_each_splinter", -15 },
 			},
 			stats = {
@@ -7296,7 +7303,7 @@ skills["SupportStoicismPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_no_fear_damage_+%_final_per_second_up_to_30%", 1 },
+				{ "support_no_fear_damage_+%_final_per_second_up_to_30%", 4 },
 			},
 			stats = {
 				"skill_using_no_fear",
@@ -7328,7 +7335,7 @@ skills["SupportStoicismPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_no_fear_damage_+%_final_per_second_up_to_30%", 2 },
+				{ "support_no_fear_damage_+%_final_per_second_up_to_30%", 5 },
 			},
 			stats = {
 				"skill_using_no_fear",
@@ -7486,7 +7493,7 @@ skills["SupportStunPlayerTwo"] = {
 	}
 }
 skills["SupportStunPlayerThree"] = {
-	name = "Stun III",
+	name = "Relentless Stun",
 	description = "Supports any skill that Hits Enemies, causing it to build up Stun significantly more quickly, at the cost of Damage.",
 	color = 1,
 	support = true,
@@ -7499,7 +7506,7 @@ skills["SupportStunPlayerThree"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Stun III",
+			label = "Relentless Stun",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -7768,10 +7775,10 @@ skills["SupportThornskinPlayerTwo"] = {
 }
 skills["SupportTirelessPlayer"] = {
 	name = "Tireless",
-	description = "Supports Warcry Skills. Attacks Empowered by Supported Skills have a chance not to lower the Empowerment count of Supported Skills when they are used.",
+	description = "Supports Warcry Skills and Skills that Empower a specific number of uses of other Skills. Attacks Empowered by Supported Skills have a chance not to lower the Empowerment count of Supported Skills when they are used.",
 	color = 1,
 	support = true,
-	requireSkillTypes = { SkillType.Warcry, },
+	requireSkillTypes = { SkillType.Warcry, SkillType.EmpowersOtherSkill, SkillType.OR, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Tireless",},
@@ -7981,7 +7988,7 @@ skills["SupportUpheavalPlayer"] = {
 	}
 }
 skills["SupportUpheavalPlayerTwo"] = {
-	name = "Upheaval II",
+	name = "Seismic Upheaval",
 	description = "Supports Skills which create fissures in the ground, causing them to create additional fissures at the cost of damage and speed.",
 	color = 1,
 	support = true,
@@ -7994,7 +8001,7 @@ skills["SupportUpheavalPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Upheaval II",
+			label = "Seismic Upheaval",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -8168,7 +8175,7 @@ skills["SupportUulNetolsEmbracePlayer"] = {
 			},
 			constantStats = {
 				{ "non_skill_base_physical_damage_%_to_gain_as_chaos", 40 },
-				{ "chaos_damage_%_dealt_as_armour_break", 20 },
+				{ "chaos_damage_%_dealt_as_armour_break", 5 },
 			},
 			stats = {
 			},
@@ -8180,7 +8187,7 @@ skills["SupportUulNetolsEmbracePlayer"] = {
 }
 skills["SupportVanguardPlayer"] = {
 	name = "Vanguard I",
-	description = "Supports Shield Skills, causing you to gain Guard on Stunning Enemies with the Supported Skill.",
+	description = "Supports Shield Skills, causing you to gain Guard on Stunning Enemies with the Supported Skill. Guard gained scales with the level of the main Gem.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.RequiresShield, SkillType.AND, },
@@ -8212,7 +8219,7 @@ skills["SupportVanguardPlayer"] = {
 }
 skills["SupportVanguardPlayerTwo"] = {
 	name = "Vanguard II",
-	description = "Supports Shield Skills, causing you to gain Guard on Stunning Enemies with the Supported Skill.",
+	description = "Supports Shield Skills, causing you to gain Guard on Stunning Enemies with the Supported Skill. Guard gained scales with the level of the main Gem.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.RequiresShield, SkillType.AND, },
@@ -8316,7 +8323,7 @@ skills["SupportVitalityPlayerTwo"] = {
 }
 skills["SupportVolcanicEruptionPlayer"] = {
 	name = "Volcanic Eruption",
-	description = "Supports Melee Strike Skills you use yourself. Supported Skills trigger Volcanic Eruption on Hit against Ignited Enemies.",
+	description = "Supports Melee Strike Skills you use yourself. Supported Skills trigger Volcanic Eruption on Hit against Ignited Enemies, which scales with the level of the Supported Skill.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.MeleeSingleTarget, },

@@ -11069,7 +11069,7 @@ skills["MeditatePlayer"] = {
 }
 skills["SupportMedvedsFelling"] = {
 	name = "Medved's Felling",
-	description = "Supports Melee Attacks you use yourself, causing them to attack faster the more Rage you have and grant Rage on Hit, but also making you lose Life based on your Rage when using them. ",
+	description = "Supports Melee Attacks you use yourself. Costs Life based on your Rage; while the Cost can be paid, the supported Skill gains the Medved's Felling effect: Melee Hits grant Rage, and you have increased Attack Speed per 5 Rage.",
 	color = 4,
 	support = true,
 	requireSkillTypes = { SkillType.Melee, },
@@ -11090,7 +11090,7 @@ skills["SupportMedvedsFelling"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "gain_x%_of_maximum_rage_on_melee_hit", 10 },
+				{ "gain_x%_of_maximum_rage_on_melee_hit", 20 },
 				{ "lose_x%_of_life_per_5_rage_on_supported_skill_use", 1 },
 				{ "supported_skill_attack_speed_+%_per_5_rage", 5 },
 			},
@@ -12571,10 +12571,15 @@ skills["SupportOlrothsConvictionPlayer"] = {
 			label = "Olroth's Conviction",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_olroths_conviction_additional_ward_cost"] = {
+					mod("WardCostNoMult", "BASE", nil),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
-				{ "base_skill_ward_cost_as_%_of_life_and_mana_cost", 100 },
+				{ "support_olroths_conviction_additional_ward_cost", 500 },
 				{ "support_empowers_x_additional_other_skills", 2 },
 			},
 			stats = {
@@ -17858,7 +17863,7 @@ skills["SupportStyrnsMountain"] = {
 			},
 			constantStats = {
 				{ "knights_legacy_non_active_blocking_melee_skill_damage_+%_final_to_grant_if_active_blocked_with_supported_skills_recently", 20 },
-				{ "support_knights_legacy_heavy_stun_threshold_+%_final_while_performing_action", 50 },
+				{ "support_knights_legacy_heavy_stun_threshold_+%_final_while_performing_action", 25 },
 			},
 			stats = {
 			},
@@ -19558,12 +19563,12 @@ skills["SupportUhtredsConstellation"] = {
 	support = true,
 	requireSkillTypes = { SkillType.Cooldown, SkillType.AffectedByCooldownRate, },
 	addSkillTypes = { },
-	excludeSkillTypes = { SkillType.Instant, },
+	excludeSkillTypes = { SkillType.Instant, SkillType.Triggered, },
 	gemFamily = { "SecondWind",},
 	isLineage = true,
 	flavourText = {"\"In the stars, I see our future. My plans are laid,", "lines tracing a constellation. You may only see", "pieces, but I see the whole, and it will be glorious.\"", },
 	levels = {
-		[1] = { levelRequirement = 0, },
+		[1] = { levelRequirement = 0, manaMultiplier = 50, },
 	},
 	statSets = {
 		[1] = {
@@ -20694,7 +20699,7 @@ skills["SupportVoranasSiege"] = {
 			},
 			constantStats = {
 				{ "base_skill_area_of_effect_+%", 35 },
-				{ "support_voranas_siege_hit_damage_+%_final_vs_isolated_enemies", 20 },
+				{ "support_voranas_siege_hit_damage_+%_final_vs_isolated_enemies", 25 },
 			},
 			stats = {
 			},
@@ -20747,7 +20752,7 @@ skills["WardboundMinionsPlayer"] = {
 	},
 	color = 4,
 	description = "Spend all your Runic Ward to summon Temporary Wardbound Casters. These Minions target nearby enemies with damaging Cold Spells.",
-	skillTypes = { [SkillType.Spell] = true, [SkillType.CreatesMinion] = true, [SkillType.Duration] = true, [SkillType.MinionsCanExplode] = true, [SkillType.Trappable] = true, [SkillType.Mineable] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Unleashable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Minion] = true, },
+	skillTypes = { [SkillType.Spell] = true, [SkillType.CreatesMinion] = true, [SkillType.Duration] = true, [SkillType.MinionsCanExplode] = true, [SkillType.Trappable] = true, [SkillType.Mineable] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Unleashable] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Minion] = true, [SkillType.Cold] = true, },
 	minionSkillTypes = { [SkillType.Spell] = true, [SkillType.Damage] = true, [SkillType.Area] = true, [SkillType.Cold] = true, },
 	castTime = 0.75,
 	qualityStats = {
