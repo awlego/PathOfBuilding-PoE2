@@ -496,7 +496,8 @@ describe("TestAttacks", function()
 		-- Attack Speed
 		local mainHandSpeed = build.calcsTab.mainOutput.MainHand.Speed
 		local offHandSpeed = build.calcsTab.mainOutput.OffHand.Speed
-		local combinedSpeed = harmonicMean(mainHandSpeed, offHandSpeed)
+		-- 1.0: attacks that hit with both weapons at once use the average Attack Speed of both weapons
+		local combinedSpeed = (mainHandSpeed + offHandSpeed) / 2
 		assert.are.equals(round(combinedSpeed, 4), round(build.calcsTab.mainOutput.Speed, 4))
 
 		-- Average Hit

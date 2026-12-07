@@ -3348,17 +3348,23 @@ function calcs.offence(env, actor, activeSkill)
 				}
 			end
 		elseif skillFlags.bothWeaponAttack then
+			-- 1.0: attacks that hit with both weapons at once always use the average Attack Speed of both weapons;
+			-- attacks that alternate weapons use each weapon's speed in turn (harmonic mean above)
+			if (skillData.combinesHitsWhenDualWielding or skillData.doubleHitsWhenDualWielding) and output.MainHand.Speed > 0 and output.OffHand.Speed > 0 then
+				output.Speed = (output.MainHand.Speed + output.OffHand.Speed) / 2
+				output.Time = 1 / output.Speed
+			end
 			if breakdown then
 				if skillData.combinesHitsWhenDualWielding then
 					breakdown.Speed = {
-						"Combined hit from both weapons:",
-						s_format("1 / (1 / %.2f + 1 / %.2f)", output.MainHand.Speed, output.OffHand.Speed),
+						"Combined hit from both weapons, average Attack Speed:",
+						s_format("(%.2f + %.2f) / 2", output.MainHand.Speed, output.OffHand.Speed),
 						s_format("= %.2f", output.Speed),
 					}
 				elseif skillData.doubleHitsWhenDualWielding then
 					breakdown.Speed = {
-						"Simultaneous hits from each weapon:",
-						s_format("2 / (1 / %.2f + 1 / %.2f)", output.MainHand.Speed, output.OffHand.Speed),
+						"Simultaneous hits from each weapon, average Attack Speed:",
+						s_format("(%.2f + %.2f) / 2", output.MainHand.Speed, output.OffHand.Speed),
 						s_format("%.2f ^8(hits twice per attack)", output.Speed),
 						s_format("= %.2f", output.Speed),
 					}
