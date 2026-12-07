@@ -81,4 +81,19 @@ describe("1.0 mechanics, second pass", function()
 		assert.are.equals(3, three.TotemsSummoned)
 		assert.are.near(three.ManaCost * three.Speed * 3, three.ManaPerSecondCost, 0.01)
 	end)
+
+	it("splits Shields into Tower, Crest and Round Shields, keeping Bucklers", function()
+		local bases = data.itemBases
+		assert.are.equals("Tower Shield", bases["Splintered Tower Shield"].itemClass)
+		assert.are.equals("Crest Shield", bases["Blazon Crest Shield"].itemClass)
+		assert.are.equals("Round Shield", bases["Hardwood Targe"].itemClass)
+		assert.are.equals("Round Shield", bases["Venerable Defender"].itemClass)
+		assert.are.equals("Buckler", bases["Oak Buckler"].itemClass)
+		for name, base in pairs(bases) do
+			if base.itemClass == "Round Shield" then
+				assert.are.equals("Shield", base.type)
+				assert.is_truthy(base.implicit and base.implicit:match("Grants Skill: Parry"), name)
+			end
+		end
+	end)
 end)
