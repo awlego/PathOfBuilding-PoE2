@@ -1076,6 +1076,12 @@ Huge sets the radius to 11.
 	{ var = "multiplierCombo", type = "count", label = "Combo:", ifMult = "ComboStacks", tooltip = "Some skills and effects require a certain Combo count to use.\nCombo is built by successfully Striking Enemies.\nCombo starts to decay after 6 seconds.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:ComboStacks", "BASE", val, "Config", { type = "IgnoreCond" }, { type = "Condition", var = "Combat" })
 	end },
+	{ var = "multiplierPerfection", type = "count", label = "# of Perfection stacks:", ifMult = "PerfectionStack", tooltip = "Perfection is gained by successfully executing Perfect Timing with Skills supported by Perfection,\nand all of it is lost on failing any Perfect Timing. In 1.0 it stacks up to 3 times.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:PerfectionStack", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "multiplierTasaliosRhythm", type = "count", label = "# of Tasalio's Rhythm stacks:", ifMult = "TasaliosRhythmStack", tooltip = "Tasalio's Rhythm is gained by successfully executing Perfect Timing with Skills supported by Tasalio's Rhythm,\nand all of it is lost on failing any Perfect Timing. In 1.0 it stacks up to 3 times.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:TasaliosRhythmStack", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionLeeching", type = "check", label = "Are you Leeching?", ifCond = "Leeching", tooltip = "You will automatically be considered to be Leeching if you have '^xE05030Life ^7Leech effects are not removed at Full ^xE05030Life^7',\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Leeching", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
