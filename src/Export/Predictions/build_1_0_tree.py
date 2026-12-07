@@ -624,8 +624,8 @@ for entry in spec.NOTABLES:
     if k is not None:
         n = nodes[k]
         n.update(name=entry["name"], stats=list(entry["stats"]), icon=orig[str(entry["anchor"])]["icon"])
-        mark(k, "guess", "Tooltip shown in the keynote (%s). Assigned to the nearest unidentified new notable to the 0.5 %s cluster;"
-                         " which node it is, is a guess" % (entry["evidence"], orig[str(entry["anchor"])]["name"]))
+        mark(k, "guess", (entry.get("note", "Tooltip shown in the keynote (%s)") % (entry["evidence"],)) + ". Assigned to the nearest unidentified new notable"
+                         " to the 0.5 %s cluster; which node it is, is a guess" % orig[str(entry["anchor"])]["name"])
         log.append("notable  %-26s on the unidentified new notable at (%d, %d), nearest to %s  [%s]"
                    % (entry["name"], cur_pos[k][0], cur_pos[k][1], orig[str(entry["anchor"])]["name"], entry["evidence"]))
         from_text[entry["name"]] = k
@@ -635,7 +635,8 @@ for entry in spec.NOTABLES:
     if best is None:
         raise SystemExit("no free slot near %s for %s" % (nodes[anchor]["name"], entry["name"]))
     k = make_node(best[0], best[1], "notable", entry["name"], entry["stats"], nodes[anchor]["icon"], "guess",
-                  "Tooltip shown in the keynote (%s) but not on the tree; placed as a guess near the 0.5 %s cluster" % (entry["evidence"], nodes[anchor]["name"]),
+                  entry.get("note", "Tooltip shown in the keynote (%s) but not on the tree") % (entry["evidence"],)
+                  + "; placed as a guess near the 0.5 %s cluster" % nodes[anchor]["name"],
                   "predicted_" + re.sub(r"\W+", "_", entry["name"].lower()))
     connect(k, target)
     cur_pos[k] = best
@@ -790,7 +791,7 @@ log.append("notes    %d notables named in the 1.0 patch notes changed (%d of the
               ", ".join(sorted("%s=%s" % (b, spec.NOTABLE_CHANGES[b]["notes"]) for b in {re.sub(r"^Unknown Notable \((.+)\?\)$", r"\1", nodes[k]["name"]) for k in named})),
               spec.PATCH_NOTES))
 _hit = {re.sub(r"^Unknown Notable \((.+)\?\)$", r"\1", nodes[k]["name"]) for k in named}
-for b in sorted(set(spec.NOTABLE_CHANGES) - _hit):
+for b in sorted(set(spec.NOTABLE_CHANGES) - _hit - set(from_text)):  # spec.NOTABLES entries already carry the 1.0 text
     log.append("notes    %s (%s in the notes) is not on the predicted tree, so its change has no node  [%s]" % (b, spec.NOTABLE_CHANGES[b]["notes"], spec.PATCH_NOTES))
 
 

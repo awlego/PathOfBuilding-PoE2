@@ -74,6 +74,19 @@ NOTABLES = [
         "anchor": 48658,  # Shattering
         "evidence": "seen, Day1 2:56:33",
     },
+    {
+        # The 1.0 patch notes change "Hardy Traveller" (0.5 Hale Traveller: 20% increased Life Recovery from Flasks, Life Flasks
+        # gain 0.1 charges per Second) to 0.25 charges per second and 25% increased Life Flask Charges gained, so it still exists
+        # in 1.0. The footage shows a small passive at its 0.5 spot, so it moved somewhere unseen: placed beside Staunching.
+        "name": "Hale Traveller",
+        "stats": [
+            "25% increased Life Flask Charges gained",
+            "Life Flasks gain 0.25 charges per Second",
+        ],
+        "anchor": 37408,  # Staunching (Life Flask charges)
+        "evidence": "said, 1.0 patch notes (Hardy Traveller)",
+        "note": "Changed by the 1.0 patch notes (%s) but not seen on the tree",
+    },
 ]
 
 # New keystones, each in its own group a short way outward from the anchor.
@@ -453,7 +466,7 @@ NOTABLE_CHANGES = {
         "30% increased Damage if you've consumed a Frenzy Charge Recently": "25% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds",
         "10% increased Skill Speed if you've consumed a Frenzy Charge Recently": "5% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds"}},
     # the notes say "25% increased Life Flask Charges gained was 20%"; in the 0.5 data the 20% line is Life Recovery from Flasks.
-    # The footage pass found no Hale Traveller (its 0.5 spot is a small passive now), so this has no node to change yet
+    # The footage pass found no Hale Traveller (its 0.5 spot is a small passive now); NOTABLES places it by guess
     "Hale Traveller": {"notes": "Hardy Traveller", "stats": ["25% increased Life Flask Charges gained", "Life Flasks gain 0.25 charges per Second"]},
     "Heavy Drinker": {"notes": "Deep Gulps", "stats": ["30% increased Life Recovery from Flasks",
                                                      "Life Flasks used on you grant Guard equal to 8% of the Flask's Life Recovery for 4 seconds"]},
