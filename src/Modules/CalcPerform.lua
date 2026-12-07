@@ -1285,6 +1285,16 @@ function calcs.perform(env, skipEHP)
 		modDB:NewMod("Multiplier:BannerValour", "BASE", m_min(stacks, max), "Base")
 	end
 
+	-- 1.0: Freeze and Pin can be Consumed 1 time on Normal and Magic enemies, 2 times on Rare and 3 times on Unique enemies
+	-- before the Immobilisation ends; skills that consume every use (Frostfire) scale with this
+	do
+		local rarityConsumes = enemyDB:Flag(nil, "Condition:Unique") and 3 or enemyDB:Flag(nil, "Condition:RareOrUnique") and 2 or 1
+		output.FreezeConsumeLimit = rarityConsumes + modDB:Sum("BASE", nil, "FreezeConsumeLimit")
+		output.PinConsumeLimit = rarityConsumes + modDB:Sum("BASE", nil, "PinConsumeLimit")
+		enemyDB.multipliers["FreezeConsumeLimit"] = output.FreezeConsumeLimit
+		enemyDB.multipliers["PinConsumeLimit"] = output.PinConsumeLimit
+	end
+
 	-- Mountain's Teachings (Martial Artist): all effects are granted while you have any stacks, averaged over the configured uptime
 	if modDB:Flag(nil, "Condition:HaveMountainsTeachings") then
 		local uptime = m_max(m_min(modDB:Override(nil, "MountainsTeachingsUptime") or 100, 100), 0)

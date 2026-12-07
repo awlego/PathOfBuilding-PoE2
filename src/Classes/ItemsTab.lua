@@ -3996,7 +3996,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 	end
 
 	-- Combine base type with origin if available
-	local typeStr = base.weapon and self.build.data.weaponTypeInfo[base.type].label or base.type
+	local typeStr = base.weapon and self.build.data.weaponTypeInfo[base.type].label or base.itemClass or base.type
 	if itemOrigin then
 		typeStr = itemOrigin .. " " .. typeStr
 		if itemOrigin == "Vaal" then

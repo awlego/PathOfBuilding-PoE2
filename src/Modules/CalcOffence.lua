@@ -5471,7 +5471,12 @@ function calcs.offence(env, actor, activeSkill)
 
 				local activeTotems = env.modDB:Override(nil, "TotemsSummoned") or skillModList:Sum("BASE", skillCfg, "ActiveTotemLimit", "ActiveBallistaLimit")
 				if skillFlags.totem then
-					ailmentStacks = ailmentStacks * activeTotems
+					if output.Cooldown then
+						-- 1.0: Totems share your cooldown, so together they cannot use the skill more often than it allows
+						ailmentStacks = ailmentStacks * m_min(activeTotems, m_max(output.Cooldown, (output.HitTime or output.Time)) / output.Cooldown)
+					else
+						ailmentStacks = ailmentStacks * activeTotems
+					end
 				end
 				if configStacks > 0 then
 					ailmentStacks = configStacks
@@ -6137,7 +6142,13 @@ function calcs.offence(env, actor, activeSkill)
 			if enemyDB:Flag(nil, "Condition:Poisoned") then
 				impaleExplosionModifier = impaleHitDamageMod * (1 - impaleResist / 100) * impaleChance * impaleRemoveFraction
 				impaleDMGModifier = impaleDMGModifier + impaleExplosionModifier
+				-- the explosion also hits other targets within 1.5 metres: read from the "# of nearby Enemies" config
+				-- (this mod only exists so that config is shown)
+				if not modDB.mods["ImpaleExplosionNearbyEnemies"] then
+					modDB:NewMod("ImpaleExplosionNearbyEnemies", "BASE", 1, "Impale explosion", { type = "Multiplier", var = "NearbyEnemies" })
+				end
 			end
+			output.ImpaleExplosionShare = impaleDMGModifier > 0 and impaleExplosionModifier / impaleDMGModifier or 0
 
 			globalOutput.ImpaleStacksMax = maxStacks
 			globalOutput.ImpaleStacks = impaleStacks
@@ -6452,8 +6463,15 @@ function calcs.offence(env, actor, activeSkill)
 				useSpeed = (cooldown and cooldown > 0 and 1 / cooldown or preSpeed)
 				timeType = skillFlags.trap and "trap throwing" or "mine laying"
 			elseif skillFlags.totem then
-				useSpeed = (output.Cooldown and output.Cooldown > 0 and (output.TotemPlacementSpeed > 0 and output.TotemPlacementSpeed or 1 / output.Cooldown) or output.TotemPlacementSpeed) / repeats
-				timeType = "totem placement"
+				-- 1.0: you pay the cost each time a Totem uses the skill, and Totems share your cooldown, so a cooldown
+				-- caps the uses of all Totems together
+				local totems = output.TotemsSummoned or 1
+				useSpeed = output.Speed * totems
+				if output.Cooldown and output.Cooldown > 0 then
+					useSpeed = m_min(useSpeed, repeats / output.Cooldown)
+				end
+				useSpeed = useSpeed / repeats
+				timeType = s_format("use by %d totem%s", totems, totems == 1 and "" or "s")
 			elseif skillModList:Flag(nil, "HasSeals") and skillModList:Flag(nil, "DamageSeal") and skillModList:Flag(nil, "UseMaxUnleash") then
 				useSpeed = env.player.mainSkill.skillData.hitTimeOverride / repeats
 				timeType = "full unleash"
@@ -6661,6 +6679,21 @@ function calcs.offence(env, actor, activeSkill)
 			output.ImpaleDPS = output.ImpaleDPS * quantityMultiplier
 		end
 		output.CombinedDPS = output.CombinedDPS + output.ImpaleDPS
+		-- 1.0: the explosion on removing Impale from a Poisoned target splashes other targets within 1.5 metres. Not part of
+		-- single-target DPS; the target is counted among the configured nearby enemies
+		local explosionShare = output.ImpaleExplosionShare or (output.MainHand and output.MainHand.ImpaleExplosionShare) or 0
+		local otherTargets = m_max(modDB:Sum("BASE", nil, "ImpaleExplosionNearbyEnemies") - 1, 0)
+		if explosionShare > 0 and otherTargets > 0 then
+			output.ImpaleExplosionSplashDPS = output.ImpaleDPS * explosionShare * otherTargets
+			if breakdown then
+				breakdown.ImpaleExplosionSplashDPS = {
+					s_format("%.1f ^8(Impale DPS)", output.ImpaleDPS),
+					s_format("x %.3f ^8(share from the Poisoned-target explosion)", explosionShare),
+					s_format("x %d ^8(other enemies within 1.5 metres: nearby enemies - the target)", otherTargets),
+					s_format("= %.1f ^8(total to other enemies)", output.ImpaleExplosionSplashDPS),
+				}
+			end
+		end
 		if breakdown then
 			breakdown.ImpaleDPS = {}
 			if skillFlags.attack and skillData.combinesHitsWhenDualWielding and skillFlags.bothWeaponAttack then

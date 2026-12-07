@@ -694,6 +694,7 @@ return {
 		{ breakdown = "OffHand.ImpaleModifier" },
 	}, },
 	{ label = "Impale DPS", flag = "notAverage", { format = "{1:output:ImpaleDPS}", { breakdown = "ImpaleDPS" }, }, },
+	{ label = "Impale Splash DPS", haveOutput = "ImpaleExplosionSplashDPS", { format = "{1:output:ImpaleExplosionSplashDPS}", { breakdown = "ImpaleExplosionSplashDPS" }, }, },
 	{ label = "Blood Loss Damage", haveOutput = "BloodLossDamage", { format = "{1:output:BloodLossDamage}", { breakdown = "BloodLossDamage" }, }, },
 	{ label = "Ruptured Bleeding/Hit", haveOutput = "RupturedBleeding", { format = "{1:output:RupturedBleeding}", { breakdown = "RupturedBleeding" }, }, },
 	{ label = "Impale Damage", flag = "showAverage", { format = "{1:output:ImpaleDPS}", { breakdown = "ImpaleDPS" }, }, },
@@ -1504,6 +1505,7 @@ return {
 		{ label = "Player modifiers", modName = { "EnemyFreezeBuildup", "EnemyImmobilisationBuildup" }, cfg = "skill" },
 		{ label = "Enemy modifiers", modName = { "PoiseThreshold", "EnemyFreezeThreshold", "FreezeBuildup", "ImmobilisationBuildup", "EnemyAilmentThreshold" }, enemy = true },
 	}, },
+	{ label = "Freeze Consumes", haveOutput = "FreezeBuildupAvg", { format = "{0:output:FreezeConsumeLimit}", { modName = "FreezeConsumeLimit" }, }, },
 	{ label = "Electrocute Buildup", haveOutput = "ElectrocuteBuildupAvg", { format = "{1:output:ElectrocuteBuildupAvg}%",
 		{ breakdown = "ElectrocuteBuildup" },
 		{ label = "Player modifiers", modName = { "EnemyElectrocuteBuildup", "EnemyImmobilisationBuildup" }, cfg = "skill" },
@@ -1519,6 +1521,7 @@ return {
 		{ label = "Player modifiers", modName = { "EnemyPinBuildup", "EnemyImmobilisationBuildup" }, cfg = "skill" },
 		{ label = "Enemy modifiers", modName = { "PoiseThreshold", "EnemyPinThreshold", "PinBuildup", "ImmobilisationBuildup" }, enemy = true },
 	}, },
+	{ label = "Pin Consumes", haveOutput = "PinBuildupAvg", { format = "{0:output:PinConsumeLimit}", { modName = "PinConsumeLimit" }, }, },
 } }
 } },
 { 1, "MiscEffects", 1, colorCodes.OFFENCE, {{ defaultCollapsed = false, label = "Other Effects", data = {

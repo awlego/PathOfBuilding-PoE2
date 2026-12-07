@@ -1098,6 +1098,14 @@ Huge sets the radius to 11.
 	{ var = "conditionUsingFlask", type = "check", label = "Do you have a Flask active?", ifCond = "UsingFlask", tooltip = "This is automatically enabled if you have a flask active,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:UsingFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "conditionUsedLifeFlaskRecently", type = "check", label = "Used a Life Flask recently?", ifCond = { "UsingLifeFlask", "UsingFlask" }, tooltip = "1.0: Passive Skills that granted bonuses 'during (Life) Flask Effect' now grant them for a fixed duration\nafter you use a Flask (the notes do not give the duration), so they no longer end when your Life is full.\nPoB reads them from the same condition as an active Life Flask. Enable this to count them as up without\ntoggling a Life Flask on in the Items tab, i.e. if you use a Life Flask often enough to keep them up.\nThis also enables 'if you've used a Life Flask in the past N seconds' and item 'during Flask Effect' lines.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:UsingLifeFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+		modList:NewMod("Condition:UsingFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionUsedManaFlaskRecently", type = "check", label = "Used a Mana Flask recently?", ifCond = { "UsingManaFlask", "UsingFlask" }, tooltip = "1.0: Passive Skills that granted bonuses 'during (Mana) Flask Effect' now grant them for a fixed duration\nafter you use a Flask (the notes do not give the duration), so they no longer end when your Mana is full.\nPoB reads them from the same condition as an active Mana Flask. Enable this to count them as up without\ntoggling a Mana Flask on in the Items tab, i.e. if you use a Mana Flask often enough to keep them up.\nThis also enables 'if you've used a Mana Flask in the past N seconds' and item 'during Flask Effect' lines.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:UsingManaFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+		modList:NewMod("Condition:UsingFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionNoLifeFlaskUsesLeft", type = "check", label = "Are you out of Life Flask uses?", ifCond = "NoLifeFlaskUsesLeft", tooltip = "This is automatically enabled if you have a flask active,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:NoLifeFlaskUsesLeft", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
@@ -1853,6 +1861,13 @@ Huge sets the radius to 11.
 	end },
 	{ var = "multiplierPoisonOnEnemy", type = "count", label = "# of Poisons on enemy (if not average):", ifFlag = "PoisonCanStack", implyCond = "Poisoned", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:PoisonStacks", "BASE", val, "Config", { type = "Condition", var = "Effective" })
+	end },
+	{ var = "enemyCorruptedBloodPercent", type = "count", label = "Enemy Corrupted Blood (% of max ^xE05030Life^7):", tooltip = "1.0 Corrupted Blood: a target builds up Corrupted Blood to at most half its maximum Life. Life lost from damage\nremoves an equal amount of Corrupted Blood and that Life loss is doubled.\n\nPoB applies this as 'more damage taken' averaged over killing the enemy from full Life: with X% of its Life\nas Corrupted Blood, only (100 - X)% of its Life has to be dealt as damage, i.e. X / (100 - X) more damage\n(50% = 100% more). Set 50 if you keep Corrupted Blood topped up, so the doubling is always active.\nCapped at 50. Not modelled: Energy Shield is not doubled, and the Hit that inflicts Corrupted Blood\ndoes not remove it. Corrupting Cry inflicts 21-1033 Corrupted Blood per Warcry (50% more against Unique\nenemies); compare that with the enemy's Life to pick a value.\n\nOn you, Corrupted Blood effectively removes that much from your Life pool; PoB's EHP does not subtract it.", apply = function(val, modList, enemyModList)
+		local pct = m_min(m_max(val, 0), 50)
+		if pct > 0 then
+			enemyModList:NewMod("Condition:CorruptedBlood", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+			enemyModList:NewMod("DamageTaken", "MORE", 100 * pct / (100 - pct), "Corrupted Blood", { type = "Condition", var = "Effective" })
+		end
 	end },
 	{ var = "multiplierCurseExpiredOnEnemy", type = "count", label = "#% of Curse Expired on enemy:", ifEnemyMult = "CurseExpired", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:CurseExpired", "BASE", val, "Config", { type = "Condition", var = "Effective" })

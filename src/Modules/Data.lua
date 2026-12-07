@@ -1246,6 +1246,17 @@ end
 -- Predicted 1.0: best-guess dagger and trap bases (built by Export/Predictions/build_1_0_bases.py)
 LoadModule("Data/Bases/predicted")(data.itemBases)
 
+-- 1.0: Shields are split into the Tower, Crest and Round Shield item classes; those and Bucklers all still count as Shields,
+-- so type stays "Shield" and the class is only a label. Mapped from the armour types of the 0.5 bases (best guess):
+-- Armour (Str) = Tower, Armour/Energy Shield (Str/Int) = Crest, Armour/Evasion (Str/Dex: Targes and the Venerable
+-- Defender) = Round, which matches Round Shields granting Parry; Evasion (Dex) = Buckler
+local shieldClassBySubType = { ["Armour"] = "Tower Shield", ["Armour/Energy Shield"] = "Crest Shield", ["Armour/Evasion"] = "Round Shield", ["Evasion"] = "Buckler" }
+for _, base in pairs(data.itemBases) do
+	if base.type == "Shield" then
+		base.itemClass = base.tags.buckler and "Buckler" or shieldClassBySubType[base.subType]
+	end
+end
+
 -- Build lists of item bases, separated by type
 data.itemBaseLists = { }
 for name, base in pairs(data.itemBases) do
