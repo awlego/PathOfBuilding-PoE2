@@ -296,6 +296,35 @@ for _, def in ipairs({
 	}
 end
 
+-- 1.0 patch notes: skills granted by new or reworked ascendancy notables (see the "1.0 patch notes: ascendancy changes"
+-- section of Data/Skills/act_preview.lua). Like other ascendancy skills: no gem item, no requirements.
+for _, def in ipairs({
+	{ "Domination", "Domination", "Spell", "Spell, AoE, Curse, Minion, Duration", { "spell", "area", "curse", "minion", "duration" } },
+	{ "BloodVessel", "Blood Vessel", "Spell", "Spell, AoE, Physical, Duration", { "spell", "area", "physical", "duration" } },
+	{ "Flamekeeper", "Flamekeeper", "Minion", "Minion, Companion, Persistent", { "minion", "companion", "persistent" } },
+	{ "WayOfTheDreamer", "Way of the Dreamer", "Spell", "AoE, Travel, Chaos", { "area", "travel", "chaos" } },
+}) do
+	local tags = { grants_active_skill = true }
+	for _, tag in ipairs(def[5]) do
+		tags[tag] = true
+	end
+	gems["Metadata/Items/Gems/SkillGemAscendancy" .. def[1]] = {
+		name = def[2],
+		baseTypeName = def[2],
+		gameId = "Metadata/Items/Gems/SkillGemAscendancy" .. def[1],
+		variantId = def[1],
+		grantedEffectId = def[1] .. "Player",
+		tags = tags,
+		gemType = def[3],
+		tagString = def[4],
+		reqStr = 0,
+		reqDex = 0,
+		reqInt = 0,
+		Tier = 0,
+		naturalMaxLevel = 20,
+	}
+end
+
 -- Radiance, granted by the 1.0 Radiant Grief (see the Unique items section of act_preview.lua)
 gems["Metadata/Items/Gems/SkillGemRadiance"] = {
 	name = "Radiance",
