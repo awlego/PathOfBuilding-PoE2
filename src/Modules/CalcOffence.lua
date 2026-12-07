@@ -6398,7 +6398,9 @@ function calcs.offence(env, actor, activeSkill)
 
 	-- "Other modifiers to Attack speed also affect this Skill's cost" (attack_speed_modifiers_apply_to_over_time_cost):
 	-- a channelled attack's cost per second rises and falls with its increased and more attack speed
-	if skillFlags.attack and output.AttackSpeedModifier and output.AttackSpeedModifier ~= 1 and skillModList:Flag(skillCfg, "AttackSpeedScalesCost") then
+	-- 1.0 bug fix: these Channelling Attacks' costs are now also affected by Attack Speed modifiers
+	local attackSpeedScalesCostFixed = { ["Gathering Storm"] = true, ["Perfect Strike"] = true, ["Shield Charge"] = true, ["Oil Barrage"] = true }
+	if skillFlags.attack and output.AttackSpeedModifier and output.AttackSpeedModifier ~= 1 and (skillModList:Flag(skillCfg, "AttackSpeedScalesCost") or attackSpeedScalesCostFixed[activeSkill.activeEffect.grantedEffect.name]) then
 		for _, resource in ipairs(costs.order) do
 			if not costs[resource].upfront then
 				local costName = resource:gsub("Minute", "Second") .. "Cost"

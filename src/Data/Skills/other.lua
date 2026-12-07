@@ -20334,6 +20334,7 @@ skills["VoidIllusionSpawnPlayer"] = {
 			statDescriptionScope = "create_void_illusion",
 			baseFlags = {
 				attack = true,
+				area = true, -- 1.0 bug fix: affected by Area Damage modifiers
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 2000 },
