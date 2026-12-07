@@ -296,6 +296,46 @@ for _, def in ipairs({
 	}
 end
 
+------------------------------------------------------------------------------ 1.0 patch notes: new active skills
+-- See the matching section of Data/Skills/act_preview.lua for the sources and for the translated names in the notes
+-- that are gems above (Bloodsoaked Blade = Bloodied Blade, Echoing Strike = Echoing Strikes, Blade of Thunder =
+-- Blade Conduit, Blade Blast = Blade Plunge, Scavenge = Scrap Collector, Smoke Cloak = Shroud, Blind Fury = Blood Rage).
+-- Tier is poe2db's where it shows one, else the usual placeholder 1.
+do
+	local function strDex(gem)
+		gem.reqStr = 50
+		gem.reqDex = 50
+		gem.reqInt = 0
+		gem.tags.strength = true
+		gem.tags.dexterity = true
+		gem.tags.intelligence = nil
+		return gem
+	end
+	-- Rain of Steel and Arcane Parry: vaal.tools shows "51 Str, 51 Dex" at level 13 (poe2db shows Dex/Int; the Duelist
+	-- gems' Str/Dex is taken)
+	gems["Metadata/Items/Gems/SkillGemRainOfSteel"] = swordGem("Rain of Steel", "RainOfSteel", "RainOfSteelPlayer", { "area", "melee", "projectile", "trigger", "sustained", "duration", "conditional" }, "AoE, Melee, Projectile, Trigger, Sustained, Duration, Conditional")
+	gems["Metadata/Items/Gems/SkillGemRainOfSteel"].Tier = 13
+	gems["Metadata/Items/Gems/SkillGemArcaneParry"] = strDex(shadowGem("Arcane Parry", "ArcaneParry", "ArcaneParryPlayer", "Buff", "Buff, Attack, Persistent, AoE, Melee, Trigger, Physical, Duration", nil, false))
+	gems["Metadata/Items/Gems/SkillGemSeethingMetal"] = strDex(shadowGem("Seething Metal", "SeethingMetal", "SeethingMetalPlayer", "Buff", "Buff, Persistent, AoE, Projectile, Trigger, Duration", "One Hand Sword, Two Hand Sword", false))
+	-- Cloak of Darkness: "Requires Level 58, 57 Dex, 57 Int" at level 14
+	gems["Metadata/Items/Gems/SkillGemCloakOfDarkness"] = shadowGem("Cloak of Darkness", "CloakOfDarkness", "CloakOfDarknessPlayer", "Buff", "Buff, Persistent", nil, true)
+	gems["Metadata/Items/Gems/SkillGemCloakOfDarkness"].Tier = 14
+	-- No gem tooltips: no requirements are known
+	gems["Metadata/Items/Gems/SkillGemLacerate"] = shadowGem("Lacerate", "Lacerate", "LaceratePlayer", "Attack", "AoE, Melee, Physical", "One Hand Sword, Two Hand Sword, One Hand Axe, Two Hand Axe", false)
+	gems["Metadata/Items/Gems/SkillGemCobraLash"] = shadowGem("Cobra Lash", "CobraLash", "CobraLashPlayer", "Attack", "Projectile, Chaos", nil, false)
+	gems["Metadata/Items/Gems/SkillGemGladiatorsProwess"] = shadowGem("Gladiator's Prowess", "GladiatorsProwess", "GladiatorsProwessPlayer", "Unknown", "", nil, false)
+	gems["Metadata/Items/Gems/SkillGemSandSurge"] = shadowGem("Sand Surge", "SandSurge", "SandSurgePlayer", "Unknown", "", nil, false)
+	gems["Metadata/Items/Gems/SkillGemShockAndAwe"] = shadowGem("Shock and Awe", "ShockAndAwe", "ShockAndAwePlayer", "Unknown", "", nil, false)
+	-- Scrap Collector: level 12 tooltip "Requires Level 46, 46 Dex, 46 Int", Tier 4 (poe2db), Persistent, Remnant
+	local scrap = gems["Metadata/Items/Gems/SkillGemScrapCollector"]
+	scrap.reqDex = 50
+	scrap.reqInt = 50
+	scrap.tags.dexterity = true
+	scrap.tags.intelligence = true
+	scrap.Tier = 4
+	setTags(scrap, "Buff, Persistent, Remnant")
+end
+
 -- Radiance, granted by the 1.0 Radiant Grief (see the Unique items section of act_preview.lua)
 gems["Metadata/Items/Gems/SkillGemRadiance"] = {
 	name = "Radiance",
