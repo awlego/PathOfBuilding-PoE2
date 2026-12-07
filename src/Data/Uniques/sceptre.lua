@@ -124,4 +124,18 @@ Allies in your Presence Regenerate (50-100) Life per second
 Companions deal (50-100)% increased damage to your Marked targets
 You can have any number of Companions of different types
 ]],
+-- 1.0 new uniques (predicted; vaal.tools / poe2db 'Deferred' tooltips, no game export yet)
+-- Hand of Weeping Black (patch notes: 'Hand of the Black Wail'): vaal.tools tooltip
+[[
+Hand of Weeping Black
+Rattling Sceptre
+Implicits: 1
+Grants Skill: Level 20 Skeletal Warrior Minion
+Has No Spirit
+Allies in your Presence deal 10 to 14 Added Attack Physical Damage
+Raise Zombie does not Consume a Corpse or Power Charge
+Take Physical Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie
+Raised Zombies are always empowered
+Raised Zombies have infinite Duration
+]],
 }

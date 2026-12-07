@@ -301,4 +301,33 @@ Has (1-3) Charm Slot
 Corrupted Blood cannot be inflicted on you
 {variant:1,2}(10-30)% increased Charm Charges used
 ]],
+-- 1.0 new uniques (predicted; vaal.tools / poe2db 'Deferred' tooltips, no game export yet)
+-- Siegebreaker: poe2db 'Deferred' tooltip
+[[
+Siegebreaker
+Ornate Belt
+Implicits: 3
+Grants Skill: Level 14 Bunkerbuster
+Has (1-3) Charm Slot
+(10-15)% reduced Charm Charges used
++84 to maximum Life
++28 to Strength
+Minions have 25% increased maximum Life
+Minions Regenerate 1.2% of maximum Life per second
+-1.5 seconds to Minion Revival timer when you cast Bunkerbuster
+]],
+-- Molten Tenet: vaal.tools tooltip (the Plate Belt's implicits are shown at fixed rolls)
+[[
+Molten Tenet
+Plate Belt
+Implicits: 2
++157 to Armour
+Has 3 Charm Slots
+Gain 10% of Physical Damage as Extra Fire Damage
++14 to Strength
++42% to Fire Resistance
++45% of Armour also applies to Fire Damage
+Enemies in your Presence gain 10% of their Physical Damage as Extra Fire Damage
+10% of Fire Damage prevented Recouped as Life
+]],
 }

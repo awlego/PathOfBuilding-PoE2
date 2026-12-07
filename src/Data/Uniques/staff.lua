@@ -243,4 +243,33 @@ Grants Skill: Level (1-20) Feast of Flesh
 {variant:12}{desecrated}(28-56)% increased Magnitude of Unholy Might buffs you grant
 {variant:12}{desecrated}You have Unholy Might
 ]],
+-- 1.0 new uniques (predicted; vaal.tools / poe2db 'Deferred' tooltips, no game export yet)
+-- Ako's Answer: vaal.tools tooltip (Barrier Quarterstaff implicit shown at a fixed roll)
+[[
+Ako's Answer
+Barrier Quarterstaff
+Implicits: 1
++15% to Block chance
+149% increased Physical Damage
++1 to Level of all Melee Skills
+50% increased Stun Buildup
+Strike Skills which create Bells are Ancestrally Boosted
+Skills which create Bells have +2 to Limit
+Bells you create are Immune to Elemental Ailments
+Hits with this Weapon do not count towards the number of Hits Bells take to destroy
+]],
+-- The Watcher in the Dark (patch notes: 'The Watcher in Darkness'): vaal.tools tooltip. Base is the new Rotwood Oar (level 65, 114 Int),
+-- not in PoB: Dark Staff stands in. The tooltip also has an 'Unrevealed Suffix', left out.
+[[
+The Watcher in the Dark
+Dark Staff
+Implicits: 2
+Grants Skill: Level 19 Abyssal Pact
+Grants Skill: Level 19 Lightless Stalker
++133 to Spirit
++1 to Level of all Minion Skills
+18% reduced Cast Speed
+Minions deal 112% increased Damage
+Minions explode on death, dealing 11% of their maximum Life as Physical Damage to enemies within 2 metres
+]],
 }
