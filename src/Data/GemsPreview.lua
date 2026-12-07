@@ -227,7 +227,6 @@ for _, def in ipairs({
 	{ "Abundant Remnants I", "AbundantRemnants", "SupportAbundantRemnantsPlayer", "Remnant", "int", "Abundant Remnants" },
 	{ "From the Icy Brink", "FromTheIcyBrink", "SupportFromTheIcyBrinkPlayer", "Minion, Persistent", "int", "Crazed Minions" },
 	{ "Infernal Empowerment", "InfernalEmpowerment", "SupportInfernalEmpowermentPlayer", "Attack, AoE, Trigger, Fire", "str" },
-	{ "Malignant Growth", "MalignantGrowth", "SupportMalignantGrowthPlayer", "Spell, Attack, AoE, Trigger, Plant", "int", "Accelerated Growth" },
 }) do
 	gems["Metadata/Items/Gems/SkillGem" .. def[2] .. "Support"] = supportGem(def[1], def[2], def[3], def[4], def[5], def[6])
 end

@@ -3551,6 +3551,7 @@ skills["SupportCathasBrilliance"] = {
 	levels = {
 		[1] = { levelRequirement = 0, reservationMultiplier = 25, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Catha's Brilliance",
