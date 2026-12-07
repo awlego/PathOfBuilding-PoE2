@@ -4904,8 +4904,8 @@ skills["MagneticSalvoPlayer"] = {
 	}
 }
 skills["MetaMirageArcherPlayer"] = {
-	name = "Mirage Archer",
-	baseTypeName = "Mirage Archer",
+	name = "Projected Mirage",
+	baseTypeName = "Projected Mirage",
 	icon = "Art/2DArt/SkillIcons/LingeringMirageSkill.dds",
 	color = 2,
 	description = "While active, dodge rolling will create a Mirage that uses socketed ranged Attacks for a short duration, then vanish.",
@@ -4966,7 +4966,7 @@ skills["MetaMirageArcherPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Mirage Archer",
+			label = "Projected Mirage",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "mirage_archer",
 			baseFlags = {
