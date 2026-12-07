@@ -35,9 +35,6 @@ describe("1.0 new uniques", function()
 			["Gain 1 Leviathan Scale every 4 seconds"] = true,
 			["Gain 3 Leviathan Scales for each Endurance Charge you consume"] = true,
 		},
-		-- Parsed as display-only since ModParser was extended, but Data/ModCache.lua still caches it as unsupported until it is
-		-- regenerated.
-		["The Wanderer"] = { ["You cannot increase the Rarity of Items found"] = true },
 		["Siegebreaker"] = {
 			["-1.5 seconds to Minion Revival timer when you cast Bunkerbuster"] = true,
 		},
