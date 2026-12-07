@@ -1553,7 +1553,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality)
 							if existingRune then
 								existingRune.values = addRuneValueSets(existingRune.values, values)
 							else
-								local rune = { name = runeName, type = slotMod.type, values = values, effectApplied = effectModifier ~= 0 }
+								local rune = { name = runeName, type = line:match("^Bonded: ") and slotMod.bondedType or slotMod.type, values = values, effectApplied = effectModifier ~= 0 }
 								groupedRunes[runeName] = rune
 								t_insert(groupedRunes, rune)
 							end

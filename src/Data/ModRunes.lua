@@ -6817,9 +6817,9 @@ return {
 				type = "Rune",
 				limit = 1,
 				localMod = false,
-				"Flasks gain 0.2 charges per Second",
+				"+1 Charm Slot",
 				statOrder = { 6886 },
-				tradeHashes = { [731781020] = { "Flasks gain 0.2 charges per Second" },  },
+				tradeHashes = { [731781020] = { "+1 Charm Slot" },  },
 				bonded = {
 					"Charms gain 0.25 charges per Second",
 					statOrder = { 6887 },
