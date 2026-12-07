@@ -34,7 +34,8 @@ itemBases["Spiked Club"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicitModTypes = { },
+	implicit = "25% increased Melee Strike Range with this weapon",
+	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 15, PhysicalMax = 24, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 16, str = 31, },
 }
@@ -53,7 +54,8 @@ itemBases["Plated Mace"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicitModTypes = { },
+	implicit = "Empowered Slams have (20-25)% chance to cause an Aftershock",
+	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 18, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 26, str = 48, },
 }
@@ -62,7 +64,8 @@ itemBases["Brigand Mace"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, vaal_basetype = true, weapon = true, },
-	implicitModTypes = { },
+	implicit = "Hits Break (15-25) Armour",
+	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 28, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 33, str = 60, },
 }
@@ -81,7 +84,8 @@ itemBases["Morning Star"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, karui_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicitModTypes = { },
+	implicit = "(15-20)% chance to inflict Sundered Armour when Hitting Enemies with Fully Broken Armour",
+	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 33, PhysicalMax = 49, CritChanceBase = 6.5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 45, str = 80, },
 }
@@ -230,7 +234,8 @@ itemBases["Marching Mace"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicitModTypes = { },
+	implicit = "Empowered Slams have (20-25)% chance to cause an Aftershock",
+	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 33, PhysicalMax = 69, CritChanceBase = 5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 54, str = 96, },
 }
@@ -298,7 +303,8 @@ itemBases["Runeforged Spiked Club"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, runeforged = true, weapon = true, },
-	implicitModTypes = { },
+	implicit = "25% increased Melee Strike Range with this weapon",
+	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 56, PhysicalMax = 93, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 40, str = 72, },
 }
@@ -375,7 +381,8 @@ itemBases["Crown Mace"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicitModTypes = { },
+	implicit = "Empowered Slams have (20-25)% chance to cause an Aftershock",
+	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 43, PhysicalMax = 89, CritChanceBase = 5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 72, str = 149, },
 }
@@ -413,7 +420,8 @@ itemBases["Marauding Mace"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicitModTypes = { },
+	implicit = "Hits Break (150-250) Armour",
+	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 51, PhysicalMax = 84, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 77, str = 163, },
 }
