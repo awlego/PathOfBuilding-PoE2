@@ -409,7 +409,7 @@ skills["AncestralWarriorTotemPlayer"] = {
 		{ "base_totem_duration", 100, {  } },
 	},
 	altQualityStats = {
-		{ "totem_life_+%", 2.5, {  } },
+		{ "gem_quality_attack_speed_+%_per_active_totem", 0.3, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 100, cost = { Mana = 13, }, },
@@ -1447,7 +1447,7 @@ skills["BerserkPlayer"] = {
 		{ "skill_base_rage_effect_+%_to_apply", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "berserk_maximum_rage_granted_+", 0.4, {  } },
+		{ "berserk_maximum_rage_granted_+", 0.25, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, spiritReservationFlat = 30, },
@@ -1828,7 +1828,7 @@ skills["BoneshatterPlayer"] = {
 		{ "attack_speed_+%", 1, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_base_area_of_effect_radius", 1, { 1 } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -40, levelRequirement = 0, cost = { Mana = 9, }, },
@@ -2022,7 +2022,7 @@ skills["BriarpatchPlayer"] = {
 		{ "spells_chance_to_hinder_on_hit_%", 0.25, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_base_area_of_effect_radius", 0.3, {  } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { critChance = 10, levelRequirement = 0, spiritReservationFlat = 30, },
@@ -2653,7 +2653,8 @@ skills["ClusterGrenadePlayer"] = {
 		{ "base_cooldown_speed_+%", 1, { 0 } },
 	},
 	altQualityStats = {
-		{ "skill_detonation_time_+%", -2, {  } },
+		{ "non_skill_base_all_damage_%_to_gain_as_cold", 0.5, {  } },
+		{ "non_skill_base_all_damage_%_to_gain_as_lightning", 0.5, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -25, baseMultiplier = 1.2, cooldown = 10, levelRequirement = 0, storedUses = 1, cost = { Mana = 14, }, },
@@ -6516,7 +6517,7 @@ skills["BearFuryOfTheMountainPlayer"] = {
 		{ "gain_x_rage_on_attack_hit", 0.1, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_attack_speed_+%_final", 1, {  } },
+		{ "fury_of_the_mountain_base_maximum_number_of_fissures", 0.15, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -30, baseMultiplier = 0.55, levelRequirement = 0, cost = { ManaPerMinute = 600, }, },
@@ -7141,7 +7142,7 @@ skills["HammerOfTheGodsPlayer"] = {
 		{ "active_skill_base_area_of_effect_radius", 0.2, {  } },
 	},
 	altQualityStats = {
-		{ "chance_to_not_consume_glory_%", 2.5, {  } },
+		{ "chance_to_not_consume_glory_%", 1.25, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -50, baseMultiplier = 5.8, levelRequirement = 0, cost = { Mana = 10, }, },
@@ -7482,7 +7483,7 @@ skills["HeraldOfBloodPlayer"] = {
 		{ "skill_herald_bleeding_enemies_explode_for_%_blood_loss_as_unscalable_physical_damage", 0.2, { 1 } },
 	},
 	altQualityStats = {
-		{ "herald_of_blood_global_physical_damage_granted_+%", 0.75, { 0 } },
+		{ "herald_of_blood_global_physical_damage_granted_+%", 1, { 0 } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, spiritReservationFlat = 30, },
@@ -7676,7 +7677,7 @@ skills["InfernalCryPlayer"] = {
 		{ "infernal_cry_exerted_attack_all_damage_%_to_gain_as_fire_%", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_base_area_of_effect_radius", 1.5, {  } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { cooldown = 8, levelRequirement = 0, storedUses = 1, cost = { Mana = 19, }, },
@@ -9739,7 +9740,7 @@ skills["GlacialBoltPlayer"] = {
 		{ "dummy_stat_display_nothing", 0.001, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_base_area_of_effect_radius", 0.5, { 1 } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { baseMultiplier = 0.4, levelRequirement = 0, cost = { Mana = 0, }, },
@@ -10095,7 +10096,7 @@ skills["HailstormRoundsPlayer"] = {
 		{ "dummy_stat_display_nothing", 0.001, {  } },
 	},
 	altQualityStats = {
-		{ "base_reduce_enemy_cold_resistance_%", 3, {  } },
+		{ "active_skill_freeze_duration_+%_final", 2, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -45, baseMultiplier = 0.63, levelRequirement = 0, cost = { Mana = 24, }, },
@@ -11935,7 +11936,7 @@ skills["RapidShotPlayer"] = {
 		{ "maximum_number_of_crossbow_heat_stacks", 0.75, {  } },
 	},
 	altQualityStats = {
-		{ "maximum_number_of_crossbow_heat_stacks", 1.5, {  } },
+		{ "active_skill_attack_speed_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = 450, baseMultiplier = 0.26, levelRequirement = 0, cost = { Mana = 0, }, },
@@ -13092,7 +13093,7 @@ skills["LunarAssaultPlayer"] = {
 		{ "active_skill_base_physical_damage_%_to_gain_as_cold", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "base_reduce_enemy_cold_resistance_%", 1, {  } },
+		{ "active_skill_freeze_duration_+%_final", 2, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = 10, baseMultiplier = 0.4, levelRequirement = 0, cost = { Mana = 6, }, },
@@ -14388,7 +14389,7 @@ skills["OilBarragePlayer"] = {
 		{ "skill_base_oil_exposure_-_to_total_elemental_resistance", 0.25, {  } },
 	},
 	altQualityStats = {
-		{ "charge_skip_consume_chance_%", 1, {  } },
+		{ "active_skill_base_all_damage_%_to_gain_as_lightning", 1.25, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = 200, baseMultiplier = 0.9, levelRequirement = 0, cost = { Mana = 6, ManaPerMinute = 360, }, },
@@ -15022,7 +15023,7 @@ skills["PerfectStrikePlayer"] = {
 		{ "active_skill_ignite_chance_+%_final", 1, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_attack_speed_+%_final", 2, {  } },
+		{ "active_skill_damage_+%_final_against_heavy_stunned_enemies", 1.5, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -70, baseMultiplier = 1.1, levelRequirement = 0, cost = { ManaPerMinute = 372, }, },
@@ -18636,7 +18637,7 @@ skills["SunderPlayer"] = {
 		{ "accuracy_range_penalty_+%", -2.5, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_attack_speed_+%_final", 1, { 0 } },
+		{ "gem_quality_sundered_armour_physical_damage_taken_+%", 0.5, { 0 } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -60, baseMultiplier = 1.6, levelRequirement = 0, cost = { Mana = 15, }, },
@@ -18840,7 +18841,7 @@ skills["SuperchargedSlamPlayer"] = {
 		{ "channelled_slam_max_stages", 0.05, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_hit_damage_stun_multiplier_+%_final", 15, {  } },
+		{ "active_skill_hit_damage_stun_multiplier_+%_final", 5, {  } },
 	},
 	levels = {
 		[1] = { attackTime = 850, baseMultiplier = 0.7, levelRequirement = 0, cost = { ManaPerMinute = 474, }, },
@@ -20678,7 +20679,7 @@ skills["WalkingCalamityPlayer"] = {
 		{ "walking_calamity_non_skill_base_all_damage_%_to_gain_as_fire", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "chance_to_not_consume_glory_%", 2.5, {  } },
+		{ "chance_to_not_consume_glory_%", 1.25, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -30, baseMultiplier = 0, levelRequirement = 0, cost = { Mana = 24, }, },

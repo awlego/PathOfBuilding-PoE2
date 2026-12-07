@@ -3705,7 +3705,7 @@ skills["ConductiveRunesPlayer"] = {
 		{ "rune_hazard_detonate_time_ms", -5, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_base_area_of_effect_radius", 0.3, {  } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { critChance = 7, levelRequirement = 0, cost = { Ward = 15, }, },
@@ -4527,7 +4527,7 @@ skills["DetonateLivingPlayer"] = {
 		{ "corpse_explosion_monster_life_permillage_physical", 1, { 1 } },
 	},
 	altQualityStats = {
-		{ "active_skill_base_area_of_effect_radius", 0.2, {  } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { critChance = 12, levelRequirement = 0, cost = { Ward = 11, }, },
@@ -7256,7 +7256,7 @@ skills["FrostflameNovaPlayer"] = {
 		{ "active_skill_base_area_of_effect_radius", 0.5, { 0 } },
 	},
 	altQualityStats = {
-		{ "damage_+%_vs_frozen_enemies", 1, { 1 } },
+		{ "damage_+%_vs_frozen_enemies", 2, { 1 } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, cost = { Ward = 11, }, },
@@ -10074,7 +10074,7 @@ skills["LeylinesPlayer"] = {
 		{ "skill_leylines_spell_damage_+%_final", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_base_area_of_effect_radius", 0.5, {  } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, spiritReservationFlat = 30, },
@@ -16175,7 +16175,7 @@ skills["SkyfallPlayer"] = {
 		{ "base_spell_%_chance_to_echo", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "damage_+%_vs_frozen_enemies", 1, {  } },
+		{ "damage_+%_vs_frozen_enemies", 2, {  } },
 	},
 	levels = {
 		[1] = { critChance = 14, levelRequirement = 0, cost = { Ward = 25, }, },

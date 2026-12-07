@@ -2237,7 +2237,7 @@ skills["ExplosiveSpearPlayer"] = {
 		{ "active_skill_base_area_of_effect_radius", 0.2, { 1, 2 } },
 	},
 	altQualityStats = {
-		{ "charge_skip_consume_chance_%", 1, {  } },
+		{ "active_skill_base_all_damage_%_to_gain_as_fire", 1.25, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -20, baseMultiplier = 0.5, levelRequirement = 0, cost = { Mana = 5, }, },
@@ -3153,7 +3153,7 @@ skills["GlacialLancePlayer"] = {
 		{ "active_skill_base_area_of_effect_radius", 0.2, {  } },
 	},
 	altQualityStats = {
-		{ "charge_skip_consume_chance_%", 1, {  } },
+		{ "active_skill_base_all_damage_%_to_gain_as_cold", 1.25, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -40, baseMultiplier = 1.3, levelRequirement = 0, cost = { Mana = 8, }, },
@@ -4374,7 +4374,7 @@ skills["LightningRodPlayer"] = {
 		{ "lightning_rod_%_chance_for_additional_burst_on_landing", 1, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_attack_speed_+%_final", 1, {  } },
+		{ "number_of_lightning_rods_allowed", 0.1, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = 20, baseMultiplier = 0.26, levelRequirement = 0, cost = { Mana = 4, }, },
@@ -7018,7 +7018,7 @@ skills["ShockchainArrowPlayer"] = {
 		{ "active_skill_lightning_damage_+%_final", 1, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_attack_speed_+%_final", 1, {  } },
+		{ "active_skill_projectile_damage_+%_final_for_each_remaining_chain", 0.25, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -30, baseMultiplier = 0.7, levelRequirement = 0, cost = { Mana = 10, }, },
@@ -7947,7 +7947,7 @@ skills["SpearfieldPlayer"] = {
 		{ "hazard_rearm_%_chance", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_attack_speed_+%_final", 1, { 0 } },
+		{ "spear_wall_maximum_active_spears", 1, { 0 } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -30, levelRequirement = 0, cost = { Mana = 5, }, },
@@ -8150,7 +8150,7 @@ skills["SpiralVolleyPlayer"] = {
 		{ "base_number_of_projectiles", 0.2, {  } },
 	},
 	altQualityStats = {
-		{ "chance_%_to_double_effect_of_removing_charges", 1.5, {  } },
+		{ "chance_%_to_double_effect_of_removing_charges", 1, {  } },
 	},
 	levels = {
 		[1] = { baseMultiplier = 0.66, levelRequirement = 0, cost = { Mana = 6, }, },
@@ -9012,7 +9012,7 @@ skills["ThunderousLeapPlayer"] = {
 		{ "thunderous_leap_%_chance_for_shocked_ground_when_detonating", 1.5, {  } },
 	},
 	altQualityStats = {
-		{ "slam_aftershock_chance_%", 2, {  } },
+		{ "slam_aftershock_chance_%", 1, {  } },
 	},
 	levels = {
 		[1] = { baseMultiplier = 1.1, levelRequirement = 0, cost = { Mana = 11, }, },
@@ -10044,7 +10044,7 @@ skills["TwisterPlayer"] = {
 		{ "twister_%_chance_for_additional_twister", 1, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_projectile_speed_+%_final", 1, {  } },
+		{ "active_skill_quality_duration_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -20, baseMultiplier = 0.8, levelRequirement = 0, cost = { Mana = 4, }, },
@@ -10405,7 +10405,7 @@ skills["VoltaicMarkPlayer"] = {
 		{ "thaumaturgist_mark_hit_damage_electrocute_multiplier_+%", 1, {  } },
 	},
 	altQualityStats = {
-		{ "base_mana_cost_-%", 2.5, {  } },
+		{ "thaumaturgist_mark_damage_buff_damage_%_to_gain_as_lightning", 0.5, {  } },
 	},
 	levels = {
 		[1] = { cooldown = 0.5, levelRequirement = 0, storedUses = 1, cost = { Mana = 18, }, },
@@ -10540,7 +10540,7 @@ skills["WhirlingSlashPlayer"] = {
 		{ "sandstorm_swipe_storm_damage_+%_final_per_stage", 2, { 1 } },
 	},
 	altQualityStats = {
-		{ "active_skill_attack_speed_+%_final", 0.5, {  } },
+		{ "windstorm_gain_all_damage_%_as_corresponding_element_if_empowered", 0.75, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -30, baseMultiplier = 0.7, levelRequirement = 0, cost = { Mana = 5, }, },
@@ -10756,7 +10756,7 @@ skills["WhirlwindLancePlayer"] = {
 		{ "sandstorm_swipe_storm_damage_+%_final_per_stage", 2, { 1 } },
 	},
 	altQualityStats = {
-		{ "windstorm_gain_all_damage_%_as_corresponding_element_if_empowered", 2.5, { 1 } },
+		{ "windstorm_gain_all_damage_%_as_corresponding_element_if_empowered", 0.75, { 1 } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -40, baseMultiplier = 1.1, levelRequirement = 0, cost = { Mana = 6, }, },
@@ -11127,7 +11127,7 @@ skills["TriggeredWindDancerPlayer"] = {
 		{ "active_skill_base_area_of_effect_radius", 0.2, {  } },
 	},
 	altQualityStats = {
-		{ "wind_dancer_damage_+%_final_per_stage", 2.5, {  } },
+		{ "wind_dancer_damage_+%_final_per_stage", 2, {  } },
 	},
 	levels = {
 		[1] = { baseMultiplier = 0.2, cooldown = 0.25, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
