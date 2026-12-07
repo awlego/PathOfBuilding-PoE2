@@ -2695,7 +2695,7 @@ skills["SupportImpalePlayer"] = {
 }
 skills["SupportChargeInhibitionPlayer"] = {
 	name = "Charge Inhibitor",
-	description = "Supports any Skill you use or Trigger yourself. While you have Charges, Supported Skills deal more Damage, but cannot Consume Charges.",
+	description = "Supports any Skill you use or Trigger yourself, causing it to deal more Damage if you have a Charge but prevents it from consuming Charges. Cannot Support Skills which require Charges to be used.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowSkill, SkillType.CrossbowAmmoSkill, SkillType.Spell, SkillType.DegenOnlySpellDamage, },
@@ -2711,21 +2711,17 @@ skills["SupportChargeInhibitionPlayer"] = {
 			label = "Charge Inhibitor",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "FrenzyCharge", threshold = 1 }),
-					mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "PowerCharge", threshold = 1 }),
-					mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "EnduranceCharge", threshold = 1 }),
-				},
-			},
 			baseFlags = {
 			},
+			-- PREVIEW 1.0 (vaal.tools, KingKongor gameplay preview): "Supported Skills deal 15% more Damage if you have
+			-- a Charge", replacing 4% more per Charge type or Infusion type; Infusions are no longer involved
+			baseMods = {
+				mod("Damage", "MORE", 15, 0, 0, { type = "MultiplierThreshold", var = "TotalCharges", threshold = 1 }),
+			},
 			constantStats = {
-				{ "support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type", 4 },
 			},
 			stats = {
 				"cannot_consume_power_frenzy_endurance_charges",
-				"cannot_consume_infusions",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -3730,6 +3726,11 @@ skills["SupportPerfectionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
+			},
+			-- PREVIEW 1.0 patch notes: the Perfection Buff stacks up to 3 times (was 4), each stack granting 8% more
+			-- Damage (was 5%). The stack count is a config option; applied to the Supported Skill only.
+			baseMods = {
+				mod("Damage", "MORE", 8, 0, 0, { type = "Multiplier", var = "PerfectionStack", limit = 3 }),
 			},
 			constantStats = {
 				{ "gain_X_perfection_on_successful_perfect_timing", 1 },
@@ -5688,6 +5689,12 @@ skills["SupportTasaliosRhythmPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
+			},
+			-- PREVIEW 1.0 patch notes: each stack of Rhythm grants Supported Skills 15% more damage (was 10%) and a 50%
+			-- shorter Perfect Timing window (was 30%); stacks up to 3 times (was 5). The stack count is a config option;
+			-- the Perfect Timing window is not modelled.
+			baseMods = {
+				mod("Damage", "MORE", 15, 0, 0, { type = "Multiplier", var = "TasaliosRhythmStack", limit = 3 }),
 			},
 			constantStats = {
 				{ "gain_X_tasalios_perfection_on_perfect_timing", 1 },

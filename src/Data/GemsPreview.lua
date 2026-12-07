@@ -433,6 +433,88 @@ for _, def in ipairs({
 	gems["Metadata/Items/Gems/SkillGem" .. def[2] .. "Support"] = supportGem(def[1], def[2], def[3], def[4], def[5], def[6])
 end
 
+-- 1.0 patch notes: gem gap-fill, round two (see the matching section of Data/Skills/act_preview.lua). Break Endurance and
+-- Break Posture are the 0.5 export's entries (removed in 9c93232fb), with Break Endurance moved into the Armour Break
+-- family by the notes; Dreamer's Knell and Arctic Spark (Empowered Sparks II) are from poe2db.tw.
+gems["Metadata/Items/Gems/SkillGemEnduranceChargeOnArmourBreakSupport"] = {
+	name = "Break Endurance",
+	gameId = "Metadata/Items/Gem/SupportGemBreakEndurance",
+	variantId = "EnduranceChargeOnArmourBreakSupport",
+	grantedEffectId = "SupportEnduranceChargeOnArmourBreak",
+	tags = {
+		support = true,
+	},
+	gemType = "Support",
+	gemFamily = "Armour Break",
+	tagString = "",
+	reqStr = 100,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 1,
+}
+gems["Metadata/Items/Gems/SkillGemDazedBreakSupport"] = {
+	name = "Break Posture",
+	gameId = "Metadata/Items/Gems/SupportGemBreakPosture",
+	variantId = "DazedBreakSupport",
+	grantedEffectId = "SupportDazedBreakPlayer",
+	tags = {
+		support = true,
+		attack = true,
+	},
+	gemType = "Support",
+	gemFamily = "Break Posture",
+	tagString = "Attack",
+	reqStr = 0,
+	reqDex = 100,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 1,
+}
+gems["Metadata/Items/Gems/SkillGemDreamersKnellSupport"] = {
+	name = "Dreamer's Knell",
+	gameId = "Metadata/Items/Gem/SupportGemDreamersKnell",
+	variantId = "DreamersKnellSupport",
+	grantedEffectId = "SupportDreamersKnellPlayer",
+	additionalGrantedEffectId1 = "TriggeredDreamersKnellPlayer",
+	tags = {
+		support = true,
+		grants_active_skill = true,
+		lineage = true,
+		attack = true,
+		area = true,
+		melee = true,
+		trigger = true,
+		duration = true,
+	},
+	gemType = "Support",
+	gemFamily = "Dreamers' Knell",
+	tagString = "Lineage, Attack, AoE, Melee, Trigger, Duration",
+	reqStr = 0,
+	reqDex = 100,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 1,
+}
+gems["Metadata/Items/Gems/SkillGemEmpoweredSparksSupportTwo"] = {
+	name = "Arctic Spark",
+	gameId = "Metadata/Items/Gems/SupportGemEmpoweredSparksTwo",
+	variantId = "EmpoweredSparksSupportTwo",
+	grantedEffectId = "SupportEmpoweredSparksPlayerTwo",
+	tags = {
+		support = true,
+		trigger = true,
+	},
+	gemType = "Support",
+	gemFamily = "Empowered Sparks",
+	tagString = "Trigger",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 100,
+	Tier = 4,
+	naturalMaxLevel = 1,
+}
+
 -- Radiance, granted by the 1.0 Radiant Grief (see the Unique items section of act_preview.lua)
 gems["Metadata/Items/Gems/SkillGemRadiance"] = {
 	name = "Radiance",
