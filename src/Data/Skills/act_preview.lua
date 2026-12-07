@@ -2199,6 +2199,107 @@ for _, def in ipairs({
 	})
 end
 
+------------------------------------------------------------------------------ 1.0 patch notes: new active skills
+-- The 1.0.0 patch notes list 51 "Added a new Skill" lines (poe2db.tw/us/Version_1.0.0, translated from the Tencent
+-- notes). The list is in alphabetical order of GGG's English names, so a translated name that matches no gem can be
+-- placed by its neighbours. Translated names that are skills already in this file:
+--   Bloodsoaked Blade = Bloodied Blade, Echoing Strike = Echoing Strikes, Blade of Thunder = Blade Conduit,
+--   Blade Blast = Blade Plunge, Scavenge = Scrap Collector ("Scavenge the battlefield for scrap parts"),
+--   Smoke Cloak = Shroud ("Cloak yourself in shadow"; listed between Shock and Awe and Slicing Winds),
+--   Blind Fury = Blood Rage (the Chinese name links to poe2db's Blood_Rage page).
+-- "Exsanguinate" is poe2db's guess for a Chinese name that is not Exsanguinate's Chinese name; it sorts between
+-- Ethereal Knives and Fire Trap. That skill's English name is unknown, so nothing is added for it.
+-- The rest are new here. Sources: poe2db.tw gem pages and vaal.tools/release-1-0 (Act 5 podcast and Duelist footage).
+-- Lacerate and Cobra Lash are named by the game data (poe2db ActiveSkills pages carry the same Chinese names
+-- as the notes). Gladiator's Prowess, Sand Surge and Shock and Awe are translated names with nothing else known.
+do
+	-- Rain of Steel (level 13; poe2db.tw and vaal.tools, Munich Duelist footage 0:49): Cost 41 Mana, Attack Speed 50% of
+	-- base, Attack Damage 282%, Requires 40 Glory. Fires 18 Projectiles in a 9 by 3 metre storm, impact radius 0.8 metres.
+	-- How many swords hit one target is unknown, so it shows one sword's average Hit. Glory is not modelled.
+	previewSkill({
+		id = "RainOfSteelPlayer", name = "Rain of Steel", color = 1, weaponTypes = oneHandOrTwoHandSword,
+		types = { SkillType.Area, SkillType.Melee, SkillType.Projectile, SkillType.Triggers, SkillType.Sustained, SkillType.Duration },
+		description = "Build Glory by Heavy Stunning enemies. When you have maximum Glory, you can call forth a hail of swords at the target location. Each sword damages enemies as it lands and leaves behind a Buried Blade." .. P2DB .. "level 13: Cost 41 Mana, Attack Speed 50% of base, Attack Damage 282%. Requires 40 Glory to use; generates 200% of Monster Power as Glory when you Heavy Stun a target. Fires 18 Projectiles which Trigger Buried Blade on impact, +10 to Limit for Buried Blade Triggered this way. Storm 9 by 3 metres, impact radius 0.8 metres. Shown as one sword's average Hit: how many of the 18 hit one target is unknown. Glory is not modelled, and the Buried Blade tab shows no numbers.)",
+		spec = { damage = 2.82, mana = 41, attackSpeed = -50 },
+		statSets = {
+			statSet("Sword Impact", { attack = true, area = true, projectile = true }, nil, {
+				{ "active_skill_base_area_of_effect_radius", 8 },
+			}, { "is_area_damage", "base_skill_show_average_damage_instead_of_dps" }),
+			unknownStatSet("Buried Blade", { attack = true, area = true }),
+		},
+	})
+
+	-- Arcane Parry (level 13; poe2db.tw and vaal.tools, Act 5 podcast 57:28): Reservation 30 Spirit
+	utilitySkill({
+		id = "ArcaneParryPlayer", name = "Arcane Parry", spirit = 30, unknown = { "Arcane Wave" },
+		types = { SkillType.Buff, SkillType.Persistent, SkillType.HasReservation, SkillType.Triggers, SkillType.Duration },
+		description = "While active, imbues your Parry with Arcane Force over time. When fully imbued, your next successful Parry will Trigger an Arcane Wave, applying the Parried Debuff to all enemies Hit and enhancing your weapons with Mana Leech for a short duration." .. P2DB .. "level 13: Reservation 30 Spirit. Fully imbues your Parry in 4 seconds; +4 metres to Parry Range while fully Imbued. The Arcane Wave tab shows no numbers and the Mana Leech is not modelled, so this only reserves Spirit.)",
+	})
+	skills["ArcaneParryPlayer"].color = 1
+
+	-- Seething Metal (level 13; vaal.tools, Act 5 podcast 57:15, a partly hidden tooltip): Reservation 30 Spirit, Requires a Sword
+	utilitySkill({
+		id = "SeethingMetalPlayer", name = "Seething Metal", spirit = 30, weaponTypes = oneHandOrTwoHandSword, unknown = { "Floating Swords" },
+		types = { SkillType.Buff, SkillType.Persistent, SkillType.HasReservation, SkillType.Area, SkillType.Projectile, SkillType.Triggers, SkillType.Duration },
+		description = "While active, Buried Blades in your Presence are Liquefied into floating swords that travel with you, and the accumulated swords are fired at enemies. (Preview, vaal.tools from the Act 5 podcast, level 13: Reservation 30 Spirit, Requires One Hand Sword or Two Hand Sword, Can have up to 8 floating swords. Most of the tooltip was covered; Cooldown Recovery Rate modifies Buried Blade Liquefying, and modifiers to the number of Projectiles give a Surpassing chance for an additional sword. This text is pieced together from those fragments. The swords' damage was not shown, so this only reserves Spirit.)",
+	})
+	skills["SeethingMetalPlayer"].color = 1
+
+	-- Cloak of Darkness (level 14; poe2db.tw and vaal.tools, Act 5 podcast 57:05): Reservation 60 Spirit
+	utilitySkill({
+		id = "CloakOfDarknessPlayer", name = "Cloak of Darkness", spirit = 60,
+		types = { SkillType.Buff, SkillType.Persistent, SkillType.HasReservation },
+		description = "Coalesce the shadows around you to protect you from harm. While active, any Darkness that you consume will be converted into Guard." .. P2DB .. "level 14: Reservation 60 Spirit, Requires Level 58. Gain 10 Guard per Darkness consumed; Guard duration is 4 seconds. Darkness is not modelled, so this only reserves Spirit.)",
+	})
+
+	-- Lacerate and Cobra Lash: in the game files (poe2db ActiveSkills pages), with no gem tooltip anywhere
+	previewSkill({
+		id = "LaceratePlayer", name = "Lacerate", color = 1,
+		weaponTypes = { ["One Hand Sword"] = true, ["Two Hand Sword"] = true, ["One Hand Axe"] = true, ["Two Hand Axe"] = true },
+		types = { SkillType.Area, SkillType.Melee, SkillType.Physical, SkillType.AttackInPlace },
+		description = "Slashes twice, releasing waves of force that damage enemies they hit. Enemies in the middle of the slashes can be hit by both. The slashes will have a chance to inflict Bleeding in Blood Stance, or have a wider angle in Sand Stance. Can be used with Axes and Swords. (Preview: the game files' description (poe2db.tw ActiveSkills); no tooltip with numbers has been shown, so it can't be calculated yet.)",
+		spec = { mana = 0 },
+		statSets = { unknownStatSet("Slashes", { attack = true, melee = true, area = true }) },
+	})
+	previewSkill({
+		id = "CobraLashPlayer", name = "Cobra Lash", color = 2, weaponTypes = nil,
+		types = { SkillType.RangedAttack, SkillType.Projectile, SkillType.ProjectilesFromUser, SkillType.Damage, SkillType.Triggerable, SkillType.Chaos, SkillType.Chains, SkillType.AttackInPlace },
+		description = "Fires a poisonous projectile based on your weapon that will chain between enemies. (Preview: the game files' description (poe2db.tw ActiveSkills); its weapon and numbers have not been shown, so it can't be calculated yet.)",
+		spec = { mana = 0 },
+		statSets = { unknownStatSet("Cobra Lash", { attack = true, projectile = true }) },
+	})
+
+	-- Named only, by a translation in the patch notes. Neither their kind nor their numbers are known.
+	for _, def in ipairs({
+		{ "GladiatorsProwessPlayer", "Gladiator's Prowess", "a Chinese name (it sorts between Freezing Trap and Grim Bargain)" },
+		{ "SandSurgePlayer", "Sand Surge", "a Chinese name that the monster skill Sandblast also has, so it may be called Sandblast (it sorts between Sand Scour and Scrap Collector)" },
+		{ "ShockAndAwePlayer", "Shock and Awe", "a Chinese name (it sorts between Shadow Extraction and Shroud)" },
+	}) do
+		previewSkill({
+			id = def[1], name = def[2], color = 4, weaponTypes = nil, types = { },
+			description = "(Preview: named only in the 1.0 patch notes, as a translation of " .. def[3] .. ". What it does has not been shown.)",
+			spec = { mana = 0 },
+			statSets = { unknownStatSet(def[2], { }) },
+		})
+		skills[def[1]].skillTypes[SkillType.Attack] = nil
+	end
+
+	-- Scrap Collector (Scavenge in the notes) now has a tooltip (level 12; poe2db.tw and vaal.tools): Reservation 30 Spirit,
+	-- Persistent, Remnant. It replaces the Act 5 demo's buff icon text.
+	local scrap = skills["ScrapCollectorPlayer"]
+	scrap.skillTypes[SkillType.Persistent] = true
+	scrap.skillTypes[SkillType.HasReservation] = true
+	scrap.skillTypes[SkillType.GeneratesRemnants] = true
+	for _, entry in ipairs(scrap.levels) do
+		entry.cost = nil
+		entry.spiritReservationFlat = 30
+	end
+	scrap.description = "Scavenge the battlefield for scrap parts to use as explosives. While active, your Traps and Grenades leave behind Scrap Remnants when they detonate. Collecting Scraps will let you gain Ordnance which allow extra uses of your Trap and Grenade cooldowns." .. P2DB .. "level 12: Reservation 30 Spirit, Requires Level 46. 58% Surpassing Chance to spawn a Scrap Part Remnant when one of your Grenades or Traps Detonates; Scrap Remnants last for 8 seconds; Gain an Ordnance after collecting 4 Scrap Parts; Ordnance can be used to bypass the cooldown of Grenade and Trap Skills; Maximum 3 Ordnance. Remnants and Ordnance are not modelled, so this only reserves Spirit.)"
+
+	-- Grim Bargain: vaal.tools shows a level 13 tooltip (ExileCon Day 2 52:08): still 60 Spirit, Gain 3 Darkness on Critical Hit
+	skills["GrimBargainPlayer"].description = skills["GrimBargainPlayer"].description:gsub("%)$", " A later level 13 tooltip (vaal.tools, ExileCon Day 2) shows Reservation 60 Spirit and Gain 3 Darkness on Critical Hit.)")
+end
+
 ----------------------------------------------------------------------------------------------------- Unique items
 -- Radiant Grief (1.0): "Grants Skill: Level 19 Radiance" replaces 0.5's "Enemies in your Presence are Ignited as though
 -- dealt 200 Base Fire Damage". Source: the item tooltip shown on ExileCon 2026 Day 1 (2:53:42), transcribed by poe2db as
