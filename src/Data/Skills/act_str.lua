@@ -8781,6 +8781,7 @@ skills["ExplosiveShotPlayer"] = {
 				"can_perform_skill_while_moving",
 				"should_use_additive_aiming_animation",
 				"base_skill_show_average_damage_instead_of_dps",
+				"never_ignite",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -8826,7 +8827,8 @@ skills["ExplosiveShotPlayer"] = {
 			},
 		},
 		[2] = {
-			label = "Explosion",
+			label = "Ignite Explosion",
+			previewUnknown = true,
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "explosive_shot",
 			baseFlags = {
@@ -8862,6 +8864,7 @@ skills["ExplosiveShotPlayer"] = {
 				"can_perform_skill_while_moving",
 				"should_use_additive_aiming_animation",
 				"base_skill_show_average_damage_instead_of_dps",
+				"never_ignite",
 				"is_area_damage",
 				"display_statset_hide_usage_stats",
 			},
