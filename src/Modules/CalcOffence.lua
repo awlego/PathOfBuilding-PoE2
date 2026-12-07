@@ -2518,6 +2518,14 @@ function calcs.offence(env, actor, activeSkill)
 		skillModList:NewMod("PhysicalMax", "BASE", m_floor(output.ManaCost * multiplier), "Sacrificial Zeal", ModFlag.Spell)
 	end
 
+	-- Blood Price (1.0): Attacks gain Added Physical Damage equal to a percentage of their Life Cost
+	local lifeCostAsPhysical = skillModList:Sum("BASE", skillCfg, "AttackLifeCostAsAddedPhysical")
+	if lifeCostAsPhysical > 0 and output.LifeHasCost then
+		local added = m_floor(output.LifeCost * lifeCostAsPhysical / 100)
+		skillModList:NewMod("PhysicalMin", "BASE", added, "Life Cost", ModFlag.Attack)
+		skillModList:NewMod("PhysicalMax", "BASE", added, "Life Cost", ModFlag.Attack)
+	end
+
 	runSkillFunc("preDamageFunc")
 
 	-- Handle corpse and enemy explosions
