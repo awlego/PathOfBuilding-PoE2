@@ -252,7 +252,7 @@ describe("TestAttacks", function()
 			{ gemId = "Metadata/Items/Gems/SkillGemPlayerDefaultSpear", level = 4, dps = 32.8 },
 			{ gemId = "Metadata/Items/Gems/SkillGemWhirlingSlash", level = 1, dps = 11.8 },
 			{ gemId = "Metadata/Items/Gems/SkillGemPlayerDefaultSpearThrow", level = 4, dps = 28.8 },
-			{ gemId = "Metadata/Items/Gems/SkillGemTwister", level = 2, dps = 17.5 },
+			{ gemId = "Metadata/Items/Gems/SkillGemTwister", level = 2, dps = 14.1 }, -- 1.0: 65-171% (was 80-232%); 0.5 tooltip was 17.5
 		}
 		for _, skill in ipairs(skills) do
 			local group = {
