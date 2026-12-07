@@ -39,7 +39,7 @@ itemBases["Winged Spear"] = {
 	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw",
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 12, PhysicalMax = 22, CritChanceBase = 5, AttackRateBase = 1.7, Range = 15, },
+	weapon = { PhysicalMin = 12, PhysicalMax = 22, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
 	req = { level = 16, str = 12, dex = 25, },
 }
 itemBases["War Spear"] = {
@@ -49,7 +49,7 @@ itemBases["War Spear"] = {
 	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw\n(25-35)% increased Projectile Speed with this Weapon",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 16, PhysicalMax = 27, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
+	weapon = { PhysicalMin = 16, PhysicalMax = 27, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 21, str = 14, dex = 31, },
 }
 itemBases["Forked Spear"] = {
@@ -89,7 +89,7 @@ itemBases["Crossblade Spear"] = {
 	tags = { default = true, karui_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw\nPrevent +(3-7)% of Damage from Deflected Hits",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 25, PhysicalMax = 52, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
+	weapon = { PhysicalMin = 25, PhysicalMax = 52, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 45, str = 26, dex = 63, },
 }
 itemBases["Seaglass Spear"] = {
@@ -129,7 +129,7 @@ itemBases["Helix Spear"] = {
 	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw",
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 37, PhysicalMax = 68, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
+	weapon = { PhysicalMin = 37, PhysicalMax = 68, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 65, str = 36, dex = 89, },
 }
 itemBases["Steelhead Spear"] = {
@@ -159,7 +159,7 @@ itemBases["Swift Spear"] = {
 	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw\n(25-35)% increased Projectile Speed with this Weapon",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 32, PhysicalMax = 53, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
+	weapon = { PhysicalMin = 32, PhysicalMax = 53, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 51, str = 29, dex = 71, },
 }
 itemBases["Branched Spear"] = {
@@ -240,7 +240,7 @@ itemBases["Runeforged Winged Spear"] = {
 	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, runeforged = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw",
 	implicitModTypes = { },
-	weapon = { LightningMin = 0, LightningMax = 125, CritChanceBase = 5, AttackRateBase = 1.7, Range = 15, },
+	weapon = { LightningMin = 0, LightningMax = 125, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
 	req = { level = 40, str = 23, dex = 56, },
 }
 itemBases["Runeforged War Spear"] = {
@@ -250,7 +250,7 @@ itemBases["Runeforged War Spear"] = {
 	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, runeforged = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw\n(25-35)% increased Projectile Speed with this Weapon",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 59, PhysicalMax = 98, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
+	weapon = { PhysicalMin = 59, PhysicalMax = 98, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 40, str = 23, dex = 56, },
 }
 itemBases["Runeforged Forked Spear"] = {
@@ -290,7 +290,7 @@ itemBases["Soaring Spear"] = {
 	tags = { default = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw",
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 35, PhysicalMax = 65, CritChanceBase = 5, AttackRateBase = 1.7, Range = 15, },
+	weapon = { PhysicalMin = 35, PhysicalMax = 65, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
 	req = { level = 70, str = 41, dex = 115, },
 }
 itemBases["Pronged Spear"] = {
@@ -320,7 +320,7 @@ itemBases["Flying Spear"] = {
 	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw\n(25-35)% increased Projectile Speed with this Weapon",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 46, PhysicalMax = 77, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
+	weapon = { PhysicalMin = 46, PhysicalMax = 77, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 78, str = 50, dex = 127, },
 }
 itemBases["Grand Spear"] = {
@@ -360,7 +360,7 @@ itemBases["Akoyan Spear"] = {
 	tags = { default = true, karui_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw",
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 39, PhysicalMax = 72, CritChanceBase = 7, AttackRateBase = 1.6, Range = 15, },
+	weapon = { PhysicalMin = 39, PhysicalMax = 72, CritChanceBase = 7.5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 78, str = 50, dex = 127, int = 90, },
 }
 			end

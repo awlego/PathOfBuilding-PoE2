@@ -119,7 +119,7 @@ itemBases["Heavy Bow"] = {
 	tags = { bow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
 	weapon = { PhysicalMin = 45, PhysicalMax = 75, CritChanceBase = 5, AttackRateBase = 1.2, Range = 120, },
-	req = { level = 65, dex = 114, },
+	req = { level = 61, dex = 114, },
 }
 itemBases["Snakewood Shortbow"] = {
 	type = "Bow",

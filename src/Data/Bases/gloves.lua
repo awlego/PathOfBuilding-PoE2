@@ -448,7 +448,7 @@ itemBases["Engraved Bracers"] = {
 	tags = { armour = true, default = true, dex_armour = true, gloves = true, },
 	implicitModTypes = { },
 	armour = { Evasion = 148, },
-	req = { level = 65, dex = 80, },
+	req = { level = 61, dex = 80, },
 }
 itemBases["Hunting Bracers"] = {
 	type = "Gloves",
@@ -1765,7 +1765,7 @@ itemBases["Utility Wraps"] = {
 	tags = { armour = true, default = true, dex_int_armour = true, gloves = true, },
 	implicitModTypes = { },
 	armour = { Evasion = 81, EnergyShield = 25, },
-	req = { level = 65, dex = 44, int = 44, },
+	req = { level = 61, dex = 44, int = 44, },
 }
 itemBases["Bandage Wraps"] = {
 	type = "Gloves",

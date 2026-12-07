@@ -3649,6 +3649,10 @@ local specialModList = {
 	-- Extra skill/support
 	["grants skill: spear throw"] = { }, -- Display-only; granted by CharacterMeleeSkills.
 	["grants skill: shrapnel trap"] = { }, -- Display-only; predicted 1.0 trap bases grant it through CharacterMeleeSkills (Modules/Data.lua).
+	-- Display-only 1.0 mace base implicits (no calc support for Aftershock chance, flat armour break or Sundered Armour).
+	["empowered slams have (%d+)%% chance to cause an aftershock"] = { },
+	["hits break (%d+) armour"] = { },
+	["(%d+)%% chance to inflict sundered armour when hitting enemies with fully broken armour"] = { },
 	["grants skill: (%D+)"] = function(_, skill) return grantedExtraSkill(skill, 1) end,
 	["grants skill: level (%d+) (.+)"] = function(num, _, skill) return grantedExtraSkill(skill, num) end,
 	["[ct][ar][si][tg]g?e?r?s? level (%d+) (.+) when equipped"] = function(num, _, skill) return triggerExtraSkill(skill, num) end,
@@ -5013,6 +5017,8 @@ local specialModList = {
 	["wand attacks fire an additional projectile"] = { mod("ProjectileCount", "BASE", 1, nil, ModFlag.Wand) },
 	["loads? an additional bolt"] = { mod("CrossbowBoltCount", "BASE", 1, nil, ModFlag.Crossbow, { type = "SkillType", skillType = SkillType.CrossbowSkill }) },
 	["loads? (%d+) additional bolts?"] = function(num) return { mod("CrossbowBoltCount", "BASE", num, nil, ModFlag.Crossbow, { type = "SkillType", skillType = SkillType.CrossbowSkill }) } end,
+	["rain skills fire (%d+) additional projectiles?"] = function(num) return { mod("ProjectileCount", "BASE", num, nil, 0, 0, { type = "SkillType", skillType = SkillType.Rain }) } end,
+	["bolts pierce (%d+) additional targets?"] = function(num) return { mod("PierceCount", "BASE", num, nil, ModFlag.Crossbow) } end,
 	["grenade skills fire an additional projectile"] = { mod("ProjectileCount", "BASE", 1, nil, ModFlag.Projectile, { type = "SkillType", skillType = SkillType.Grenade })},
 	["grenades have (%d+)%% chance to activate a second time"] = function(num) return { mod("GrenadeActivateTwice", "BASE", num, { type = "SkillType", skillType = SkillType.Grenade })} end,
 	["skills fire an additional projectile"] = { mod("ProjectileCount", "BASE", 1) },
