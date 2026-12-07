@@ -723,6 +723,10 @@ local function doActorMisc(env, actor)
 				enemyDB:NewMod("Damage", "INC", -reduction, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
 				output.WitherEnemyDamageReduction = reduction * m_min(enemyDB:GetMultiplier("WitheredStack") or 0, 10)
 			end
+			-- Withering Collapse (predicted 1.0 keystone): Withered also raises Chaos Damage taken from Hits
+			if modDB:Flag(nil, "WitherAffectsChaosHits") then
+				enemyDB:NewMod("ChaosDamageTaken", "INC", effect, "Withering Collapse", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = 10 } )
+			end
 		end
 		if modDB:Flag(nil, "Condition:CanInflictIncision") then
 			local effect = 10 * (1 + modDB:Sum("INC", nil, "IncisionEffect") / 100)
@@ -1376,7 +1380,7 @@ function calcs.perform(env, skipEHP)
 		end
 	end
 	if archonOfUndeath or modDB:Flag(nil, "Condition:AffectedByArchonBuff") then
-		local effect = m_max(1 + modDB:Sum("INC", nil, "ArchonBuffEffect") / 100, 0)
+		local effect = m_max(1 + modDB:Sum("INC", nil, "ArchonBuffEffect") / 100, 0) * modDB:More(nil, "ArchonBuffEffect")
 		output.ArchonBuffEffect = effect
 		local scale = effect * (archonOfUndeath and output.ArchonUptime / 100 or 1)
 		local source = "Archon Buff"
