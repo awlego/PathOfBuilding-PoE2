@@ -41,18 +41,21 @@ describe("TestInfernalist", function()
 		end
 	end
 
-	it("replaces Grinning Immolation, Seething Body and Loyal Hellhound, keeping the other 0.5 node ids", function()
+	it("removes Grinning Immolation, Seething Body and Bringer of Flame, keeping the other 0.5 node ids", function()
 		local tree = main:LoadTree("1_0")
-		for _, name in ipairs({ "Grinning Immolation", "Seething Body", "Loyal Hellhound" }) do
+		for _, name in ipairs({ "Grinning Immolation", "Seething Body", "Bringer of Flame" }) do
 			assert.is_nil(infernalistNode(tree, name), name)
 		end
-		for _, name in ipairs({ "Infernal Covenant", "Vassal of K'Tash", "Loyal Pack", "Pyromantic Pact", "Bringer of Flame" }) do
+		for _, name in ipairs({ "Infernal Covenant", "Vassal of K'Tash", "Loyal Pack", "Loyal Hellhound", "Pyromantic Pact" }) do
 			assert.is_not_nil(infernalistNode(tree, name), name)
 		end
 		-- same passive, same id
 		assert.are.equals("Pyromantic Pact", tree.nodes[13174].dn)
 		assert.are.equals("Altered Flesh", tree.nodes[18348].dn)
-		assert.are.equals("Loyal Pack", tree.nodes[17754].dn)
+		assert.are.equals("Loyal Hellhound", tree.nodes[17754].dn)
+		-- 1.0 patch notes: Loyal Pack is a new node behind Loyal Hellhound; Altered Flesh takes Physical as Fire
+		assert.are.equals("Loyal Pack", tree.nodes[212].dn)
+		assert.are.equals("15% of Physical Damage taken as Fire Damage", tree.nodes[18348].sd[1])
 		-- the 0.5 tree is untouched
 		local old = main:LoadTree("0_5")
 		assert.is_not_nil(infernalistNode(old, "Grinning Immolation"))
@@ -101,6 +104,7 @@ describe("TestInfernalist", function()
 		assert.is_true(linked("Critical Chance", "Infernal Covenant"))
 		assert.is_true(linked("Minion Life", "Pyromantic Pact"))
 		assert.is_true(linked("Infernal Covenant", "Covenant of K'Tash"))
+		assert.is_true(linked("Flammability Magnitude", "Loyal Hellhound"))
 	end)
 
 	it("parses every line except the mechanics PoB has no model for", function()
