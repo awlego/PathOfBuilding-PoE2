@@ -995,17 +995,10 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 		selectActiveSkillById(build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList], "TriggeredCorruptingCryPlayer")
 
-		local baseCorruptingCryDps = build.calcsTab.mainOutput.CorruptingBloodDPS -- placeholder/input is 10
-
-		build.configTab.input.conditionCorruptingCryStages = 5
-		build.configTab:BuildModList()
-		runCallback("OnFrame")
-		assert.True(baseCorruptingCryDps > build.calcsTab.mainOutput.CorruptingBloodDPS)
-
-		build.configTab.input.conditionCorruptingCryStages = 100 -- test limit
-		build.configTab:BuildModList()
-		runCallback("OnFrame")
-		assert.True(baseCorruptingCryDps == build.calcsTab.mainOutput.CorruptingBloodDPS)
+		-- 1.0 reworked Corrupted Blood into a Life-loss pool PoB does not model, so the old DoT is disabled
+		local mainSkill = build.calcsTab.mainEnv.player.mainSkill
+		assert.are.equals("TriggeredCorruptingCryPlayer", mainSkill.activeEffect.grantedEffect.id)
+		assert.is_not_nil(mainSkill.disableReason:match("^Preview:"))
 	end)
 
 	it("support-granted active skills inherit the linked active skill level", function()
@@ -1018,14 +1011,15 @@ describe("TestSkills", function()
 			assert.is_not_nil(activeSkill)
 			assert.are.equals(20, activeSkill.activeEffect.level)
 			assert.are.equals("TriggeredCorruptingCryPlayer", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.id)
-			return build.calcsTab.mainOutput.CorruptingBloodDPS
+			return build.calcsTab.mainEnv.player.mainSkill.activeEffect.level
 		end
 
-		local warcryFirstDps = getCorruptingCryDps("Seismic Cry 20/0  1\nCorrupting Cry I 1/0  1")
-		local supportFirstDps = getCorruptingCryDps("Corrupting Cry I 1/0  1\nSeismic Cry 20/0  1")
+		-- 1.0: Corrupted Cry deals no calculable DoT any more, so compare the inherited level instead of its DPS
+		local warcryFirstLevel = getCorruptingCryDps("Seismic Cry 20/0  1\nCorrupting Cry I 1/0  1")
+		local supportFirstLevel = getCorruptingCryDps("Corrupting Cry I 1/0  1\nSeismic Cry 20/0  1")
 
-		assert.is_not_nil(warcryFirstDps)
-		assert.are.equals(warcryFirstDps, supportFirstDps)
+		assert.are.equals(20, warcryFirstLevel)
+		assert.are.equals(warcryFirstLevel, supportFirstLevel)
 	end)
 
 	it("support-granted active skills inherit from the supported skill regardless of meta gem order", function()
@@ -2308,7 +2302,9 @@ describe("TestSkills", function()
 
 		assert.True(build.calcsTab.calcsOutput.AvgAncestralCallDamageEffect ~= nil)
 		assert.True(build.calcsTab.calcsOutput.AncestralCallUptimeRatio ~= nil)
-		assert.are.equal(3, build.calcsTab.calcsOutput.StrikeTargets)
+		-- 1.0: boosted Strikes summon 2 Ancestors hitting the same target (2 x 50% damage) instead of extra targets
+		assert.are.equal(1, build.calcsTab.calcsOutput.StrikeTargets)
+		assert.True(build.calcsTab.calcsOutput.AvgAncestralCallDamageEffect > 1)
 	end)
 
 	it("Test chance to empower additional attacks contributes to average count", function()
