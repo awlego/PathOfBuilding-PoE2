@@ -54,13 +54,18 @@ Gain Physical Thorns damage equal to 8% - 12% of maximum Life
 ]],[[
 Coward's Legacy
 Mail Belt
+Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 2
 (10-15)% reduced Flask Charges used
 Has (1-3) Charm Slot
 -(20-10) to Strength
 +(20-30) to Dexterity
 (30-40)% increased Life and Mana Recovery from Flasks
-You are considered on Low Life while at 75% of maximum Life or below instead
+{variant:2}5% increased Movement Speed
+{variant:2}You are Cursed with Despair
+{variant:1}You are considered on Low Life while at 75% of maximum Life or below instead
+{variant:2}You are always considered to be on Low Life
 ]],[[
 Darkness Enthroned
 Fine Belt
@@ -109,12 +114,16 @@ Maximum Physical Damage Reduction is 50%
 ]],[[
 Headhunter
 Heavy Belt
+Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 2
 (20-30)% increased Stun Threshold
 Has (1-3) Charm Slot
 +(40-60) to maximum Life
-+(20-40) to Strength
-+(20-40) to Dexterity
+{variant:1}+(20-40) to Strength
+{variant:2}+(10-20) to Strength
+{variant:1}+(20-40) to Dexterity
+{variant:2}+(10-20) to Dexterity
 When you kill a Rare monster, you gain its Modifiers for 60 seconds
 ]],[[
 Infernoclasp

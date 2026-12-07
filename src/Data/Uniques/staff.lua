@@ -190,11 +190,14 @@ The Sentry
 Gothic Quarterstaff
 Variant: Pre 0.1.1
 Variant: Current
-{variant:2}No Physical Damage
+Variant: 1.0 (Preview)
+{variant:2,3}No Physical Damage
 {variant:1}Adds (8-12) to (16-20) Fire Damage
-{variant:2}Adds (25-32) to (40-50) Fire Damage
+{variant:2,3}Adds (25-32) to (40-50) Fire Damage
 {variant:2}+(30-50) to Accuracy Rating
-+20% to Fire Resistance
+{variant:3}Ignites you inflict deal Damage 10% faster for each Ignite you've inflicted Recently, up to a maximum of 200% faster
+{variant:1,2}+20% to Fire Resistance
+{variant:3}+(20-30)% to Fire Resistance
 100% increased Flammability Magnitude
 30% increased Light Radius
 ]],[[
@@ -238,7 +241,7 @@ Grants Skill: Level (1-20) Feast of Flesh
 {variant:7}{desecrated}(100-160)% increased Elemental Damage
 {variant:11}{desecrated}Enemies you kill have a (5-10)% chance to explode, dealing a quarter of their maximum Life as Chaos damage
 {variant:9}{desecrated}Enemies you Curse have -(8-5)% to Chaos Resistance
-{variant:10}{desecrated}(20-30)% chance to inflict Bleeding on Hit
+{variant:10}{desecrated}(40-50)% increased Pin buildup
 {variant:8}{desecrated}(6-10)% increased Spirit Reservation Efficiency
 {variant:12}{desecrated}(28-56)% increased Magnitude of Unholy Might buffs you grant
 {variant:12}{desecrated}You have Unholy Might

@@ -18,12 +18,18 @@ Birth of Fury
 Stone Greaves
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Firewalker
 {variant:1}15% increased Movement Speed
-{variant:2}20% increased Movement Speed
+{variant:2,3}20% increased Movement Speed
 +(40-60) to maximum Life
+{variant:3}+(40-60) to Armour
+{variant:3}25% of Armour also applies to Fire Damage
 {variant:1}+(10-20)% to Fire Resistance
-{variant:2}+(20-30)% to Fire Resistance
-Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to 10% of your maximum Life
+{variant:2,3}+(20-30)% to Fire Resistance
+{variant:3}You cannot be inflicted with Flammability
+{variant:1,2}Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to 10% of your maximum Life
 ]],[[
 Corpsewade
 Iron Greaves
@@ -38,10 +44,16 @@ The Infinite Pursuit
 Bronze Greaves
 Variant: Pre 0.1.1
 Variant: Current
-10% increased Movement Speed
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Bone Spear Thicket
+{variant:1,2}10% increased Movement Speed
+{variant:3}15% increased Movement Speed
 (100-150)% increased Armour
 +(80-100) to maximum Life
-(80-100)% increased Chance to be afflicted by Ailments when Hit
+{variant:3}(10-20)% increased Critical Hit Chance for Hazards
+{variant:3}50% increased Critical Damage Bonus for Hazards
+{variant:1,2}(80-100)% increased Chance to be afflicted by Ailments when Hit
 {variant:1}20% increased Movement Speed while affected by an Ailment
 {variant:2}25% increased Movement Speed while affected by an Ailment
 ]],[[
@@ -102,12 +114,18 @@ Steeltoe Boots
 Source: No longer obtainable
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Thunderous Impact
 {variant:1}(10-15)% increased Movement Speed
 {variant:2}(10-20)% increased Movement Speed
-(40-60)% increased Evasion Rating
-+(3-5)% to Maximum Lightning Resistance
+{variant:3}(15-25)% increased Movement Speed
+{variant:1,2}(40-60)% increased Evasion Rating
+{variant:3}(80-100)% increased Evasion Rating
+{variant:3}+(10-15) to Dexterity
+{variant:1,2}+(3-5)% to Maximum Lightning Resistance
 {variant:1}+(25-35)% to Lightning Resistance
-{variant:2}+(30-50)% to Lightning Resistance
+{variant:2,3}+(30-50)% to Lightning Resistance
 ]],
 -- Boots: Energy Shield
 [[
@@ -182,14 +200,25 @@ The Knight-errant
 Mail Sabatons
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
 10% increased Movement Speed
 (30-50)% increased Armour and Evasion
 +(30-50) to Stun Threshold
 {variant:2}+(30-50) to Ailment Threshold
-Iron Reflexes
+{variant:1,2}Iron Reflexes
+{variant:3}You gain 1 Valour per metre you move
+{variant:3}Valour replaces Rage, and each point grants 1% more Armour and Evasion, up to a maximum of 40% more
+{variant:3}Alternating every 5 seconds:
+{variant:3}100% increased Armour
+{variant:3}100% increased Evasion Rating
+{variant:3}+(30-50) to Stun Threshold and Ailment Threshold
 ]],[[
 Obern's Bastion
 Stacked Sabatons
+Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:2}Grants Skill: Level (1-20) Bastion of Light
 (150-200)% increased Armour and Evasion
 (20-25) Life Regeneration per second
 200% increased Stun Recovery
@@ -271,13 +300,15 @@ Source: Drops from unique{Arbiter of Ash} in normal{The Burning Monolith}
 Variant: Pre 0.4.0
 Variant: Pre 0.5.0
 Variant: Current
-(15-30)% increased Movement Speed
+Variant: 1.0 (Preview)
+{variant:1,2,3}(15-30)% increased Movement Speed
+{variant:4}30% increased Movement Speed
 {variant:1}(60-80)% increased Armour, Evasion and Energy Shield
 {variant:2}(100-150)% increased Armour, Evasion and Energy Shield
-{variant:3}(200-250)% increased Armour, Evasion and Energy Shield
+{variant:3,4}(200-250)% increased Armour, Evasion and Energy Shield
 Dodge Roll avoids all Hits
-{variant:3}Gain Overencumbrance for 4 seconds when you Dodge Roll
-{variant:3}Your speed is Unaffected by Slows while Sprinting
+{variant:3,4}Gain Overencumbrance for 4 seconds when you Dodge Roll
+{variant:3,4}Your speed is Unaffected by Slows while Sprinting
 {variant:1,2}10% less Movement and Skill Speed per Dodge Roll in the past 20 seconds
 ]],
 }

@@ -51,16 +51,18 @@ Blackflame
 Amethyst Ring
 Variant: Pre 0.5.0
 Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 1
 {tags:chaos}+(7-13)% to Chaos Resistance
 {tags:mana}(15-30)% increased Mana Regeneration Rate
 {tags:fire}Ignite you inflict deals Chaos Damage instead of Fire Damage
 {variant:1}{tags:fire}50% increased Ignite Magnitude
-{variant:2}{tags:fire}(80-100)% increased Ignite Magnitude
+{variant:2,3}{tags:fire}(80-100)% increased Ignite Magnitude
 {variant:1}{tags:fire}50% increased Ignite Duration on Enemies
-{variant:2}{tags:fire}(60-75)% reduced Ignite Duration on Enemies
+{variant:2,3}{tags:fire}(60-75)% reduced Ignite Duration on Enemies
 {variant:2}{tags:fire,chaos}Withered you inflict also increases Fire Damage taken
-{variant:2}{tags:fire}Withered does not expire on Enemies Ignited by you
+{variant:3}{tags:fire,chaos}Withered you inflict also increases Fire Hit Damage taken by Enemies
+{variant:2,3}{tags:fire}Withered does not expire on Enemies Ignited by you
 ]],[[
 Blackheart
 Iron Ring
@@ -216,15 +218,18 @@ Implicits: 1
 Icefang Orbit
 Iron Ring
 League: Dawn of the Hunt
+Variant: Current
+Variant: 1.0 (Preview)
 Requires Level 36
 Implicits: 1
 {tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
 {tags:physical,attack}Adds (5-7) to (9-13) Physical Damage to Attacks
 {tags:attribute}+(20-30) to Dexterity
-(10-20)% chance to Poison on Hit
+{variant:1}(10-20)% chance to Poison on Hit
 {tags:cold}All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you
 {tags:cold}All Damage from Hits against Poisoned targets Contributes to Chill Magnitude
-(15-25)% increased Magnitude of Poison you inflict
+{variant:1}(15-25)% increased Magnitude of Poison you inflict
+{variant:2}(25-35)% increased Magnitude of Poison you inflict
 ]],[[
 Kalandra's Touch
 Ring
@@ -309,14 +314,16 @@ Seed of Cataclysm
 Lazuli Ring
 Variant: Pre 0.5.0
 Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 1
 {tags:mana}+(20-30) to maximum Mana
-{tags:caster}(30-50)% increased Critical Hit Chance for Spells
+{variant:1,2}{tags:caster}(30-50)% increased Critical Hit Chance for Spells
+{variant:3}{tags:caster}(25-40)% increased Critical Hit Chance for Spells
 {variant:1}{tags:caster}(30-50)% increased Critical Spell Damage Bonus
-{variant:2}{tags:caster}5% reduced Critical Spell Damage Bonus per Critical Hit you've dealt with Spells Recently
+{variant:2,3}{tags:caster}5% reduced Critical Spell Damage Bonus per Critical Hit you've dealt with Spells Recently
 {tags:chaos}+(13-17)% to Chaos Resistance
 {tags:mana}10% increased Mana Cost of Skills
-{variant:2}{tags:caster}(15-30)% chance for Spell Damage with Critical Hits to be Lucky
+{variant:2,3}{tags:caster}(15-30)% chance for Spell Damage with Critical Hits to be Lucky
 ]],[[
 Snakepit
 Pearl Ring
@@ -333,14 +340,19 @@ Projectiles from Spells cannot Pierce
 The Taming
 Prismatic Ring
 League: Runes of Aldur
+Variant: Current
+Variant: 1.0 (Preview)
 Requires Level 42
 Implicits: 1
 {tags:fire,cold,lightning}+(7-10)% to all Elemental Resistances
 {tags:fire,cold,lightning}+(10-20)% to all Elemental Resistances
 {tags:fire,cold,lightning}(10-20)% increased Damage for each type of Elemental Ailment on Enemy
-Wind Skills which can be boosted by Elemental Ground Surfaces can be boosted by multiple Elemental Ground Surfaces
-Wind Skills which can be boosted by Elemental Ground Surfaces count
-as being boosted by Ignited, Shocked, and Chilled Ground
+{variant:1}Wind Skills which can be boosted by Elemental Ground Surfaces can be boosted by multiple Elemental Ground Surfaces
+{variant:1}Wind Skills which can be boosted by Elemental Ground Surfaces count
+{variant:1}as being boosted by Ignited, Shocked, and Chilled Ground
+{variant:2}Wind Skills have (25-50)% chance to count as being Empowered by Ignited Ground
+{variant:2}Wind Skills have (25-50)% chance to count as being Empowered by Shocked Ground
+{variant:2}Wind Skills have (25-50)% chance to count as being Empowered by Chilled Ground
 ]],[[
 Thief's Torment
 Emerald Ring
@@ -368,6 +380,8 @@ Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence
 Venopuncture
 Iron Ring
 League: Dawn of the Hunt
+Variant: Current
+Variant: 1.0 (Preview)
 Requires Level 36
 Implicits: 1
 {tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
@@ -375,7 +389,8 @@ Implicits: 1
 {tags:attribute}+(20-30) to Strength
 {tags:cold}All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you
 {tags:cold}All Damage from Hits against Bleeding targets Contributes to Chill Magnitude
-(10-20)% chance to inflict Bleeding on Hit
+{variant:1}(10-20)% chance to inflict Bleeding on Hit
+{variant:2}Bleeding Enemies you kill with Hits Shatter
 {tags:physical,attack}(15-25)% increased Magnitude of Bleeding you inflict
 ]],[[
 Ventor's Gamble

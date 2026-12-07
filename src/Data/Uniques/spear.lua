@@ -44,13 +44,16 @@ Adds (10-15) to (21-26) Physical Damage
 The Ordained
 Grand Spear
 League: Runes of Aldur
+Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 3
 Grants Skill: Spear Throw
 Grants Skill: Level (1-20) Righteous Descent
 25% increased Melee Strike Range with this weapon
 (150-250)% increased Physical Damage
 Adds 1 to (200-300) Lightning Damage
-+(5-8)% to Critical Hit Chance
+{variant:1}+(5-8)% to Critical Hit Chance
+{variant:2}+(3-7)% to Critical Hit Chance
 Life Leech recovers based on your Lightning damage as well as Physical damage
 Create a Fragment of Divinity in your Presence every 4 seconds
 ]],[[
@@ -110,12 +113,14 @@ Tangletongue
 Forked Spear
 Variant: Pre 0.3.0
 Variant: Current
+Variant: 1.0 (Preview)
 League: Dawn of the Hunt
 Implicits: 1
 Grants Skill: Spear Throw
 Adds (14-18) to (30-36) Physical Damage
 {variant:1}+(10-20)% to Critical Hit Chance
 {variant:2}+(5-8)% to Critical Hit Chance
+{variant:3}+(4-6)% to Critical Hit Chance
 +(15-25) to Intelligence
 Bifurcates Critical Hits
 10% of Skill Mana Costs Converted to Life Costs

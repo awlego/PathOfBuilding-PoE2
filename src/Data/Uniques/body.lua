@@ -83,6 +83,7 @@ Edyrn's Tusks
 Iron Cuirass
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
 (120-160)% increased Armour
 {variant:1}10% chance to inflict Bleeding on Hit
 {variant:2}50% chance to inflict Bleeding on Hit
@@ -140,6 +141,15 @@ Full Plate
 +(5-10)% to all Elemental Resistances
 25% reduced Endurance Charge Duration
 Recover 5% of maximum Life for each Endurance Charge consumed
+]],[[
+Biting Gale
+Full Plate
+(70-100)% increased Armour
++(60-80) to maximum Life
++(10-15)% to all Elemental Resistances
+While you have an Endurance Charge, all Hits against you are Deflected
+10% reduced amount of Damage prevented by Deflection
+Lose 1 Endurance Charge when you take Damage from a Deflected Hit
 ]],[[
 Titanrot Cataphract
 Maraketh Cuirass
@@ -224,9 +234,13 @@ Gain 1 Fragile Regrowth each second
 ]],[[
 Foxshade
 Quilted Vest
-+(50-70) to Evasion Rating
+Variant: Current
+Variant: 1.0 (Preview)
+{variant:1}+(50-70) to Evasion Rating
+{variant:2}+(80-120) to Evasion Rating
 +(20-30) to Dexterity
-10% increased Movement Speed when on Full Life
+{variant:1}10% increased Movement Speed when on Full Life
+{variant:2}20% increased Movement Speed when on Full Life
 100% increased Evasion Rating when on Full Life
 ]],[[
 Hyrri's Ire
@@ -253,11 +267,15 @@ Serpentscale Coat
 Variant: Pre 0.1.1
 Variant: Pre 0.3.0
 Variant: Current
-{variant:2,3}(60-80)% increased Evasion Rating
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:4}Grants Skill: Level (1-20) Venomous Serpent
+{variant:2,3,4}(60-80)% increased Evasion Rating
 {variant:1}+(30-50) to maximum Life
-{variant:2,3}+(60-80) to maximum Life
-+(17-23)% to Chaos Resistance
-{variant:3}Gain Deflection Rating equal to (40-60)% of Evasion Rating
+{variant:2,3,4}+(60-80) to maximum Life
+{variant:1,2,3}+(17-23)% to Chaos Resistance
+{variant:4}+(17-31)% to Chaos Resistance
+{variant:3,4}Gain Deflection Rating equal to (40-60)% of Evasion Rating
 (10-20) Life Regeneration per second
 Cannot be Poisoned
 ]],[[
@@ -768,9 +786,14 @@ Gloomform
 Waxed Jacket
 Variant: Pre 0.1.1
 Variant: Current
-(100-150)% increased Evasion Rating
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Shadow Illusion
+{variant:1,2}(100-150)% increased Evasion Rating
+{variant:3}(100-150)% increased Evasion and Energy Shield
+{variant:3}Evasion Rating is doubled while Sprinting
 +(10-20) to Dexterity
-{variant:2}+(10-20)% to Fire Resistance
+{variant:2,3}+(10-20)% to Fire Resistance
 20% reduced Light Radius
 You have a Smoke Cloud around you while stationary
 ]],[[
