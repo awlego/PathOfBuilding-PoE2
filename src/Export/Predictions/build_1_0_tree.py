@@ -232,6 +232,9 @@ kept_ids = {str(n["id05"]) for n in F["nodes"] if n["status"] in ("same", "moved
 for k in kept_ids & set(type_changed):
     del type_changed[k]
 deleted -= kept_ids
+# Nodes the Oracle's The Unseen Path reveals are hidden in game, so no footage can show them: they stay as in 0.5
+oracle_hidden = {k for k, v in nodes.items() if (v.get("unlockConstraint") or {}).get("ascendancy") == "Oracle"}
+deleted -= oracle_hidden
 # a node seen twice as a type change only needs one replacement
 F["nodes"] = [n for n in F["nodes"] if not (n["status"] == "type" and str(n["id05"]) in kept_ids)]
 _dup = set()
@@ -959,8 +962,8 @@ def rework_ascendancy(R, source):
         left, top, width = btn
         return (ax + R["offset"][0] + (left + width / 2 - 50) * R["scale"], ay + R["offset"][1] + (top + width / 2 - 50) * R["scale"])
 
-    def new_node(name, xy, small, icon, string_id):
-        nid = next(ids)
+    def new_node(name, xy, small, icon, string_id, nid=None):
+        nid = nid or next(ids)
         assert str(nid) not in nodes and nid not in used_ids, nid
         used_ids.add(nid)
         g = new_group(*xy)
@@ -981,7 +984,7 @@ def rework_ascendancy(R, source):
             else:
                 detach_to(k, *xy)
         else:
-            k = new_node(ch["name"], xy, ch["kind"] == "small", icon, "Ascendancy%sPredicted%d" % (an, i))
+            k = new_node(ch["name"], xy, ch["kind"] == "small", icon, "Ascendancy%sPredicted%d" % (an, i), ch.get("id"))
         n = nodes[k]
         n["name"] = ch.get("name", n["name"])
         if "stats" in ch:
@@ -1018,6 +1021,91 @@ def rework_ascendancy(R, source):
 
 
 rework_ascendancy(spec.INFERNALIST, "vaal.tools/release-1-0/infernalist")
+
+
+# A 0.5 ascendancy (or an Oracle hidden-path node) changed by the 1.0 patch notes, without a revealed layout: changed
+# stats, removed nodes, new nodes put next to related ones (guessed spots), moved nodes and re-links, and new choices.
+# Every new node has a fixed id so saved builds keep their nodes.
+def patch_ascendancy(P):
+    an, source = P["ascendancy"], P["source"]
+    own = [k for k, v in nodes.items() if v.get("ascendancyName") == an]
+    overlay = {small: copy.deepcopy(next(nodes[k]["nodeOverlay"] for k in own if bool(nodes[k].get("isNotable")) != small
+                                         and not nodes[k].get("isAscendancyStart")))
+               for small in (True, False)}
+
+    def ref(r):  # a 0.5 id or a key of P["new"]
+        return key.get(r, r)
+
+    def place(at):  # (id) = that node's spot, (id, dx, dy) = an offset from it
+        x, y = spots[at[0]] if at[0] in spots else pos(nodes[ref(at[0])])
+        return (x + at[1], y + at[2]) if len(at) == 3 else (x, y)
+
+    key = {}
+    spots = {k: pos(nodes[k]) for k in list(P.get("removed", {})) + list(P.get("move", {}))}  # spots before the changes
+    for k, (stats, evidence) in P.get("stats", {}).items():
+        n = nodes[k]
+        log.append("%-8s %s: %s -> %s  [%s]" % (an.lower()[:8], n["name"], " / ".join(n.get("stats", [])), " / ".join(stats), source))
+        n["stats"] = list(stats)
+        n.update(predictionStatus="spoiled", predictionNote="%s: %s (%s)" % (an, evidence, source))
+        if n.get("ascendancyName"):  # on the main tree predictionFrom is a node's 0.5 position
+            n["predictionFrom"] = source
+    for k, reason in P.get("removed", {}).items():
+        n = nodes.pop(k)
+        groups[n["group"] - 1]["nodes"] = [m for m in groups[n["group"] - 1]["nodes"] if str(m) != k]
+        for v in nodes.values():
+            if v.get("connections"):
+                v["connections"] = [c for c in v["connections"] if str(c["id"]) != k]
+        log.append("%-8s removed %s (%s)" % (an.lower()[:8], n["name"], reason))
+    for a, b in P.get("unlink", []):
+        a, b = ref(a), ref(b)
+        for x, y in ((a, b), (b, a)):
+            nodes[x]["connections"] = [c for c in nodes[x].get("connections", []) if str(c["id"]) != y]
+    for k, (at, evidence) in P.get("move", {}).items():
+        detach_to(k, *place(at))
+        nodes[k].update(predictionStatus="guess", predictionNote="%s: %s" % (an, evidence), predictionFrom=source)
+        log.append("%-8s moved %s (%s)  [guess]" % (an.lower()[:8], nodes[k]["name"], evidence))
+    for name, d in P.get("new", {}).items():
+        nid = d["id"]
+        assert str(nid) not in nodes and nid not in used_ids, nid
+        used_ids.add(nid)
+        small = d["kind"] == "small"
+        g = new_group(*place(d["at"]))
+        icon = "Art/2DArt/SkillIcons/passives/%s.dds" % d["icon"]
+        n = {"ascendancyName": an, "connections": [], "group": g, "icon": icon, "name": d["name"],
+             "nodeOverlay": copy.deepcopy(overlay[small]), "orbit": 0, "orbitIndex": 0, "skill": nid, "stats": list(d["stats"]),
+             "stringId": "Ascendancy%sPatch%d" % (re.sub(r"\W", "", an), nid), "predictionStatus": "guess",
+             "predictionNote": "%s: %s" % (an, d["evidence"]), "predictionFrom": source}
+        if not small:
+            n["isNotable"] = True
+        nodes[str(nid)] = n
+        groups[g - 1]["nodes"].append(nid)
+        key[name] = str(nid)
+        log.append("%-8s new %s at a guessed spot (%s)  [%s]" % (an.lower()[:8], d["name"], d["evidence"], source))
+    for a, b in P.get("links", []):
+        connect(ref(a), ref(b))
+    for parent, direction, radius, options in P.get("choices", []):
+        k = ref(parent)
+        p = nodes[k]
+        p.update(isNotable=True, isMultipleChoice=True, stats=[])
+        px, py = pos(p)
+        spread = 30 * (len(options) - 1)
+        for j, (nid, name, stats) in enumerate(options):
+            assert str(nid) not in nodes and nid not in used_ids, nid
+            used_ids.add(nid)
+            angle = math.radians(direction - spread / 2 + 30 * j)
+            g = new_group(px + math.cos(angle) * radius, py + math.sin(angle) * radius)
+            nodes[str(nid)] = {"ascendancyName": an, "connections": [], "group": g, "icon": p["icon"], "name": name,
+                               "nodeOverlay": copy.deepcopy(overlay[True]), "orbit": 0, "orbitIndex": 0, "skill": nid,
+                               "stats": list(stats), "stringId": "Ascendancy%sPatch%d" % (re.sub(r"\W", "", an), nid),
+                               "isMultipleChoiceOption": True, "predictionStatus": "spoiled", "predictionFrom": source,
+                               "predictionNote": "%s: option %d of %s, from the 1.0 patch notes; placed beside it" % (an, j + 1, p["name"])}
+            groups[g - 1]["nodes"].append(nid)
+            connect(k, str(nid))
+        log.append("%-8s %s is now a choice of %d  [%s]" % (an.lower()[:8], p["name"], len(options), source))
+
+
+for _patch in spec.ASCENDANCY_PATCHES:
+    patch_ascendancy(_patch)
 
 # ======================================================================= write
 tree["predictionRemoved"] = removed_ghosts

@@ -643,7 +643,11 @@ INFERNALIST = {
         "mana": ("23880", (51.072, 22.102, 3.617), "moved", {}, "0.5.5 node, moved; now leads to Vassal of K'Tash"),
         "minion": ("39470", (55.862, 19.384, 3.617), "same", {}, "0.5.5 node, same place; now leads to Pyromantic Pact"),
         "demonic": ("25239", (32.638, 21.434, 5.481), "same", {}, "0.5.5 node, same place"),
-        "bringer": ("18158", (38.902, 25.205, 5.481), "moved", {}, "0.5.5 node, moved a little"),
+        # 1.0 patch notes: Bringer of Flame is removed, Loyal Hellhound stays and Loyal Pack requires it. The slot vaal.tools
+        # showed here (with Bringer of Flame's art) is taken to be Loyal Hellhound's, the one before Loyal Pack.
+        "hellhound": ("17754", (38.902, 25.205, 5.481), "guess", {
+            "name": "Loyal Hellhound"},
+            "1.0 patch notes keep Loyal Hellhound (no longer a Companion) and remove Bringer of Flame; put in Bringer of Flame's slot, before Loyal Pack"),
         "pyromantic": ("13174", (61.932, 21.521, 5.481), "spoiled", {
             "stats": ["Grants Skill: Pyromantic Pact", "Gain 5% of Damage as Extra Fire Damage"], "icon": "Fireblood"},
             "changed for 1.0, Apollo Play 0:28; moved to Loyal Hellhound's place"),
@@ -653,14 +657,16 @@ INFERNALIST = {
         "spell2": ("63894", (33.478, 30.259, 3.617), "same", {}, "0.5.5 node, same place"),
         "s_middle": (None, (39.834, 33.942, 3.617), "new", {
             "name": "Small Passive (not revealed)", "kind": "small", "icon": "InfernalistNode"},
-            "position seen, stats not revealed; the link from Bringer of Flame is a guess"),
-        "altered": ("18348", (21.676, 32.134, 5.481), "same", {}, "0.5.5 node, same place"),
+            "position seen, stats not revealed; the link from Loyal Hellhound (Bringer of Flame's slot) is a guess"),
+        "altered": ("18348", (21.676, 32.134, 5.481), "spoiled", {
+            "stats": ["15% of Physical Damage taken as Fire Damage", "20% of Lightning Damage taken as Fire Damage", "20% of Cold Damage taken as Fire Damage"]},
+            "0.5.5 node, same place; 1.0 patch notes: 15% of Physical Damage taken as Fire (was 20% as Chaos)"),
         "darkness": ("61267", (27.296, 35.466, 5.481), "same", {}, "0.5.5 node, same place"),
         # The only unrevealed notable slot; Loyal Pack ("position unconfirmed") is the one revealed notable without a place.
-        # Reuses Loyal Hellhound's id.
-        "loyal": ("17754", (34.112, 39.325, 5.481), "guess", {
-            "name": "Loyal Pack", "stats": ["Summon 2 additional Infernal Hounds"]},
-            "tooltip, DEADRABB1T 7:11; its position is unconfirmed: put in the one unrevealed notable slot"),
+        # A new node (id 212, after the Covenant options) behind Loyal Hellhound: "Loyal Hellhound must be allocated first".
+        "loyal": (None, (34.112, 39.325, 5.481), "guess", {
+            "name": "Loyal Pack", "kind": "notable", "stats": ["Summon 2 additional Infernal Hounds"], "icon": "InfernalFamiliar", "id": 212},
+            "tooltip, DEADRABB1T 7:11; 1.0 patch notes: requires Loyal Hellhound; its position is unconfirmed: put in the one unrevealed notable slot"),
         "life_gaze": ("19482", (12.015, 46.221, 3.617), "same", {}, "0.5.5 node, same place"),
         "life_will": ("8854", (18.739, 47.799, 3.617), "same", {}, "0.5.5 node, same place"),
         "life_hand": ("46016", (25.187, 47.799, 3.617), "same", {}, "0.5.5 node, same place"),
@@ -679,6 +685,7 @@ INFERNALIST = {
         "34419": "Grinning Immolation: not in the 1.0 layout (Infernal Covenant has its place)",
         "10694": "Seething Body: not in the 1.0 layout",
         "770": "Mana small before Seething Body: not in the 1.0 layout",
+        "18158": "Bringer of Flame: removed in the 1.0 patch notes (Loyal Hellhound takes its slot)",
     },
     # vaal.tools names each small passive's art after the notable it leads to (covenant-path, magus-path, fire-path,
     # left-path, upper-left-path, middle-left-path, middle-path, gaze/will/hand-path); the flammability small's art is
@@ -689,7 +696,7 @@ INFERNALIST = {
         ("altered", "life_gaze"), ("life_gaze", "gaze"), ("altered", "life_will"), ("life_will", "will"),
         ("altered", "life_hand"), ("life_hand", "hand"),
         ("start", "spell1"), ("spell1", "demonic"), ("demonic", "spell2"), ("spell2", "darkness"),
-        ("start", "flamm"), ("flamm", "bringer"), ("bringer", "s_middle"), ("s_middle", "loyal"),
+        ("start", "flamm"), ("flamm", "hellhound"), ("hellhound", "s_middle"), ("s_middle", "loyal"),
         ("start", "mana"), ("mana", "vassal"),
         ("start", "minion"), ("minion", "pyromantic"),
     ],
@@ -703,3 +710,74 @@ INFERNALIST = {
     ],
     "choice_radius": 170,  # tree units
 }
+
+# 1.0 patch notes (poe2db.tw/us/Version_1.0.0, translated from the Tencent notes) for 0.5 ascendancies with no revealed
+# 1.0 layout: applied by build_1_0_tree.patch_ascendancy. Names follow the English 0.5 tree where the translation differs
+# (Tide of Blood = Sanguine Tides, Primal Sting = First Sting). New nodes have fixed ids (212 is Loyal Pack, above) and
+# guessed spots next to the nodes the notes tie them to.
+# keys: stats {id: (stats, evidence)}, removed {id: reason}, unlink/links [(a, b)] (ids or "new" keys),
+# move {id: ((anchor, dx, dy), evidence)}, new {key: {id, name, kind, at: (anchor[, dx, dy]), stats, icon, evidence}}
+# (an anchor that is removed or moved means its 0.5 spot), choices [(parent, fan direction (0 = right, clockwise),
+# radius, [(id, name, stats)])].
+PATCH_NOTES = "1.0 patch notes"
+ASCENDANCY_PATCHES = [
+    {"ascendancy": "Oracle", "source": PATCH_NOTES, "stats": {
+        "30904": (["Hit damage is taken from Mana before Life if your current Mana is higher than your current Life", "15% less maximum Life",
+                   "15% less maximum Mana", "Skills used by Totems have 50% increased Cost Efficiency"],
+                  "Harmony Within now also grants 50% increased Cost Efficiency to Skills used by Totems"),
+        "55135": (["Inevitable Critical Hits", "Inevitable Critical Hits have 50% less Critical Damage Bonus for each time you failed to Critically Hit"],
+                  "Inevitable Critical Hits have 50% less Critical Damage Bonus for each failed roll (was 30%)"),
+        # Hidden path notable revealed by The Unseen Path ("Primal Sting" in the translated notes)
+        "6088": (["50% chance to Poison on Hit against Enemies that are not Poisoned",
+                  "30% increased Magnitude of Poison you inflict on targets that are not Poisoned"],
+                 "50% chance to Poison non-Poisoned enemies (was 30%), 30% increased Magnitude against them (was 80%); its spot is 0.5's"),
+    }},
+    {"ascendancy": "Tactician", "source": PATCH_NOTES, "stats": {
+        "10371": (["Banners gain 5 Glory per second", "Skills can store up to twice their maximum Glory"],
+                  "Whoever Pays Best lets Skills store up to twice their maximum Glory; no Banner limit is now a default mechanic"),
+    }},
+    {"ascendancy": "Blood Mage", "source": PATCH_NOTES,
+     "stats": {
+         "26282": (["Grants Skill: Exsanguinate"], "Blood Barbs reworked: grants Exsanguinate"),
+         "65518": (["Grants Skill: Blood Vessel"], "Tide of Blood (Sanguine Tides) reworked: grants Blood Vessel; now requires Vitality Siphon"),
+     },
+     "removed": {"52703": "Gore Spike: removed in the 1.0 patch notes (Blood Dominion takes its slot, a guess)"},
+     # Sanguine Tides now requires Vitality Siphon: it and the Life Flasks small before it move below Vitality Siphon
+     "unlink": [("8415", "47442")],
+     "move": {
+         "47442": (("23416", 0, 200), "Life Flasks small moved with Sanguine Tides, to sit between it and Vitality Siphon"),
+         "65518": (("23416", 0, 400), "Sanguine Tides now requires Vitality Siphon: moved below it"),
+     },
+     "new": {
+         "dominion": {"id": 213, "name": "Blood Dominion", "kind": "notable", "at": ("52703",), "stats": ["Grants Skill: Domination"],
+                      "icon": "Bloodmage/BloodMageCurseInfiniteDuration",
+                      "evidence": "new in the 1.0 patch notes; put in the removed Gore Spike's slot"},
+     },
+     "links": [("23416", "47442"), ("48551", "dominion")],
+     },
+    {"ascendancy": "Acolyte of Chayula", "source": PATCH_NOTES,
+     "stats": {
+         "59759": (["+10% to Maximum Chaos Resistance", "Chaos Resistance is doubled", "20% of Physical Damage taken as Chaos Damage"],
+                   "Chayula's Gift now also takes 20% of Physical Damage as Chaos Damage"),
+     },
+     "removed": {"18826": "Inner Turmoil: removed in the 1.0 patch notes (Order of the Guardians takes its slot, a guess)"},
+     # Unravelling now requires Waking Dream: it moves beside Waking Dream and Shared Teachings takes its old slot
+     "unlink": [("47344", "3781")],
+     "move": {"3781": (("50098", -400, 77), "Unravelling now requires Waking Dream: moved beside it")},
+     "new": {
+         "guardians": {"id": 214, "name": "Order of the Guardians", "kind": "notable", "at": ("18826",), "stats": ["Grants Skill: Flamekeeper"],
+                       "icon": "AcolyteofChayula/AcolyteOfChayulaSpecialNode",
+                       "evidence": "new in the 1.0 patch notes; put in the removed Inner Turmoil's slot"},
+         "teachings": {"id": 215, "name": "Shared Teachings", "kind": "notable", "at": ("3781",), "stats": ["Grants Skill: Way of the Dreamer"],
+                       "icon": "AcolyteofChayula/AcolyteOfChayulaBreachWalk",
+                       "evidence": "new in the 1.0 patch notes; put in Unravelling's old slot, behind Order of the Guardians"},
+     },
+     "links": [("17923", "guardians"), ("guardians", "47344"), ("47344", "teachings"), ("50098", "3781")],
+     "choices": [("3781", 180, 170, [
+         (216, "Unravelling", ["Grants Unravelling"]),
+         (217, "Unravelling: Freeze", ["Chaos Damage from Hits also Contributes to Freeze Buildup"]),
+         (218, "Unravelling: Ignite", ["Chaos Damage from Hits also Contributes to Flammability and Ignite Magnitudes"]),
+         (219, "Unravelling: Shock", ["Chaos Damage from Hits also Contributes to Shock Chance"]),
+     ])],
+     },
+]
