@@ -17811,7 +17811,7 @@ return {
 		},
 		[1105]={
 			nodes={
-				[1]=25100
+				[1]=61807
 			},
 			orbits={
 				[1]=0
@@ -33863,7 +33863,7 @@ return {
 		},
 		[2601]={
 			nodes={
-				[1]=61807
+				[1]=25100
 			},
 			orbits={
 				[1]=0
@@ -35227,11 +35227,11 @@ return {
 			name="Blind Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'; what replaced it is not given, so '15% increased Damage with Hits against Blinded Enemies' stands in (a guess) (was: 5% chance to Blind Enemies on Hit)",
+			predictionStatus="rule",
 			skill=60,
 			stats={
-				[1]="5% chance to Blind Enemies on Hit"
+				[1]="15% increased Damage with Hits against Blinded Enemies"
 			},
 			stringId="blind2"
 		},
@@ -37290,11 +37290,11 @@ return {
 			name="Chaos Damage",
 			orbit=5,
 			orbitIndex=18,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (wide zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (wide zoom). 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
+			predictionStatus="rule",
 			skill=858,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos13"
 		},
@@ -37416,11 +37416,11 @@ return {
 			name="Life Flasks",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 15% increased Life Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=989,
 			stats={
-				[1]="15% increased Life Recovery from Flasks"
+				[1]="30% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks34"
 		},
@@ -37539,17 +37539,11 @@ return {
 			name="Lust for Power",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
-			recipe={
-				[1]="Isolation",
-				[2]="Guilt",
-				[3]="Guilt"
-			},
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Sources of maximum Endurance/Frenzy/Power Charges were removed; notables that granted +1 'now have increased values for the other stats they are paired with' (by how much is not given, so those stay as in 0.5) (was: 10% chance when you gain a Power Charge to gain an additional Power Charge / +1 to Maximum Power Charges)",
+			predictionStatus="rule",
 			skill=1104,
 			stats={
-				[1]="10% chance when you gain a Power Charge to gain an additional Power Charge",
-				[2]="+1 to Maximum Power Charges"
+				[1]="10% chance when you gain a Power Charge to gain an additional Power Charge"
 			},
 			stringId="power_charges7"
 		},
@@ -38607,11 +38601,11 @@ return {
 				[1]=9213.9,
 				[2]=409.3
 			},
-			predictionNote="Moved 81 units (nearest node of the same type in Day1 2:57:06-2:57:25 (pan, stitched))",
+			predictionNote="Moved 81 units (nearest node of the same type in Day1 2:57:06-2:57:25 (pan, stitched)). 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'; what replaced it is not given, so '15% increased Damage with Hits against Blinded Enemies' stands in (a guess) (was: 5% chance to Blind Enemies on Hit)",
 			predictionStatus="moved",
 			skill=1801,
 			stats={
-				[1]="5% chance to Blind Enemies on Hit"
+				[1]="15% increased Damage with Hits against Blinded Enemies"
 			},
 			stringId="blind1"
 		},
@@ -38897,11 +38891,11 @@ return {
 			name="Mana Flasks",
 			orbit=2,
 			orbitIndex=8,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=1973,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="life_flasks41"
 		},
@@ -38979,17 +38973,12 @@ return {
 			name="Wellspring",
 			orbit=4,
 			orbitIndex=68,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
-			recipe={
-				[1]="Disgust",
-				[2]="Greed",
-				[3]="Guilt"
-			},
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: the Wellspring notable (Wellspring) now has: 40% increased Mana Recovery from Flasks / 30% of Mana Recovery from Flasks also applies to Life (was: 30% increased Mana Recovery from Flasks / 8% increased Attack and Cast Speed during Effect of any Mana Flask)",
+			predictionStatus="spoiled",
 			skill=2021,
 			stats={
-				[1]="30% increased Mana Recovery from Flasks",
-				[2]="8% increased Attack and Cast Speed during Effect of any Mana Flask"
+				[1]="40% increased Mana Recovery from Flasks",
+				[2]="30% of Mana Recovery from Flasks also applies to Life"
 			},
 			stringId="mana_flasks11"
 		},
@@ -39036,11 +39025,11 @@ return {
 			name="Poison Chance",
 			orbit=4,
 			orbitIndex=18,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: The Passive Skill Tree no longer grants chance to Poison (Player Changes); what replaced it is not given, so '10% increased Magnitude of Poison you inflict' stands in (a guess) (was: 8% chance to Poison on Hit)",
+			predictionStatus="rule",
 			skill=2091,
 			stats={
-				[1]="8% chance to Poison on Hit"
+				[1]="10% increased Magnitude of Poison you inflict"
 			},
 			stringId="poison21"
 		},
@@ -39558,11 +39547,11 @@ return {
 				[1]=11480.9,
 				[2]=-1298
 			},
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom), 155 units from its 0.5 position",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom), 155 units from its 0.5 position. 1.0 patch notes: The Passive Skill Tree no longer grants chance to Poison (Player Changes); what replaced it is not given, so '10% increased Magnitude of Poison you inflict' stands in (a guess) (was: 8% chance to Poison on Hit)",
 			predictionStatus="moved",
 			skill=2500,
 			stats={
-				[1]="8% chance to Poison on Hit"
+				[1]="10% increased Magnitude of Poison you inflict"
 			},
 			stringId="poison12"
 		},
@@ -39582,11 +39571,11 @@ return {
 			name="Life Recoup",
 			orbit=7,
 			orbitIndex=18,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=2508,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup5"
 		},
@@ -40991,11 +40980,11 @@ return {
 			name="Critical Damage when consuming a Power Charge",
 			orbit=2,
 			orbitIndex=19,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Critical Damage Bonus / Armour if you've consumed a Power / Endurance Charge now apply 'in the past 8 seconds' (was Recently) (was: 20% increased Critical Damage Bonus if you've consumed a Power Charge Recently)",
+			predictionStatus="rule",
 			skill=3336,
 			stats={
-				[1]="20% increased Critical Damage Bonus if you've consumed a Power Charge Recently"
+				[1]="20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds"
 			},
 			stringId="power_charges4"
 		},
@@ -41032,16 +41021,11 @@ return {
 			name="Spirit of the Wolf",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. Crit chance removed from the tree (said, Day2 6:10:20)",
-			predictionStatus="rule",
-			recipe={
-				[1]="Paranoia",
-				[2]="Suffering",
-				[3]="Suffering"
-			},
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. Crit chance removed from the tree (said, Day2 6:10:20). 1.0 patch notes: the Spirit Of The Wolf notable (Spirit of the Wolf) now has: 6% increased Skill Speed while Shapeshifted (was: 8% increased Skill Speed while Shapeshifted)",
+			predictionStatus="spoiled",
 			skill=3348,
 			stats={
-				[1]="8% increased Skill Speed while Shapeshifted"
+				[1]="6% increased Skill Speed while Shapeshifted"
 			},
 			stringId="wolf11"
 		},
@@ -43042,11 +43026,11 @@ return {
 			name="Coated Knife",
 			orbit=2,
 			orbitIndex=7,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: The Passive Skill Tree no longer grants chance to Poison (Player Changes); what replaced it is not given, so '25% increased Magnitude of Poison you inflict' stands in (a guess) (was: Critical Hits with Daggers have a 25% chance to Poison the Enemy)",
+			predictionStatus="rule",
 			skill=4423,
 			stats={
-				[1]="Critical Hits with Daggers have a 25% chance to Poison the Enemy"
+				[1]="25% increased Magnitude of Poison you inflict"
 			},
 			stringId="dagger17"
 		},
@@ -43941,11 +43925,11 @@ return {
 				[1]=2289.7,
 				[2]=-11280.3
 			},
-			predictionNote="Seen in Day1 2:56:12 (close-up), 100 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:56:12 (close-up), 100 units from its 0.5 position. 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
 			predictionStatus="moved",
 			skill=4925,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos9"
 		},
@@ -44063,17 +44047,11 @@ return {
 			name="Seeing Stars",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom) in the same place, but its art changed (looks like AzmeriPrimalSnakeNotable), so its stats probably changed too",
-			predictionStatus="art",
-			recipe={
-				[1]="Ire",
-				[2]="Guilt",
-				[3]="Paranoia"
-			},
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom) in the same place, but its art changed (looks like AzmeriPrimalSnakeNotable), so its stats probably changed too. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun' (was: 10% chance to Daze on Hit / 25% increased Daze Duration)",
+			predictionStatus="rule",
 			skill=5009,
 			stats={
-				[1]="10% chance to Daze on Hit",
-				[2]="25% increased Daze Duration"
+				[1]="25% increased Daze Duration"
 			},
 			stringId="daze_1"
 		},
@@ -45483,11 +45461,11 @@ return {
 				[1]=11679,
 				[2]=-1602.1
 			},
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom), 147 units from its 0.5 position",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom), 147 units from its 0.5 position. 1.0 patch notes: The Passive Skill Tree no longer grants chance to Poison (Player Changes); what replaced it is not given, so '10% increased Magnitude of Poison you inflict' stands in (a guess) (was: 8% chance to Poison on Hit)",
 			predictionStatus="moved",
 			skill=6030,
 			stats={
-				[1]="8% chance to Poison on Hit"
+				[1]="10% increased Magnitude of Poison you inflict"
 			},
 			stringId="poison11"
 		},
@@ -45511,11 +45489,11 @@ return {
 				[1]=9027,
 				[2]=-2197.3
 			},
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (wide zoom), 265 units from its 0.5 position",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (wide zoom), 265 units from its 0.5 position. 1.0 patch notes: The Passive Skill Tree no longer grants chance to Poison (Player Changes); what replaced it is not given, so '10% increased Magnitude of Poison you inflict' stands in (a guess) (was: 8% chance to Poison on Hit)",
 			predictionStatus="moved",
 			skill=6078,
 			stats={
-				[1]="8% chance to Poison on Hit"
+				[1]="10% increased Magnitude of Poison you inflict"
 			},
 			stringId="poison22"
 		},
@@ -45535,11 +45513,11 @@ return {
 			name="Life Recoup",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=6079,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup23"
 		},
@@ -46739,11 +46717,11 @@ return {
 			name="Life Flasks",
 			orbit=2,
 			orbitIndex=20,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=7060,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks39"
 		},
@@ -46898,8 +46876,8 @@ return {
 			name="Stimulants",
 			orbit=5,
 			orbitIndex=45,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
+			predictionStatus="rule",
 			recipe={
 				[1]="Despair",
 				[2]="Greed",
@@ -46923,11 +46901,11 @@ return {
 				[1]=-3602.9,
 				[2]=5895.9
 			},
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 208 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 208 units from its 0.5 position. 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
 			predictionStatus="moved",
 			skill=7183,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks23_"
 		},
@@ -49137,8 +49115,8 @@ return {
 			name="Lavianga's Brew",
 			orbit=7,
 			orbitIndex=12,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
+			predictionStatus="rule",
 			recipe={
 				[1]="Fear",
 				[2]="Isolation",
@@ -49946,16 +49924,12 @@ return {
 			name="Return to Nature",
 			orbit=5,
 			orbitIndex=1,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
-			recipe={
-				[1]="Fear",
-				[2]="Guilt",
-				[3]="Ire"
-			},
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: the Return to Nature notable (Return to Nature) now has: 25% increased Damage if you've Killed Recently / 20% increased Skill Effect Duration for Plant Skills (was: Overgrown Plant Skills Break 50% increased Armour)",
+			predictionStatus="spoiled",
 			skill=9009,
 			stats={
-				[1]="Overgrown Plant Skills Break 50% increased Armour"
+				[1]="25% increased Damage if you've Killed Recently",
+				[2]="20% increased Skill Effect Duration for Plant Skills"
 			},
 			stringId="physical67"
 		},
@@ -50444,11 +50418,11 @@ return {
 			name="Spear Damage",
 			orbit=2,
 			orbitIndex=16,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Small Passives that grant Spear Damage now grant 12% (was 10%) (was: 10% increased Damage with Spears)",
+			predictionStatus="rule",
 			skill=9240,
 			stats={
-				[1]="10% increased Damage with Spears"
+				[1]="12% increased Damage with Spears"
 			},
 			stringId="spear5"
 		},
@@ -50672,11 +50646,11 @@ return {
 				[1]=5481.5,
 				[2]=4514.5
 			},
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched), 90 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched), 90 units from its 0.5 position. 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 25% increased Life Recovery from Flasks used when on Low Life)",
 			predictionStatus="moved",
 			skill=9411,
 			stats={
-				[1]="25% increased Life Recovery from Flasks used when on Low Life"
+				[1]="50% increased Life Recovery from Flasks used when on Low Life"
 			},
 			stringId="life_flasks14"
 		},
@@ -50827,11 +50801,11 @@ return {
 			name="Energy Shield Recoup",
 			orbit=2,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Elemental Damage taken Recouped as Energy Shield)",
+			predictionStatus="rule",
 			skill=9510,
 			stats={
-				[1]="3% of Elemental Damage taken Recouped as Energy Shield"
+				[1]="4% of Elemental Damage taken Recouped as Energy Shield"
 			},
 			stringId="energy_shield_recovery37"
 		},
@@ -51728,12 +51702,12 @@ return {
 			name="Combat Alchemy",
 			orbit=2,
 			orbitIndex=20,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: Life and Mana Flask Recovery passives are now ~2 times (Life) to ~2.5 times (Mana) their value; 2 times is used (was: 10% chance for Flasks you use to not consume Charges / 20% increased Life and Mana Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=10053,
 			stats={
 				[1]="10% chance for Flasks you use to not consume Charges",
-				[2]="20% increased Life and Mana Recovery from Flasks"
+				[2]="40% increased Life and Mana Recovery from Flasks"
 			},
 			stringId="flasks21"
 		},
@@ -52057,11 +52031,11 @@ return {
 				[1]=6031.7,
 				[2]=-6757.3
 			},
-			predictionNote="Moved 95 units (nearest node of the same type in Act 5 demo G 0:00:13-0:00:37 (medium zoom))",
+			predictionNote="Moved 95 units (nearest node of the same type in Act 5 demo G 0:00:13-0:00:37 (medium zoom)). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
 			predictionStatus="moved",
 			skill=10242,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup20"
 		},
@@ -52438,14 +52412,14 @@ return {
 			},
 			group=955,
 			icon="Art/2DArt/SkillIcons/passives/Harrier.dds",
-			name="Skill Speed",
+			name="Attack Damage",
 			orbit=4,
 			orbitIndex=48,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: the first two Small Passives at the Monk start now grant 10% increased Attack Damage (was 4% increased Skill Speed)",
+			predictionStatus="rule",
 			skill=10364,
 			stats={
-				[1]="4% increased Skill Speed"
+				[1]="10% increased Attack Damage"
 			},
 			stringId="attack_speed25"
 		},
@@ -52636,11 +52610,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=10472,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="mana_flasks6"
 		},
@@ -52705,16 +52679,11 @@ return {
 				[1]=-7045.2,
 				[2]=5847.6
 			},
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 93 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 93 units from its 0.5 position. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'; what replaced it is not given, so '30% increased Damage against Dazed Enemies' stands in (a guess) (was: 100% chance to Daze Enemies whose Hits you Block with a raised Shield)",
 			predictionStatus="moved",
-			recipe={
-				[1]="Paranoia",
-				[2]="Paranoia",
-				[3]="Despair"
-			},
 			skill=10500,
 			stats={
-				[1]="100% chance to Daze Enemies whose Hits you Block with a raised Shield"
+				[1]="30% increased Damage against Dazed Enemies"
 			},
 			stringId="shield34"
 		},
@@ -53451,12 +53420,12 @@ return {
 			name="Endurance Charge Duration and Armour",
 			orbit=2,
 			orbitIndex=1,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Critical Damage Bonus / Armour if you've consumed a Power / Endurance Charge now apply 'in the past 8 seconds' (was Recently) (was: 10% increased Endurance Charge Duration / 10% increased Armour if you've consumed an Endurance Charge Recently)",
+			predictionStatus="rule",
 			skill=11027,
 			stats={
 				[1]="10% increased Endurance Charge Duration",
-				[2]="10% increased Armour if you've consumed an Endurance Charge Recently"
+				[2]="10% increased Armour if you've consumed an Endurance Charge in the past 8 seconds"
 			},
 			stringId="power_endurance_charges5"
 		},
@@ -54909,11 +54878,11 @@ return {
 			name="Blind Chance",
 			orbit=3,
 			orbitIndex=1,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (close zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (close zoom). 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'; what replaced it is not given, so '15% increased Damage with Hits against Blinded Enemies' stands in (a guess) (was: 5% chance to Blind Enemies on Hit)",
+			predictionStatus="rule",
 			skill=11871,
 			stats={
-				[1]="5% chance to Blind Enemies on Hit"
+				[1]="15% increased Damage with Hits against Blinded Enemies"
 			},
 			stringId="blind18"
 		},
@@ -55348,11 +55317,11 @@ return {
 				[1]=5836.4,
 				[2]=4112.3
 			},
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched), 88 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched), 88 units from its 0.5 position. 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
 			predictionStatus="moved",
 			skill=12208,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks18_"
 		},
@@ -55460,11 +55429,11 @@ return {
 				[1]=-7025.4,
 				[2]=8345.2
 			},
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 132 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 132 units from its 0.5 position. 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
 			predictionStatus="moved",
 			skill=12255,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks33"
 		},
@@ -55593,11 +55562,11 @@ return {
 			name="Chaos Damage",
 			orbit=3,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
+			predictionStatus="rule",
 			skill=12367,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos3"
 		},
@@ -56471,11 +56440,11 @@ return {
 			name="Life Flasks",
 			orbit=3,
 			orbitIndex=1,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=13157,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks26"
 		},
@@ -57080,11 +57049,11 @@ return {
 			name="Mana Recoup",
 			orbit=3,
 			orbitIndex=2,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Mana)",
+			predictionStatus="rule",
 			skill=13500,
 			stats={
-				[1]="3% of Damage taken Recouped as Mana"
+				[1]="4% of Damage taken Recouped as Mana"
 			},
 			stringId="mana_regeneration35"
 		},
@@ -57418,17 +57387,12 @@ return {
 			name="Lightning Quick",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom)",
-			predictionStatus="same",
-			recipe={
-				[1]="Fear",
-				[2]="Fear",
-				[3]="Isolation"
-			},
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). 1.0 patch notes: the Lightning Quick notable (Lightning Quick) now has: 14% increased Lightning Damage / 6% increased Attack and Cast Speed with Lightning Skills (was: 14% increased Lightning Damage / 8% increased Attack and Cast Speed with Lightning Skills)",
+			predictionStatus="spoiled",
 			skill=13738,
 			stats={
 				[1]="14% increased Lightning Damage",
-				[2]="8% increased Attack and Cast Speed with Lightning Skills"
+				[2]="6% increased Attack and Cast Speed with Lightning Skills"
 			},
 			stringId="lightning39"
 		},
@@ -57859,17 +57823,11 @@ return {
 			name="Split the Earth",
 			orbit=4,
 			orbitIndex=33,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start)",
-			predictionStatus="same",
-			recipe={
-				[1]="Isolation",
-				[2]="Paranoia",
-				[3]="Disgust"
-			},
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: the Rending Earth notable (Split the Earth) now has: 20% chance for Mace Slam Skills you use yourself to cause an additional Aftershock (was: 10% chance for Mace Slam Skills you use yourself to cause an additional Aftershock / Strike Skills you use yourself with Maces have 10% chance to deal Splash Damage)",
+			predictionStatus="spoiled",
 			skill=13980,
 			stats={
-				[1]="10% chance for Mace Slam Skills you use yourself to cause an additional Aftershock",
-				[2]="Strike Skills you use yourself with Maces have 10% chance to deal Splash Damage"
+				[1]="20% chance for Mace Slam Skills you use yourself to cause an additional Aftershock"
 			},
 			stringId="mace15"
 		},
@@ -58999,13 +58957,13 @@ return {
 				[1]=-4431.1,
 				[2]=7184.6
 			},
-			predictionNote="Reworked: said, Day2 6:08:30 'you cannot be light-stunned, but your sprint speed halves ... harder to knock you down while sprinting' (replaces 'Cannot Dodge Roll or Sprint')",
+			predictionNote="Reworked: patch notes ('You cannot be Light Stunned. Hits taken while Sprinting build up 35% of a Heavy Stun, rather than Heavy Stunning you outright. Sprinting bonuses are halved'; replaces 'Cannot Dodge Roll or Sprint')",
 			predictionStatus="rule",
 			skill=14540,
 			stats={
 				[1]="Cannot be Light Stunned",
-				[2]="50% less Movement Speed while Sprinting",
-				[3]="100% increased Stun Threshold while Sprinting"
+				[2]="Hits taken while Sprinting build up 35% of a Heavy Stun instead of Heavy Stunning you",
+				[3]="Bonuses from Sprinting are halved"
 			},
 			stringId="passive_keystone_unwavering_stance_"
 		},
@@ -60280,17 +60238,12 @@ return {
 				[1]=-3759.4,
 				[2]=5937.8
 			},
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 201 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 201 units from its 0.5 position. 1.0 patch notes: the Deep Gulps notable (Heavy Drinker) now has: 30% increased Life Recovery from Flasks / Life Flasks used on you grant Guard equal to 8% of the Flask's Life Recovery for 4 seconds (was: 20% increased Life Recovery from Flasks / Life Flasks applied to you grant Guard for 4 seconds equal to 8% of the Life Recovery per Second they apply)",
 			predictionStatus="moved",
-			recipe={
-				[1]="Envy",
-				[2]="Envy",
-				[3]="Envy"
-			},
 			skill=15617,
 			stats={
-				[1]="20% increased Life Recovery from Flasks",
-				[2]="Life Flasks applied to you grant Guard for 4 seconds equal to 8% of the Life Recovery per Second they apply"
+				[1]="30% increased Life Recovery from Flasks",
+				[2]="Life Flasks used on you grant Guard equal to 8% of the Flask's Life Recovery for 4 seconds"
 			},
 			stringId="life_flasks32"
 		},
@@ -61931,11 +61884,11 @@ return {
 			name="Energy Shield Recoup",
 			orbit=2,
 			orbitIndex=6,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Elemental Damage taken Recouped as Energy Shield)",
+			predictionStatus="rule",
 			skill=16695,
 			stats={
-				[1]="3% of Elemental Damage taken Recouped as Energy Shield"
+				[1]="4% of Elemental Damage taken Recouped as Energy Shield"
 			},
 			stringId="energy_shield_recovery38"
 		},
@@ -66123,11 +66076,11 @@ return {
 			name="Chaos Damage",
 			orbit=3,
 			orbitIndex=8,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
+			predictionStatus="rule",
 			skill=19112,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos18_"
 		},
@@ -66143,11 +66096,11 @@ return {
 			name="Armour if Consumed Endurance Charge",
 			orbit=2,
 			orbitIndex=16,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Critical Damage Bonus / Armour if you've consumed a Power / Endurance Charge now apply 'in the past 8 seconds' (was Recently) (was: 20% increased Armour if you've consumed an Endurance Charge Recently)",
+			predictionStatus="rule",
 			skill=19122,
 			stats={
-				[1]="20% increased Armour if you've consumed an Endurance Charge Recently"
+				[1]="20% increased Armour if you've consumed an Endurance Charge in the past 8 seconds"
 			},
 			stringId="endurance_charges11"
 		},
@@ -66688,11 +66641,11 @@ return {
 			name="Life and Mana Flask Recovery",
 			orbit=3,
 			orbitIndex=17,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: Life and Mana Flask Recovery passives are now ~2 times (Life) to ~2.5 times (Mana) their value; 2 times is used (was: 10% increased Life and Mana Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=19470,
 			stats={
-				[1]="10% increased Life and Mana Recovery from Flasks"
+				[1]="20% increased Life and Mana Recovery from Flasks"
 			},
 			stringId="flasks19_"
 		},
@@ -67015,11 +66968,11 @@ return {
 				[1]=1918.5,
 				[2]=-11253.1
 			},
-			predictionNote="Seen in Day1 2:56:12 (close-up), 98 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:56:12 (close-up), 98 units from its 0.5 position. 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
 			predictionStatus="moved",
 			skill=19779,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos10"
 		},
@@ -67704,17 +67657,11 @@ return {
 			name="Grit",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start)",
-			predictionStatus="same",
-			recipe={
-				[1]="Suffering",
-				[2]="Disgust",
-				[3]="Envy"
-			},
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Sources of maximum Endurance/Frenzy/Power Charges were removed; notables that granted +1 'now have increased values for the other stats they are paired with' (by how much is not given, so those stay as in 0.5) (was: 10% chance when you gain an Endurance Charge to gain an additional Endurance Charge / +1 to Maximum Endurance Charges)",
+			predictionStatus="rule",
 			skill=20416,
 			stats={
-				[1]="10% chance when you gain an Endurance Charge to gain an additional Endurance Charge",
-				[2]="+1 to Maximum Endurance Charges"
+				[1]="10% chance when you gain an Endurance Charge to gain an additional Endurance Charge"
 			},
 			stringId="endurance_charges9"
 		},
@@ -68236,11 +68183,11 @@ return {
 			name="Chaos Damage",
 			orbit=3,
 			orbitIndex=8,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
+			predictionStatus="rule",
 			skill=20782,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos5"
 		},
@@ -68473,17 +68420,11 @@ return {
 			name="Blinding Strike",
 			orbit=7,
 			orbitIndex=8,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched) (shifted 55 units)",
-			predictionStatus="same",
-			recipe={
-				[1]="Envy",
-				[2]="Fear",
-				[3]="Envy"
-			},
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched) (shifted 55 units). 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun' (was: 24% increased Attack Damage / 10% chance to Blind Enemies on Hit with Attacks)",
+			predictionStatus="rule",
 			skill=20916,
 			stats={
-				[1]="24% increased Attack Damage",
-				[2]="10% chance to Blind Enemies on Hit with Attacks"
+				[1]="24% increased Attack Damage"
 			},
 			stringId="attack16"
 		},
@@ -68899,11 +68840,11 @@ return {
 			name="Spear Damage",
 			orbit=3,
 			orbitIndex=16,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: Small Passives that grant Spear Damage now grant 12% (was 10%) (was: 10% increased Damage with Spears)",
+			predictionStatus="rule",
 			skill=21225,
 			stats={
-				[1]="10% increased Damage with Spears"
+				[1]="12% increased Damage with Spears"
 			},
 			stringId="spear3"
 		},
@@ -69545,16 +69486,11 @@ return {
 				[1]=10865.5,
 				[2]=1505.1
 			},
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 141 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 141 units from its 0.5 position. 1.0 patch notes: Notables that granted +2 to maximum of a type of Charge now grant +1 (was: +2 to Maximum Frenzy Charges)",
 			predictionStatus="moved",
-			recipe={
-				[1]="Fear",
-				[2]="Guilt",
-				[3]="Isolation"
-			},
 			skill=21537,
 			stats={
-				[1]="+2 to Maximum Frenzy Charges"
+				[1]="+1 to Maximum Frenzy Charges"
 			},
 			stringId="frenzy_charges9"
 		},
@@ -69570,11 +69506,11 @@ return {
 			name="Life Recoup",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (wide zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (wide zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=21540,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup3"
 		},
@@ -70091,11 +70027,11 @@ return {
 				[1]=10290.9,
 				[2]=-481.6
 			},
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom), 118 units from its 0.5 position",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom), 118 units from its 0.5 position. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'; what replaced it is not given, so '15% increased Damage against Dazed Enemies' stands in (a guess) (was: 5% chance to Daze on Hit)",
 			predictionStatus="moved",
 			skill=21945,
 			stats={
-				[1]="5% chance to Daze on Hit"
+				[1]="15% increased Damage against Dazed Enemies"
 			},
 			stringId="daze_3"
 		},
@@ -70232,11 +70168,11 @@ return {
 			name="Life Recoup",
 			orbit=7,
 			orbitIndex=6,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=22141,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup8"
 		},
@@ -70695,11 +70631,11 @@ return {
 			name="Poison Chance",
 			orbit=7,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: The Passive Skill Tree no longer grants chance to Poison (Player Changes); what replaced it is not given, so '10% increased Magnitude of Poison you inflict' stands in (a guess) (was: 8% chance to Poison on Hit)",
+			predictionStatus="rule",
 			skill=22517,
 			stats={
-				[1]="8% chance to Poison on Hit"
+				[1]="10% increased Magnitude of Poison you inflict"
 			},
 			stringId="poison33"
 		},
@@ -71765,11 +71701,11 @@ return {
 			name="Armour if Consumed Endurance Charge",
 			orbit=2,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Critical Damage Bonus / Armour if you've consumed a Power / Endurance Charge now apply 'in the past 8 seconds' (was Recently) (was: 20% increased Armour if you've consumed an Endurance Charge Recently)",
+			predictionStatus="rule",
 			skill=23062,
 			stats={
-				[1]="20% increased Armour if you've consumed an Endurance Charge Recently"
+				[1]="20% increased Armour if you've consumed an Endurance Charge in the past 8 seconds"
 			},
 			stringId="endurance_charges10"
 		},
@@ -72099,11 +72035,11 @@ return {
 			name="Life Flasks",
 			orbit=2,
 			orbitIndex=21,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot (shifted 26 units)",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot (shifted 26 units). 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=23343,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks24"
 		},
@@ -72822,11 +72758,11 @@ return {
 			name="Life Recoup",
 			orbit=2,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=23822,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="deflect61"
 		},
@@ -73241,11 +73177,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=2,
 			orbitIndex=9,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=24045,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="mana_flasks3"
 		},
@@ -73721,11 +73657,11 @@ return {
 			name="Life Flasks",
 			orbit=2,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=24339,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks38"
 		},
@@ -74822,12 +74758,12 @@ return {
 		[25100]={
 			connections={
 				[1]={
-					id=7526,
-					orbit=9
+					id=46628,
+					orbit=-9
 				}
 			},
 			flavourText="The fewer there are, the less you have to share.",
-			group=1105,
+			group=2601,
 			icon="Art/2DArt/SkillIcons/passives/OasisKeystone2.dds",
 			isKeystone=true,
 			name="Oasis",
@@ -74837,8 +74773,8 @@ return {
 				[1]=3733.3,
 				[2]=5789.2
 			},
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched), 1326 units from its 0.5 position (identified by eye from its art (dark figure in a bright swirl); likely, not certain)",
-			predictionStatus="moved",
+			predictionNote="The footage pass put Oasis on the keystone at (5038, 6030) by its art (likely, not certain), but the 1.0 patch notes put the new Emergency Aid keystone south-east of the Duelist start, where that is the only open keystone. The notes do not remove Oasis, so it takes the one new keystone nothing identifies (north-west of the Witch start). A guess",
+			predictionStatus="guess",
 			skill=25100,
 			stats={
 				[1]="Cannot use Charms",
@@ -75407,18 +75343,12 @@ return {
 			name="Overwhelm",
 			orbit=6,
 			orbitIndex=45,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
-			recipe={
-				[1]="Despair",
-				[2]="Fear",
-				[3]="Envy"
-			},
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: the Overwhelm notable (Overwhelm) now has: 20% increased Stun Buildup / 25% increased Damage with Two Handed Weapons (was: 5% reduced Attack Speed / 20% increased Stun Buildup / 40% increased Damage with Two Handed Weapons)",
+			predictionStatus="spoiled",
 			skill=25513,
 			stats={
-				[1]="5% reduced Attack Speed",
-				[2]="20% increased Stun Buildup",
-				[3]="40% increased Damage with Two Handed Weapons"
+				[1]="20% increased Stun Buildup",
+				[2]="25% increased Damage with Two Handed Weapons"
 			},
 			stringId="two_handed18"
 		},
@@ -75642,17 +75572,11 @@ return {
 				[1]=924.9,
 				[2]=10397.5
 			},
-			predictionNote="Moved 62 units (nearest node of the same type in Day1 2:57:06-2:57:25 (pan, stitched))",
+			predictionNote="Moved 62 units (nearest node of the same type in Day1 2:57:06-2:57:25 (pan, stitched)). 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun' (was: 10% increased Attack Speed / 15% chance to Blind Enemies on Hit with Attacks)",
 			predictionStatus="moved",
-			recipe={
-				[1]="Despair",
-				[2]="Despair",
-				[3]="Despair"
-			},
 			skill=25619,
 			stats={
-				[1]="10% increased Attack Speed",
-				[2]="15% chance to Blind Enemies on Hit with Attacks"
+				[1]="10% increased Attack Speed"
 			},
 			stringId="attack_speed35"
 		},
@@ -75981,11 +75905,11 @@ return {
 			name="Daze on Hit",
 			orbit=6,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'; what replaced it is not given, so '15% increased Damage against Dazed Enemies' stands in (a guess) (was: 5% chance to Daze on Hit)",
+			predictionStatus="rule",
 			skill=25851,
 			stats={
-				[1]="5% chance to Daze on Hit"
+				[1]="15% increased Damage against Dazed Enemies"
 			},
 			stringId="chaos4"
 		},
@@ -76560,14 +76484,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			recipe={
-				[1]="Contempt",
-				[2]="Suffering",
-				[3]="Isolation"
-			},
+			predictionNote="1.0 patch notes: the Dominion notable (Dominion) now has: 65% less effect of Archon Buffs on you / Archon Buffs have no recovery period after you lose one (was: 50% reduced effect of Archon Buffs on you / Archon Buffs have no recovery period after you lose one)",
+			predictionStatus="spoiled",
 			skill=26214,
 			stats={
-				[1]="50% reduced effect of Archon Buffs on you",
+				[1]="65% less effect of Archon Buffs on you",
 				[2]="Archon Buffs have no recovery period after you lose one"
 			},
 			stringId="DeliriumAnoint_Dominion"
@@ -77692,11 +77613,11 @@ return {
 			name="Chaos Damage",
 			orbit=4,
 			orbitIndex=60,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
+			predictionStatus="rule",
 			skill=26885,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos24"
 		},
@@ -78042,17 +77963,11 @@ return {
 			name="The Power Within",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (close zoom)",
-			predictionStatus="same",
-			recipe={
-				[1]="Envy",
-				[2]="Paranoia",
-				[3]="Suffering"
-			},
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (close zoom). 1.0 patch notes: Sources of maximum Endurance/Frenzy/Power Charges were removed; notables that granted +1 'now have increased values for the other stats they are paired with' (by how much is not given, so those stay as in 0.5) (was: 20% increased Critical Damage Bonus if you've gained a Power Charge Recently / +1 to Maximum Power Charges)",
+			predictionStatus="rule",
 			skill=27176,
 			stats={
-				[1]="20% increased Critical Damage Bonus if you've gained a Power Charge Recently",
-				[2]="+1 to Maximum Power Charges"
+				[1]="20% increased Critical Damage Bonus if you've gained a Power Charge Recently"
 			},
 			stringId="power_charges9"
 		},
@@ -78400,11 +78315,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=7,
 			orbitIndex=21,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=27422,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="mana_flasks1"
 		},
@@ -78655,11 +78570,11 @@ return {
 			name="Life Recoup",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (wide zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (wide zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=27658,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup4__"
 		},
@@ -79590,12 +79505,12 @@ return {
 			name="Attack Speed and Companion Attack Speed",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot (shifted 30 units)",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot (shifted 30 units). 1.0 patch notes: Small Passives that grant both Attack Speed and Companion Attack Speed now grant 3% increased Attack Speed to Companions (was 6%) (was: 2% increased Attack Speed / Companions have 6% increased Attack Speed)",
+			predictionStatus="rule",
 			skill=28142,
 			stats={
 				[1]="2% increased Attack Speed",
-				[2]="Companions have 6% increased Attack Speed"
+				[2]="Companions have 3% increased Attack Speed"
 			},
 			stringId="companions58"
 		},
@@ -79700,11 +79615,11 @@ return {
 			name="Mana Flasks",
 			orbit=2,
 			orbitIndex=4,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=28214,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="life_flasks40"
 		},
@@ -80128,11 +80043,11 @@ return {
 			name="Armour if Consumed Endurance Charge",
 			orbit=2,
 			orbitIndex=8,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Critical Damage Bonus / Armour if you've consumed a Power / Endurance Charge now apply 'in the past 8 seconds' (was Recently) (was: 20% increased Armour if you've consumed an Endurance Charge Recently)",
+			predictionStatus="rule",
 			skill=28432,
 			stats={
-				[1]="20% increased Armour if you've consumed an Endurance Charge Recently"
+				[1]="20% increased Armour if you've consumed an Endurance Charge in the past 8 seconds"
 			},
 			stringId="endurance_charges12"
 		},
@@ -81052,12 +80967,12 @@ return {
 			},
 			orbit=4,
 			orbitIndex=21,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: the Honed Instincts notable (Honed Instincts) now has: 10% increased Projectile Speed / 6% increased Skill Speed / +10 to Dexterity (was: 8% increased Projectile Speed / 8% increased Attack Speed / +10 to Dexterity)",
+			predictionStatus="spoiled",
 			skill=28992,
 			stats={
-				[1]="8% increased Projectile Speed",
-				[2]="8% increased Attack Speed",
+				[1]="10% increased Projectile Speed",
+				[2]="6% increased Skill Speed",
 				[3]="+10 to Dexterity"
 			},
 			stringId="ranger_huntress_notable2"
@@ -83104,8 +83019,8 @@ return {
 			name="Succour",
 			orbit=2,
 			orbitIndex=3,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot (shifted 29 units)",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot (shifted 29 units). 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
+			predictionStatus="rule",
 			recipe={
 				[1]="Disgust",
 				[2]="Despair",
@@ -83414,11 +83329,11 @@ return {
 			name="Critical Damage when consuming a Power Charge",
 			orbit=2,
 			orbitIndex=13,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Critical Damage Bonus / Armour if you've consumed a Power / Endurance Charge now apply 'in the past 8 seconds' (was Recently) (was: 20% increased Critical Damage Bonus if you've consumed a Power Charge Recently)",
+			predictionStatus="rule",
 			skill=30615,
 			stats={
-				[1]="20% increased Critical Damage Bonus if you've consumed a Power Charge Recently"
+				[1]="20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds"
 			},
 			stringId="power_charges6_"
 		},
@@ -83848,11 +83763,11 @@ return {
 				[1]=5836.4,
 				[2]=4514.5
 			},
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched), 86 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched), 86 units from its 0.5 position. 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
 			predictionStatus="moved",
 			skill=30871,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks15"
 		},
@@ -85302,11 +85217,11 @@ return {
 				[1]=4160.6,
 				[2]=514.4
 			},
-			predictionNote="Moved 65 units (nearest node of the same type in Day1 2:57:26-2:57:39 (zoomed pan, stitched))",
+			predictionNote="Moved 65 units (nearest node of the same type in Day1 2:57:26-2:57:39 (zoomed pan, stitched)). 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
 			predictionStatus="moved",
 			skill=31855,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks1"
 		},
@@ -86223,16 +86138,11 @@ return {
 			name="Swift Claw",
 			orbit=3,
 			orbitIndex=23,
-			predictionNote="Seen in Day1 2:55:55 (centre of the tree)",
-			predictionStatus="same",
-			recipe={
-				[1]="Suffering",
-				[2]="Fear",
-				[3]="Despair"
-			},
+			predictionNote="Seen in Day1 2:55:55 (centre of the tree). 1.0 patch notes: the Swift Claw notable (Swift Claw) now has: 8% increased Skill Speed while Shapeshifted (was: 10% increased Skill Speed while Shapeshifted)",
+			predictionStatus="spoiled",
 			skill=32353,
 			stats={
-				[1]="10% increased Skill Speed while Shapeshifted"
+				[1]="8% increased Skill Speed while Shapeshifted"
 			},
 			stringId="shapeshifting5"
 		},
@@ -86532,18 +86442,12 @@ return {
 			name="Cut to the Bone",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom)",
-			predictionStatus="same",
-			recipe={
-				[1]="Despair",
-				[2]="Envy",
-				[3]="Isolation"
-			},
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). 1.0 patch notes: Sources of Armour Break were removed from the tree (was: Break Armour on Critical Hit with Spells equal to 10% of Physical Damage dealt / 20% increased Magnitude of Impales inflicted with Spells / 20% increased Physical Damage)",
+			predictionStatus="rule",
 			skill=32507,
 			stats={
-				[1]="Break Armour on Critical Hit with Spells equal to 10% of Physical Damage dealt",
-				[2]="20% increased Magnitude of Impales inflicted with Spells",
-				[3]="20% increased Physical Damage"
+				[1]="20% increased Magnitude of Impales inflicted with Spells",
+				[2]="20% increased Physical Damage"
 			},
 			stringId="physical31"
 		},
@@ -87164,11 +87068,11 @@ return {
 			name="Armour Break",
 			orbit=2,
 			orbitIndex=23,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). 1.0 patch notes: Sources of Armour Break were removed from the tree; what replaced it is not given, so '20% increased Damage against Enemies with Fully Broken Armour' stands in (a guess) (was: Break Armour on Critical Hit with Spells equal to 5% of Physical Damage dealt)",
+			predictionStatus="rule",
 			skill=32727,
 			stats={
-				[1]="Break Armour on Critical Hit with Spells equal to 5% of Physical Damage dealt"
+				[1]="20% increased Damage against Enemies with Fully Broken Armour"
 			},
 			stringId="physical20"
 		},
@@ -87302,11 +87206,11 @@ return {
 				[1]=5658.9,
 				[2]=4166.3
 			},
-			predictionNote="Moved 90 units (nearest node of the same type in Day1 2:57:26-2:57:39 (zoomed pan, stitched))",
+			predictionNote="Moved 90 units (nearest node of the same type in Day1 2:57:26-2:57:39 (zoomed pan, stitched)). 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
 			predictionStatus="moved",
 			skill=32813,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks16"
 		},
@@ -87506,11 +87410,11 @@ return {
 			name="Poison Chance",
 			orbit=7,
 			orbitIndex=9,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: The Passive Skill Tree no longer grants chance to Poison (Player Changes); what replaced it is not given, so '10% increased Magnitude of Poison you inflict' stands in (a guess) (was: 8% chance to Poison on Hit)",
+			predictionStatus="rule",
 			skill=32896,
 			stats={
-				[1]="8% chance to Poison on Hit"
+				[1]="10% increased Magnitude of Poison you inflict"
 			},
 			stringId="poison32"
 		},
@@ -89946,19 +89850,13 @@ return {
 			name="One with the River",
 			orbit=6,
 			orbitIndex=3,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) in the same place, but its art changed (looks like AzmeriPrimalOwlNotable), so its stats probably changed too",
-			predictionStatus="art",
-			recipe={
-				[1]="Guilt",
-				[2]="Paranoia",
-				[3]="Isolation"
-			},
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) in the same place, but its art changed (looks like AzmeriPrimalOwlNotable), so its stats probably changed too. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun' (was: 10% chance to Daze on Hit / 30% increased Armour, Evasion and Energy Shield while wielding a Quarterstaff / 30% increased Freeze Buildup with Quarterstaves / 30% increased Stun Buildup with Quarterstaves)",
+			predictionStatus="rule",
 			skill=34316,
 			stats={
-				[1]="10% chance to Daze on Hit",
-				[2]="30% increased Armour, Evasion and Energy Shield while wielding a Quarterstaff",
-				[3]="30% increased Freeze Buildup with Quarterstaves",
-				[4]="30% increased Stun Buildup with Quarterstaves"
+				[1]="30% increased Armour, Evasion and Energy Shield while wielding a Quarterstaff",
+				[2]="30% increased Freeze Buildup with Quarterstaves",
+				[3]="30% increased Stun Buildup with Quarterstaves"
 			},
 			stringId="quarterstaff4"
 		},
@@ -90060,11 +89958,11 @@ return {
 			name="Life Recoup",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (wide zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (wide zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=34367,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup2"
 		},
@@ -90284,17 +90182,12 @@ return {
 				[1]=9189.5,
 				[2]=3777.4
 			},
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 67 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 67 units from its 0.5 position. 1.0 patch notes: the Viper's Pact notable (Bond of the Viper) now has: Companions have a 10% chance to Poison on Hit / 16% increased Magnitude of Poison you inflict (was: 16% increased Skill Effect Duration / Companions have a 40% chance to Poison on Hit)",
 			predictionStatus="moved",
-			recipe={
-				[1]="Ire",
-				[2]="Ire",
-				[3]="Disgust"
-			},
 			skill=34478,
 			stats={
-				[1]="16% increased Skill Effect Duration",
-				[2]="Companions have a 40% chance to Poison on Hit"
+				[1]="Companions have a 10% chance to Poison on Hit",
+				[2]="16% increased Magnitude of Poison you inflict"
 			},
 			stringId="companions53"
 		},
@@ -90463,17 +90356,12 @@ return {
 			name="The Frenzied Bear",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched) (shifted 37 units)",
-			predictionStatus="same",
-			recipe={
-				[1]="Envy",
-				[2]="Guilt",
-				[3]="Fear"
-			},
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched) (shifted 37 units). 1.0 patch notes: the Ursine Fury notable (The Frenzied Bear) now has: 25% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds / 5% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds / +10 to Strength (was: 30% increased Damage if you've consumed a Frenzy Charge Recently / 10% increased Skill Speed if you've consumed a Frenzy Charge Recently / +10 to Strength)",
+			predictionStatus="spoiled",
 			skill=34543,
 			stats={
-				[1]="30% increased Damage if you've consumed a Frenzy Charge Recently",
-				[2]="10% increased Skill Speed if you've consumed a Frenzy Charge Recently",
+				[1]="25% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds",
+				[2]="5% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds",
 				[3]="+10 to Strength"
 			},
 			stringId="azmerianimals30"
@@ -92409,16 +92297,13 @@ return {
 				[1]=5658.9,
 				[2]=4371.8
 			},
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched), 88 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched), 88 units from its 0.5 position. 1.0 patch notes: the Invigorating Vitality notable (Reinvigoration) now has: Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds / 5% increased Skill Speed / 20% increased Flask Effect Duration (was: Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds)",
 			predictionStatus="moved",
-			recipe={
-				[1]="Disgust",
-				[2]="Envy",
-				[3]="Ire"
-			},
 			skill=35809,
 			stats={
-				[1]="Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds"
+				[1]="Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds",
+				[2]="5% increased Skill Speed",
+				[3]="20% increased Flask Effect Duration"
 			},
 			stringId="life_flasks6"
 		},
@@ -93142,11 +93027,11 @@ return {
 			name="Critical Damage when consuming a Power Charge",
 			orbit=2,
 			orbitIndex=1,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Critical Damage Bonus / Armour if you've consumed a Power / Endurance Charge now apply 'in the past 8 seconds' (was Recently) (was: 20% increased Critical Damage Bonus if you've consumed a Power Charge Recently)",
+			predictionStatus="rule",
 			skill=36231,
 			stats={
-				[1]="20% increased Critical Damage Bonus if you've consumed a Power Charge Recently"
+				[1]="20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds"
 			},
 			stringId="power_charges5"
 		},
@@ -93226,11 +93111,11 @@ return {
 			name="Daze on Hit",
 			orbit=3,
 			orbitIndex=1,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'; what replaced it is not given, so '15% increased Damage against Dazed Enemies' stands in (a guess) (was: 5% chance to Daze on Hit)",
+			predictionStatus="rule",
 			skill=36270,
 			stats={
-				[1]="5% chance to Daze on Hit"
+				[1]="15% increased Damage against Dazed Enemies"
 			},
 			stringId="daze_6"
 		},
@@ -93426,11 +93311,11 @@ return {
 			name="Chaos Damage",
 			orbit=3,
 			orbitIndex=4,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
+			predictionStatus="rule",
 			skill=36358,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos16"
 		},
@@ -94099,11 +93984,11 @@ return {
 			name="Spear Damage",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: Small Passives that grant Spear Damage now grant 12% (was 10%) (was: 10% increased Damage with Spears)",
+			predictionStatus="rule",
 			skill=36677,
 			stats={
-				[1]="10% increased Damage with Spears"
+				[1]="12% increased Damage with Spears"
 			},
 			stringId="spear12"
 		},
@@ -95172,16 +95057,11 @@ return {
 			name="Staunching",
 			orbit=2,
 			orbitIndex=13,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched) (shifted 29 units)",
-			predictionStatus="same",
-			recipe={
-				[1]="Envy",
-				[2]="Despair",
-				[3]="Disgust"
-			},
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched) (shifted 29 units). 1.0 patch notes: the Staunching notable (Staunching) now has: Life Flasks gain 0.25 charges per Second / +10 to Strength (was: Life Flasks gain 0.1 charges per Second / +10 to Strength)",
+			predictionStatus="spoiled",
 			skill=37408,
 			stats={
-				[1]="Life Flasks gain 0.1 charges per Second",
+				[1]="Life Flasks gain 0.25 charges per Second",
 				[2]="+10 to Strength"
 			},
 			stringId="life_flasks12_"
@@ -96746,17 +96626,11 @@ return {
 				[1]=10073.5,
 				[2]=-607.1
 			},
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom), 120 units from its 0.5 position",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom), 120 units from its 0.5 position. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun' (was: 10% chance to Daze on Hit / 30% increased Damage against Dazed Enemies)",
 			predictionStatus="moved",
-			recipe={
-				[1]="Paranoia",
-				[2]="Despair",
-				[3]="Paranoia"
-			},
 			skill=38342,
 			stats={
-				[1]="10% chance to Daze on Hit",
-				[2]="30% increased Damage against Dazed Enemies"
+				[1]="30% increased Damage against Dazed Enemies"
 			},
 			stringId="daze_2"
 		},
@@ -96800,11 +96674,11 @@ return {
 			name="Life Recoup",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=38368,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup6"
 		},
@@ -97946,8 +97820,8 @@ return {
 			name="Crystal Elixir",
 			orbit=2,
 			orbitIndex=7,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
+			predictionStatus="rule",
 			recipe={
 				[1]="Fear",
 				[2]="Suffering",
@@ -99613,11 +99487,11 @@ return {
 			name="Poison Chance",
 			orbit=7,
 			orbitIndex=4,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: The Passive Skill Tree no longer grants chance to Poison (Player Changes); what replaced it is not given, so '10% increased Magnitude of Poison you inflict' stands in (a guess) (was: 8% chance to Poison on Hit)",
+			predictionStatus="rule",
 			skill=40024,
 			stats={
-				[1]="8% chance to Poison on Hit"
+				[1]="10% increased Magnitude of Poison you inflict"
 			},
 			stringId="poison20"
 		},
@@ -99863,17 +99737,11 @@ return {
 			name="Frenetic",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
-			recipe={
-				[1]="Ire",
-				[2]="Suffering",
-				[3]="Guilt"
-			},
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: Sources of maximum Endurance/Frenzy/Power Charges were removed; notables that granted +1 'now have increased values for the other stats they are paired with' (by how much is not given, so those stay as in 0.5) (was: 10% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge / +1 to Maximum Frenzy Charges)",
+			predictionStatus="rule",
 			skill=40270,
 			stats={
-				[1]="10% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge",
-				[2]="+1 to Maximum Frenzy Charges"
+				[1]="10% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
 			},
 			stringId="frenzy_charges7_"
 		},
@@ -100811,11 +100679,11 @@ return {
 			name="Mana Recoup",
 			orbit=7,
 			orbitIndex=10,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Mana)",
+			predictionStatus="rule",
 			skill=41044,
 			stats={
-				[1]="3% of Damage taken Recouped as Mana"
+				[1]="4% of Damage taken Recouped as Mana"
 			},
 			stringId="mana_regeneration37"
 		},
@@ -100932,11 +100800,11 @@ return {
 			name="Life Recoup",
 			orbit=7,
 			orbitIndex=12,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=41105,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup19"
 		},
@@ -101808,12 +101676,12 @@ return {
 			name="Endurance Charge Duration and Armour",
 			orbit=2,
 			orbitIndex=6,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Critical Damage Bonus / Armour if you've consumed a Power / Endurance Charge now apply 'in the past 8 seconds' (was Recently) (was: 10% increased Endurance Charge Duration / 10% increased Armour if you've consumed an Endurance Charge Recently)",
+			predictionStatus="rule",
 			skill=41701,
 			stats={
 				[1]="10% increased Endurance Charge Duration",
-				[2]="10% increased Armour if you've consumed an Endurance Charge Recently"
+				[2]="10% increased Armour if you've consumed an Endurance Charge in the past 8 seconds"
 			},
 			stringId="power_endurance_charges4"
 		},
@@ -102966,18 +102834,12 @@ return {
 				[1]=11137.3,
 				[2]=-2128.6
 			},
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom), 87 units from its 0.5 position",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom), 87 units from its 0.5 position. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun' (was: 20% increased Light Radius / Cannot be Blinded / 12% chance to Blind Enemies on Hit)",
 			predictionStatus="moved",
-			recipe={
-				[1]="Despair",
-				[2]="Despair",
-				[3]="Disgust"
-			},
 			skill=42347,
 			stats={
 				[1]="20% increased Light Radius",
-				[2]="Cannot be Blinded",
-				[3]="12% chance to Blind Enemies on Hit"
+				[2]="Cannot be Blinded"
 			},
 			stringId="monkchakra12"
 		},
@@ -103837,14 +103699,14 @@ return {
 			},
 			group=955,
 			icon="Art/2DArt/SkillIcons/passives/Harrier.dds",
-			name="Skill Speed",
+			name="Attack Damage",
 			orbit=7,
 			orbitIndex=16,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: the first two Small Passives at the Monk start now grant 10% increased Attack Damage (was 4% increased Skill Speed)",
+			predictionStatus="rule",
 			skill=42857,
 			stats={
-				[1]="4% increased Skill Speed"
+				[1]="10% increased Attack Damage"
 			},
 			stringId="attack_speed27"
 		},
@@ -103902,11 +103764,11 @@ return {
 				[1]=10640.3,
 				[2]=-2128.6
 			},
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom), 95 units from its 0.5 position",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom), 95 units from its 0.5 position. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'; what replaced it is not given, so '15% increased Damage with Hits against Blinded Enemies' stands in (a guess) (was: 5% chance to Blind Enemies on Hit)",
 			predictionStatus="moved",
 			skill=42974,
 			stats={
-				[1]="5% chance to Blind Enemies on Hit"
+				[1]="15% increased Damage with Hits against Blinded Enemies"
 			},
 			stringId="monkchakra9"
 		},
@@ -103998,11 +103860,11 @@ return {
 				[1]=2167,
 				[2]=-10822.7
 			},
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot, 93 units from its 0.5 position",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot, 93 units from its 0.5 position. 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
 			predictionStatus="moved",
 			skill=42999,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos7"
 		},
@@ -104170,17 +104032,12 @@ return {
 				[1]=8248.3,
 				[2]=6154.5
 			},
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 90 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 90 units from its 0.5 position. 1.0 patch notes: the Quickening notable (Acceleration) now has: 3% increased Movement Speed / 6% increased Skill Speed (was: 3% increased Movement Speed / 10% increased Skill Speed)",
 			predictionStatus="moved",
-			recipe={
-				[1]="Fear",
-				[2]="Envy",
-				[3]="Disgust"
-			},
 			skill=43082,
 			stats={
 				[1]="3% increased Movement Speed",
-				[2]="10% increased Skill Speed"
+				[2]="6% increased Skill Speed"
 			},
 			stringId="movement_speed9"
 		},
@@ -104229,17 +104086,12 @@ return {
 			name="Electrotherapy",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom)",
-			predictionStatus="same",
-			recipe={
-				[1]="Suffering",
-				[2]="Ire",
-				[3]="Guilt"
-			},
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). 1.0 patch notes: the Electrotherapy notable (Electrotherapy) now has: 30% increased Electrocute Buildup / 20% increased Electrocute Duration (was: 5% increased Skill Speed / 30% increased Electrocute Buildup)",
+			predictionStatus="spoiled",
 			skill=43090,
 			stats={
-				[1]="5% increased Skill Speed",
-				[2]="30% increased Electrocute Buildup"
+				[1]="30% increased Electrocute Buildup",
+				[2]="20% increased Electrocute Duration"
 			},
 			stringId="lightning_penetration29"
 		},
@@ -104904,11 +104756,11 @@ return {
 				[1]=1092.4,
 				[2]=9945.3
 			},
-			predictionNote="Moved 104 units (nearest node of the same type in Day1 2:57:06-2:57:25 (pan, stitched))",
+			predictionNote="Moved 104 units (nearest node of the same type in Day1 2:57:06-2:57:25 (pan, stitched)). 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'; what replaced it is not given, so '15% increased Damage with Hits against Blinded Enemies' stands in (a guess) (was: 8% chance to Blind Enemies on Hit with Attacks)",
 			predictionStatus="moved",
 			skill=43562,
 			stats={
-				[1]="8% chance to Blind Enemies on Hit with Attacks"
+				[1]="15% increased Damage with Hits against Blinded Enemies"
 			},
 			stringId="attack_speed43"
 		},
@@ -106006,12 +105858,11 @@ return {
 			name="Mark Effect and Blind Chance",
 			orbit=2,
 			orbitIndex=9,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun' (was: 8% increased Effect of your Mark Skills / 5% chance to Blind Enemies on Hit with Attacks)",
+			predictionStatus="rule",
 			skill=44280,
 			stats={
-				[1]="8% increased Effect of your Mark Skills",
-				[2]="5% chance to Blind Enemies on Hit with Attacks"
+				[1]="8% increased Effect of your Mark Skills"
 			},
 			stringId="marks30"
 		},
@@ -106903,11 +106754,11 @@ return {
 				[1]=5328.3,
 				[2]=10118.5
 			},
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot, 60 units from its 0.5 position",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot, 60 units from its 0.5 position. 1.0 patch notes: Small Passives that grant Companion Attack Speed now grant 5% (was 10%) (was: Companions have 10% increased Attack Speed)",
 			predictionStatus="moved",
 			skill=44684,
 			stats={
-				[1]="Companions have 10% increased Attack Speed"
+				[1]="Companions have 5% increased Attack Speed"
 			},
 			stringId="companions69"
 		},
@@ -107902,16 +107753,11 @@ return {
 			name="Refills",
 			orbit=2,
 			orbitIndex=16,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot (shifted 27 units)",
-			predictionStatus="same",
-			recipe={
-				[1]="Greed",
-				[2]="Ire",
-				[3]="Isolation"
-			},
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot (shifted 27 units). 1.0 patch notes: the Bottled notable (Refills) now has: Life Flasks gain 0.33 charges per Second (was: Life Flasks gain 0.15 charges per Second)",
+			predictionStatus="spoiled",
 			skill=45244,
 			stats={
-				[1]="Life Flasks gain 0.15 charges per Second"
+				[1]="Life Flasks gain 0.33 charges per Second"
 			},
 			stringId="life_flasks3"
 		},
@@ -109638,16 +109484,11 @@ return {
 			name="Arcane Alchemy",
 			orbit=2,
 			orbitIndex=2,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
-			recipe={
-				[1]="Envy",
-				[2]="Greed",
-				[3]="Greed"
-			},
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: the Arcane Alchemy notable (Arcane Alchemy) now has: Mana Flasks gain 0.25 charges per Second / +10 to Intelligence (was: Mana Flasks gain 0.1 charges per Second / +10 to Intelligence)",
+			predictionStatus="spoiled",
 			skill=46224,
 			stats={
-				[1]="Mana Flasks gain 0.1 charges per Second",
+				[1]="Mana Flasks gain 0.25 charges per Second",
 				[2]="+10 to Intelligence"
 			},
 			stringId="mana_flasks12"
@@ -110079,17 +109920,11 @@ return {
 			name="Guts",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start)",
-			predictionStatus="same",
-			recipe={
-				[1]="Suffering",
-				[2]="Ire",
-				[3]="Ire"
-			},
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Sources of maximum Endurance/Frenzy/Power Charges were removed; notables that granted +1 'now have increased values for the other stats they are paired with' (by how much is not given, so those stay as in 0.5) (was: Recover 3% of maximum Life for each Endurance Charge consumed / +1 to Maximum Endurance Charges)",
+			predictionStatus="rule",
 			skill=46499,
 			stats={
-				[1]="Recover 3% of maximum Life for each Endurance Charge consumed",
-				[2]="+1 to Maximum Endurance Charges"
+				[1]="Recover 3% of maximum Life for each Endurance Charge consumed"
 			},
 			stringId="endurance_charges8"
 		},
@@ -110266,11 +110101,11 @@ return {
 			name="Chaos Damage",
 			orbit=7,
 			orbitIndex=17,
-			predictionNote="Seen in Day1 2:55:55 (centre of the tree)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:55:55 (centre of the tree). 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
+			predictionStatus="rule",
 			skill=46604,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos17"
 		},
@@ -110786,17 +110621,12 @@ return {
 			name="Arcane Mixtures",
 			orbit=7,
 			orbitIndex=23,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (close zoom)",
-			predictionStatus="same",
-			recipe={
-				[1]="Paranoia",
-				[2]="Paranoia",
-				[3]="Guilt"
-			},
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (close zoom). 1.0 patch notes: the Arcane Mixtures notable (Arcane Mixtures) now has: 10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds / Mana Flasks gain 0.25 charges per Second (was: 10% increased Cast Speed if you've used a Mana Flask Recently / Mana Flasks gain 0.1 charges per Second)",
+			predictionStatus="spoiled",
 			skill=46972,
 			stats={
-				[1]="10% increased Cast Speed if you've used a Mana Flask Recently",
-				[2]="Mana Flasks gain 0.1 charges per Second"
+				[1]="10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds",
+				[2]="Mana Flasks gain 0.25 charges per Second"
 			},
 			stringId="energy_shield_recovery25_"
 		},
@@ -111798,16 +111628,11 @@ return {
 				[1]=10508.3,
 				[2]=-356.1
 			},
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom), 120 units from its 0.5 position",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom), 120 units from its 0.5 position. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'; what replaced it is not given, so '30% increased Damage against Dazed Enemies' stands in (a guess) (was: 10% chance to Daze on Hit)",
 			predictionStatus="moved",
-			recipe={
-				[1]="Ire",
-				[2]="Despair",
-				[3]="Envy"
-			},
 			skill=47514,
 			stats={
-				[1]="10% chance to Daze on Hit"
+				[1]="30% increased Damage against Dazed Enemies"
 			},
 			stringId="daze_19"
 		},
@@ -111915,11 +111740,11 @@ return {
 			name="Mana Recoup",
 			orbit=2,
 			orbitIndex=16,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Mana)",
+			predictionStatus="rule",
 			skill=47591,
 			stats={
-				[1]="3% of Damage taken Recouped as Mana"
+				[1]="4% of Damage taken Recouped as Mana"
 			},
 			stringId="mana_regeneration36_"
 		},
@@ -113956,8 +113781,8 @@ return {
 			name="Altered Brain Chemistry",
 			orbit=2,
 			orbitIndex=15,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
+			predictionStatus="rule",
 			recipe={
 				[1]="Ire",
 				[2]="Envy",
@@ -114095,16 +113920,11 @@ return {
 			name="Splintering Force",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom)",
-			predictionStatus="same",
-			recipe={
-				[1]="Envy",
-				[2]="Paranoia",
-				[3]="Guilt"
-			},
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). 1.0 patch notes: Sources of Armour Break were removed from the tree; what replaced it is not given, so '30% increased Damage against Enemies with Fully Broken Armour' stands in (a guess) (was: Minions Break Armour equal to 3% of Physical damage dealt)",
+			predictionStatus="rule",
 			skill=49088,
 			stats={
-				[1]="Minions Break Armour equal to 3% of Physical damage dealt"
+				[1]="30% increased Damage against Enemies with Fully Broken Armour"
 			},
 			stringId="minion_offence15"
 		},
@@ -114511,11 +114331,11 @@ return {
 				[1]=6733,
 				[2]=-449.6
 			},
-			predictionNote="Seen in Day1 2:55:55 (centre of the tree), 264 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:55:55 (centre of the tree), 264 units from its 0.5 position. 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
 			predictionStatus="moved",
 			skill=49291,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks8"
 		},
@@ -114807,11 +114627,11 @@ return {
 				[1]=5659,
 				[2]=4588.1
 			},
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched), 91 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched), 91 units from its 0.5 position. 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
 			predictionStatus="moved",
 			skill=49466,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks13"
 		},
@@ -115348,11 +115168,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=2,
 			orbitIndex=20,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=49799,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="mana_flasks5"
 		},
@@ -116155,11 +115975,11 @@ return {
 			name="Life and Mana Flask Recovery",
 			orbit=3,
 			orbitIndex=23,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Life and Mana Flask Recovery passives are now ~2 times (Life) to ~2.5 times (Mana) their value; 2 times is used (was: 10% increased Life and Mana Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=50328,
 			stats={
-				[1]="10% increased Life and Mana Recovery from Flasks"
+				[1]="20% increased Life and Mana Recovery from Flasks"
 			},
 			stringId="flasks20_"
 		},
@@ -116619,11 +116439,11 @@ return {
 			name="Physical Damage and Life Recoup",
 			orbit=2,
 			orbitIndex=20,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Physical Damage taken Recouped as Life / 5% increased Physical Damage)",
+			predictionStatus="rule",
 			skill=50574,
 			stats={
-				[1]="3% of Physical Damage taken Recouped as Life",
+				[1]="4% of Physical Damage taken Recouped as Life",
 				[2]="5% increased Physical Damage"
 			},
 			stringId="physical45"
@@ -117123,8 +116943,8 @@ return {
 			name="Imbibed Power",
 			orbit=7,
 			orbitIndex=20,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched) in the same place, but its art changed (looks like WitchunterNode), so its stats probably changed too",
-			predictionStatus="art",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched) in the same place, but its art changed (looks like WitchunterNode), so its stats probably changed too. 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
+			predictionStatus="rule",
 			recipe={
 				[1]="Ire",
 				[2]="Disgust",
@@ -118510,11 +118330,11 @@ return {
 			name="Life Recoup",
 			orbit=7,
 			orbitIndex=8,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=51797,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup7"
 		},
@@ -119817,11 +119637,11 @@ return {
 			name="Chaos Damage",
 			orbit=3,
 			orbitIndex=21,
-			predictionNote="Seen in Day1 2:55:55 (centre of the tree)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:55:55 (centre of the tree). 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
+			predictionStatus="rule",
 			skill=52454,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos15"
 		},
@@ -120410,11 +120230,11 @@ return {
 			name="Impale Chance",
 			orbit=2,
 			orbitIndex=11,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). 1.0 patch notes: Chance to Impale was removed from the tree; what replaced it is not given, so '12% increased Impale Magnitude' stands in (a guess) (was: 15% chance to Impale on Spell Hit)",
+			predictionStatus="rule",
 			skill=52973,
 			stats={
-				[1]="15% chance to Impale on Spell Hit"
+				[1]="12% increased Impale Magnitude"
 			},
 			stringId="physical8"
 		},
@@ -120588,8 +120408,8 @@ return {
 			name="Tukohama's Brew",
 			orbit=7,
 			orbitIndex=16,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
+			predictionStatus="rule",
 			recipe={
 				[1]="Isolation",
 				[2]="Paranoia",
@@ -121010,17 +120830,11 @@ return {
 			name="Symbol of Defiance",
 			orbit=3,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched) (shifted 36 units)",
-			predictionStatus="same",
-			recipe={
-				[1]="Despair",
-				[2]="Ire",
-				[3]="Greed"
-			},
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched) (shifted 36 units). 1.0 patch notes: the Symbol of Defiance notable (Symbol of Defiance) now has: Recover 8% of maximum Life and 8% of maximum Mana when you place a Banner (was: Banner Skills have 30% increased Area of Effect / Banner Skills have 30% increased Duration)",
+			predictionStatus="spoiled",
 			skill=53367,
 			stats={
-				[1]="Banner Skills have 30% increased Area of Effect",
-				[2]="Banner Skills have 30% increased Duration"
+				[1]="Recover 8% of maximum Life and 8% of maximum Mana when you place a Banner"
 			},
 			stringId="banners11"
 		},
@@ -121294,11 +121108,11 @@ return {
 			name="Armour Break",
 			orbit=7,
 			orbitIndex=19,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). 1.0 patch notes: Sources of Armour Break were removed from the tree; what replaced it is not given, so '20% increased Damage against Enemies with Fully Broken Armour' stands in (a guess) (was: Break Armour on Critical Hit with Spells equal to 5% of Physical Damage dealt)",
+			predictionStatus="rule",
 			skill=53524,
 			stats={
-				[1]="Break Armour on Critical Hit with Spells equal to 5% of Physical Damage dealt"
+				[1]="20% increased Damage against Enemies with Fully Broken Armour"
 			},
 			stringId="physical21"
 		},
@@ -122085,11 +121899,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=3,
 			orbitIndex=23,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=53958,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="mana_flasks8"
 		},
@@ -122602,11 +122416,11 @@ return {
 			name="Life Recoup",
 			orbit=7,
 			orbitIndex=8,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=54288,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup9"
 		},
@@ -123468,11 +123282,11 @@ return {
 			name="Chaos Damage",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
+			predictionStatus="rule",
 			skill=54883,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos21"
 		},
@@ -126323,16 +126137,12 @@ return {
 			name="Reinforced Rallying",
 			orbit=5,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
-			recipe={
-				[1]="Ire",
-				[2]="Envy",
-				[3]="Isolation"
-			},
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: the Rallying Stand notable (Reinforced Rallying) now has: Remove all Damaging Ailments from you when you place a Banner / Banner Skills have 15% increased Aura Magnitudes (was: +1 to maximum number of placed Banners)",
+			predictionStatus="spoiled",
 			skill=56388,
 			stats={
-				[1]="+1 to maximum number of placed Banners"
+				[1]="Remove all Damaging Ailments from you when you place a Banner",
+				[2]="Banner Skills have 15% increased Aura Magnitudes"
 			},
 			stringId="banners12"
 		},
@@ -126608,17 +126418,12 @@ return {
 				[1]=-2977.7,
 				[2]=4321.9
 			},
-			predictionNote="Moved 113 units (nearest node of the same type in Day1 2:57:06-2:57:25 (pan, stitched))",
+			predictionNote="Moved 113 units (nearest node of the same type in Day1 2:57:06-2:57:25 (pan, stitched)). 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: Regenerate 1.5% of maximum Life per second while on Low Life / 40% increased Life Recovery from Flasks used when on Low Life)",
 			predictionStatus="moved",
-			recipe={
-				[1]="Despair",
-				[2]="Disgust",
-				[3]="Ire"
-			},
 			skill=56616,
 			stats={
 				[1]="Regenerate 1.5% of maximum Life per second while on Low Life",
-				[2]="40% increased Life Recovery from Flasks used when on Low Life"
+				[2]="80% increased Life Recovery from Flasks used when on Low Life"
 			},
 			stringId="life_regeneration8_"
 		},
@@ -126844,17 +126649,11 @@ return {
 			name="Electrifying Daze",
 			orbit=7,
 			orbitIndex=13,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) in the same place, but its art changed (looks like MiracleMaker), so its stats probably changed too",
-			predictionStatus="art",
-			recipe={
-				[1]="Isolation",
-				[2]="Disgust",
-				[3]="Envy"
-			},
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) in the same place, but its art changed (looks like MiracleMaker), so its stats probably changed too. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun' (was: 5% chance to Daze on Hit / Gain 12% of Physical Damage as Extra Lightning Damage against Dazed Enemies)",
+			predictionStatus="rule",
 			skill=56767,
 			stats={
-				[1]="5% chance to Daze on Hit",
-				[2]="Gain 12% of Physical Damage as Extra Lightning Damage against Dazed Enemies"
+				[1]="Gain 12% of Physical Damage as Extra Lightning Damage against Dazed Enemies"
 			},
 			stringId="daze_18"
 		},
@@ -128031,11 +127830,11 @@ return {
 			name="Impale Chance",
 			orbit=7,
 			orbitIndex=15,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). 1.0 patch notes: Chance to Impale was removed from the tree; what replaced it is not given, so '12% increased Impale Magnitude' stands in (a guess) (was: 15% chance to Impale on Spell Hit)",
+			predictionStatus="rule",
 			skill=57555,
 			stats={
-				[1]="15% chance to Impale on Spell Hit"
+				[1]="12% increased Impale Magnitude"
 			},
 			stringId="physical7"
 		},
@@ -128258,11 +128057,11 @@ return {
 			name="Chaos Damage",
 			orbit=7,
 			orbitIndex=20,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
+			predictionStatus="rule",
 			skill=57724,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos20_"
 		},
@@ -128673,11 +128472,11 @@ return {
 				[1]=6555.5,
 				[2]=-376.1
 			},
-			predictionNote="Seen in Day1 2:55:55 (centre of the tree), 257 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:55:55 (centre of the tree), 257 units from its 0.5 position. 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
 			predictionStatus="moved",
 			skill=57945,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks9"
 		},
@@ -128924,11 +128723,11 @@ return {
 			name="Life Recoup",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (wide zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (wide zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=58090,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup1"
 		},
@@ -129206,16 +129005,11 @@ return {
 			name="Well of Power",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
-			recipe={
-				[1]="Fear",
-				[2]="Ire",
-				[3]="Ire"
-			},
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Critical Damage Bonus / Armour if you've consumed a Power / Endurance Charge now apply 'in the past 8 seconds' (was Recently) (was: 20% increased Critical Damage Bonus if you've consumed a Power Charge Recently / Recover 5% of maximum Mana when you consume a Power Charge)",
+			predictionStatus="rule",
 			skill=58198,
 			stats={
-				[1]="20% increased Critical Damage Bonus if you've consumed a Power Charge Recently",
+				[1]="20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds",
 				[2]="Recover 5% of maximum Mana when you consume a Power Charge"
 			},
 			stringId="power_charges16"
@@ -129435,11 +129229,11 @@ return {
 			name="Chaos Damage",
 			orbit=4,
 			orbitIndex=6,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (wide zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (wide zoom). 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
+			predictionStatus="rule",
 			skill=58387,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos14"
 		},
@@ -129459,11 +129253,11 @@ return {
 			name="Life Flasks",
 			orbit=3,
 			orbitIndex=23,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=58388,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks4"
 		},
@@ -130961,11 +130755,11 @@ return {
 			name="Life Recoup",
 			orbit=7,
 			orbitIndex=16,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=59425,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup21"
 		},
@@ -131034,11 +130828,11 @@ return {
 			name="Life Flask Charges",
 			orbit=2,
 			orbitIndex=5,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched) (shifted 28 units)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched) (shifted 28 units). 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=59446,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="azmerianimals63"
 		},
@@ -131281,11 +131075,11 @@ return {
 				[1]=5481.5,
 				[2]=4112.3
 			},
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched), 88 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched), 88 units from its 0.5 position. 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 25% increased Life Recovery from Flasks used when on Low Life)",
 			predictionStatus="moved",
 			skill=59600,
 			stats={
-				[1]="25% increased Life Recovery from Flasks used when on Low Life"
+				[1]="50% increased Life Recovery from Flasks used when on Low Life"
 			},
 			stringId="life_flasks17"
 		},
@@ -131297,11 +131091,11 @@ return {
 			name="Life Recoup",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=59603,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup12"
 		},
@@ -133105,11 +132899,11 @@ return {
 			name="Life Flasks",
 			orbit=2,
 			orbitIndex=19,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched) (shifted 28 units)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched) (shifted 28 units). 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=60738,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="life_flasks29"
 		},
@@ -133465,11 +133259,11 @@ return {
 			name="Unknown Notable (Arcane Alchemy?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). Stats are a guess copied from Arcane Alchemy, whose art it looks like",
+			predictionNote="New notable seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). Stats are a guess copied from Arcane Alchemy, whose art it looks like. 1.0 patch notes: the Arcane Alchemy notable (Arcane Alchemy) now has: Mana Flasks gain 0.25 charges per Second / +10 to Intelligence (was: Mana Flasks gain 0.1 charges per Second / +10 to Intelligence)",
 			predictionStatus="new",
 			skill=61004,
 			stats={
-				[1]="Mana Flasks gain 0.1 charges per Second",
+				[1]="Mana Flasks gain 0.25 charges per Second",
 				[2]="+10 to Intelligence"
 			},
 			stringId="predicted_notable_3419"
@@ -133537,12 +133331,12 @@ return {
 			name="Unknown Notable (Wellspring?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). Stats are a guess copied from Wellspring, whose art it looks like",
+			predictionNote="New notable seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). Stats are a guess copied from Wellspring, whose art it looks like. 1.0 patch notes: the Wellspring notable (Wellspring) now has: 40% increased Mana Recovery from Flasks / 30% of Mana Recovery from Flasks also applies to Life (was: 30% increased Mana Recovery from Flasks / 8% increased Attack and Cast Speed during Effect of any Mana Flask)",
 			predictionStatus="new",
 			skill=61007,
 			stats={
-				[1]="30% increased Mana Recovery from Flasks",
-				[2]="8% increased Attack and Cast Speed during Effect of any Mana Flask"
+				[1]="40% increased Mana Recovery from Flasks",
+				[2]="30% of Mana Recovery from Flasks also applies to Life"
 			},
 			stringId="predicted_notable_3422"
 		},
@@ -133707,12 +133501,12 @@ return {
 			name="Unknown Notable (Wellspring?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). Stats are a guess copied from Wellspring, whose art it looks like",
+			predictionNote="New notable seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). Stats are a guess copied from Wellspring, whose art it looks like. 1.0 patch notes: the Wellspring notable (Wellspring) now has: 40% increased Mana Recovery from Flasks / 30% of Mana Recovery from Flasks also applies to Life (was: 30% increased Mana Recovery from Flasks / 8% increased Attack and Cast Speed during Effect of any Mana Flask)",
 			predictionStatus="new",
 			skill=61014,
 			stats={
-				[1]="30% increased Mana Recovery from Flasks",
-				[2]="8% increased Attack and Cast Speed during Effect of any Mana Flask"
+				[1]="40% increased Mana Recovery from Flasks",
+				[2]="30% of Mana Recovery from Flasks also applies to Life"
 			},
 			stringId="predicted_notable_3429"
 		},
@@ -135867,11 +135661,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61108,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3514"
 		},
@@ -136517,11 +136311,11 @@ return {
 			name="Unknown Notable (Endurance?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Endurance, whose art it looks like",
+			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Endurance, whose art it looks like. 1.0 patch notes: Notables that granted +2 to maximum of a type of Charge now grant +1 (was: +2 to Maximum Endurance Charges)",
 			predictionStatus="new",
 			skill=61139,
 			stats={
-				[1]="+2 to Maximum Endurance Charges"
+				[1]="+1 to Maximum Endurance Charges"
 			},
 			stringId="predicted_notable_3542"
 		},
@@ -136597,12 +136391,12 @@ return {
 			name="Unknown Notable (Waters of Life?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Waters of Life, whose art it looks like",
+			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Waters of Life, whose art it looks like. 1.0 patch notes: Passive Skills that grant Flask Charges per second are now ~2.5 times their value, mostly 0.25 (was 0.1) (was: Recover 2% of maximum Life when you use a Mana Flask / Mana Flasks gain 0.1 charges per Second)",
 			predictionStatus="new",
 			skill=61143,
 			stats={
 				[1]="Recover 2% of maximum Life when you use a Mana Flask",
-				[2]="Mana Flasks gain 0.1 charges per Second"
+				[2]="Mana Flasks gain 0.25 charges per Second"
 			},
 			stringId="predicted_notable_3545"
 		},
@@ -136844,7 +136638,7 @@ return {
 			name="Unknown Notable (Lavianga's Brew?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Lavianga's Brew, whose art it looks like",
+			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Lavianga's Brew, whose art it looks like. 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
 			predictionStatus="new",
 			skill=61153,
 			stats={
@@ -136928,12 +136722,12 @@ return {
 			name="Unknown Notable (Waters of Life?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Waters of Life, whose art it looks like",
+			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Waters of Life, whose art it looks like. 1.0 patch notes: Passive Skills that grant Flask Charges per second are now ~2.5 times their value, mostly 0.25 (was 0.1) (was: Recover 2% of maximum Life when you use a Mana Flask / Mana Flasks gain 0.1 charges per Second)",
 			predictionStatus="new",
 			skill=61157,
 			stats={
 				[1]="Recover 2% of maximum Life when you use a Mana Flask",
-				[2]="Mana Flasks gain 0.1 charges per Second"
+				[2]="Mana Flasks gain 0.25 charges per Second"
 			},
 			stringId="predicted_notable_3558"
 		},
@@ -136975,12 +136769,12 @@ return {
 			name="Unknown Notable (Waters of Life?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Waters of Life, whose art it looks like",
+			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Waters of Life, whose art it looks like. 1.0 patch notes: Passive Skills that grant Flask Charges per second are now ~2.5 times their value, mostly 0.25 (was 0.1) (was: Recover 2% of maximum Life when you use a Mana Flask / Mana Flasks gain 0.1 charges per Second)",
 			predictionStatus="new",
 			skill=61159,
 			stats={
 				[1]="Recover 2% of maximum Life when you use a Mana Flask",
-				[2]="Mana Flasks gain 0.1 charges per Second"
+				[2]="Mana Flasks gain 0.25 charges per Second"
 			},
 			stringId="predicted_notable_3560"
 		},
@@ -136997,12 +136791,12 @@ return {
 			name="Unknown Notable (Wellspring?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Wellspring, whose art it looks like",
+			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Wellspring, whose art it looks like. 1.0 patch notes: the Wellspring notable (Wellspring) now has: 40% increased Mana Recovery from Flasks / 30% of Mana Recovery from Flasks also applies to Life (was: 30% increased Mana Recovery from Flasks / 8% increased Attack and Cast Speed during Effect of any Mana Flask)",
 			predictionStatus="new",
 			skill=61160,
 			stats={
-				[1]="30% increased Mana Recovery from Flasks",
-				[2]="8% increased Attack and Cast Speed during Effect of any Mana Flask"
+				[1]="40% increased Mana Recovery from Flasks",
+				[2]="30% of Mana Recovery from Flasks also applies to Life"
 			},
 			stringId="predicted_notable_3561"
 		},
@@ -137044,11 +136838,11 @@ return {
 			name="Unknown Notable (Endurance?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Endurance, whose art it looks like",
+			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Endurance, whose art it looks like. 1.0 patch notes: Notables that granted +2 to maximum of a type of Charge now grant +1 (was: +2 to Maximum Endurance Charges)",
 			predictionStatus="new",
 			skill=61162,
 			stats={
-				[1]="+2 to Maximum Endurance Charges"
+				[1]="+1 to Maximum Endurance Charges"
 			},
 			stringId="predicted_notable_3563"
 		},
@@ -137065,12 +136859,12 @@ return {
 			name="Unknown Notable (Waters of Life?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Waters of Life, whose art it looks like",
+			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Waters of Life, whose art it looks like. 1.0 patch notes: Passive Skills that grant Flask Charges per second are now ~2.5 times their value, mostly 0.25 (was 0.1) (was: Recover 2% of maximum Life when you use a Mana Flask / Mana Flasks gain 0.1 charges per Second)",
 			predictionStatus="new",
 			skill=61163,
 			stats={
 				[1]="Recover 2% of maximum Life when you use a Mana Flask",
-				[2]="Mana Flasks gain 0.1 charges per Second"
+				[2]="Mana Flasks gain 0.25 charges per Second"
 			},
 			stringId="predicted_notable_3564"
 		},
@@ -137335,11 +137129,11 @@ return {
 			name="Unknown Notable (Flare?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Flare, whose art it looks like",
+			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Flare, whose art it looks like. 1.0 patch notes: the Flashfire notable (Flare) now has: Gain 15% of Damage as Extra Fire Damage if you've consumed an Endurance Charge in the past 8 seconds (was: Gain 2% of Damage as Extra Fire Damage per Endurance Charge consumed Recently)",
 			predictionStatus="new",
 			skill=61175,
 			stats={
-				[1]="Gain 2% of Damage as Extra Fire Damage per Endurance Charge consumed Recently"
+				[1]="Gain 15% of Damage as Extra Fire Damage if you've consumed an Endurance Charge in the past 8 seconds"
 			},
 			stringId="predicted_notable_3575"
 		},
@@ -137378,12 +137172,11 @@ return {
 			name="Unknown Notable (Sand in the Eyes?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Sand in the Eyes, whose art it looks like",
+			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Sand in the Eyes, whose art it looks like. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun' (was: 10% increased Attack Speed / 15% chance to Blind Enemies on Hit with Attacks)",
 			predictionStatus="new",
 			skill=61177,
 			stats={
-				[1]="10% increased Attack Speed",
-				[2]="15% chance to Blind Enemies on Hit with Attacks"
+				[1]="10% increased Attack Speed"
 			},
 			stringId="predicted_notable_3577"
 		},
@@ -137560,12 +137353,11 @@ return {
 			name="Unknown Notable (Savagery?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Savagery, whose art it looks like",
+			predictionNote="New notable seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Savagery, whose art it looks like. 1.0 patch notes: Sources of maximum Endurance/Frenzy/Power Charges were removed; notables that granted +1 'now have increased values for the other stats they are paired with' (by how much is not given, so those stay as in 0.5) (was: 50% increased Evasion Rating if you've consumed a Frenzy Charge Recently / +1 to Maximum Frenzy Charges)",
 			predictionStatus="new",
 			skill=61185,
 			stats={
-				[1]="50% increased Evasion Rating if you've consumed a Frenzy Charge Recently",
-				[2]="+1 to Maximum Frenzy Charges"
+				[1]="50% increased Evasion Rating if you've consumed a Frenzy Charge Recently"
 			},
 			stringId="predicted_notable_3584"
 		},
@@ -138568,11 +138360,11 @@ return {
 			name="Critical Damage when consuming a Power Charge",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Critical Damage when consuming a Power Charge, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Critical Damage when consuming a Power Charge, whose art it looks like. 1.0 patch notes: Critical Damage Bonus / Armour if you've consumed a Power / Endurance Charge now apply 'in the past 8 seconds' (was Recently) (was: 20% increased Critical Damage Bonus if you've consumed a Power Charge Recently)",
 			predictionStatus="new",
 			skill=61224,
 			stats={
-				[1]="20% increased Critical Damage Bonus if you've consumed a Power Charge Recently"
+				[1]="20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds"
 			},
 			stringId="predicted_small_3621"
 		},
@@ -138696,11 +138488,11 @@ return {
 			name="Fire Damage when consuming an Endurance Charge",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Fire Damage when consuming an Endurance Charge, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Fire Damage when consuming an Endurance Charge, whose art it looks like. 1.0 patch notes: The Small Passives around Flashfire (0.5 Flare) now grant 18% increased Fire Damage if you've consumed an Endurance Charge in the past 8 seconds (was: 3% increased Fire Damage per Endurance Charge consumed Recently)",
 			predictionStatus="new",
 			skill=61230,
 			stats={
-				[1]="3% increased Fire Damage per Endurance Charge consumed Recently"
+				[1]="18% increased Fire Damage if you've consumed an Endurance Charge in the past 8 seconds"
 			},
 			stringId="predicted_small_3627"
 		},
@@ -138826,11 +138618,11 @@ return {
 			name="Critical Damage when consuming a Power Charge",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Critical Damage when consuming a Power Charge, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Critical Damage when consuming a Power Charge, whose art it looks like. 1.0 patch notes: Critical Damage Bonus / Armour if you've consumed a Power / Endurance Charge now apply 'in the past 8 seconds' (was Recently) (was: 20% increased Critical Damage Bonus if you've consumed a Power Charge Recently)",
 			predictionStatus="new",
 			skill=61237,
 			stats={
-				[1]="20% increased Critical Damage Bonus if you've consumed a Power Charge Recently"
+				[1]="20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds"
 			},
 			stringId="predicted_small_3634"
 		},
@@ -139742,11 +139534,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61285,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3678"
 		},
@@ -139766,11 +139558,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61286,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3679"
 		},
@@ -139834,11 +139626,11 @@ return {
 			name="Mana Flasks",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61289,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3682"
 		},
@@ -139955,11 +139747,11 @@ return {
 			name="Mana Flasks",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61295,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3688"
 		},
@@ -140036,11 +139828,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61299,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3692"
 		},
@@ -140101,11 +139893,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61302,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3695"
 		},
@@ -140121,11 +139913,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61303,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3696"
 		},
@@ -140346,11 +140138,11 @@ return {
 			name="Mana Flasks",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61313,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3704"
 		},
@@ -140501,11 +140293,11 @@ return {
 			name="Mana Flasks",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61320,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3710"
 		},
@@ -140517,11 +140309,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61321,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3711"
 		},
@@ -140867,11 +140659,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61339,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3727"
 		},
@@ -140907,11 +140699,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61341,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3729"
 		},
@@ -140947,11 +140739,11 @@ return {
 			name="Mana Flasks",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61343,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3731"
 		},
@@ -141008,11 +140800,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61346,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3734"
 		},
@@ -141114,11 +140906,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61353,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3740"
 		},
@@ -141960,11 +141752,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61397,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3776"
 		},
@@ -141993,11 +141785,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61399,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_3778"
 		},
@@ -144538,12 +144330,12 @@ return {
 			name="Attack Speed and Companion Attack Speed",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:55:58 (Warrior start). Stats are a guess copied from Attack Speed and Companion Attack Speed, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:55:58 (Warrior start). Stats are a guess copied from Attack Speed and Companion Attack Speed, whose art it looks like. 1.0 patch notes: Small Passives that grant both Attack Speed and Companion Attack Speed now grant 3% increased Attack Speed to Companions (was 6%) (was: 2% increased Attack Speed / Companions have 6% increased Attack Speed)",
 			predictionStatus="new",
 			skill=61519,
 			stats={
 				[1]="2% increased Attack Speed",
-				[2]="Companions have 6% increased Attack Speed"
+				[2]="Companions have 3% increased Attack Speed"
 			},
 			stringId="predicted_small_3883"
 		},
@@ -145256,11 +145048,11 @@ return {
 			name="Indomitable Will",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Mentioned in the keynote/creator panel (said, Day2 6:07:02 'take your ... stun threshold, ailment threshold nodes that give you from the energy shield and turn that into mana' (name heard as 'Indomitable Will')). Assigned to the nearest unidentified new keystone to Eldritch Will; which keystone it is, is a guess",
+			predictionNote="Keystone from the patch notes ('to the northwest of the Witch and Sorceress starting area'); said, Day2 6:07:02. Assigned to the nearest unidentified new keystone to the position the notes give; which keystone it is, is a guess",
 			predictionStatus="guess",
 			skill=61551,
 			stats={
-				[1]="Stun and Ailment Threshold from Energy Shield is instead granted from Mana"
+				[1]="Modifiers that increase Stun Threshold or Ailment Threshold by a percentage of maximum Energy Shield instead increase them by the same percentage of maximum Mana"
 			},
 			stringId="predicted_keystone_3913"
 		},
@@ -145413,17 +145205,17 @@ return {
 			group=2365,
 			icon="Art/2DArt/SkillIcons/passives/FireSpellsBecomeChaosSpellsKeystone.dds",
 			isKeystone=true,
-			name="Withering Disintegration",
+			name="Withering Collapse",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Tooltip shown on the tree in the keynote (seen, Day1 2:56:12 (keystone above the top highway, beside Dark Entries))",
+			predictionNote="Tooltip shown on the tree in the keynote (seen, Day1 2:56:12 (keystone above the top highway, beside Dark Entries)). The 1.0 patch notes name it Withering Collapse and give its text (seen as Withering Disintegration)",
 			predictionStatus="spoiled",
 			skill=61559,
 			stats={
-				[1]="Withered you inflict also increases Chaos Hit Damage Taken",
-				[2]="You deal no Damage over Time"
+				[1]="Withered you inflict also causes targets to take increased Chaos Damage from Hits",
+				[2]="You cannot deal Damage over Time"
 			},
-			stringId="predicted_withering_disintegration"
+			stringId="predicted_withering_collapse"
 		},
 		[61560]={
 			connections={
@@ -145831,11 +145623,11 @@ return {
 			name="Blind Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). Stats are a guess copied from Blind Chance, whose art it looks like",
+			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). Stats are a guess copied from Blind Chance, whose art it looks like. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'; what replaced it is not given, so '15% increased Damage with Hits against Blinded Enemies' stands in (a guess) (was: 5% chance to Blind Enemies on Hit)",
 			predictionStatus="new",
 			skill=61578,
 			stats={
-				[1]="5% chance to Blind Enemies on Hit"
+				[1]="15% increased Damage with Hits against Blinded Enemies"
 			},
 			stringId="predicted_small_3940"
 		},
@@ -145855,11 +145647,11 @@ return {
 			name="Blind Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). Stats are a guess copied from Blind Chance, whose art it looks like",
+			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). Stats are a guess copied from Blind Chance, whose art it looks like. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'; what replaced it is not given, so '15% increased Damage with Hits against Blinded Enemies' stands in (a guess) (was: 5% chance to Blind Enemies on Hit)",
 			predictionStatus="new",
 			skill=61579,
 			stats={
-				[1]="5% chance to Blind Enemies on Hit"
+				[1]="15% increased Damage with Hits against Blinded Enemies"
 			},
 			stringId="predicted_small_3941"
 		},
@@ -145972,11 +145764,11 @@ return {
 			name="Blind Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). Stats are a guess copied from Blind Chance, whose art it looks like",
+			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). Stats are a guess copied from Blind Chance, whose art it looks like. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'; what replaced it is not given, so '15% increased Damage with Hits against Blinded Enemies' stands in (a guess) (was: 5% chance to Blind Enemies on Hit)",
 			predictionStatus="new",
 			skill=61585,
 			stats={
-				[1]="5% chance to Blind Enemies on Hit"
+				[1]="15% increased Damage with Hits against Blinded Enemies"
 			},
 			stringId="predicted_small_3947"
 		},
@@ -146018,11 +145810,11 @@ return {
 			name="Poison Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). Stats are a guess copied from Poison Chance, whose art it looks like",
+			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). Stats are a guess copied from Poison Chance, whose art it looks like. 1.0 patch notes: The Passive Skill Tree no longer grants chance to Poison (Player Changes); what replaced it is not given, so '10% increased Magnitude of Poison you inflict' stands in (a guess) (was: 8% chance to Poison on Hit)",
 			predictionStatus="new",
 			skill=61587,
 			stats={
-				[1]="8% chance to Poison on Hit"
+				[1]="10% increased Magnitude of Poison you inflict"
 			},
 			stringId="predicted_small_3948"
 		},
@@ -146099,11 +145891,11 @@ return {
 			name="Poison Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). Stats are a guess copied from Poison Chance, whose art it looks like",
+			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). Stats are a guess copied from Poison Chance, whose art it looks like. 1.0 patch notes: The Passive Skill Tree no longer grants chance to Poison (Player Changes); what replaced it is not given, so '10% increased Magnitude of Poison you inflict' stands in (a guess) (was: 8% chance to Poison on Hit)",
 			predictionStatus="new",
 			skill=61591,
 			stats={
-				[1]="8% chance to Poison on Hit"
+				[1]="10% increased Magnitude of Poison you inflict"
 			},
 			stringId="predicted_small_3952"
 		},
@@ -146195,11 +145987,11 @@ return {
 			name="Blind Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). Stats are a guess copied from Blind Chance, whose art it looks like",
+			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). Stats are a guess copied from Blind Chance, whose art it looks like. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'; what replaced it is not given, so '15% increased Damage with Hits against Blinded Enemies' stands in (a guess) (was: 5% chance to Blind Enemies on Hit)",
 			predictionStatus="new",
 			skill=61596,
 			stats={
-				[1]="5% chance to Blind Enemies on Hit"
+				[1]="15% increased Damage with Hits against Blinded Enemies"
 			},
 			stringId="predicted_small_3957"
 		},
@@ -146565,7 +146357,7 @@ return {
 			name="Unknown Notable (Altered Brain Chemistry?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) replaces 0.5 Life Flask Charge Generation. Stats are a guess copied from Altered Brain Chemistry, whose art it looks like",
+			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) replaces 0.5 Life Flask Charge Generation. Stats are a guess copied from Altered Brain Chemistry, whose art it looks like. 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
 			predictionStatus="new",
 			skill=61612,
 			stats={
@@ -146587,7 +146379,7 @@ return {
 			name="Unknown Notable (Altered Brain Chemistry?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) replaces 0.5 Life Flask Charges. Stats are a guess copied from Altered Brain Chemistry, whose art it looks like",
+			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) replaces 0.5 Life Flask Charges. Stats are a guess copied from Altered Brain Chemistry, whose art it looks like. 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
 			predictionStatus="new",
 			skill=61613,
 			stats={
@@ -146995,12 +146787,11 @@ return {
 			name="Quarterstaff Freeze and Daze Buildup",
 			orbit=5,
 			orbitIndex=2,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun' (was: 5% chance to Daze on Hit / 20% increased Freeze Buildup with Quarterstaves)",
+			predictionStatus="rule",
 			skill=61632,
 			stats={
-				[1]="5% chance to Daze on Hit",
-				[2]="20% increased Freeze Buildup with Quarterstaves"
+				[1]="20% increased Freeze Buildup with Quarterstaves"
 			},
 			stringId="quarterstaff6"
 		},
@@ -147224,11 +147015,11 @@ return {
 			name="Life Flask Charge Generation",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) replaces 0.5 Hale Traveller. Stats are a guess copied from Life Flask Charge Generation, whose art it looks like",
+			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) replaces 0.5 Hale Traveller. Stats are a guess copied from Life Flask Charge Generation, whose art it looks like. 1.0 patch notes: Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%) (was: 10% increased Life Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61643,
 			stats={
-				[1]="10% increased Life Recovery from Flasks"
+				[1]="20% increased Life Recovery from Flasks"
 			},
 			stringId="predicted_small_4001"
 		},
@@ -148074,12 +147865,12 @@ return {
 			name="Unknown Notable (Arcane Mixtures?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Arcane Mixtures, whose art it looks like",
+			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Arcane Mixtures, whose art it looks like. 1.0 patch notes: the Arcane Mixtures notable (Arcane Mixtures) now has: 10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds / Mana Flasks gain 0.25 charges per Second (was: 10% increased Cast Speed if you've used a Mana Flask Recently / Mana Flasks gain 0.1 charges per Second)",
 			predictionStatus="new",
 			skill=61682,
 			stats={
-				[1]="10% increased Cast Speed if you've used a Mana Flask Recently",
-				[2]="Mana Flasks gain 0.1 charges per Second"
+				[1]="10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds",
+				[2]="Mana Flasks gain 0.25 charges per Second"
 			},
 			stringId="predicted_notable_4039"
 		},
@@ -148136,12 +147927,12 @@ return {
 			name="Unknown Notable (Arcane Mixtures?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Arcane Mixtures, whose art it looks like",
+			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Arcane Mixtures, whose art it looks like. 1.0 patch notes: the Arcane Mixtures notable (Arcane Mixtures) now has: 10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds / Mana Flasks gain 0.25 charges per Second (was: 10% increased Cast Speed if you've used a Mana Flask Recently / Mana Flasks gain 0.1 charges per Second)",
 			predictionStatus="new",
 			skill=61685,
 			stats={
-				[1]="10% increased Cast Speed if you've used a Mana Flask Recently",
-				[2]="Mana Flasks gain 0.1 charges per Second"
+				[1]="10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds",
+				[2]="Mana Flasks gain 0.25 charges per Second"
 			},
 			stringId="predicted_notable_4042"
 		},
@@ -148194,12 +147985,12 @@ return {
 			name="Unknown Notable (Arcane Mixtures?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Arcane Mixtures, whose art it looks like",
+			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Arcane Mixtures, whose art it looks like. 1.0 patch notes: the Arcane Mixtures notable (Arcane Mixtures) now has: 10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds / Mana Flasks gain 0.25 charges per Second (was: 10% increased Cast Speed if you've used a Mana Flask Recently / Mana Flasks gain 0.1 charges per Second)",
 			predictionStatus="new",
 			skill=61688,
 			stats={
-				[1]="10% increased Cast Speed if you've used a Mana Flask Recently",
-				[2]="Mana Flasks gain 0.1 charges per Second"
+				[1]="10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds",
+				[2]="Mana Flasks gain 0.25 charges per Second"
 			},
 			stringId="predicted_notable_4045"
 		},
@@ -150798,21 +150589,21 @@ return {
 		[61807]={
 			connections={
 				[1]={
-					id=46628,
-					orbit=-9
+					id=7526,
+					orbit=9
 				}
 			},
-			group=2601,
-			icon="Art/2DArt/SkillIcons/passives/KeystoneResoluteTechnique.dds",
+			group=1105,
+			icon="Art/2DArt/SkillIcons/passives/OasisKeystone2.dds",
 			isKeystone=true,
-			name="Arcane Archery",
+			name="Emergency Aid",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Mentioned in the keynote/creator panel (said, Day2 6:05:31 'lets you use a wand in your offhand with a bow ... instead of a quiver'). Assigned to the nearest unidentified new keystone to Feathered Fletching; which keystone it is, is a guess",
+			predictionNote="Keystone from the patch notes ('Added a new Keystone, Emergency Aid, to the southeast of the Duelist and Mercenary starting area'). Assigned to the nearest unidentified new keystone to the position the notes give; which keystone it is, is a guess",
 			predictionStatus="guess",
 			skill=61807,
 			stats={
-				[1]="You can wield a Wand in your Off Hand while wielding a Bow"
+				[1]="When your Companions are on Low Life, they use your Life Flasks"
 			},
 			stringId="predicted_keystone_4157"
 		},
@@ -151501,11 +151292,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61841,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="predicted_small_4187"
 		},
@@ -151595,18 +151386,18 @@ return {
 			group=2635,
 			icon="Art/2DArt/SkillIcons/passives/KeystoneChaosInoculation.dds",
 			isKeystone=true,
-			name="Embrace the Darkness",
+			name="Embrace the Night",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Mentioned in the keynote/creator panel (said, Day1 3:01:49 'the old darkness mechanic the Acolyte had has been completely moved into a keystone on the main passive tree'; Day2 6:06:41). Assigned to the nearest unidentified new keystone to Lingering Horror; which keystone it is, is a guess",
+			predictionNote="Keystone from the patch notes ('to the northeast of the Shadow and Monk starting area'); said, Day1 3:01:49 'the old darkness mechanic the Acolyte had has been completely moved into a keystone on the main passive tree'. Assigned to the nearest unidentified new keystone to the position the notes give; which keystone it is, is a guess",
 			predictionStatus="guess",
 			skill=61846,
 			stats={
 				[1]="You have no Spirit",
-				[2]="Base Maximum Darkness is 100",
-				[3]="Damage taken is Reserved from Darkness before being taken from Life or Energy Shield",
-				[4]="Darkness Reservation lasts for 5 seconds",
-				[5]="+10 to Maximum Darkness per Level"
+				[2]="Base Maximum Nightguard is 100",
+				[3]="Damage taken is Reserved from Nightguard before being taken from Life or Energy Shield",
+				[4]="Nightguard Reservation lasts for 5 seconds",
+				[5]="+10 to Maximum Nightguard per Level"
 			},
 			stringId="predicted_keystone_4191"
 		},
@@ -152101,11 +151892,11 @@ return {
 			name="Energy Shield Recoup",
 			orbit=2,
 			orbitIndex=12,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Elemental Damage taken Recouped as Energy Shield)",
+			predictionStatus="rule",
 			skill=61926,
 			stats={
-				[1]="3% of Elemental Damage taken Recouped as Energy Shield"
+				[1]="4% of Elemental Damage taken Recouped as Energy Shield"
 			},
 			stringId="energy_shield_recovery39"
 		},
@@ -153189,11 +152980,11 @@ return {
 			name="Life Recoup",
 			orbit=2,
 			orbitIndex=8,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (closest zoom). 1.0 patch notes: Small Passives that grant Recoup now provide 4% (was 3%) (was: 3% of Damage taken Recouped as Life)",
+			predictionStatus="rule",
 			skill=62159,
 			stats={
-				[1]="3% of Damage taken Recouped as Life"
+				[1]="4% of Damage taken Recouped as Life"
 			},
 			stringId="life_recoup11"
 		},
@@ -154950,17 +154741,11 @@ return {
 			name="Savagery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
-			recipe={
-				[1]="Suffering",
-				[2]="Fear",
-				[3]="Paranoia"
-			},
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: Sources of maximum Endurance/Frenzy/Power Charges were removed; notables that granted +1 'now have increased values for the other stats they are paired with' (by how much is not given, so those stay as in 0.5) (was: 50% increased Evasion Rating if you've consumed a Frenzy Charge Recently / +1 to Maximum Frenzy Charges)",
+			predictionStatus="rule",
 			skill=63255,
 			stats={
-				[1]="50% increased Evasion Rating if you've consumed a Frenzy Charge Recently",
-				[2]="+1 to Maximum Frenzy Charges"
+				[1]="50% increased Evasion Rating if you've consumed a Frenzy Charge Recently"
 			},
 			stringId="frenzy_charges8"
 		},
@@ -155343,11 +155128,11 @@ return {
 			name="Mana Flask Recovery",
 			orbit=2,
 			orbitIndex=22,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionStatus="rule",
 			skill=63517,
 			stats={
-				[1]="10% increased Mana Recovery from Flasks"
+				[1]="25% increased Mana Recovery from Flasks"
 			},
 			stringId="mana_flasks4_"
 		},
@@ -155984,11 +155769,11 @@ return {
 				[1]=1958.5,
 				[2]=-11041.8
 			},
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot, 101 units from its 0.5 position",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot, 101 units from its 0.5 position. 1.0 patch notes: Small Passives that increase Chaos Damage now grant 13% (was 7%) (was: 7% increased Chaos Damage)",
 			predictionStatus="moved",
 			skill=63891,
 			stats={
-				[1]="7% increased Chaos Damage"
+				[1]="13% increased Chaos Damage"
 			},
 			stringId="chaos11"
 		},
@@ -156344,16 +156129,11 @@ return {
 			name="Battle Fever",
 			orbit=2,
 			orbitIndex=6,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start)",
-			predictionStatus="same",
-			recipe={
-				[1]="Disgust",
-				[2]="Guilt",
-				[3]="Isolation"
-			},
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: the Battle Fervour notable (Battle Fever) now has: 4% increased Skill Speed / 25% increased Physical Damage (was: 5% increased Skill Speed / 25% increased Physical Damage)",
+			predictionStatus="spoiled",
 			skill=64240,
 			stats={
-				[1]="5% increased Skill Speed",
+				[1]="4% increased Skill Speed",
 				[2]="25% increased Physical Damage"
 			},
 			stringId="physical37"
@@ -156739,17 +156519,11 @@ return {
 			name="Shattering Daze",
 			orbit=7,
 			orbitIndex=19,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) in the same place, but its art changed (looks like MiracleMaker), so its stats probably changed too",
-			predictionStatus="art",
-			recipe={
-				[1]="Disgust",
-				[2]="Isolation",
-				[3]="Envy"
-			},
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) in the same place, but its art changed (looks like MiracleMaker), so its stats probably changed too. 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun' (was: 5% chance to Daze on Hit / Gain 12% of Physical Damage as Extra Cold Damage against Dazed Enemies)",
+			predictionStatus="rule",
 			skill=64415,
 			stats={
-				[1]="5% chance to Daze on Hit",
-				[2]="Gain 12% of Physical Damage as Extra Cold Damage against Dazed Enemies"
+				[1]="Gain 12% of Physical Damage as Extra Cold Damage against Dazed Enemies"
 			},
 			stringId="daze_17"
 		},
@@ -157224,12 +156998,11 @@ return {
 			name="Quarterstaff Freeze and Daze Buildup",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun' (was: 5% chance to Daze on Hit / 20% increased Freeze Buildup with Quarterstaves)",
+			predictionStatus="rule",
 			skill=64700,
 			stats={
-				[1]="5% chance to Daze on Hit",
-				[2]="20% increased Freeze Buildup with Quarterstaves"
+				[1]="20% increased Freeze Buildup with Quarterstaves"
 			},
 			stringId="quarterstaff15"
 		},
@@ -157910,16 +157683,11 @@ return {
 			name="Overflowing Power",
 			orbit=2,
 			orbitIndex=7,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom)",
-			predictionStatus="same",
-			recipe={
-				[1]="Isolation",
-				[2]="Envy",
-				[3]="Greed"
-			},
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Notables that granted +2 to maximum of a type of Charge now grant +1 (was: +2 to Maximum Power Charges)",
+			predictionStatus="rule",
 			skill=65204,
 			stats={
-				[1]="+2 to Maximum Power Charges"
+				[1]="+1 to Maximum Power Charges"
 			},
 			stringId="power_charges8"
 		},

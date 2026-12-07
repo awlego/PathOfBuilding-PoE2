@@ -34,8 +34,8 @@ describe("TestPredictedTree", function()
 		local expected = {
 			{ "Excruciation", "Notable" }, { "Thrill of the Hunt", "Notable" }, { "Practised Hunter", "Notable" },
 			{ "Tawhoa's Overgrowth", "Notable" }, { "Cataclysm", "Notable" }, { "Spring Forest", "Notable" },
-			{ "Shattering Claws", "Notable" }, { "Withering Disintegration", "Keystone" }, { "Arcane Archery", "Keystone" },
-			{ "Embrace the Darkness", "Keystone" }, { "Indomitable Will", "Keystone" },
+			{ "Shattering Claws", "Notable" }, { "Withering Collapse", "Keystone" }, { "Emergency Aid", "Keystone" },
+			{ "Embrace the Night", "Keystone" }, { "Indomitable Will", "Keystone" },
 		}
 		for _, entry in ipairs(expected) do
 			local node = findNode(tree, entry[1])
@@ -48,7 +48,7 @@ describe("TestPredictedTree", function()
 
 	it("parses the modelled lines of the new nodes", function()
 		local tree = main:LoadTree("1_0")
-		for _, name in ipairs({ "Excruciation", "Thrill of the Hunt", "Practised Hunter", "Withering Disintegration", "Arcane Archery", "Indomitable Will", "Unwavering Stance" }) do
+		for _, name in ipairs({ "Excruciation", "Thrill of the Hunt", "Practised Hunter", "Withering Collapse", "Emergency Aid", "Embrace the Night", "Indomitable Will", "Unwavering Stance" }) do
 			local ok, line = parsesCleanly(findNode(tree, name))
 			assert.is_true(ok, name .. ": " .. tostring(line))
 		end
@@ -105,13 +105,84 @@ describe("TestPredictedTree", function()
 		assert.are.near(before + mana * 0.5, build.calcsTab.mainOutput.StunThreshold, 1)
 	end)
 
-	it("Withering Disintegration removes damage over time", function()
+	it("Withering Collapse removes damage over time", function()
 		build.configTab.input.customMods = "You deal no Damage over Time"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 		local more = build.calcsTab.mainEnv.player.modDB:More({ flags = ModFlag.Dot }, "Damage")
 		assert.are.equals(0, more)
 		assert.are.equals(1, build.calcsTab.mainEnv.player.modDB:More({ flags = ModFlag.Hit }, "Damage"))
+	end)
+
+	it("places the four keystones the 1.0 patch notes add where the notes say", function()
+		local tree = main:LoadTree("1_0")
+		local function start(class)
+			for _, node in pairs(tree.nodes) do
+				if node.type == "ClassStart" then
+					for _, name in ipairs(node.classesStart or { }) do
+						if name == class then
+							return node
+						end
+					end
+				end
+			end
+		end
+		local duelist, witch, monk = start("Duelist"), start("Witch"), start("Monk")
+		local aid, collapse, will, night = findNode(tree, "Emergency Aid"), findNode(tree, "Withering Collapse"), findNode(tree, "Indomitable Will"), findNode(tree, "Embrace the Night")
+		assert.is_true(aid.x > duelist.x and aid.y > duelist.y, "Emergency Aid south-east of the Duelist start")
+		assert.is_true(collapse.x > witch.x and collapse.y < witch.y, "Withering Collapse north-east of the Witch start")
+		assert.is_true(will.x < witch.x and will.y < witch.y, "Indomitable Will north-west of the Witch start")
+		assert.is_true(night.x > monk.x and night.y < monk.y, "Embrace the Night north-east of the Monk start")
+		-- Arcane Archery is not among them; Oasis (whose art spot Emergency Aid took) is still on the tree
+		assert.is_nil(findNode(tree, "Arcane Archery"))
+		assert.is_not_nil(tree.nodes[25100])
+		assert.are.equals("Oasis", tree.nodes[25100].dn)
+	end)
+
+	it("applies the 1.0 patch notes to the tree", function()
+		local tree = main:LoadTree("1_0")
+		assert.are.same({ "3% increased Movement Speed", "6% increased Skill Speed" }, findNode(tree, "Acceleration").sd)
+		assert.are.same({ "65% less effect of Archon Buffs on you", "Archon Buffs have no recovery period after you lose one" }, findNode(tree, "Dominion").sd)
+		assert.are.same({ "40% increased Mana Recovery from Flasks", "30% of Mana Recovery from Flasks also applies to Life" }, findNode(tree, "Wellspring").sd)
+		assert.are.equals("spoiled", findNode(tree, "Wellspring").predictionStatus)
+		assert.are.same({ "+1 to Maximum Power Charges" }, findNode(tree, "Overflowing Power").sd)
+		for _, node in pairs(tree.nodes) do
+			if node.group and not node.ascendancyName and node.predictionStatus ~= "spoiled" then
+				for _, line in ipairs(node.sd) do
+					assert.is_nil(line:match("chance to Blind"), node.dn .. ": " .. line)
+					assert.is_nil(line:match("chance to Daze"), node.dn .. ": " .. line)
+					assert.is_nil(line:match("chance to Impale"), node.dn .. ": " .. line)
+					assert.is_nil(line:match("^%+2 to Maximum %a+ Charges"), node.dn .. ": " .. line)
+					if not line:match("^Companions") then
+						assert.is_nil(line:match("chance to Poison"), node.dn .. ": " .. line)
+					end
+					if node.type == "Normal" then
+						assert.is_nil(line:match("^7%% increased Chaos Damage$"), node.dn .. ": " .. line)
+						assert.is_nil(line:match("^10%% increased Mana Recovery from Flasks$"), node.dn .. ": " .. line)
+					end
+				end
+			end
+		end
+	end)
+
+	it("parses the 1.0 patch-note wording", function()
+		build.configTab.input.customMods = "20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds\n65% less effect of Archon Buffs on you\n+10 to Maximum Nightguard per Level\nBase Maximum Nightguard is 100"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local env = build.calcsTab.mainEnv
+		assert.are.near(0.35, env.player.modDB:More(nil, "ArchonBuffEffect"), 0.001)
+		assert.are.equals(100 + 10 * build.characterLevel, build.calcsTab.mainOutput.Darkness)
+	end)
+
+	it("Withering Collapse makes Withered raise Chaos Damage taken from Hits only", function()
+		build.configTab.input.customMods = "100% chance to inflict Withered for 2 seconds on Hit\nWithered you inflict also causes targets to take increased Chaos Damage from Hits"
+		build.configTab.input.multiplierWitheredStackCount = 10
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local enemyDB = build.calcsTab.mainEnv.enemyDB
+		local hit = enemyDB:Sum("INC", { flags = ModFlag.Hit }, "ChaosDamageTaken")
+		local dot = enemyDB:Sum("INC", { flags = ModFlag.Dot }, "ChaosDamageTaken")
+		assert.is_true(hit > dot, hit .. " vs " .. dot)
 	end)
 
 	it("Arcane Archery allows a wand in the off hand with a bow", function()
