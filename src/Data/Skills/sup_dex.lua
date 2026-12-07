@@ -2947,6 +2947,7 @@ skills["SupportLightningPenetrationPlayer"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "LightningPenetration",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
@@ -3622,6 +3623,7 @@ skills["SupportOverreachPlayer"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "IncreasedAreaOfEffect",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
@@ -3881,6 +3883,7 @@ skills["SupportPinPlayerTwo"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Pin",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
@@ -3914,6 +3917,7 @@ skills["SupportPinPlayerThree"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Pin",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
@@ -3948,6 +3952,7 @@ skills["SupportPoisonPlayer"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Poison",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
@@ -3978,6 +3983,7 @@ skills["SupportPoisonPlayerTwo"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Poison",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
@@ -4008,6 +4014,7 @@ skills["SupportPoisonPlayerThree"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Poison",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
@@ -4428,6 +4435,7 @@ skills["SupportProjectileAccelerationPlayerThree"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.FixedSpeedProjectile, },
 	gemFamily = { "ProjectileSpeed",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
@@ -4783,6 +4791,7 @@ skills["SupportRapidAttacksPlayerThree"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.Herald, SkillType.NoAttackOrCastTime, },
 	gemFamily = { "RapidAttacks",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},

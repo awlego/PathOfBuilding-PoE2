@@ -5842,6 +5842,7 @@ skills["SupportPersistentGroundPlayerThree"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "PersistentGround",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
@@ -6502,6 +6503,7 @@ skills["SupportInterludePlayerThree"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "RemnantPower",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
@@ -6533,6 +6535,7 @@ skills["SupportRendingApexPlayer"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "RendingApex",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
@@ -8096,6 +8099,7 @@ skills["SupportUrgentTotemsPlayerThree"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "UrgentTotems",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},

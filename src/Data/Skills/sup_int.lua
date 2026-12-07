@@ -7380,6 +7380,7 @@ skills["SupportPinpointCriticalPlayer"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "PinpointCritical",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
@@ -7480,6 +7481,7 @@ skills["SupportPracticalMagicPlayerTwo"] = {
 	addSkillTypes = { SkillType.Duration, },
 	excludeSkillTypes = { },
 	gemFamily = { "PracticalMagic",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
@@ -8489,6 +8491,7 @@ skills["SupportUpwellingPlayer"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Upwellling",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, spiritReservationFlat = 15, },
 	},
@@ -8519,6 +8522,7 @@ skills["SupportUpwellingPlayerTwo"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Upwellling",},
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, spiritReservationFlat = 30, },
 	},
@@ -8655,6 +8659,7 @@ skills["SupportVolatilityPlayer"] = {
 	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
 	gemFamily = { "Volatility",},
 	ignoreMinionTypes = true,
+	legacy = true,
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
