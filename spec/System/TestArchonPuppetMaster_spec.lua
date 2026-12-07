@@ -24,8 +24,9 @@ describe("Archon of Undeath and Puppet Master", function()
 	-- Sum of a player MinionModifier sub-mod (e.g. Damage MORE) contributed by the given source
 	local function minionModifierSum(env, name, modType, source)
 		local total = 0
-		for _, row in ipairs(env.player.modDB:Tabulate("LIST", nil, "MinionModifier")) do
-			local mod = row.value.mod
+		-- Read the raw list: the Undead Minion lines (1.0) carry a SkillType tag that a nil cfg would fail
+		for _, listMod in ipairs(env.player.modDB.mods["MinionModifier"] or { }) do
+			local mod = listMod.value.mod
 			if mod.name == name and mod.type == modType and mod.source == source then
 				total = total + mod.value
 			end
@@ -100,9 +101,9 @@ describe("Archon of Undeath and Puppet Master", function()
 			build.configTab.input.conditionArchonOfUndeath = true
 			build.configTab.input.overrideArchonUptime = 100
 			output, env = rebuild()
-			-- 25% more Minion Damage and 200% more Command Skill cooldown recovery, both at 50% increased effect
+			-- 25% more Undead Minion Damage and 100% increased Command Skill cooldown recovery (1.0), both at 50% increased effect
 			assert.are.equals(37, minionModifierSum(env, "Damage", "MORE", "Archon of Undeath"))
-			assert.are.equals(300, minionModifierSum(env, "CooldownRecovery", "MORE", "Archon of Undeath"))
+			assert.are.equals(150, minionModifierSum(env, "CooldownRecovery", "INC", "Archon of Undeath"))
 			-- "Archon Buffs also grant +20% to all Elemental Resistances" scaled by effect
 			assert.are.equals(fireBefore + 30, output.FireResistTotal)
 			assert.is_true(env.player.modDB:Flag(nil, "ShockImmune"))
@@ -134,9 +135,9 @@ describe("Archon of Undeath and Puppet Master", function()
 			-- 15% chance at 0.5 Command Skill uses per second: 13.33s to regain after the 16s recovery period
 			assert.are.near(40 / 3, output.ArchonGainTime, 0.001)
 			assert.are.near(14 / (14 + 16 + 40 / 3) * 100, output.ArchonUptime, 0.001)
-			-- 25% more and 200% more at 50% increased effect, x 32.3% uptime
+			-- 25% more and 100% increased at 50% increased effect, x 32.3% uptime
 			assert.are.equals(12, minionModifierSum(env, "Damage", "MORE", "Archon of Undeath"))
-			assert.are.equals(96, minionModifierSum(env, "CooldownRecovery", "MORE", "Archon of Undeath"))
+			assert.are.equals(48, minionModifierSum(env, "CooldownRecovery", "INC", "Archon of Undeath"))
 			-- "While affected by an Archon Buff" modifiers need 100% uptime
 			assert.is_falsy(env.player.modDB:Flag(nil, "ShockImmune"))
 
@@ -172,7 +173,7 @@ describe("Archon of Undeath and Puppet Master", function()
 			assert.are.near(1, output.ArchonBuffEffect, 0.001)
 			assert.are.equals(0, output.ArchonRecoveryPeriod)
 			assert.are.near(14 / (14 + 40 / 3) * 100, output.ArchonUptime, 0.001)
-			assert.are.equals(102, minionModifierSum(env, "CooldownRecovery", "MORE", "Archon of Undeath"))
+			assert.are.equals(51, minionModifierSum(env, "CooldownRecovery", "INC", "Archon of Undeath"))
 		end)
 	end)
 

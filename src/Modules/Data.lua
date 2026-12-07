@@ -341,10 +341,12 @@ data.misc = { -- magic numbers
 }
 
 -- Buff stat lines, parsed at calc time and scaled by buff effect (and Puppet Master stack count)
+-- 1.0: the more Damage and the Cooldown Recovery only apply to Undead Minions, and the Cooldown Recovery is 100% increased (was 200% more).
+-- The player-side Command Skill line is not restricted to Undead Minions' Command Skills.
 data.archonOfUndeathStats = {
-	"Minions deal 25% more Damage",
-	"Minions have 200% more Cooldown Recovery Rate for Command Skills",
-	"200% more Cooldown Recovery Rate for Command Skills",
+	"Undead Minions deal 25% more Damage",
+	"Undead Minions have 100% increased Cooldown Recovery Rate for Command Skills",
+	"100% increased Cooldown Recovery Rate for Command Skills",
 	"Temporary Minion Skills have 100% more Limit of Minions summoned",
 }
 -- The buff also has "10% reduced Movement Speed Penalty with Command Skills", which has no calculation
