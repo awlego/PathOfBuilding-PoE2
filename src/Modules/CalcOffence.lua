@@ -4065,11 +4065,16 @@ function calcs.offence(env, actor, activeSkill)
 					local critChance = output.CritChance / 100
 					local nonCritChance = 1 - critChance
 
-					local critBonusMultiplier =
-						1 * critChance + 								  -- 100% crit damage, crit% of the time
-						0.7 * nonCritChance * critChance +				  -- 70% if we roll non-crit then a crit
-						0.4 * m_pow(nonCritChance, 2) * critChance + -- 40% if we roll two non-crit then a crit
-						0.1 * m_pow(nonCritChance, 3) * critChance   -- 10% if we roll three non-crits then a crit
+					-- Each failed roll costs a fixed share of the Critical Damage Bonus: 30% (0.5: 100/70/40/10%), or the
+					-- predicted 1.0 Forced Outcome's 50% (100/50%); a roll that would leave no bonus ends the sequence
+					local lessPerFail = (skillModList:Max(cfg, "InevitableCritBonusLessPerFail") or 30) / 100
+					lessPerFail = m_max(lessPerFail, 0.01)
+					local critBonusMultiplier = 0
+					local fails = 0
+					while 1 - fails * lessPerFail > 1e-9 do
+						critBonusMultiplier = critBonusMultiplier + (1 - fails * lessPerFail) * m_pow(nonCritChance, fails) * critChance
+						fails = fails + 1
+					end
 					if skillModList:Flag(cfg, "BifurcateCrit") then
 						-- The terminating stage can crit twice, so scale its one-or-more-crit bonus
 						-- by the expected number of crits on that stage.

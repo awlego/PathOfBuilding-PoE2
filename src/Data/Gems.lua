@@ -9162,15 +9162,16 @@ return {
 		gameId = "Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound",
 		variantId = "AscendancySummonInfernalHound",
 		grantedEffectId = "SummonInfernalHoundPlayer",
+		additionalGrantedEffectId1 = "CommandInfernalHoundChargePlayer", -- 1.0 patch notes: a Command Skill, no longer a Companion
 		tags = {
 			grants_active_skill = true,
 			minion = true,
-			companion = true,
 			persistent = true,
 			fire = true,
+			command = true,
 		},
 		gemType = "Minion",
-		tagString = "Companion, Persistent, Fire",
+		tagString = "Minion, Persistent, Fire, Command",
 		reqStr = 0,
 		reqDex = 0,
 		reqInt = 0,
