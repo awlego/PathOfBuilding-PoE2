@@ -3864,9 +3864,12 @@ function calcs.offence(env, actor, activeSkill)
 			end
 
 			globalOutput.AncestralCallCooldown = skillModList:Sum("BASE", cfg, "AncestralCallCooldown") or 0
-			-- If Ancestral Call & Active Skill is NOT a Vaal Skill & NOT used by mirage or other & NOT a Channel Skill
-			if globalOutput.AncestralCallCooldown ~= 0 and not activeSkill.skillTypes[SkillType.Vaal] and not activeSkill.skillTypes[SkillType.OtherThingUsesSkill] and not activeSkill.skillTypes[SkillType.Channel] then
+			-- If Ancestral Call & Active Skill is NOT a Vaal Skill & NOT used by mirage or other (1.0: Channelling Strikes can be boosted)
+			if globalOutput.AncestralCallCooldown ~= 0 and not activeSkill.skillTypes[SkillType.Vaal] and not activeSkill.skillTypes[SkillType.OtherThingUsesSkill] then
 				calcAncestralBoost(output, "Ancestral Call", ancestrallyBoostedMoreDamageMulti)
+			elseif skillModList:Flag(cfg, "MaxBoostedUptimeRatio") and activeSkill.skillTypes[SkillType.MeleeSingleTarget] and not activeSkill.skillTypes[SkillType.Slam] and ancestrallyBoostedMoreDamageMulti > 0 then
+				-- Strike that is always Ancestrally Boosted (e.g. Crescendo Final Strike): its 2 Ancestors always hit
+				calcAncestralBoost(output, "Ancestral Call", ancestrallyBoostedMoreDamageMulti, 100)
 			else
 				output.AncestralCallDamageEffect = 1
 			end
