@@ -280,4 +280,18 @@ Dodge Roll avoids all Hits
 {variant:3}Your speed is Unaffected by Slows while Sprinting
 {variant:1,2}10% less Movement and Skill Speed per Dodge Roll in the past 20 seconds
 ]],
+-- 1.0 new uniques (predicted; vaal.tools / poe2db 'Deferred' tooltips, no game export yet)
+-- Kaom's Roots: vaal.tools tooltip
+[[
+Kaom's Roots
+Monument Greaves
+Implicits: 1
+Grants Skill: Level 19 Mountain's Wake
++302 to maximum Life
+Cannot be Knocked Back
+Cannot be Light Stunned
+Your speed is Unaffected by Slows
+Gain 1 Crushing Pressure every 0.25 seconds while stationary, up to a maximum of 10
+Consume 1 Crushing Pressure to Trigger Mountain's Wake every 0.20 seconds while moving
+]],
 }

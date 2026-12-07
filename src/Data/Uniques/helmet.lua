@@ -581,4 +581,17 @@ Equipment and Skill Gems have 25% increased Attribute Requirements
 {variant:1}You can Socket an additional copy of each Lineage Support Gem, in different Skills
 {variant:2}You can Socket 2 additional copies of each Lineage Support Gem, in different Skills
 ]],
+-- 1.0 new uniques (predicted; vaal.tools / poe2db 'Deferred' tooltips, no game export yet)
+-- Abyssus: vaal.tools tooltip
+[[
+Abyssus
+Goliath Greathelm
+250% increased Armour
+50% increased Critical Hit Chance
++15 to all Attributes
+Every Rage also grants 2 to 3 Added Physical Damage to Melee Attacks
+Every Rage also grants 1% increased Damage Taken
+Every Rage also grants 1 Life gained per enemy killed
+Extra gore
+]],
 }

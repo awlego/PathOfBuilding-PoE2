@@ -894,4 +894,26 @@ Garment
 League: Dawn of the Hunt
 Sockets: J J J J J J
 ]],
+-- 1.0 new uniques (predicted; vaal.tools / poe2db 'Deferred' tooltips, no game export yet)
+-- The Leviathan: poe2db 'Deferred' tooltip
+[[
+The Leviathan
+Chieftain Cuirass
+230% increased Armour
++30 to Spirit
++43% to Fire and Cold Resistances
+Gain 1 Leviathan Scale every 4 seconds
+Gain 3 Leviathan Scales for each Endurance Charge you consume
+You have no Lightning Resistance
+]],
+-- The Wanderer: poe2db 'Deferred' tooltip
+[[
+The Wanderer
+Leather Vest
++125 to Ailment Threshold
+20% increased Experience gain
+1% reduced Experience gained per 5 Player levels
+Ignore all Movement Penalties from Armour
+You cannot increase the Rarity of Items found
+]],
 }

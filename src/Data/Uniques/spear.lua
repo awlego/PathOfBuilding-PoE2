@@ -132,4 +132,18 @@ Strikes deal Splash Damage
 Knocks Back Enemies on Hit
 Cannot use Projectile Attacks
 ]],
+-- 1.0 new uniques (predicted; vaal.tools / poe2db 'Deferred' tooltips, no game export yet)
+-- Riptide (patch notes: 'Riptide Hunter'): vaal.tools tooltip
+[[
+Riptide
+Seaglass Spear
+Implicits: 2
+Grants Skill: Spear Throw
+Grants Skill: Level 19 Tasalio's Charge
+Adds 121 to 237 Cold Damage
+Gain 25% of Damage as Extra Cold Damage against Frozen targets
++5.88% to Critical Hit Chance
++26 to Dexterity
+246% increased Freeze Buildup inflicted on Parried targets
+]],
 }

@@ -131,4 +131,19 @@ Warden Bow
 Hits with this weapon have 1 to 4 Added Physical Damage per 1% Block Chance
 Arrows Return if they have Pierced a target which had Fully Broken Armour
 ]],
+-- 1.0 new uniques (predicted; vaal.tools / poe2db 'Deferred' tooltips, no game export yet)
+-- Windripper: poe2db 'Deferred' tooltip
+[[
+Windripper
+Greatbow
+Implicits: 1
+Grants Skill: Level 19 Perfect Squall
+100% increased Physical Damage
+Gain 30% of Damage as Extra Lightning Damage
+Gain 30% of Damage as Extra Cold Damage
+12% increased Attack Speed
+Hits with this Weapon Penetrate infinite Lightning Resistance of Shocked monsters
+Hits with this Weapon Penetrate infinite Cold Resistance of Chilled monsters
+43% increased Magnitude of Non-Damaging Ailments you inflict
+]],
 }

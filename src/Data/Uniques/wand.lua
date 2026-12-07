@@ -94,4 +94,18 @@ Grants Skill: Level (1-20) Chaos Bolt
 +(7-13)% to Chaos Resistance
 Spells have a 25% chance to inflict Withered for 4 seconds on Hit
 ]],
+-- 1.0 new uniques (predicted; vaal.tools / poe2db 'Deferred' tooltips, no game export yet)
+-- Ashcaller: vaal.tools tooltip. Base is the new Searing Wand (level 45, 80 Int), not in PoB: Frigid Wand stands in.
+[[
+Ashcaller
+Frigid Wand
+Implicits: 2
+Grants Skill: Level 12 Burning Effigy
+Grants Skill: Level 12 Spirits of Ngamahu
+Gain 50% of Damage as Extra Fire Damage
+118% increased Fire Damage
+The next 3 Fire Spells you cast after gaining a Fire Infusion are Ancestrally Boosted
+Ancestral Boost has 20% increased effect on your skills per summoned Spirit of Ngamahu
++1 to maximum Fire Infusions
+]],
 }
