@@ -3246,5 +3246,25 @@ return function(mod, flag, skill)
 ["quality_display_freezing_mark_is_gem"] = {
 	-- Display Only
 },
+--
+-- Gemling Legionnaire Advanced Thaumaturgy quality effects (1.0 patch notes)
+--
+["gem_quality_attack_speed_+%_per_active_totem"] = {
+	mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "TotemsSummoned" }),
+},
+["gem_quality_damage_+%_final_vs_full_life_enemies"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "FullLife" }),
+},
+["gem_quality_sundered_armour_physical_damage_taken_+%"] = {
+	mod("PhysicalDamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Sundered Armour" }, { type = "Condition", var = "ArmourFullyBroken" }),
+},
+["spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova"] = {
+	-- Expected additional projectiles: chance * 8
+	mod("ProjectileCount", "BASE", nil),
+	mult = 0.08,
+},
+["active_skill_projectile_damage_+%_final_for_each_remaining_chain"] = {
+	mod("Damage", "MORE", nil, bit.bor(ModFlag.Projectile, ModFlag.Hit), 0, { type = "PerStat", stat = "ChainRemaining" }),
+},
 }
 end

@@ -296,7 +296,7 @@ skills["ArcticArmourPlayer"] = {
 		{ "maximum_number_of_arctic_armour_stationary_stacks", 0.05, {  } },
 	},
 	altQualityStats = {
-		{ "arctic_armour_armour_granted_+%_per_stage", 1, {  } },
+		{ "arctic_armour_armour_granted_+%_per_stage", 0.25, {  } },
 	},
 	levels = {
 		[1] = { cooldown = 0.25, critChance = 11, levelRequirement = 0, spiritReservationFlat = 30, storedUses = 1, },
@@ -417,7 +417,7 @@ skills["BallLightningPlayer"] = {
 		{ "active_skill_base_area_of_effect_radius", 0.2, { 0 } },
 	},
 	altQualityStats = {
-		{ "active_skill_projectile_speed_+%_final", -1.5, { 0 } },
+		{ "spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova", 0.5, { 0 } },
 	},
 	levels = {
 		[1] = { PvPDamageMultiplier = -40, critChance = 9, levelRequirement = 0, cost = { Mana = 9, }, },
@@ -1554,7 +1554,7 @@ skills["BoneCagePlayer"] = {
 		{ "active_skill_pins_as_though_dealt_damage_+%_final", 2.5, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_bleeding_effect_+%_final", 2, {  } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { critChance = 15, levelRequirement = 0, cost = { Mana = 7, }, },
@@ -1816,7 +1816,7 @@ skills["BonestormPlayer"] = {
 		{ "active_skill_cast_speed_+%_final", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "charge_skip_consume_chance_%", 1, {  } },
+		{ "active_skill_impale_magnitude_+%_final", 3, {  } },
 	},
 	levels = {
 		[1] = { critChance = 15, levelRequirement = 0, cost = { ManaPerMinute = 355, }, },
@@ -3947,7 +3947,7 @@ skills["ContagionPlayer"] = {
 		{ "contagion_number_of_additional_targets", 0.1, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_area_of_effect_+%_final", 2.5, {  } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, cost = { Mana = 8, }, },
@@ -5209,7 +5209,7 @@ skills["DespairPlayer"] = {
 		{ "curse_effect_+%", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "base_mana_cost_-%", 2.5, {  } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, cost = { Mana = 41, }, },
@@ -6085,8 +6085,8 @@ skills["EmberFusilladePlayer"] = {
 		{ "ember_fusillade_damage_+%_final_per_ember_fired", 0.1, { 1, 2 } },
 	},
 	altQualityStats = {
-		{ "skill_effect_duration_+%", -2, { 0 } },
-		{ "active_skill_cast_speed_+%_final", -1, { 0 } },
+		{ "active_skill_quality_duration_+%_final", -2, { 0 } },
+		{ "active_skill_damage_+%_final", -1, { 0 } },
 	},
 	levels = {
 		[1] = { critChance = 7, levelRequirement = 0, cost = { Mana = 3, }, },
@@ -6383,7 +6383,7 @@ skills["EnfeeblePlayer"] = {
 		{ "curse_effect_+%", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "base_mana_cost_-%", 2.5, {  } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, cost = { Mana = 41, }, },
@@ -7090,7 +7090,7 @@ skills["FallingThunderPlayer"] = {
 		{ "lightning_strike_damage_+%_final_per_power_charge", 1, { 1 } },
 	},
 	altQualityStats = {
-		{ "charge_skip_consume_chance_%", 1, { 1 } },
+		{ "shock_effect_+%", 1, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -40, baseMultiplier = 1.4, levelRequirement = 0, cost = { Mana = 11, }, },
@@ -8470,7 +8470,7 @@ skills["FlameblastPlayer"] = {
 		{ "active_skill_cast_speed_+%_final", 1, {  } },
 	},
 	altQualityStats = {
-		{ "gem_quality_flameblast_damaging_ailment_effect_per_stage_+%_final", 2, {  } },
+		{ "gem_quality_flameblast_damaging_ailment_effect_per_stage_+%_final", 0.5, {  } },
 	},
 	levels = {
 		[1] = { cooldown = 10, critChance = 8, levelRequirement = 0, storedUses = 1, cost = { ManaPerMinute = 337, }, },
@@ -8625,7 +8625,7 @@ skills["FlickerStrikePlayer"] = {
 		{ "active_skill_critical_strike_chance_+%_final", 1, {  } },
 	},
 	altQualityStats = {
-		{ "charge_skip_consume_chance_%", 1, {  } },
+		{ "gem_quality_damage_+%_final_vs_full_life_enemies", 1.5, {  } },
 	},
 	levels = {
 		[1] = { PvPDamageMultiplier = -30, attackSpeedMultiplier = -50, baseMultiplier = 0.8, levelRequirement = 0, cost = { Mana = 12, }, },
@@ -8764,7 +8764,7 @@ skills["FreezingMarkPlayer"] = {
 		{ "freezing_mark_hit_damage_freeze_multiplier_+%_final", 1, {  } },
 	},
 	altQualityStats = {
-		{ "base_mana_cost_-%", 2.5, {  } },
+		{ "freezing_mark_damage_buff_damage_%_to_gain_as_cold", 0.5, {  } },
 	},
 	levels = {
 		[1] = { cooldown = 0.5, levelRequirement = 0, storedUses = 1, cost = { Mana = 18, }, },
@@ -9470,7 +9470,7 @@ skills["FrostWallPlayer"] = {
 		{ "base_cooldown_speed_+%", 1, { 0 } },
 	},
 	altQualityStats = {
-		{ "ice_crystal_maximum_life_+%", 20, {  } },
+		{ "ice_crystal_maximum_life_+%", 5, {  } },
 	},
 	levels = {
 		[1] = { cooldown = 5, critChance = 11, levelRequirement = 0, storedUses = 3, cost = { Mana = 7, }, },
@@ -9700,7 +9700,7 @@ skills["FrostboltPlayer"] = {
 		{ "active_skill_projectile_damage_+%_final_if_pierced_enemy", 1, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_projectile_speed_+%_final", 2, { 0 } },
+		{ "spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova", 0.5, { 0 } },
 	},
 	levels = {
 		[1] = { critChance = 12, levelRequirement = 0, cost = { Mana = 5, }, },
@@ -10932,7 +10932,7 @@ skills["GlacialCascadePlayer"] = {
 		{ "active_skill_base_physical_damage_%_to_gain_as_cold", 0.75, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_attack_speed_+%_final", 1, { 1 } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -25, baseMultiplier = 0.4, levelRequirement = 0, cost = { Mana = 9, }, },
@@ -11376,6 +11376,7 @@ skills["HandOfChayulaPlayer"] = {
 	qualityStats = {
 	},
 	altQualityStats = {
+		{ "active_skill_base_all_damage_%_to_gain_as_chaos", 1, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -11, baseMultiplier = 0.67, levelRequirement = 0, cost = { Mana = 11, }, },
@@ -12810,7 +12811,7 @@ skills["IceNovaPlayer"] = {
 		{ "active_skill_damage_+%_final_vs_chilled_enemies", 1, {  } },
 	},
 	altQualityStats = {
-		{ "chance_to_not_consume_infusion_%", 2, {  } },
+		{ "chance_to_not_consume_infusion_%", 1, {  } },
 	},
 	levels = {
 		[1] = { critChance = 12, levelRequirement = 0, cost = { Mana = 7, }, },
@@ -14219,7 +14220,7 @@ skills["LightningConduitPlayer"] = {
 		{ "active_skill_lightning_damage_+%_final", 1, {  } },
 	},
 	altQualityStats = {
-		{ "lightning_conduit_x_additional_strikes_if_consumed_a_shock", 0.2, {  } },
+		{ "lightning_conduit_x_additional_strikes_if_consumed_a_shock", 0.1, {  } },
 	},
 	levels = {
 		[1] = { cooldown = 8, critChance = 10, levelRequirement = 0, storedUses = 1, cost = { Mana = 19, }, },
@@ -14351,7 +14352,7 @@ skills["LightningWarpPlayer"] = {
 		{ "shock_effect_+%", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_cast_speed_+%_final", 2, {  } },
+		{ "active_skill_cast_speed_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { critChance = 11, levelRequirement = 0, cost = { Mana = 8, }, },
@@ -19910,7 +19911,7 @@ skills["SparkPlayer"] = {
 		{ "base_projectile_speed_+%", 1.5, {  } },
 	},
 	altQualityStats = {
-		{ "base_number_of_projectiles", 0.2, {  } },
+		{ "base_number_of_projectiles", 0.15, {  } },
 	},
 	levels = {
 		[1] = { critChance = 9, levelRequirement = 0, cost = { Mana = 5, }, },
@@ -20996,7 +20997,7 @@ skills["StormWavePlayer"] = {
 		{ "active_skill_base_secondary_area_of_effect_radius", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_base_area_of_effect_radius", 2, {  } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -25, baseMultiplier = 1.1, levelRequirement = 0, cost = { Mana = 8, }, },
@@ -21938,7 +21939,7 @@ skills["UnearthPlayer"] = {
 		{ "minion_movement_speed_+%", 2.5, {  } },
 	},
 	altQualityStats = {
-		{ "active_skill_minion_attack_speed_+%_final", 2.5, {  } },
+		{ "active_skill_minion_attack_speed_+%_final", 1.5, {  } },
 	},
 	levels = {
 		[1] = { critChance = 15, levelRequirement = 0, cost = { Mana = 7, }, },
@@ -22621,7 +22622,7 @@ skills["VulnerabilityPlayer"] = {
 		{ "curse_effect_+%", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "base_mana_cost_-%", 2.5, {  } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, cost = { Mana = 41, }, },
