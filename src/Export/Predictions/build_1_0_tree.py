@@ -486,7 +486,8 @@ for m in F["manual"]:
             mark(k, "spoiled", note + (". " + seen_note if seen_note else ""))
         spoiled[m["name"]] = k
         continue
-    entry = next((e for e in spec.NOTABLES + spec.KEYSTONES if e["name"] == m["name"]), None)
+    # a name read off the footage that the patch notes later changed is the spec entry's footage_name
+    entry = next((e for e in spec.NOTABLES + spec.KEYSTONES if m["name"] in (e["name"], e.get("footage_name"))), None)
     if m["kind"] == "replace":
         # the tooltip sat on a node that exists in 0.5; if the footage re-identified that spot, take the notable there
         k = str(m["id05"])
@@ -502,25 +503,27 @@ for m in F["manual"]:
         t = m["kind"]
         stats = entry.get("stats") or orig[str(entry["stats_from"])]["stats"]
         icon = orig[str(entry["icon_from"] if entry.get("icon_from") else entry["anchor"])]["icon"]
+        name = entry["name"]
+        renamed = ". The 1.0 patch notes name it %s and give its text (seen as %s)" % (name, m["name"]) if name != m["name"] else ""
         k = nearest_node(m["x"], m["y"], ("notable", "keystone"), 160)
         if k is not None:
             n = nodes[k]
-            n.update(name=m["name"], stats=list(stats), icon=icon, stringId="predicted_" + re.sub(r"\W+", "_", m["name"].lower()))
+            n.update(name=name, stats=list(stats), icon=icon, stringId="predicted_" + re.sub(r"\W+", "_", name.lower()))
             n.pop("isNotable", None)
             n.pop("isKeystone", None)
             n.pop("recipe", None)
             n["isKeystone" if t == "keystone" else "isNotable"] = True
-            mark(k, "spoiled", "Tooltip shown on the tree in the keynote (%s)" % m["evidence"])
+            mark(k, "spoiled", "Tooltip shown on the tree in the keynote (%s)%s" % (m["evidence"], renamed))
         else:
-            k = make_node(m["x"], m["y"], t, m["name"], stats, icon, "spoiled", "Tooltip shown on the tree in the keynote (%s)" % m["evidence"],
-                          "predicted_" + re.sub(r"\W+", "_", m["name"].lower()))
+            k = make_node(m["x"], m["y"], t, name, stats, icon, "spoiled", "Tooltip shown on the tree in the keynote (%s)%s" % (m["evidence"], renamed),
+                          "predicted_" + re.sub(r"\W+", "_", name.lower()))
             link = nearest_node(m["x"], m["y"], ("small", "attribute", "notable"), 900)
             if link:
                 connect(k, link)
         if entry.get("flavourText"):
             nodes[k]["flavourText"] = entry["flavourText"]
-        spoiled[m["name"]] = k
-    log.append("closeup  %-26s [%s]" % (m["name"], m["evidence"]))
+        spoiled[name] = k
+    log.append("closeup  %-26s [%s]" % (entry["name"] if entry else m["name"], m["evidence"]))
 
 if tooltip_log:
     log.append("tooltips %d hovered in the Act 5 demo: %s  [seen, G 0:00:13-0:00:36]"
@@ -610,6 +613,7 @@ def place_guess(anchor, gaps):
 
 
 refresh_positions()
+from_text = {}  # name -> node, for spec notables/keystones (1.0 text: the patch-note rules leave them alone)
 for entry in spec.NOTABLES:
     if entry["name"] in spoiled:
         continue
@@ -621,6 +625,7 @@ for entry in spec.NOTABLES:
                          " which node it is, is a guess" % (entry["evidence"], orig[str(entry["anchor"])]["name"]))
         log.append("notable  %-26s on the unidentified new notable at (%d, %d), nearest to %s  [%s]"
                    % (entry["name"], cur_pos[k][0], cur_pos[k][1], orig[str(entry["anchor"])]["name"], entry["evidence"]))
+        from_text[entry["name"]] = k
         continue
     anchor = resolve_anchor(entry["anchor"])
     best, target = place_guess(anchor, ((210, 130), (180, 100), (150, 80)))
@@ -631,7 +636,37 @@ for entry in spec.NOTABLES:
                   "predicted_" + re.sub(r"\W+", "_", entry["name"].lower()))
     connect(k, target)
     cur_pos[k] = best
+    from_text[entry["name"]] = k
     log.append("notable  %-26s near %s (guessed spot, linked to %s)  [%s]" % (entry["name"], nodes[anchor]["name"], nodes[target]["name"], entry["evidence"]))
+
+def swap_places(a, b):
+    """Node a takes node b's place in the tree (position and links) and b takes a's."""
+    na, nb = nodes[a], nodes[b]
+    for f in ("group", "orbit", "orbitIndex"):
+        na[f], nb[f] = nb[f], na[f]
+    for n, other in ((na, b), (nb, a)):
+        g = groups[n["group"] - 1]
+        g["nodes"] = [int(n["skill"]) if str(m) == other else m for m in g["nodes"]]
+    swap = {a: b, b: a}
+    for v in nodes.values():
+        for c in v.get("connections", []):
+            if str(c["id"]) in swap:
+                c["id"] = int(swap[str(c["id"])])
+    na["connections"], nb["connections"] = nb.get("connections", []), na.get("connections", [])
+    for n in (na, nb):
+        n["connections"] = [c for c in n["connections"] if str(c["id"]) != str(n["skill"])]
+    cur_pos[a], cur_pos[b] = pos(na), pos(nb)
+
+
+for nid, (x, y), why in getattr(spec, "KEYSTONE_SWAPS", []):
+    a = str(nid)
+    b = min((k for k, v in nodes.items() if on_tree(v) and kind(v) == "keystone" and str(v.get("name", "")).startswith("Unknown")),
+            key=lambda k: math.dist(cur_pos[k], (x, y)))
+    assert math.dist(cur_pos[b], (x, y)) < 300, (nid, cur_pos[b])
+    was = cur_pos[a]
+    swap_places(a, b)
+    mark(a, "guess", why)
+    log.append("keystone %-26s moved from (%d, %d) to the unidentified new keystone at (%d, %d)  [guess]" % (nodes[a]["name"], was[0], was[1], cur_pos[a][0], cur_pos[a][1]))
 
 for entry in spec.KEYSTONES:
     if entry["name"] in spoiled:
@@ -643,8 +678,9 @@ for entry in spec.KEYSTONES:
         n.update(name=entry["name"], stats=stats, icon=orig[str(entry["icon_from"])]["icon"])
         if entry.get("flavourText"):
             n["flavourText"] = entry["flavourText"]
-        mark(k, "guess", "Mentioned in the keynote/creator panel (%s). Assigned to the nearest unidentified new keystone to %s;"
-                         " which keystone it is, is a guess" % (entry["evidence"], orig[str(entry["anchor"])]["name"]))
+        mark(k, "guess", "Keystone from the %s. Assigned to the nearest unidentified new keystone to %s;"
+                         " which keystone it is, is a guess" % (entry["evidence"], "the position the notes give" if entry.get("claim_near") else orig[str(entry["anchor"])]["name"]))
+        from_text[entry["name"]] = k
         log.append("keystone %-26s on the unidentified new keystone at (%d, %d), nearest to %s  [%s]"
                    % (entry["name"], cur_pos[k][0], cur_pos[k][1], orig[str(entry["anchor"])]["name"], entry["evidence"]))
         continue
@@ -710,6 +746,123 @@ if spec.REMOVE_CRIT_CHANCE:
         if not n.get("predictionStatus") or n["predictionStatus"] == "same":
             mark(k, "rule", (n.get("predictionNote", "") + ". " if n.get("predictionNote") else "") + "Crit chance removed from the tree (said, Day2 6:10:20)")
     log.append("crit     removed %d Critical Hit Chance lines from mixed nodes; turned %d crit-chance-only nodes into Critical Damage Bonus  [said, Day2 6:10:20]" % (removed_lines, converted))
+
+# The 1.0 patch notes ("Passive Skill Tree Changes"): named notables, then rules over every other main-tree line. Nodes whose 1.0
+# text was read (tooltips, close-ups, spec notables/keystones) already show it and are left alone.
+def notes_mark(k, note, status="rule"):
+    n = nodes[k]
+    n["predictionNote"] = (n["predictionNote"] + ". " if n.get("predictionNote") else "") + "%s: %s" % (spec.PATCH_NOTES, note)
+    # a node seen moved keeps "moved"; one only seen in place (or unseen) shows the rule
+    if not n.get("predictionStatus") or n["predictionStatus"] in ("same", "art") or status == "spoiled" and n["predictionStatus"] in ("rule", "new"):
+        n["predictionStatus"] = status
+
+
+notes_counts = collections.Counter()
+read_text = set(spoiled.values()) | set(from_text.values())
+named = set()
+for k, n in nodes.items():
+    if not on_tree(n) or k in read_text or kind(n) not in ("notable", "small"):
+        continue
+    m = re.match(r"^(?:Unknown Notable \((.+)\?\)|(.+))$", n.get("name") or "")
+    base = m.group(1) or m.group(2)
+    ch = spec.NOTABLE_CHANGES.get(base)
+    if not ch or kind(n) != "notable":
+        continue
+    was = list(n.get("stats", []))
+    if "stats" in ch:
+        new = list(ch["stats"])
+    else:
+        missing = [s for s in ch.get("replace", {}) if s not in was]
+        assert not missing or base == "Arcane Mixtures" and missing == ["Mana Flasks gain 0.1 charges per Second"], (k, base, missing)
+        new = [ch["replace"].get(s, s) if s in ch.get("replace", {}) else s for s in was]
+        new = [s for s in new if s is not None] + list(ch.get("add", []))
+    n["stats"] = new
+    n.pop("recipe", None)
+    named.add(k)
+    notes_counts["named " + base] += 1
+    notes_mark(k, "the %s notable (%s) now has: %s (was: %s)" % (ch["notes"], base, " / ".join(new), " / ".join(was)),
+               "spoiled" if not n.get("name", "").startswith("Unknown") else "rule")
+log.append("notes    %d notables named in the 1.0 patch notes changed (%d of them unidentified copies of a named one): %s  [%s]"
+           % (len(named), sum(1 for k in named if nodes[k]["name"].startswith("Unknown")),
+              ", ".join(sorted("%s=%s" % (b, spec.NOTABLE_CHANGES[b]["notes"]) for b in {re.sub(r"^Unknown Notable \((.+)\?\)$", r"\1", nodes[k]["name"]) for k in named})),
+              spec.PATCH_NOTES))
+_hit = {re.sub(r"^Unknown Notable \((.+)\?\)$", r"\1", nodes[k]["name"]) for k in named}
+for b in sorted(set(spec.NOTABLE_CHANGES) - _hit):
+    log.append("notes    %s (%s in the notes) is not on the predicted tree, so its change has no node  [%s]" % (b, spec.NOTABLE_CHANGES[b]["notes"], spec.PATCH_NOTES))
+
+
+def stand_in_for(rule, m, nkind):
+    si = rule["stand_in"]
+    if m.lastindex and m.group(1) in si:
+        si = si[m.group(1)]
+    return si[nkind]
+
+
+for i, rule in enumerate(spec.STAT_RULES):
+    pat = re.compile(rule["match"])
+    changed = lines = stood_in = 0
+    for k, n in nodes.items():
+        if not on_tree(n) or k in read_text or k in named or kind(n) not in rule["kinds"]:
+            continue
+        stats = n.get("stats", [])
+        if rule.get("with") and not any(re.search(rule["with"], s) for s in stats):
+            continue
+        new, hit, last = [], False, None
+        for s in stats:
+            m = pat.search(s)
+            if not m:
+                new.append(s)
+                continue
+            hit, last = True, m
+            lines += 1
+            if rule["to"] is None:
+                continue
+            new.append(pat.sub(rule["to"], s) if isinstance(rule["to"], str) else rule["to"](m))
+        if not hit:
+            continue
+        note = rule["note"]
+        if not new:
+            new = [stand_in_for(rule, last, kind(n))]
+            stood_in += 1
+            note += "; what replaced it is not given, so '%s' stands in (a guess)" % new[0]
+        note += " (was: %s)" % " / ".join(stats)
+        n["stats"] = new
+        n.pop("recipe", None)
+        changed += 1
+        notes_mark(k, note)
+    notes_counts["rule %d" % i] = changed
+    log.append("notes    rule %-2d %3d nodes, %3d lines%s: %s  [%s]" % (i + 1, changed, lines, ", %d stand-ins" % stood_in if stood_in else "", rule["note"], spec.PATCH_NOTES))
+
+# The first two Small Passives at the Monk start
+ms = spec.MONK_START_SMALLS
+start = next(k for k, v in nodes.items() if ms["start"] in (v.get("classesStart") or []))
+adj1 = collections.defaultdict(set)
+for k, v in nodes.items():
+    for c in v.get("connections", []):
+        adj1[k].add(str(c["id"]))
+        adj1[str(c["id"])].add(k)
+monk, frontier = [], [start]
+while frontier and len(monk) < ms["count"]:
+    nxt = []
+    for k in frontier:
+        for o in sorted(adj1[k]):
+            if o in nodes and o not in monk and kind(nodes[o]) == "small" and nodes[o].get("stats") == [ms["from"]]:
+                monk.append(o)
+                nxt.append(o)
+    frontier = nxt
+assert len(monk) == ms["count"], monk
+for k in monk:
+    nodes[k]["stats"] = [ms["to"]]
+    nodes[k]["name"] = "Attack Damage"
+    notes_mark(k, "the first two Small Passives at the Monk start now grant %s (was %s)" % (ms["to"], ms["from"]))
+log.append("notes    Monk start: %d small passives now %s (was %s)  [%s]" % (len(monk), ms["to"], ms["from"], spec.PATCH_NOTES))
+
+flask_effect = 0
+for k, n in nodes.items():
+    if on_tree(n) and k not in read_text and kind(n) in ("small", "notable") and any(re.search(spec.FLASK_EFFECT_MATCH, s) for s in n.get("stats", [])):
+        flask_effect += 1
+        notes_mark(k, spec.FLASK_EFFECT_NOTE)
+log.append("notes    %d nodes with bonuses during Flask Effect annotated (now a fixed duration, not given)  [%s]" % (flask_effect, spec.PATCH_NOTES))
 
 # Jewel sockets. The footage shows sockets inside clusters. Of the 0.5 highway sockets, the keynote shows some as attribute
 # nodes and some still as sockets; the Act 5 demo, a later build, shows only attribute nodes (spec.HIGHWAY_SOCKETS_UNSEEN).

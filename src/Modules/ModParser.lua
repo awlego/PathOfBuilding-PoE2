@@ -184,6 +184,7 @@ local modNameList = {
 	["tribute"] = "Tribute",
 	-- Life/Mana/Spirit/Runic Ward/Darkness
 	["maximum darkness"] = "Darkness",
+	["maximum nightguard"] = "Darkness", -- Predicted 1.0: Embrace the Night's Nightguard is the Acolyte's 0.5 Darkness, renamed
 	["spirit"] = "Spirit",
 	["maximum spirit"] = "Spirit",
 	["life"] = "Life",
@@ -1170,6 +1171,7 @@ local modFlagList = {
 	["for command skills"] = { tag = { type = "Condition", var = "CommandableSkill" } },
 	["while shapeshifted"] = { tag = { type = "Condition", var = "Shapeshifted" } },
 	["with plant skills"] = { tag = { type = "SkillType", skillType = SkillType.Plant } },
+	["for plant skills"] = { tag = { type = "SkillType", skillType = SkillType.Plant } },
 	["with storm skills"] = { tag = { type = "SkillType", skillType = SkillType.Storm } },
 	["minion"] = { addToMinion = true },
 	["zombie"] = { addToMinion = true, addToMinionTag = { type = "SkillName", skillName = "Raise Zombie", includeTransfigured = true } },
@@ -1467,6 +1469,7 @@ local modTagList = {
 	-- Multipliers
 	["per power charge"] = { tag = { type = "Multiplier", var = "PowerCharge" } },
 	["if you've consumed an? (%D+) charge recently"] = function(charge) return { tag = { type = "Multiplier", var = "Removable" .. firstToUpper(charge) .. "Charge", limit = 1 }} end,
+	["if you've consumed an? (%D+) charge in the past 8 seconds"] = function(charge) return { tag = { type = "Multiplier", var = "Removable" .. firstToUpper(charge) .. "Charge", limit = 1 }} end, -- 1.0 wording
 	["per frenzy charge"] = { tag = { type = "Multiplier", var = "FrenzyCharge" } },
 	["per endurance charge"] = { tag = { type = "Multiplier", var = "EnduranceCharge" } },
 	["per siphoning charge"] = { tag = { type = "Multiplier", var = "SiphoningCharge" } },
@@ -1896,6 +1899,7 @@ local modTagList = {
 	["if you've used a life flask in the past 10 seconds"] = { tag = { type = "Condition", var = "UsingLifeFlask" } },
 	["if you've used a mana flask in the past 10 seconds"] = { tag = { type = "Condition", var = "UsingManaFlask" } },
 	["if you've used a mana flask recently"] = { tag = { type = "Condition", var = "UsingManaFlask" } },
+	["if you've used a mana flask in the past 8 seconds"] = { tag = { type = "Condition", var = "UsingManaFlask" } },
 	["while you have no life flask uses left"] = { tag = { type = "Condition", var = "NoLifeFlaskUsesLeft" } },
 	["during effect of any life or mana flask"] = { tag = { type = "Condition", varList = { "UsingManaFlask", "UsingLifeFlask" } } },
 	["while on consecrated ground"] = { tag = { type = "Condition", var = "OnConsecratedGround" } },
@@ -2649,7 +2653,8 @@ local specialModList = {
 	-- Predicted 1.0 keystones (TreeData/1_0)
 	["you can wield a wand in your off hand while wielding a bow"] = { flag("ArcaneArchery") },
 	["you deal no damage over time"] = { mod("Damage", "MORE", -100, nil, ModFlag.Dot) },
-	-- PoB's Withered already raises all Chaos Damage taken (hits and damage over time), so this only marks the line as handled
+	["you cannot deal damage over time"] = { mod("Damage", "MORE", -100, nil, ModFlag.Dot) },
+	-- Withered raises Damage over Time taken in 1.0; Withering Collapse adds Chaos Damage taken from Hits (CalcPerform)
 	["withered you inflict also increases chaos hit damage taken"] = { flag("WitherAffectsChaosHits") },
 	-- 1.0 unique item changes (patch notes "Unique Item Changes"; see Data/Uniques, the "1.0 (Preview)" variants)
 	["withered you inflict also increases fire hit damage taken by enemies"] = { flag("WitherAffectsFireHits") },
@@ -2685,7 +2690,23 @@ local specialModList = {
 	["lose %d+ endurance charge when you take damage from a deflected hit"] = { },
 	["gain %d+ explosive rhythm every %d+ times you use a grenade skill"] = { },
 	["remove all explosive rhythm on reaching %d+ to gain explosive fervour for %d+ seconds"] = { },
+	["withered you inflict also causes targets to take increased chaos damage from hits"] = { flag("WitherAffectsChaosHits") },
 	["stun and ailment threshold from energy shield is instead granted from mana"] = { flag("Condition:ThresholdsFromManaInsteadOfEnergyShield") },
+	["modifiers that increase stun threshold or ailment threshold by a percentage of maximum energy shield instead increase them by the same percentage of maximum mana"] = { flag("Condition:ThresholdsFromManaInsteadOfEnergyShield") },
+	-- Embrace the Night: Nightguard is the 0.5 Darkness pool; the reservation lines are not modelled in EHP
+	["base maximum nightguard is (%d+)"] = function(num) return { flag("PlayerHasDarkness"), mod("Darkness", "BASE", num) } end,
+	["damage taken is reserved from nightguard before being taken from life or energy shield"] = { },
+	["nightguard reservation lasts for (%d+) seconds"] = { },
+	["when your companions are on low life, they use your life flasks"] = { }, -- Emergency Aid: display only
+	["hits taken while sprinting build up (%d+)%% of a heavy stun instead of heavy stunning you"] = { }, -- Unwavering Stance: display only
+	["bonuses from sprinting are halved"] = { },
+	-- Predicted 1.0 notables from the patch notes
+	["(%d+)%% less effect of archon buffs on you"] = function(num) return { mod("ArchonBuffEffect", "MORE", -num) } end,
+	["(%d+)%% increased electrocute duration"] = function(num) return { mod("EnemyElectrocuteDuration", "INC", num) } end, -- not used by any calc yet
+	["recover (%d+)%% of maximum life and (%d+)%% of maximum mana when you place a banner"] = { },
+	["remove all damaging ailments from you when you place a banner"] = { },
+	["life flasks used on you grant guard equal to (%d+)%% of the flask's life recovery for (%d+) seconds"] = { },
+	["(%d+)%% of mana recovery from flasks also applies to life"] = { },
 	["impales inflicted on targets pinned by you have (%d+)%% increased magnitude"] = function(num) return {
 		mod("ImpaleEffect", "INC", num, { type = "ActorCondition", actor = "enemy", var = "Pinned" }),
 	} end,
