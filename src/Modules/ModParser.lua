@@ -2641,7 +2641,7 @@ local specialModList = {
 	-- Predicted 1.0 keystones (TreeData/1_0)
 	["you can wield a wand in your off hand while wielding a bow"] = { flag("ArcaneArchery") },
 	["you deal no damage over time"] = { mod("Damage", "MORE", -100, nil, ModFlag.Dot) },
-	-- PoB's Withered already raises all Chaos Damage taken (hits and damage over time), so this only marks the line as handled
+	-- 1.0 Withered raises Damage over Time taken; this flag makes CalcPerform also raise Chaos Hit damage taken
 	["withered you inflict also increases chaos hit damage taken"] = { flag("WitherAffectsChaosHits") },
 	["stun and ailment threshold from energy shield is instead granted from mana"] = { flag("Condition:ThresholdsFromManaInsteadOfEnergyShield") },
 	["impales inflicted on targets pinned by you have (%d+)%% increased magnitude"] = function(num) return {

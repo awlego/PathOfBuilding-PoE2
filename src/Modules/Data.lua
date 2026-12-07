@@ -322,6 +322,8 @@ data.misc = { -- magic numbers
 	PvpNonElemental1 = 0.57,
 	PvpNonElemental2 = 90,
 	SpectreBeastDamageFixup = 1.25, -- 25% more damage server side mod added in 0.3
+	-- 1.0: Sundered Armour (Sunder) makes Fully Broken targets take this much more Physical Damage
+	SunderedArmourPhysicalDamageTakenMore = 25,
 	-- Archon Buffs: base duration and the recovery period after losing one (seconds)
 	ArchonBuffBaseDuration = 10,
 	ArchonBuffBaseRecoveryPeriod = 20,

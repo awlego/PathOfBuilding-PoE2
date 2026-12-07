@@ -717,7 +717,11 @@ local function doActorMisc(env, actor)
 		if modDB:Max(nil, "WitherEffectStack") then
 			modDB:NewMod("Condition:CanWither", "FLAG", true, "Config")
 			local effect = modDB:Max(nil, "WitherEffectStack")
-			enemyDB:NewMod("ChaosDamageTaken", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
+			-- 1.0: Withered is increased Damage over Time taken (was Chaos Damage taken)
+			enemyDB:NewMod("DamageTakenOverTime", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
+			if modDB:Flag(nil, "WitherAffectsChaosHits") then
+				enemyDB:NewMod("ChaosDamageTaken", "INC", effect, "Withered", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = 10 } )
+			end
 			local reduction = modDB:Max(nil, "WitherEnemyDamageReductionStack")
 			if reduction then
 				enemyDB:NewMod("Damage", "INC", -reduction, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
@@ -730,10 +734,11 @@ local function doActorMisc(env, actor)
 		end
 		if modDB:Flag(nil, "Condition:CanBeWithered") then
 			local effect = 5 * (100 + modDB:Sum("INC", nil, "WitherEffectOnSelf")) / 100 * modDB:More(nil, "WitherEffectOnSelf")
-			modDB:NewMod("ChaosDamageTaken", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
+			modDB:NewMod("DamageTakenOverTime", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
 		end
 		if enemyDB:Flag(nil, "Condition:ArmourFullyBroken") then
-			local effect = 20 * (1 + modDB:Sum("INC", nil, "FullyBrokenArmourEffect") / 100)
+			-- 1.0: Fully Broken Armour is 25% increased Physical Damage taken (was 20%)
+			local effect = 25 * (1 + modDB:Sum("INC", nil, "FullyBrokenArmourEffect") / 100)
 			if modDB:Flag(nil, "FullyBrokenArmourIncreasesAllDamageFromHits") then
 				enemyDB:NewMod("DamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
 			else
@@ -747,6 +752,10 @@ local function doActorMisc(env, actor)
 				if modDB:Flag(nil, "ArmourBreakLightningDamageTaken") then
 					enemyDB:NewMod("LightningDamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
 				end
+			end
+			-- Sundered Armour (Sunder): 25% more Physical Damage taken while Fully Broken (1.0, was 20%)
+			if enemyDB:Flag(nil, "Condition:SunderedArmour") then
+				enemyDB:NewMod("PhysicalDamageTaken", "MORE", data.misc.SunderedArmourPhysicalDamageTakenMore, "Sundered Armour", ModFlag.Hit)
 			end
 		end
 		if modDB:Flag(nil, "Blind") and not modDB:Flag(nil, "CannotBeBlinded") then
