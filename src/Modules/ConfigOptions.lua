@@ -1691,6 +1691,9 @@ Huge sets the radius to 11.
 	{ var = "multiplierImpalesOnEnemy", type = "countAllowZero", label = "# of Impales Extracted on enemy:", ifFlag = "impale", defaultPlaceholderState = 1, apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:ImpaleStacks", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "impaleRemovedByOtherHits", type = "check", label = "Impales removed by your other Hits?", ifFlag = "impale", tooltip = "Hits that can inflict Impale can never remove Impale (1.0).\nBy default only this skill's Hits that cannot Impale (e.g. non-Critical Hits when only Critical Hits Impale)\nrelease its Impales. Enable this to count the full stored damage on this skill, as if your other Hits remove them.\nIf the enemy is Poisoned, removing an Impale also explodes for its stored damage.", apply = function(val, modList, enemyModList)
+		modList:NewMod("ImpaleRemovedByOtherHits", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "multiplierFragileRegrowth", type = "count", label = "# of Fragile Regrowth Stacks:", ifMult = "FragileRegrowthCount", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:FragileRegrowthCount", "BASE", m_min(val,10), "Config", { type = "Condition", var = "Combat" })
 	end },

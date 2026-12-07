@@ -6101,7 +6101,19 @@ function calcs.offence(env, actor, activeSkill)
 			local impaleTakenCfg = { flags = ModFlag.Hit }
 			local impaleTaken = (1 + enemyDB:Sum("INC", impaleTakenCfg, "DamageTaken", "PhysicalDamageTaken", "ReflectedDamageTaken") / 100)
 								* enemyDB:More(impaleTakenCfg, "DamageTaken", "PhysicalDamageTaken", "ReflectedDamageTaken")
-			local impaleDMGModifier = impaleHitDamageMod * (1 - impaleResist / 100) * impaleChance * impaleTaken
+			-- 1.0: Hits that can inflict Impale can never remove Impale, so only this skill's Hits with no chance to Impale
+			-- release the stored damage, unless the Impales are configured as removed by your other Hits
+			local impaleRemoveFraction = 1
+			if not skillModList:Flag(cfg, "ImpaleRemovedByOtherHits") then
+				impaleRemoveFraction = (output.ImpaleChance > 0 and 0 or (1 - critChance)) + (output.ImpaleChanceOnCrit > 0 and 0 or critChance)
+			end
+			local impaleDMGModifier = impaleHitDamageMod * (1 - impaleResist / 100) * impaleChance * impaleTaken * impaleRemoveFraction
+			-- 1.0: removing Impale from a Poisoned target explodes for the stored damage again, not affected by damage modifiers
+			local impaleExplosionModifier = 0
+			if enemyDB:Flag(nil, "Condition:Poisoned") then
+				impaleExplosionModifier = impaleHitDamageMod * (1 - impaleResist / 100) * impaleChance * impaleRemoveFraction
+				impaleDMGModifier = impaleDMGModifier + impaleExplosionModifier
+			end
 
 			globalOutput.ImpaleStacksMax = maxStacks
 			globalOutput.ImpaleStacks = impaleStacks
@@ -6123,6 +6135,12 @@ function calcs.offence(env, actor, activeSkill)
 				t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale enemy physical damage reduction)", (1 - impaleResist / 100)))
 				if impaleTaken ~= 1 then
 					t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale enemy damage taken)", impaleTaken))
+				end
+				if impaleRemoveFraction ~= 1 then
+					t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(portion of Hits that can remove Impale; Hits that can Impale cannot)", impaleRemoveFraction))
+				end
+				if impaleExplosionModifier ~= 0 then
+					t_insert(breakdown.ImpaleModifier, s_format("+ %.3f ^8(explosion on removing Impale from a Poisoned target)", impaleExplosionModifier))
 				end
 				t_insert(breakdown.ImpaleModifier, s_format("= %.3f ^8(impale damage multiplier)", impaleDMGModifier))
 			end

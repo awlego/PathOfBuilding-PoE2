@@ -20,8 +20,13 @@ describe("TestImpale", function()
 	end)
 
 	it("deals Impale damage from chance to Impale on Hit", function()
+		-- 1.0: Hits that can inflict Impale can never remove Impale, so the skill's own Hits release nothing
 		local output = slamWithMods("50% chance to Impale Enemies on Hit")
 		assert.are.equals(50, output.ImpaleChance)
+		assert.are.equals(0, output.ImpaleDPS or 0)
+		-- unless your other Hits remove them
+		build.configTab.input.impaleRemovedByOtherHits = true
+		output = slamWithMods("50% chance to Impale Enemies on Hit")
 		assert.is_true((output.ImpaleDPS or 0) > 0)
 	end)
 
