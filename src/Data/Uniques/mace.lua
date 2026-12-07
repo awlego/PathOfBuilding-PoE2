@@ -252,7 +252,12 @@ Skills which Empower an Attack have (10-20)% chance to not count that Attack
 Tidebreaker
 Pointed Maul
 League: Dawn of the Hunt
-(120-150)% increased Physical Damage
+Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:2}Grants Skill: Level (1-20) Plummeting Anchor
+{variant:1}(120-150)% increased Physical Damage
+{variant:2}(140-180)% increased Physical Damage
 +(2-3) to Level of all Melee Skills
 +(20-30) to Intelligence
 Causes (150-200)% increased Stun Buildup

@@ -52,12 +52,15 @@ expend Ammunition if you've Reloaded Recently
 Redemption
 Trarthan Cannon
 League: Runes of Aldur
+Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 1
 Cannot load or fire Ammunition
 (300-400)% increased Physical Damage
 Hits with this Weapon have no Critical Damage Bonus
 (20-40)% reduced Cooldown Recovery Rate
-Gain 1 Explosive Rhythm every (2-3) times you use a Grenade Skill
+{variant:1}Gain 1 Explosive Rhythm every (2-3) times you use a Grenade Skill
+{variant:2}Gain 1 Explosive Rhythm every (1-2) times you use a Grenade Skill
  Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds
 ]],
 }

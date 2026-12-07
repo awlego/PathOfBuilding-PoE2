@@ -2651,6 +2651,40 @@ local specialModList = {
 	["you deal no damage over time"] = { mod("Damage", "MORE", -100, nil, ModFlag.Dot) },
 	-- PoB's Withered already raises all Chaos Damage taken (hits and damage over time), so this only marks the line as handled
 	["withered you inflict also increases chaos hit damage taken"] = { flag("WitherAffectsChaosHits") },
+	-- 1.0 unique item changes (patch notes "Unique Item Changes"; see Data/Uniques, the "1.0 (Preview)" variants)
+	["withered you inflict also increases fire hit damage taken by enemies"] = { flag("WitherAffectsFireHits") },
+	["%+([%d%.]+) to total spell cast time"] = function(num) return { mod("TotalCastTime", "BASE", tonumber(num), nil, ModFlag.Spell) } end,
+	["(%d+)%% increased critical hit chance for hazards"] = function(num) return { mod("CritChance", "INC", num, { type = "SkillType", skillType = SkillType.Hazard }) } end,
+	["(%d+)%% increased critical damage bonus for hazards"] = function(num) return { mod("CritMultiplier", "INC", num, { type = "SkillType", skillType = SkillType.Hazard }) } end,
+	["%+(%d+) to stun threshold and ailment threshold"] = function(num) return { mod("StunThreshold", "BASE", num), mod("AilmentThreshold", "BASE", num) } end,
+	-- Valour (The Knight-errant): 1 per metre moved, so the stack count is a Configuration input
+	["valour replaces rage, and each point grants (%d+)%% more armour and evasion, up to a maximum of (%d+)%% more"] = function(num, _, limit) return {
+		mod("Armour", "MORE", num, { type = "Multiplier", var = "Valour", limit = tonumber(limit), limitTotal = true }),
+		mod("Evasion", "MORE", num, { type = "Multiplier", var = "Valour", limit = tonumber(limit), limitTotal = true }),
+	} end,
+	-- Runic Surge (Keeper of the Arc) ramps the reduction between two values and back; modelled as the average of the two
+	["take (%d+)%% less damage from hits, gradually decreasing to (%d+)%% over a duration before increasing back to %d+%%"] = function(high, _, low) return { mod("DamageTakenWhenHit", "MORE", -(tonumber(high) + tonumber(low)) / 2) } end,
+	["take (%d+)%% less damage over time, gradually increasing to (%d+)%% over %d+ seconds before decreasing again"] = function(low, _, high) return { mod("DamageTaken", "MORE", -(tonumber(high) + tonumber(low)) / 2, nil, ModFlag.Dot) } end,
+	-- Biting Gale (Kingsguard rework)
+	["while you have an endurance charge, all hits against you are deflected"] = { flag("AllHitsDeflected", { type = "StatThreshold", stat = "EnduranceCharges", threshold = 1 }) },
+	["you are always considered to be on low life"] = { flag("Condition:LowLife") },
+	["you have blood magic"] = { flag("CostLifeInsteadOfMana") },
+	["attacks gain added physical damage equal to (%d+)%% of their life cost"] = function(num) return { mod("AttackLifeCostAsAddedPhysical", "BASE", num) } end,
+	["([%d%.]+)%% of physical attack damage against ignited enemies leeched as life"] = function(num) return { mod("PhysicalDamageLifeLeech", "BASE", num, nil, ModFlag.Attack, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) } end,
+	["ignites you inflict deal damage (%d+)%% faster for each ignite you've inflicted recently, up to a maximum of (%d+)%% faster"] = function(num, _, limit) return {
+		mod("IgniteFaster", "INC", num, { type = "Multiplier", var = "IgniteInflictedRecently", limit = tonumber(limit), limitTotal = true }),
+	} end,
+	-- Display-only: no calculation models these yet
+	["you cannot be inflicted with flammability"] = { },
+	["knocking back enemies with fully broken armour inflicts sundered armour"] = { },
+	["bleeding enemies you kill with hits shatter"] = { },
+	["wind skills have %d+%% chance to count as being empowered by %a+ ground"] = { },
+	["you gain %d+ valour per metre you move"] = { },
+	["alternating every %d+ seconds:"] = { },
+	["runic surge:"] = { },
+	["lose %d+ endurance charge when you take damage from a deflected hit"] = { },
+	["gain %d+ explosive rhythm every %d+ times you use a grenade skill"] = { },
+	["remove all explosive rhythm on reaching %d+ to gain explosive fervour for %d+ seconds"] = { },
 	["stun and ailment threshold from energy shield is instead granted from mana"] = { flag("Condition:ThresholdsFromManaInsteadOfEnergyShield") },
 	["impales inflicted on targets pinned by you have (%d+)%% increased magnitude"] = function(num) return {
 		mod("ImpaleEffect", "INC", num, { type = "ActorCondition", actor = "enemy", var = "Pinned" }),

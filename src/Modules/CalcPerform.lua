@@ -718,6 +718,9 @@ local function doActorMisc(env, actor)
 			modDB:NewMod("Condition:CanWither", "FLAG", true, "Config")
 			local effect = modDB:Max(nil, "WitherEffectStack")
 			enemyDB:NewMod("ChaosDamageTaken", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
+			if modDB:Flag(nil, "WitherAffectsFireHits") then -- Blackflame (1.0)
+				enemyDB:NewMod("FireDamageTaken", "INC", effect, "Withered", ModFlag.Hit, 0, { type = "Multiplier", var = "WitheredStack", limit = 10 } )
+			end
 			local reduction = modDB:Max(nil, "WitherEnemyDamageReductionStack")
 			if reduction then
 				enemyDB:NewMod("Damage", "INC", -reduction, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )

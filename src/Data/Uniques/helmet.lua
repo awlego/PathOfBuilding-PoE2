@@ -14,21 +14,31 @@ Wrapped Greathelm
 Blood Price
 Fierce Greathelm
 League: Dawn of the Hunt
-(80-120)% increased Armour
-(10-15) Life Regeneration per second
-+(100-150) to Stun Threshold
-(30-60)% increased Presence Area of Effect
+Variant: Current
+Variant: 1.0 (Preview)
+{variant:1}(80-120)% increased Armour
+{variant:2}(80-100)% increased Armour
+{variant:2}+(180-220) to maximum Life
+{variant:1}(10-15) Life Regeneration per second
+{variant:1}+(100-150) to Stun Threshold
+{variant:1}(30-60)% increased Presence Area of Effect
 Enemies in your Presence have at least 10% of Life Reserved
+{variant:2}Attacks gain Added Physical Damage equal to (25-33)% of their Life Cost
+{variant:2}You have Blood Magic
 ]],[[
 Corona of the Red Sun
 Warrior Greathelm
 Variant: Pre 0.1.1
 Variant: Current
-+(100-150) to Accuracy Rating
+Variant: 1.0 (Preview)
+{variant:1,2}+(100-150) to Accuracy Rating
+{variant:3}(40-60)% increased Armour
 +(60-80) to maximum Life
-{variant:2}+(20-25)% to Fire Resistance
+{variant:2,3}+(20-25)% to Fire Resistance
 25% increased Light Radius
 Leeching Life from your Hits causes Allies in your Presence to also Leech the same amount of Life
+{variant:3}(5-15)% of Physical Attack Damage against Ignited Enemies Leeched as Life
+{variant:3}Life Leech recovers based on your Fire damage as well as Physical damage
 ]],[[
 Deidbell
 Elite Greathelm
@@ -144,10 +154,14 @@ Variant: Current
 ]],[[
 Myris Uxor
 Covert Hood
+Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:2}Grants Skill: Level (1-20) Executioner
 (40-60)% increased Evasion Rating
 +(100-150) to Accuracy Rating
 +(40-60) to maximum Mana
-100% increased Culling Strike Threshold
+{variant:1}100% increased Culling Strike Threshold
 ]],[[
 Radiant Grief
 Lace Hood
@@ -446,10 +460,11 @@ Source: Drops from unique{Olroth, Origin of the Fall}
 Variant: Pre 0.4.0
 Variant: Pre 0.5.0
 Variant: Current
+Variant: 1.0 (Preview)
 Requires Level 62
 {variant:1}(100-150)% increased Armour and Energy Shield
 {variant:2}(150-250)% increased Armour and Energy Shield
-{variant:3}(240-340)% increased Armour and Energy Shield
+{variant:3,4}(240-340)% increased Armour and Energy Shield
 (15-25) Life Regeneration per second
 (15-25)% increased Mana Regeneration Rate
 {variant:1}Alternating every 5 seconds:
@@ -458,6 +473,9 @@ Requires Level 62
 {variant:2,3}Alternating every 5 seconds:
 {variant:2,3}Take 40% less Damage from Hits
 {variant:2,3}Take 40% less Damage over time
+{variant:4}Runic Surge:
+{variant:4}Take 40% less Damage from Hits, gradually decreasing to 10% over a duration before increasing back to 40%
+{variant:4}Take 10% less Damage over Time, gradually increasing to 40% over 10 seconds before decreasing again
 ]],[[
 Vestige of Darkness
 Tenebrous Crown

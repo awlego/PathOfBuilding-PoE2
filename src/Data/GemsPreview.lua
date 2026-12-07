@@ -370,4 +370,149 @@ gems["Metadata/Items/Gems/SkillGemFrostflame"] = {
 	naturalMaxLevel = 20,
 }
 
+-- Skills granted by the reworked uniques of the 1.0 patch notes (see "Unique item rework skills" in act_preview.lua)
+gems["Metadata/Items/Gems/SkillGemFirewalker"] = {
+	name = "Firewalker",
+	baseTypeName = "Firewalker",
+	gameId = "Metadata/Items/Gems/SkillGemFirewalker",
+	variantId = "Firewalker",
+	grantedEffectId = "FirewalkerPlayer",
+	tags = { grants_active_skill = true, fire = true },
+	gemType = "",
+	tagString = "Fire",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemChandlersFlame"] = {
+	name = "Chandler's Flame",
+	baseTypeName = "Chandler's Flame",
+	gameId = "Metadata/Items/Gems/SkillGemChandlersFlame",
+	variantId = "ChandlersFlame",
+	grantedEffectId = "ChandlersFlamePlayer",
+	tags = { grants_active_skill = true, spell = true, fire = true, channelling = true, area = true },
+	gemType = "Spell",
+	tagString = "Spell, Fire, Channel, Area",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemShadowIllusion"] = {
+	name = "Shadow Illusion",
+	baseTypeName = "Shadow Illusion",
+	gameId = "Metadata/Items/Gems/SkillGemShadowIllusion",
+	variantId = "ShadowIllusion",
+	grantedEffectId = "ShadowIllusionPlayer",
+	tags = { grants_active_skill = true, buff = true, persistent = true },
+	gemType = "Buff",
+	tagString = "Buff, Persistent",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemBoneSpearThicket"] = {
+	name = "Bone Spear Thicket",
+	baseTypeName = "Bone Spear Thicket",
+	gameId = "Metadata/Items/Gems/SkillGemBoneSpearThicket",
+	variantId = "BoneSpearThicket",
+	grantedEffectId = "BoneSpearThicketPlayer",
+	tags = { grants_active_skill = true, area = true, physical = true, duration = true },
+	gemType = "",
+	tagString = "Area, Physical, Duration",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemBastionofLight"] = {
+	name = "Bastion of Light",
+	baseTypeName = "Bastion of Light",
+	gameId = "Metadata/Items/Gems/SkillGemBastionofLight",
+	variantId = "BastionofLight",
+	grantedEffectId = "BastionOfLightPlayer",
+	tags = { grants_active_skill = true, buff = true, persistent = true, area = true },
+	gemType = "Buff",
+	tagString = "Buff, Persistent, Area",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemVenomousSerpent"] = {
+	name = "Venomous Serpent",
+	baseTypeName = "Venomous Serpent",
+	gameId = "Metadata/Items/Gems/SkillGemVenomousSerpent",
+	variantId = "VenomousSerpent",
+	grantedEffectId = "VenomousSerpentPlayer",
+	tags = { grants_active_skill = true, chaos = true, area = true, persistent = true },
+	gemType = "",
+	tagString = "Chaos, Area, Persistent",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemThunderousImpact"] = {
+	name = "Thunderous Impact",
+	baseTypeName = "Thunderous Impact",
+	gameId = "Metadata/Items/Gems/SkillGemThunderousImpact",
+	variantId = "ThunderousImpact",
+	grantedEffectId = "ThunderousImpactPlayer",
+	tags = { grants_active_skill = true, lightning = true, area = true, trigger = true },
+	gemType = "",
+	tagString = "Lightning, Area, Trigger",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemPlummetingAnchor"] = {
+	name = "Plummeting Anchor",
+	baseTypeName = "Plummeting Anchor",
+	gameId = "Metadata/Items/Gems/SkillGemPlummetingAnchor",
+	variantId = "PlummetingAnchor",
+	grantedEffectId = "PlummetingAnchorPlayer",
+	tags = { grants_active_skill = true, area = true, physical = true, trigger = true },
+	gemType = "",
+	tagString = "Area, Physical, Trigger",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemExecutioner"] = {
+	name = "Executioner",
+	baseTypeName = "Executioner",
+	gameId = "Metadata/Items/Gems/SkillGemExecutioner",
+	variantId = "Executioner",
+	grantedEffectId = "ExecutionerPlayer",
+	tags = { grants_active_skill = true, buff = true, persistent = true },
+	gemType = "Buff",
+	tagString = "Buff, Persistent",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
 return gems

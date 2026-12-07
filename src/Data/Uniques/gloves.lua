@@ -65,11 +65,14 @@ Share Charges with Allies in your Presence
 Empire's Grasp
 Titan Mitts
 League: Dawn of the Hunt
+Variant: Current
+Variant: 1.0 (Preview)
 (150-200)% increased Armour
 +(20-30) to Strength
 Gain (30-50) Life per enemy killed
-(10-20)% increased Global Physical Damage
+{variant:1}(10-20)% increased Global Physical Damage
 Knockback direction is reversed
+{variant:2}Knocking Back enemies with Fully Broken Armour inflicts Sundered Armour
 ]],[[
 Treefingers
 Riveted Mitts
@@ -157,13 +160,17 @@ Candlemaker
 Sombre Gloves
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Chandler's Flame
 (50-80)% increased Energy Shield
 {variant:2}(20-40)% increased Fire Damage
-{variant:2}(10-20)% reduced Cold Damage
+{variant:3}(30-50)% increased Fire Damage
+{variant:2,3}(10-20)% reduced Cold Damage
 {variant:1}+(15-30)% to Fire Resistance
-{variant:2}+(20-40)% to Fire Resistance
+{variant:2,3}+(20-40)% to Fire Resistance
 {variant:1}-(30-15)% to Cold Resistance
-{variant:2}-(20-10)% to Cold Resistance
+{variant:2,3}-(20-10)% to Cold Resistance
 Flammability Magnitude is doubled
 ]],[[
 Demon Stitcher
@@ -177,9 +184,11 @@ Doedre's Tenure
 Stitched Gloves
 Variant: Pre 0.1.1
 Variant: Current
-{variant:2}+(20-30) to maximum Energy Shield
+Variant: 1.0 (Preview)
+{variant:2,3}+(20-30) to maximum Energy Shield
 100% increased Spell Damage
-(15-25)% reduced Cast Speed
+{variant:1,2}(15-25)% reduced Cast Speed
+{variant:3}+0.1 to total Spell Cast Time
 +(10-15) to Intelligence
 ]],[[
 Essentia Sanguis
@@ -210,8 +219,11 @@ Your Hits can Penetrate Elemental Resistances down to a minimum of -50%
 Nightscale
 Pauascale Gloves
 League: Dawn of the Hunt
+Variant: Current
+Variant: 1.0 (Preview)
 (60-100)% increased Energy Shield
-(30-50)% increased Critical Hit Chance
+{variant:1}(30-50)% increased Critical Hit Chance
+{variant:2}(30-40)% increased Critical Hit Chance
 +(10-20) to Intelligence
 +(20-30)% to Cold Resistance
 150% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
@@ -366,9 +378,13 @@ Killjoy
 Linen Wraps
 Variant: Pre 0.1.1
 Variant: Current
-(30-60)% increased Evasion and Energy Shield
-+(30-50) to maximum Life
-{variant:2}(20-30)% increased Critical Damage Bonus
+Variant: 1.0 (Preview)
+{variant:1,2}(30-60)% increased Evasion and Energy Shield
+{variant:3}(70-100)% increased Evasion and Energy Shield
+{variant:1,2}+(30-50) to maximum Life
+{variant:3}+(60-90) to maximum Life
+{variant:2,3}(20-30)% increased Critical Damage Bonus
+{variant:3}Gain (25-35) Life per enemy killed
 Flasks do not recover Life
 On-Kill Effects happen twice
 ]],[[

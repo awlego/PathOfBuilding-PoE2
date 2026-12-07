@@ -2300,6 +2300,40 @@ do
 	skills["GrimBargainPlayer"].description = skills["GrimBargainPlayer"].description:gsub("%)$", " A later level 13 tooltip (vaal.tools, ExileCon Day 2) shows Reservation 60 Spirit and Gain 3 Darkness on Critical Hit.)")
 end
 
+----------------------------------------------------------------------------------------------------- Unique item rework skills (1.0 patch notes)
+-- Skills granted by the reworked uniques of the 1.0 patch notes (poe2db Version_1.0.0, "Unique Item Changes"). Only the
+-- notes' descriptions exist: no tooltip numbers, costs or levels were shown, so each is a stat set with previewUnknown
+-- (calculating it as the main skill is disabled) and the granting items say "Level (1-20)". Executioner is the exception:
+-- the 100% increased Culling Strike Threshold moved from Myris Uxor into the buff and applies while the gem is active.
+local function uniqueReworkSkill(id, name, color, types, item, description)
+	local skillTypes = { }
+	for _, typeName in ipairs(types) do
+		table.insert(skillTypes, SkillType[typeName])
+	end
+	return ascendancySkill({
+		id = id, name = name, color = color, weaponTypes = nil, fromItem = true,
+		types = skillTypes,
+		description = description .. " (Preview, 1.0 patch notes, granted by " .. item .. ". No numbers were published.)",
+		spec = { mana = 0 },
+		statSets = { unknownStatSet(name, { }) },
+	})
+end
+uniqueReworkSkill("FirewalkerPlayer", "Firewalker", 3, { "Fire" }, "Birth of Fury", "Stride forward in the glory of Ngamahu, leaving Ignited Ground with every step. Ignites inflicted by this Skill can spread.")
+uniqueReworkSkill("ChandlersFlamePlayer", "Chandler's Flame", 3, { "Spell", "Fire", "Channel", "Area" }, "The Candlemaker", "Sprays a torrent of flames from your hands, Igniting enemies in front of you. The flames grow stronger the longer you Channel. If a Fire Infusion is available, it is consumed to greatly increase the area and inflict Exposure.")
+uniqueReworkSkill("ShadowIllusionPlayer", "Shadow Illusion", 3, { "Buff", "Persistent" }, "Gloomform", "While the Skill is active, each Dodge Roll creates a short-lived Shade. Shades created this way have 1 Life and explode if destroyed by an enemy Hit. Being Hit while Sprinting also triggers the same explosion.")
+uniqueReworkSkill("BoneSpearThicketPlayer", "Bone Spear Thicket", 3, { "Area", "Physical", "Duration" }, "The Infinite Pursuit", "Stomp the ground to cause a field of Bone Spears to burst from the ground in front of you. The Bone Spears last for a duration and explode when touched by an enemy, dealing damage and inflicting Maim and Impale.")
+uniqueReworkSkill("BastionOfLightPlayer", "Bastion of Light", 3, { "Buff", "Persistent", "Area" }, "Obern's Bastion", "While stationary, Bastion of Light begins to charge. Once fully charged, it creates Consecrated Ground beneath you and grants you the Bastion of Light Buff, which provides Life Regeneration, Movement Speed, immunity to Elemental Ailments and immunity to Light Stun.")
+uniqueReworkSkill("VenomousSerpentPlayer", "Venomous Serpent", 2, { "Chaos", "Area", "Persistent" }, "Quatl's Molt", "While the Skill is active, venom is stored during Sprinting. When the Sprint ends, the Skill is triggered, releasing the stored venom to deal damage to surrounding enemies and inflict Corrupting Poison.")
+uniqueReworkSkill("ThunderousImpactPlayer", "Thunderous Impact", 3, { "Lightning", "Area", "Triggerable" }, "Thunderstep", "Triggered when you land after using a Leap Skill. Slams the ground with the power of thunder, dealing Attack Damage that is not based on your equipped weapon and leaving Shocked Ground in the area.")
+uniqueReworkSkill("PlummetingAnchorPlayer", "Plummeting Anchor", 1, { "Area", "Physical", "Triggerable" }, "Tidebreaker", "After you Heavy Stun a Rare or Unique enemy, the Sea King will help you call down a giant anchor. After a short delay, the anchor falls onto the target and Slams the ground, dealing massive damage and Crushing enemies.")
+ascendancySkill({
+	id = "ExecutionerPlayer", name = "Executioner", color = 1, weaponTypes = nil, fromItem = true,
+	types = { SkillType.Buff, SkillType.Persistent },
+	description = "Grants 100% increased Culling Strike Threshold and increased Damage against enemies on Low Life. (Preview, 1.0 patch notes, granted by Myris Uxor. Only the Culling Strike Threshold has a number; the increased Damage against enemies on Low Life was not given and is not modelled.)",
+	spec = { mana = 0 },
+	statSets = { statSet("Executioner", { }, nil, { }, { }, { mod("CullPercent", "INC", 100, 0, 0, { type = "GlobalEffect", effectType = "Buff" }) }) },
+})
+
 ----------------------------------------------------------------------------------------------------- Unique items
 -- Radiant Grief (1.0): "Grants Skill: Level 19 Radiance" replaces 0.5's "Enemies in your Presence are Ignited as though
 -- dealt 200 Base Fire Damage". Source: the item tooltip shown on ExileCon 2026 Day 1 (2:53:42), transcribed by poe2db as
