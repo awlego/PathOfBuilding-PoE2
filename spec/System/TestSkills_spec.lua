@@ -834,14 +834,14 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 		local heightenedChargesTotalDPS = build.calcsTab.mainOutput.TotalDPS
 		assert.True(baseTotalDPS < heightenedChargesTotalDPS)
-		assert.are.equals(20, build.calcsTab.calcsEnv.player.activeSkillList[1].skillModList:GetMultiplier("ConsumedFrenzyChargeEffect", build.calcsTab.calcsEnv.player.activeSkillList[1].skillCfg))
+		assert.are.equals(25, build.calcsTab.calcsEnv.player.activeSkillList[1].skillModList:GetMultiplier("ConsumedFrenzyChargeEffect", build.calcsTab.calcsEnv.player.activeSkillList[1].skillCfg))
 
 		build.configTab.input.customMods = "Benefits from consuming Frenzy Charges for your Skills have 50% chance to be doubled"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 		-- thrilling and heightened charges > thrilling
 		assert.True(thrillingChaseTotalDPS < build.calcsTab.mainOutput.TotalDPS)
-		assert.are.equals(70, build.calcsTab.calcsEnv.player.activeSkillList[1].skillModList:GetMultiplier("ConsumedFrenzyChargeEffect", build.calcsTab.calcsEnv.player.activeSkillList[1].skillCfg))
+		assert.are.equals(75, build.calcsTab.calcsEnv.player.activeSkillList[1].skillModList:GetMultiplier("ConsumedFrenzyChargeEffect", build.calcsTab.calcsEnv.player.activeSkillList[1].skillCfg))
 	end)
 
 	it("Test 'every rage also grants you' for minion mods and minion apply to you mods", function()
