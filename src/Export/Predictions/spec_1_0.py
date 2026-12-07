@@ -77,51 +77,72 @@ NOTABLES = [
 ]
 
 # New keystones, each in its own group a short way outward from the anchor.
+# The 1.0 patch notes (PATCH_NOTES) name exactly four new keystones and say where each sits; their stat text below is the
+# notes' wording, which wins over the footage and the talks. Arcane Archery (said at ExileCon, Day2 6:05:31: "lets you use a
+# wand in your offhand with a bow") is not among them, so it is no longer placed on the tree.
 KEYSTONES = [
     {
-        "name": "Withering Disintegration",
+        "name": "Withering Collapse",
+        "footage_name": "Withering Disintegration",  # the name read off the keynote close-up (footage_1_0.json)
         "stats": [
-            "Withered you inflict also increases Chaos Hit Damage Taken",
-            "You deal no Damage over Time",
+            "Withered you inflict also causes targets to take increased Chaos Damage from Hits",
+            "You cannot deal Damage over Time",
         ],
         "flavourText": "Chaos will unmake the world, piece by piece.",
         "anchor": 3492,  # Void (chaos, top of the tree)
         "icon_from": 42680,  # Blackflame Covenant
-        "evidence": "seen, Day1 2:56:12; Day2 6:07:27 'keystone on the top ... turns your damage over time into one big hit' (said)",
+        "evidence": "patch notes ('to the northeast of the Witch and Sorceress starting area'); seen, Day1 2:56:12 as 'Withering Disintegration'",
     },
     {
-        "name": "Arcane Archery",
+        "name": "Emergency Aid",
         "stats": [
-            "You can wield a Wand in your Off Hand while wielding a Bow",
+            "When your Companions are on Low Life, they use your Life Flasks",
         ],
-        "anchor": 60764,  # Feathered Fletching (bows)
-        # The poe2db whole-tree screenshot (2026-12-02) has exactly three new keystones nothing identifies; this is the one
-        # left over after the two with telling art or position. Pure guess.
-        "claim_near": (-5046, -6057),
-        "icon_from": 44017,  # Resolute Technique
-        "evidence": "said, Day2 6:05:31 'lets you use a wand in your offhand with a bow ... instead of a quiver'",
+        "anchor": 25100,  # Oasis (flasks)
+        # "to the southeast of the Duelist and Mercenary starting area": the only keystone there whose identity is open is the one
+        # the footage pass took for Oasis by its art (likely, not certain); Emergency Aid takes it (see KEYSTONE_SWAPS)
+        "claim_near": (5038, 6030),
+        "icon_from": 25100,
+        "evidence": "patch notes ('Added a new Keystone, Emergency Aid, to the southeast of the Duelist and Mercenary starting area')",
     },
     {
-        "name": "Embrace the Darkness",
-        # The Acolyte of Chayula's 0.5 Darkness notable, which the keynote says moved to the main tree.
-        "stats_from": 41076,
+        "name": "Embrace the Night",
+        # The Acolyte of Chayula's 0.5 Darkness notable (41076) moved to the main tree with Darkness renamed Nightguard
+        "stats": [
+            "You have no Spirit",
+            "Base Maximum Nightguard is 100",
+            "Damage taken is Reserved from Nightguard before being taken from Life or Energy Shield",
+            "Nightguard Reservation lasts for 5 seconds",
+            "+10 to Maximum Nightguard per Level",
+        ],
         "anchor": 56063,  # Lingering Horror (chaos, near the Monk start)
-        # the new keystone with a purple-black eye icon (Act 5 demo G 0:00:13-0:00:37, poe2db screenshot): Chayula's darkness colours
+        # the new keystone with a purple-black eye icon (Act 5 demo G 0:00:13-0:00:37, poe2db screenshot), north-east of the
+        # Shadow/Monk start as the notes say
         "claim_near": (9133, -5552),
         "icon_from": 56349,  # Chaos Inoculation
-        "evidence": "said, Day1 3:01:49 'the old darkness mechanic the Acolyte had has been completely moved into a keystone on the main passive tree'; Day2 6:06:41",
+        "evidence": "patch notes ('to the northeast of the Shadow and Monk starting area'); said, Day1 3:01:49 'the old darkness mechanic the Acolyte had has been completely moved into a keystone on the main passive tree'",
     },
     {
         "name": "Indomitable Will",
         "stats": [
-            "Stun and Ailment Threshold from Energy Shield is instead granted from Mana",
+            "Modifiers that increase Stun Threshold or Ailment Threshold by a percentage of maximum Energy Shield instead increase them by the same percentage of maximum Mana",
         ],
         "anchor": 3894,  # Eldritch Will (ES stun/ailment threshold)
-        # the new keystone 2100 units from Eldritch Will, blue-white art (Day1 2:56:02 close-up, poe2db screenshot)
+        # the new keystone 2100 units from Eldritch Will, blue-white art (Day1 2:56:02 close-up, poe2db screenshot), north-west
+        # of the Witch/Sorceress start as the notes say
         "claim_near": (-2559, -7738),
         "icon_from": 45918,  # Mind Over Matter
-        "evidence": "said, Day2 6:07:02 'take your ... stun threshold, ailment threshold nodes that give you from the energy shield and turn that into mana' (name heard as 'Indomitable Will')",
+        "evidence": "patch notes ('to the northwest of the Witch and Sorceress starting area'); said, Day2 6:07:02",
     },
+]
+
+# Two keystones trade places before the spec keystones are placed: (0.5 keystone, position of the unidentified new keystone it
+# moves to, reason). Node ids stay, so builds that allocated the 0.5 keystone keep it.
+KEYSTONE_SWAPS = [
+    (25100, (-5046, -6057),
+     "The footage pass put Oasis on the keystone at (5038, 6030) by its art (likely, not certain), but the 1.0 patch notes put the new"
+     " Emergency Aid keystone south-east of the Duelist start, where that is the only open keystone. The notes do not remove Oasis,"
+     " so it takes the one new keystone nothing identifies (north-west of the Witch start). A guess"),
 ]
 
 # Tooltips hovered on the tree in Gingerhair's Act 5 demo video (poe2extractor extractions/act5_demo_gingerhair/;
@@ -397,12 +418,139 @@ REWORKS = {
     14540: {  # Unwavering Stance
         "stats": [
             "Cannot be Light Stunned",
-            "50% less Movement Speed while Sprinting",
-            "100% increased Stun Threshold while Sprinting",
+            "Hits taken while Sprinting build up 35% of a Heavy Stun instead of Heavy Stunning you",
+            "Bonuses from Sprinting are halved",
         ],
-        "evidence": "said, Day2 6:08:30 'you cannot be light-stunned, but your sprint speed halves ... harder to knock you down while sprinting' (replaces 'Cannot Dodge Roll or Sprint')",
+        "evidence": "patch notes ('You cannot be Light Stunned. Hits taken while Sprinting build up 35% of a Heavy Stun, rather than Heavy"
+                    " Stunning you outright. Sprinting bonuses are halved'; replaces 'Cannot Dodge Roll or Sprint')",
     },
 }
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# The 1.0.0 patch notes, "Passive Skill Tree Changes" (poe2db.tw/us/Version_1.0.0, its translation of the Tencent notes; names
+# new in 1.0 may differ from GGG's English). They are the latest and most authoritative source, so they apply after the
+# footage and tooltips, to every main-tree node, except to nodes whose 1.0 text was read off a tooltip (spoiled, spec
+# NOTABLES/KEYSTONES/TOOLTIPS), which already show the 1.0 values.
+PATCH_NOTES = "1.0 patch notes"
+
+# Notables the notes name. Keys are the 0.5 English names; the notes' (translated) names are in "notes". A notable the footage
+# pass copied from one of these ("Unknown Notable (Wellspring?)") changes the same way.
+#   "stats": the full new stat list, or "replace": {old line: new line or None (removed)} plus optional "add": [lines]
+NOTABLE_CHANGES = {
+    "Acceleration": {"notes": "Quickening", "replace": {"10% increased Skill Speed": "6% increased Skill Speed"}},
+    "Arcane Alchemy": {"notes": "Arcane Alchemy", "replace": {"Mana Flasks gain 0.1 charges per Second": "Mana Flasks gain 0.25 charges per Second"}},
+    "Arcane Mixtures": {"notes": "Arcane Mixtures", "replace": {
+        "10% increased Cast Speed if you've used a Mana Flask Recently": "10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds",
+        "Mana Flasks gain 0.1 charges per Second": "Mana Flasks gain 0.25 charges per Second"}},  # the flask-charge rule
+    "Battle Fever": {"notes": "Battle Fervour", "replace": {"5% increased Skill Speed": "4% increased Skill Speed"}},
+    # "Companions a 10% chance to Poison on Hit was 40%, and grants 16% increased Magnitude of Poison": the 16% matches the
+    # 0.5 Skill Effect Duration line, so that line is read as the one that changed
+    "Bond of the Viper": {"notes": "Viper's Pact", "stats": ["Companions have a 10% chance to Poison on Hit", "16% increased Magnitude of Poison you inflict"]},
+    "Dominion": {"notes": "Dominion", "replace": {"50% reduced effect of Archon Buffs on you": "65% less effect of Archon Buffs on you"}},
+    "Electrotherapy": {"notes": "Electrotherapy", "replace": {"5% increased Skill Speed": None}, "add": ["20% increased Electrocute Duration"]},
+    "Flare": {"notes": "Flashfire", "stats": ["Gain 15% of Damage as Extra Fire Damage if you've consumed an Endurance Charge in the past 8 seconds"]},
+    "The Frenzied Bear": {"notes": "Ursine Fury", "replace": {
+        "30% increased Damage if you've consumed a Frenzy Charge Recently": "25% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds",
+        "10% increased Skill Speed if you've consumed a Frenzy Charge Recently": "5% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds"}},
+    # the notes say "25% increased Life Flask Charges gained was 20%"; in the 0.5 data the 20% line is Life Recovery from Flasks.
+    # The footage pass found no Hale Traveller (its 0.5 spot is a small passive now), so this has no node to change yet
+    "Hale Traveller": {"notes": "Hardy Traveller", "stats": ["25% increased Life Flask Charges gained", "Life Flasks gain 0.25 charges per Second"]},
+    "Heavy Drinker": {"notes": "Deep Gulps", "stats": ["30% increased Life Recovery from Flasks",
+                                                     "Life Flasks used on you grant Guard equal to 8% of the Flask's Life Recovery for 4 seconds"]},
+    # the notes say "6% increased Skill Speed was 8%"; the 0.5 data has 8% increased Attack Speed. The notes' wording wins
+    "Honed Instincts": {"notes": "Honed Instincts", "replace": {"8% increased Projectile Speed": "10% increased Projectile Speed",
+                                                               "8% increased Attack Speed": "6% increased Skill Speed"}},
+    "Lightning Quick": {"notes": "Lightning Quick", "replace": {"8% increased Attack and Cast Speed with Lightning Skills": "6% increased Attack and Cast Speed with Lightning Skills"}},
+    "Overwhelm": {"notes": "Overwhelm", "replace": {"5% reduced Attack Speed": None,
+                                                   "40% increased Damage with Two Handed Weapons": "25% increased Damage with Two Handed Weapons"}},
+    "Refills": {"notes": "Bottled", "replace": {"Life Flasks gain 0.15 charges per Second": "Life Flasks gain 0.33 charges per Second"}},
+    # which 0.5 banner notable is "Rallying Stand" is a guess from the name (Rallying Icon, the other one, is gone from the footage)
+    "Reinforced Rallying": {"notes": "Rallying Stand", "stats": ["Remove all Damaging Ailments from you when you place a Banner",
+                                                          "Banner Skills have 15% increased Aura Magnitudes"]},
+    # which 0.5 notable is "Invigorating Vitality" is a guess (the flask-themed Reinvigoration); it "now also grants" these
+    "Reinvigoration": {"notes": "Invigorating Vitality", "add": ["5% increased Skill Speed", "20% increased Flask Effect Duration"]},
+    "Return to Nature": {"notes": "Return to Nature", "stats": ["25% increased Damage if you've Killed Recently",
+                                                               "20% increased Skill Effect Duration for Plant Skills"]},
+    "Spirit of the Wolf": {"notes": "Spirit Of The Wolf", "replace": {"8% increased Skill Speed while Shapeshifted": "6% increased Skill Speed while Shapeshifted"}},
+    "Split the Earth": {"notes": "Rending Earth", "stats": ["20% chance for Mace Slam Skills you use yourself to cause an additional Aftershock"]},
+    "Staunching": {"notes": "Staunching", "replace": {"Life Flasks gain 0.1 charges per Second": "Life Flasks gain 0.25 charges per Second"}},
+    "Swift Claw": {"notes": "Swift Claw", "replace": {"10% increased Skill Speed while Shapeshifted": "8% increased Skill Speed while Shapeshifted"}},
+    "Symbol of Defiance": {"notes": "Symbol of Defiance", "stats": ["Recover 8% of maximum Life and 8% of maximum Mana when you place a Banner"]},
+    "Wellspring": {"notes": "Wellspring", "stats": ["40% increased Mana Recovery from Flasks", "30% of Mana Recovery from Flasks also applies to Life"]},
+}
+
+# Rules over every other main-tree line. kinds: node kinds the rule touches. A line matching "match" becomes "to" (a regex
+# template, or a function of the match), or is removed when "to" is None. A node a removal leaves with no stats takes the
+# "stand_in" line for its kind: the notes say what was removed but not what replaced it, so a stand-in is the plainest 0.5
+# line of the same theme, and its value is a guess.
+#
+# Not rules: "Passive Skills that previously granted bonuses during Flask Effect now instead grant bonuses for a fixed
+# duration" gives no duration, so FLASK_EFFECT_NOTE only annotates those nodes; the "+1 maximum charge" notables "now instead
+# have increased values for the other stats" without numbers, so those stats stay as they were.
+_FLASK_PER_SEC = {"0.1": "0.25", "0.15": "0.33"}  # "approximately 2.5 times ... mostly 0.25 was 0.1"; Bottled 0.15 -> 0.33
+
+
+def _scale(factor):
+    def to(m):
+        return "%d%s" % (round(int(m.group(1)) * factor), m.group(2))
+    return to
+
+
+STAT_RULES = [
+    {"kinds": ("small",), "match": r"^3(% of (?:Physical |Elemental )?Damage taken Recouped as .+)$", "to": r"4\1",
+     "note": "Small Passives that grant Recoup now provide 4% (was 3%)"},
+    {"kinds": ("small",), "match": r"^(\d+)(% increased Mana Recovery from Flasks)$", "to": _scale(2.5),
+     "note": "Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%)"},
+    {"kinds": ("small", "notable"), "match": r"^(\d+)(% increased Life Recovery from Flasks(?: used when on Low Life)?)$", "to": _scale(2),
+     "note": "Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%)"},
+    # both of the above apply; the smaller (Life) factor is used
+    {"kinds": ("small", "notable"), "match": r"^(\d+)(% increased Life and Mana Recovery from Flasks)$", "to": _scale(2),
+     "note": "Life and Mana Flask Recovery passives are now ~2 times (Life) to ~2.5 times (Mana) their value; 2 times is used"},
+    {"kinds": ("small", "notable"), "match": r"^(Life|Mana) Flasks gain (0\.15?) charges per Second$",
+     "to": lambda m: "%s Flasks gain %s charges per Second" % (m.group(1), _FLASK_PER_SEC[m.group(2)]),
+     "note": "Passive Skills that grant Flask Charges per second are now ~2.5 times their value, mostly 0.25 (was 0.1)"},
+    {"kinds": ("small", "notable"), "match": r"chance to (Blind|Daze)\b", "to": None,
+     "stand_in": {"Blind": {"small": "15% increased Damage with Hits against Blinded Enemies", "notable": "30% increased Damage with Hits against Blinded Enemies"},
+                  "Daze": {"small": "15% increased Damage against Dazed Enemies", "notable": "30% increased Damage against Dazed Enemies"}},
+     "note": "Chance to Blind and chance to Daze were removed from the tree, 'replaced with damage or other modifiers related to Blind, Daze and Stun'"},
+    {"kinds": ("small", "notable"), "match": r"chance to Impale\b", "to": None,
+     "stand_in": {"small": "12% increased Impale Magnitude", "notable": "30% increased Impale Magnitude"},
+     "note": "Chance to Impale was removed from the tree"},
+    # sources = lines that inflict Armour Break; "Break X% increased Armour" (more break from what already breaks) stays
+    {"kinds": ("small", "notable"), "match": r"\bBreak Armour (?:on|equal to)\b", "to": None,
+     "stand_in": {"small": "20% increased Damage against Enemies with Fully Broken Armour", "notable": "30% increased Damage against Enemies with Fully Broken Armour"},
+     "note": "Sources of Armour Break were removed from the tree"},
+    {"kinds": ("small", "notable"), "match": r"^(?!Companions).*chance to Poison\b", "to": None,
+     "stand_in": {"small": "10% increased Magnitude of Poison you inflict", "notable": "25% increased Magnitude of Poison you inflict"},
+     "note": "The Passive Skill Tree no longer grants chance to Poison (Player Changes)"},
+    {"kinds": ("notable",), "match": r"^\+1 to Maximum (Endurance|Frenzy|Power) Charges$", "to": None,
+     "note": "Sources of maximum Endurance/Frenzy/Power Charges were removed; notables that granted +1 'now have increased values for"
+             " the other stats they are paired with' (by how much is not given, so those stay as in 0.5)"},
+    {"kinds": ("notable",), "match": r"^\+2 to Maximum (Endurance|Frenzy|Power) Charges$", "to": r"+1 to Maximum \1 Charges",
+     "note": "Notables that granted +2 to maximum of a type of Charge now grant +1"},
+    {"kinds": ("small", "notable"), "match": r"^(\d+% increased (?:Critical Damage Bonus|Armour)) if you've consumed an? (Power|Endurance) Charge Recently$",
+     "to": lambda m: "%s if you've consumed %s %s Charge in the past 8 seconds" % (m.group(1), "an" if m.group(2) == "Endurance" else "a", m.group(2)),
+     "note": "Critical Damage Bonus / Armour if you've consumed a Power / Endurance Charge now apply 'in the past 8 seconds' (was Recently)"},
+    {"kinds": ("small",), "match": r"^3% increased Fire Damage per Endurance Charge consumed Recently$",
+     "to": "18% increased Fire Damage if you've consumed an Endurance Charge in the past 8 seconds",
+     "note": "The Small Passives around Flashfire (0.5 Flare) now grant 18% increased Fire Damage if you've consumed an Endurance Charge in the past 8 seconds"},
+    {"kinds": ("small",), "match": r"^Companions have 6% increased Attack Speed$", "to": "Companions have 3% increased Attack Speed", "with": r"^\d+% increased Attack Speed$",
+     "note": "Small Passives that grant both Attack Speed and Companion Attack Speed now grant 3% increased Attack Speed to Companions (was 6%)"},
+    {"kinds": ("small",), "match": r"^Companions have 10% increased Attack Speed$", "to": "Companions have 5% increased Attack Speed",
+     "note": "Small Passives that grant Companion Attack Speed now grant 5% (was 10%)"},
+    {"kinds": ("small",), "match": r"^10% increased Damage with Spears$", "to": "12% increased Damage with Spears",
+     "note": "Small Passives that grant Spear Damage now grant 12% (was 10%)"},
+    {"kinds": ("small",), "match": r"^7% increased Chaos Damage$", "to": "13% increased Chaos Damage",
+     "note": "Small Passives that increase Chaos Damage now grant 13% (was 7%)"},
+]
+
+# "The first two Small Passives at the Monk start now grant 10% increased Attack Damage was 4% increased Skill Speed"
+MONK_START_SMALLS = {"start": "Monk", "from": "4% increased Skill Speed", "to": "10% increased Attack Damage", "count": 2}
+
+# Lines that were bonuses "during Flask Effect" and are now bonuses for a fixed (unstated) duration after using a Flask
+FLASK_EFFECT_MATCH = r"during (?:any |Effect of any )(?:Life |Mana )?Flask(?: Effect)?"
+FLASK_EFFECT_NOTE = ("Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not"
+                     " given; PoB still treats it as while a Flask is active)")
 
 # Jewel sockets: "before we had 18 sockets on the highways, now there are around 60 sockets all
 # embedded into clusters" (said, Day1 2:57:05). The plain 0.5 highway sockets become attribute
