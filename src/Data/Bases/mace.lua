@@ -17,7 +17,7 @@ itemBases["Smithing Hammer"] = {
 	socketLimit = 3,
 	tags = { default = true, ezomyte_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 5, PhysicalMax = 9, FireMin = 5, FireMax = 9, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 5, PhysicalMax = 9, FireMin = 5, FireMax = 9, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { str = 11, },
 }
 itemBases["Slim Mace"] = {
@@ -26,7 +26,7 @@ itemBases["Slim Mace"] = {
 	socketLimit = 3,
 	tags = { default = true, ezomyte_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 11, PhysicalMax = 17, CritChanceBase = 5, AttackRateBase = 1.55, Range = 13, },
+	weapon = { PhysicalMin = 11, PhysicalMax = 17, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 10, str = 21, },
 }
 itemBases["Spiked Club"] = {
@@ -35,7 +35,7 @@ itemBases["Spiked Club"] = {
 	socketLimit = 3,
 	tags = { default = true, mace = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 15, PhysicalMax = 24, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 15, PhysicalMax = 24, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 16, str = 31, },
 }
 itemBases["Warpick"] = {
@@ -45,7 +45,7 @@ itemBases["Warpick"] = {
 	tags = { default = true, mace = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicit = "+(5-10)% to Critical Damage Bonus",
 	implicitModTypes = { { "damage", "attack", "critical" }, },
-	weapon = { PhysicalMin = 18, PhysicalMax = 24, CritChanceBase = 7, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 18, PhysicalMax = 24, CritChanceBase = 7, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 22, str = 41, },
 }
 itemBases["Plated Mace"] = {
@@ -54,7 +54,7 @@ itemBases["Plated Mace"] = {
 	socketLimit = 3,
 	tags = { default = true, mace = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 18, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
+	weapon = { PhysicalMin = 18, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 26, str = 48, },
 }
 itemBases["Brigand Mace"] = {
@@ -63,7 +63,7 @@ itemBases["Brigand Mace"] = {
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, vaal_basetype = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 28, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 28, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 33, str = 60, },
 }
 itemBases["Construct Hammer"] = {
@@ -73,7 +73,7 @@ itemBases["Construct Hammer"] = {
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, vaal_basetype = true, weapon = true, },
 	implicit = "40% chance to Daze on Hit",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 31, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
+	weapon = { PhysicalMin = 31, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.3, Range = 13, },
 	req = { level = 36, str = 65, },
 }
 itemBases["Morning Star"] = {
@@ -92,7 +92,7 @@ itemBases["Jade Club"] = {
 	tags = { default = true, karui_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicit = "Always Hits",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 31, PhysicalMax = 51, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 31, PhysicalMax = 51, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 49, str = 87, },
 }
 itemBases["Lumen Mace"] = {
@@ -111,7 +111,7 @@ itemBases["Execratus Hammer"] = {
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
 	weapon = { PhysicalMin = 40, PhysicalMax = 60, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
-	req = { level = 55, str = 97, },
+	req = { level = 57, str = 97, },
 }
 itemBases["Torment Club"] = {
 	type = "One Hand Mace",
@@ -203,7 +203,7 @@ itemBases["Calescent Hammer"] = {
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 22, PhysicalMax = 37, FireMin = 22, FireMax = 37, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 22, PhysicalMax = 37, FireMin = 22, FireMax = 37, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 45, str = 80, },
 }
 itemBases["Flared Mace"] = {
@@ -212,7 +212,7 @@ itemBases["Flared Mace"] = {
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 33, PhysicalMax = 50, CritChanceBase = 5, AttackRateBase = 1.55, Range = 13, },
+	weapon = { PhysicalMin = 33, PhysicalMax = 50, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 48, str = 86, },
 }
 itemBases["Battle Pick"] = {
@@ -222,7 +222,7 @@ itemBases["Battle Pick"] = {
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicit = "+(5-10)% to Critical Damage Bonus",
 	implicitModTypes = { { "damage", "attack", "critical" }, },
-	weapon = { PhysicalMin = 35, PhysicalMax = 47, CritChanceBase = 7, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 35, PhysicalMax = 47, CritChanceBase = 7, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 51, str = 91, },
 }
 itemBases["Marching Mace"] = {
@@ -231,7 +231,7 @@ itemBases["Marching Mace"] = {
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 33, PhysicalMax = 69, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
+	weapon = { PhysicalMin = 33, PhysicalMax = 69, CritChanceBase = 5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 54, str = 96, },
 }
 itemBases["Runeforged Marching Mace"] = {
@@ -241,7 +241,7 @@ itemBases["Runeforged Marching Mace"] = {
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, runeforged = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 46, PhysicalMax = 96, CritChanceBase = 7.5, AttackRateBase = 1.4, Range = 13, },
+	weapon = { PhysicalMin = 46, PhysicalMax = 96, CritChanceBase = 7.5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 65, str = 114, },
 }
 itemBases["Bandit Mace"] = {
@@ -260,7 +260,7 @@ itemBases["Structured Hammer"] = {
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicit = "40% chance to Daze on Hit",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 49, PhysicalMax = 60, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
+	weapon = { PhysicalMin = 49, PhysicalMax = 60, CritChanceBase = 5, AttackRateBase = 1.3, Range = 13, },
 	req = { level = 62, str = 109, },
 }
 itemBases["Runeforged Wooden Club"] = {
@@ -290,7 +290,7 @@ itemBases["Runeforged Slim Mace"] = {
 	socketLimit = 3,
 	tags = { default = true, ezomyte_basetype = true, mace = true, one_hand_weapon = true, onehand = true, runeforged = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 48, PhysicalMax = 72, ColdMin = 48, ColdMax = 72, CritChanceBase = 5, AttackRateBase = 1.55, Range = 13, },
+	weapon = { PhysicalMin = 48, PhysicalMax = 72, ColdMin = 48, ColdMax = 72, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 38, str = 68, },
 }
 itemBases["Runeforged Spiked Club"] = {
@@ -299,7 +299,7 @@ itemBases["Runeforged Spiked Club"] = {
 	socketLimit = 3,
 	tags = { default = true, mace = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, runeforged = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 56, PhysicalMax = 93, CritChanceBase = 5, AttackRateBase = 1.5, Range = 13, },
+	weapon = { PhysicalMin = 56, PhysicalMax = 93, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 40, str = 72, },
 }
 itemBases["Runeforged Warpick"] = {
@@ -309,7 +309,7 @@ itemBases["Runeforged Warpick"] = {
 	tags = { default = true, mace = true, maraketh_basetype = true, one_hand_weapon = true, onehand = true, runeforged = true, weapon = true, },
 	implicit = "(30-40)% increased effect of Fully Broken Armour",
 	implicitModTypes = { { "physical" }, },
-	weapon = { PhysicalMin = 75, PhysicalMax = 102, CritChanceBase = 7, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 75, PhysicalMax = 102, CritChanceBase = 7, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 38, str = 68, },
 }
 itemBases["Runeforged Kalguuran Forgehammer"] = {
@@ -367,7 +367,7 @@ itemBases["Flanged Mace"] = {
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 45, PhysicalMax = 67, CritChanceBase = 5, AttackRateBase = 1.55, Range = 13, },
+	weapon = { PhysicalMin = 45, PhysicalMax = 67, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
 	req = { level = 67, str = 134, },
 }
 itemBases["Crown Mace"] = {
@@ -376,7 +376,7 @@ itemBases["Crown Mace"] = {
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 43, PhysicalMax = 89, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
+	weapon = { PhysicalMin = 43, PhysicalMax = 89, CritChanceBase = 5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 72, str = 149, },
 }
 itemBases["Molten Hammer"] = {
@@ -385,7 +385,7 @@ itemBases["Molten Hammer"] = {
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 35, PhysicalMax = 59, FireMin = 35, FireMax = 59, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 35, PhysicalMax = 59, FireMin = 35, FireMax = 59, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 77, str = 163, },
 }
 itemBases["Strife Pick"] = {
@@ -395,7 +395,7 @@ itemBases["Strife Pick"] = {
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicit = "+(5-10)% to Critical Damage Bonus",
 	implicitModTypes = { { "damage", "attack", "critical" }, },
-	weapon = { PhysicalMin = 49, PhysicalMax = 66, CritChanceBase = 7, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 49, PhysicalMax = 66, CritChanceBase = 7, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 78, str = 163, },
 }
 itemBases["Fortified Hammer"] = {
@@ -405,7 +405,7 @@ itemBases["Fortified Hammer"] = {
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicit = "40% chance to Daze on Hit",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 60, PhysicalMax = 73, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
+	weapon = { PhysicalMin = 60, PhysicalMax = 73, CritChanceBase = 5, AttackRateBase = 1.3, Range = 13, },
 	req = { level = 79, str = 163, },
 }
 itemBases["Marauding Mace"] = {
@@ -414,7 +414,7 @@ itemBases["Marauding Mace"] = {
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 51, PhysicalMax = 84, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 51, PhysicalMax = 84, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 77, str = 163, },
 }
 itemBases["Akoyan Club"] = {
@@ -424,7 +424,7 @@ itemBases["Akoyan Club"] = {
 	tags = { default = true, karui_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicit = "Always Hits",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 46, PhysicalMax = 76, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 46, PhysicalMax = 76, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 78, str = 163, },
 }
 
@@ -434,7 +434,7 @@ itemBases["Felled Greatclub"] = {
 	socketLimit = 4,
 	tags = { default = true, ezomyte_basetype = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 13, PhysicalMax = 18, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 13, PhysicalMax = 18, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { },
 }
 itemBases["Oak Greathammer"] = {
@@ -444,7 +444,7 @@ itemBases["Oak Greathammer"] = {
 	tags = { default = true, ezomyte_basetype = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Causes (20-40)% increased Stun Buildup",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 16, PhysicalMax = 30, CritChanceBase = 5, AttackRateBase = 1, Range = 15, },
+	weapon = { PhysicalMin = 16, PhysicalMax = 30, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
 	req = { str = 11, },
 }
 itemBases["Forge Maul"] = {
@@ -454,7 +454,7 @@ itemBases["Forge Maul"] = {
 	tags = { default = true, ezomyte_basetype = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Crushes Enemies on Hit",
 	implicitModTypes = { { "physical" }, },
-	weapon = { PhysicalMin = 26, PhysicalMax = 35, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
+	weapon = { PhysicalMin = 26, PhysicalMax = 35, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 11, str = 23, },
 }
 itemBases["Studded Greatclub"] = {
@@ -463,7 +463,7 @@ itemBases["Studded Greatclub"] = {
 	socketLimit = 4,
 	tags = { default = true, mace = true, maraketh_basetype = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 32, PhysicalMax = 48, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 32, PhysicalMax = 48, CritChanceBase = 5, AttackRateBase = 1.15, Range = 15, },
 	req = { level = 16, str = 31, },
 }
 itemBases["Cultist Greathammer"] = {
@@ -614,7 +614,7 @@ itemBases["Runeforged Felled Greatclub"] = {
 	socketLimit = 4,
 	tags = { default = true, ezomyte_basetype = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 146, PhysicalMax = 197, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 146, PhysicalMax = 197, CritChanceBase = 5, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 38, str = 68, },
 }
 itemBases["Runemastered Felled Greatclub"] = {
@@ -624,7 +624,7 @@ itemBases["Runemastered Felled Greatclub"] = {
 	socketLimit = 4,
 	tags = { default = true, ezomyte_basetype = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 217, PhysicalMax = 293, CritChanceBase = 10, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 217, PhysicalMax = 293, CritChanceBase = 10, AttackRateBase = 1.2, Range = 15, },
 	req = { level = 55, str = 97, },
 }
 itemBases["Runeforged Oak Greathammer"] = {
@@ -634,7 +634,7 @@ itemBases["Runeforged Oak Greathammer"] = {
 	tags = { default = true, ezomyte_basetype = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Causes (20-40)% increased Stun Buildup",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 73, PhysicalMax = 135, CritChanceBase = 5, AttackRateBase = 1, Range = 15, },
+	weapon = { PhysicalMin = 73, PhysicalMax = 135, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
 	req = { level = 38, str = 68, },
 }
 itemBases["Runemastered Oak Greathammer"] = {
@@ -645,7 +645,7 @@ itemBases["Runemastered Oak Greathammer"] = {
 	tags = { default = true, ezomyte_basetype = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Causes (20-40)% increased Stun Buildup",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 111, PhysicalMax = 207, CritChanceBase = 5, AttackRateBase = 1, Range = 15, },
+	weapon = { PhysicalMin = 111, PhysicalMax = 207, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
 	req = { level = 55, str = 97, },
 }
 itemBases["Runeforged Forge Maul"] = {
@@ -655,7 +655,7 @@ itemBases["Runeforged Forge Maul"] = {
 	tags = { default = true, ezomyte_basetype = true, mace = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Crushes Enemies on Hit",
 	implicitModTypes = { { "physical" }, },
-	weapon = { PhysicalMin = 147, PhysicalMax = 199, CritChanceBase = 10, AttackRateBase = 1.05, Range = 15, },
+	weapon = { PhysicalMin = 147, PhysicalMax = 199, CritChanceBase = 10, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 40, str = 72, },
 }
 itemBases["Runeforged Studded Greatclub"] = {
@@ -664,7 +664,7 @@ itemBases["Runeforged Studded Greatclub"] = {
 	socketLimit = 4,
 	tags = { default = true, mace = true, maraketh_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 23, PhysicalMax = 62, LightningMin = 70, LightningMax = 186, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 23, PhysicalMax = 62, LightningMin = 70, LightningMax = 186, CritChanceBase = 5, AttackRateBase = 1.15, Range = 15, },
 	req = { level = 38, str = 68, },
 }
 itemBases["Runemastered Studded Greatclub"] = {
@@ -674,7 +674,7 @@ itemBases["Runemastered Studded Greatclub"] = {
 	socketLimit = 4,
 	tags = { default = true, mace = true, maraketh_basetype = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 15, PhysicalMax = 140, LightningMin = 46, LightningMax = 420, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 15, PhysicalMax = 140, LightningMin = 46, LightningMax = 420, CritChanceBase = 5, AttackRateBase = 1.15, Range = 15, },
 	req = { level = 55, str = 97, },
 }
 itemBases["Runeforged Cultist Greathammer"] = {
@@ -732,7 +732,7 @@ itemBases["Anvil Maul"] = {
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Crushes Enemies on Hit",
 	implicitModTypes = { { "physical" }, },
-	weapon = { PhysicalMin = 101, PhysicalMax = 136, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
+	weapon = { PhysicalMin = 101, PhysicalMax = 136, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 67, str = 134, },
 }
 itemBases["Sacred Maul"] = {
@@ -751,7 +751,7 @@ itemBases["Ironwood Greathammer"] = {
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Causes (30-50)% increased Stun Buildup",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 105, PhysicalMax = 196, CritChanceBase = 5, AttackRateBase = 1, Range = 15, },
+	weapon = { PhysicalMin = 105, PhysicalMax = 196, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
 	req = { level = 77, str = 163, },
 }
 itemBases["Fanatic Greathammer"] = {
@@ -780,7 +780,7 @@ itemBases["Massive Greathammer"] = {
 	socketLimit = 4,
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 119, PhysicalMax = 161, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
+	weapon = { PhysicalMin = 119, PhysicalMax = 161, CritChanceBase = 5, AttackRateBase = 1, Range = 15, },
 	req = { level = 77, str = 163, },
 }
 itemBases["Tawhoan Greatclub"] = {

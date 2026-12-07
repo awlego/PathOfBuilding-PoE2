@@ -27,7 +27,7 @@ itemBases["Sturdy Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, ezomyte_basetype = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 11, PhysicalMax = 26, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.75, },
+	weapon = { PhysicalMin = 11, PhysicalMax = 26, CritChanceBase = 5, AttackRateBase = 1.45, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 10, str = 13, dex = 13, },
 }
 itemBases["Varnished Crossbow"] = {
@@ -36,7 +36,7 @@ itemBases["Varnished Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, maraketh_basetype = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 12, PhysicalMax = 36, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
+	weapon = { PhysicalMin = 12, PhysicalMax = 36, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.6, },
 	req = { level = 16, str = 19, dex = 19, },
 }
 itemBases["Dyad Crossbow"] = {
@@ -46,7 +46,7 @@ itemBases["Dyad Crossbow"] = {
 	tags = { crossbow = true, default = true, maraketh_basetype = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Loads an additional bolt",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 9, PhysicalMax = 37, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 1.1, },
+	weapon = { PhysicalMin = 9, PhysicalMax = 37, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.8, },
 	req = { level = 20, str = 22, dex = 22, },
 }
 itemBases["Alloy Crossbow"] = {
@@ -55,7 +55,7 @@ itemBases["Alloy Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, maraketh_basetype = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 12, PhysicalMax = 50, CritChanceBase = 5, AttackRateBase = 1.7, Range = 120, ReloadTimeBase = 0.7, },
+	weapon = { PhysicalMin = 12, PhysicalMax = 50, CritChanceBase = 5, AttackRateBase = 1.65, Range = 120, ReloadTimeBase = 0.7, },
 	req = { level = 26, str = 28, dex = 28, },
 }
 itemBases["Bombard Crossbow"] = {
@@ -65,7 +65,7 @@ itemBases["Bombard Crossbow"] = {
 	tags = { crossbow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicit = "Grenade Skills Fire an additional Projectile",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 14, PhysicalMax = 56, CritChanceBase = 5, AttackRateBase = 1.65, Range = 120, ReloadTimeBase = 0.75, },
+	weapon = { PhysicalMin = 14, PhysicalMax = 56, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 33, str = 34, dex = 34, },
 }
 itemBases["Construct Crossbow"] = {
@@ -74,7 +74,7 @@ itemBases["Construct Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 18, PhysicalMax = 72, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
+	weapon = { PhysicalMin = 18, PhysicalMax = 72, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.8, },
 	req = { level = 38, str = 39, dex = 39, },
 }
 itemBases["Blackfire Crossbow"] = {
@@ -83,7 +83,7 @@ itemBases["Blackfire Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, karui_basetype = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 20, PhysicalMax = 80, CritChanceBase = 7, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.85, },
+	weapon = { PhysicalMin = 20, PhysicalMax = 80, CritChanceBase = 7, AttackRateBase = 1.5, Range = 120, ReloadTimeBase = 0.85, },
 	req = { level = 45, str = 45, dex = 45, },
 }
 itemBases["Piercing Crossbow"] = {
@@ -93,7 +93,7 @@ itemBases["Piercing Crossbow"] = {
 	tags = { crossbow = true, default = true, karui_basetype = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "(20-30)% chance to Pierce an Enemy",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 21, PhysicalMax = 84, CritChanceBase = 5, AttackRateBase = 1.65, Range = 120, ReloadTimeBase = 0.85, },
+	weapon = { PhysicalMin = 21, PhysicalMax = 84, CritChanceBase = 8.5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.85, },
 	req = { level = 50, str = 49, dex = 49, },
 }
 itemBases["Cumbrous Crossbow"] = {
@@ -149,7 +149,7 @@ itemBases["Painted Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 23, PhysicalMax = 92, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
+	weapon = { PhysicalMin = 23, PhysicalMax = 92, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.6, },
 	req = { level = 51, str = 50, dex = 50, },
 }
 itemBases["Twin Crossbow"] = {
@@ -159,7 +159,7 @@ itemBases["Twin Crossbow"] = {
 	tags = { crossbow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Loads an additional bolt",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 20, PhysicalMax = 82, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 1.1, },
+	weapon = { PhysicalMin = 20, PhysicalMax = 82, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 1.1, },
 	req = { level = 54, str = 53, dex = 53, },
 }
 itemBases["Cannonade Crossbow"] = {
@@ -178,7 +178,7 @@ itemBases["Bleak Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 27, PhysicalMax = 109, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
+	weapon = { PhysicalMin = 27, PhysicalMax = 109, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 1.0, },
 	req = { level = 62, str = 60, dex = 60, },
 }
 itemBases["Runeforged Makeshift Crossbow"] = {
@@ -215,7 +215,7 @@ itemBases["Runeforged Sturdy Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, ezomyte_basetype = true, ranged = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 4, PhysicalMax = 41, LightningMin = 26, LightningMax = 234, LightningMax = 67, CritChanceBase = 7, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.85, },
+	weapon = { PhysicalMin = 4, PhysicalMax = 41, LightningMin = 26, LightningMax = 234, LightningMax = 67, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.85, },
 	req = { level = 38, str = 39, dex = 39, },
 }
 itemBases["Runeforged Dyad Crossbow"] = {
@@ -224,7 +224,7 @@ itemBases["Runeforged Dyad Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, maraketh_basetype = true, ranged = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 32, PhysicalMax = 127, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 1.1, },
+	weapon = { PhysicalMin = 32, PhysicalMax = 127, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.8, },
 	req = { level = 40, str = 40, dex = 40, },
 }
 itemBases["Runemastered Dyad Crossbow"] = {
@@ -234,7 +234,7 @@ itemBases["Runemastered Dyad Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, maraketh_basetype = true, ranged = true, runeforged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 43, PhysicalMax = 171, CritChanceBase = 7, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.75, },
+	weapon = { PhysicalMin = 43, PhysicalMax = 171, CritChanceBase = 10, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.5, },
 	req = { level = 65, str = 63, dex = 63, },
 }
 itemBases["Runeforged Bombard Crossbow"] = {
@@ -243,7 +243,7 @@ itemBases["Runeforged Bombard Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, ranged = true, runeforged = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 21, PhysicalMax = 85, CritChanceBase = 5, AttackRateBase = 1.65, Range = 120, ReloadTimeBase = 0.75, },
+	weapon = { PhysicalMin = 21, PhysicalMax = 85, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 55, str = 54, dex = 54, },
 }
 itemBases["Stout Crossbow"] = {
@@ -252,7 +252,7 @@ itemBases["Stout Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 30, PhysicalMax = 119, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.75, },
+	weapon = { PhysicalMin = 30, PhysicalMax = 119, CritChanceBase = 5, AttackRateBase = 1.45, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 67, str = 74, dex = 74, },
 }
 itemBases["Engraved Crossbow"] = {
@@ -261,7 +261,7 @@ itemBases["Engraved Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 31, PhysicalMax = 124, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
+	weapon = { PhysicalMin = 31, PhysicalMax = 124, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.6, },
 	req = { level = 72, str = 82, dex = 82, },
 }
 itemBases["Flexed Crossbow"] = {
@@ -281,7 +281,7 @@ itemBases["Gemini Crossbow"] = {
 	tags = { crossbow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Loads an additional bolt",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 28, PhysicalMax = 112, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 1.1, },
+	weapon = { PhysicalMin = 28, PhysicalMax = 112, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.8, },
 	req = { level = 78, str = 89, dex = 89, },
 }
 itemBases["Siege Crossbow"] = {
@@ -291,7 +291,7 @@ itemBases["Siege Crossbow"] = {
 	tags = { crossbow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grenade Skills Fire an additional Projectile",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 29, PhysicalMax = 115, CritChanceBase = 5, AttackRateBase = 1.65, Range = 120, ReloadTimeBase = 0.75, },
+	weapon = { PhysicalMin = 29, PhysicalMax = 115, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 79, str = 89, dex = 89, },
 }
 itemBases["Desolate Crossbow"] = {
@@ -300,7 +300,7 @@ itemBases["Desolate Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 33, PhysicalMax = 132, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.8, },
+	weapon = { PhysicalMin = 33, PhysicalMax = 132, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 1.0, },
 	req = { level = 77, str = 89, dex = 89, },
 }
 itemBases["Elegant Crossbow"] = {
@@ -310,7 +310,7 @@ itemBases["Elegant Crossbow"] = {
 	tags = { crossbow = true, default = true, karui_basetype = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "(20-30)% chance to Pierce an Enemy",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 31, PhysicalMax = 123, CritChanceBase = 5, AttackRateBase = 1.65, Range = 120, ReloadTimeBase = 0.85, },
+	weapon = { PhysicalMin = 31, PhysicalMax = 123, CritChanceBase = 8.5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.85, },
 	req = { level = 78, str = 89, dex = 89, },
 }
 itemBases["Trarthan Cannon"] = {

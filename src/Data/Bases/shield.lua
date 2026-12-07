@@ -144,7 +144,7 @@ itemBases["Blacksteel Tower Shield"] = {
 	implicit = "Grants Skill: Raise Shield",
 	implicitModTypes = { },
 	armour = { BlockChance = 26, Armour = 203, MovementPenalty = 0.03, },
-	req = { level = 65, str = 91, },
+	req = { level = 61, str = 91, },
 }
 itemBases["Aged Tower Shield"] = {
 	type = "Shield",

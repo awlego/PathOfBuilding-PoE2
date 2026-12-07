@@ -117,7 +117,7 @@ itemBases["Dueling Wand"] = {
 	tags = { default = true, onehand = true, wand = true, },
 	implicit = "Grants Skill: Level (1-20) Spellslinger",
 	implicitModTypes = { },
-	req = { level = 65, int = 114, },
+	req = { level = 61, int = 114, },
 }
 itemBases["Twisted Wand"] = {
 	type = "Wand",
