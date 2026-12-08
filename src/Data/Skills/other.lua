@@ -1991,7 +1991,7 @@ skills["SummonAzmerianWolfPlayer"] = {
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
-				{ "minion_base_resummon_time_ms", 12000 },
+				{ "minion_base_resummon_time_ms", 15000 },
 				{ "skill_desired_amount_override", 1 },
 			},
 			stats = {
@@ -11724,7 +11724,7 @@ skills["SummonMistRavenPlayer"] = {
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
-				{ "minion_base_resummon_time_ms", 12000 },
+				{ "minion_base_resummon_time_ms", 15000 },
 				{ "skill_desired_amount_override", 1 },
 			},
 			stats = {
@@ -13651,6 +13651,7 @@ skills["RefutationPlayer"] = {
 		[39] = { cooldown = 9.05, levelRequirement = 90, storedUses = 1, cost = { Ward = 30, }, },
 		[40] = { cooldown = 9, levelRequirement = 90, storedUses = 1, cost = { Ward = 31, }, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Refutation",
@@ -13728,7 +13729,7 @@ skills["MetaRemnantsOfKalguurPlayer"] = {
 	baseTypeName = "Remnants of Kalguur",
 	icon = "Art/2DArt/SkillIcons/ExpeditionRemnantsofKalguur.dds",
 	color = 4,
-	description = "While active, enemies you Stun or kill have a chance to generate a Runic Ward Remnant. These Remnants can Overflow your Runic Ward.",
+	description = "While active, enemies you Immobilise or kill have a chance to generate a Runic Ward Remnant. These Remnants can Overflow your Runic Ward.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.AttackInPlace] = true, [SkillType.GeneratesRemnants] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -14290,7 +14291,7 @@ skills["RighteousDescentPlayer"] = {
 	fromItem = true,
 	color = 4,
 	description = "Leap into the air carried by divine wings, damaging enemies with your spear where you land. If there is a Fragment of Divinity near you or the targeted location, this attack will Consume it when you leap to become Empowered, dealing more damage and granting life and mana recovery. This skill does not use up its Cooldown when empowered.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Physical] = true, [SkillType.Lightning] = true, [SkillType.Area] = true, [SkillType.Movement] = true, [SkillType.Cooldown] = true, [SkillType.Spear] = true, [SkillType.ManualCooldownConsumption] = true, [SkillType.Slam] = true, [SkillType.Travel] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Physical] = true, [SkillType.Lightning] = true, [SkillType.Area] = true, [SkillType.Movement] = true, [SkillType.Cooldown] = true, [SkillType.Spear] = true, [SkillType.ManualCooldownConsumption] = true, [SkillType.Slam] = true, [SkillType.Travel] = true, [SkillType.Jumping] = true, },
 	castTime = 1,
 	qualityStats = {
 		{ "active_skill_base_area_of_effect_radius", 0.1, {  } },

@@ -2350,9 +2350,10 @@ ascendancySkill({
 })
 
 -- Blood Mage: Blood Barbs (reworked) grants Exsanguinate. The notes' description (chaining tendrils of blood in a cone,
--- Physical Damage) matches 0.5's exported Exsanguinate (Data/Skills/act_int.lua), so that skill is granted; the notes say
--- the tendrils inflict Corrupted Blood rather than Bleeding, which is not modelled. The notes' name is a translation of
--- the Chinese one and may not be GGG's English name.
+-- Physical Damage) matches 0.5's exported Exsanguinate (Data/Skills/act_int.lua), so that skill is granted. The notes say
+-- the tendrils inflict Corrupted Blood rather than Bleeding, so its Bleed on Hit is removed there; set the "Enemy
+-- Corrupted Blood" config option for the Corrupted Blood effect. The notes' name is a translation of the Chinese one
+-- and may not be GGG's English name.
 
 -- Blood Mage: Sanguine Tides ("Tide of Blood", reworked)
 ascendancySkill({

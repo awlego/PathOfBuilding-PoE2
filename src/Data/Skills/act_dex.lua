@@ -938,7 +938,7 @@ skills["SummonBeastPlayer"] = {
 				duration = true,
 			},
 			constantStats = {
-				{ "minion_base_resummon_time_ms", 12000 },
+				{ "minion_base_resummon_time_ms", 15000 },
 				{ "skill_desired_initial_amount", 1 },
 			},
 			stats = {
@@ -2856,7 +2856,7 @@ skills["GasArrowPlayer"] = {
 	baseTypeName = "Gas Arrow",
 	icon = "Art/2DArt/SkillIcons/RangerGasCloudSkill.dds",
 	color = 2,
-	description = "Fire a noxious arrow at the ground, creating a cloud of flammable poisonous gas at the end of its flight. The cloud will detonate if hit by a Detonator skill or if an Ignited enemy touches it, creating a fiery explosion.",
+	description = "Fire a noxious arrow at the ground, creating a cloud of flammable poisonous gas at the end of its flight. The cloud will detonate if hit by a Detonator skill, creating a fiery explosion.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.Projectile] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.Barrageable] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, [SkillType.CanBecomeArrowRain] = true, [SkillType.Area] = true, [SkillType.Chaos] = true, [SkillType.Fire] = true, [SkillType.Bow] = true, [SkillType.GroundTargetedProjectile] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.Limit] = true, [SkillType.MirageArcherCanUse] = true, },
 	weaponTypes = {
 		["Bow"] = true,
@@ -6821,7 +6821,7 @@ skills["RhoaMountPlayer"] = {
 				minion = true,
 			},
 			constantStats = {
-				{ "minion_base_resummon_time_ms", 12000 },
+				{ "minion_base_resummon_time_ms", 15000 },
 				{ "minion_accuracy_rating_+%", 100 },
 				{ "rhoa_movement_speed_penalty_+%_final_while_performing_action", -100 },
 			},
