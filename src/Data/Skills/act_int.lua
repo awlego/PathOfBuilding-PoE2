@@ -10374,7 +10374,7 @@ skills["GalvanicFieldBuffPlayer"] = {
 				{ "movement_speed_+%_final_while_performing_action", -70 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
 				{ "movement_speed_while_performing_action_locked_duration_%", 50 },
-				{ "base_skill_effect_duration", 6000 },
+				{ "base_skill_effect_duration", 8000 },
 				{ "base_galvanic_field_beam_delay_ms", 600 },
 				{ "active_skill_base_area_of_effect_radius", 19 },
 				{ "active_skill_base_secondary_area_of_effect_radius", 35 },
