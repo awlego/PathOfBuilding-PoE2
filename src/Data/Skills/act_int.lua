@@ -6734,7 +6734,7 @@ skills["ExsanguinatePlayer"] = {
 	icon = "Art/2DArt/SkillIcons/BloodTendrilsSkill.dds",
 	fromItem = true,
 	color = 3,
-	description = "Expel your own blood as Chaining blood tendrils in a cone in front of you. Enemies Hit by the tendrils take Physical damage and are inflicted with Bleeding.",
+	description = "Expel your own blood as Chaining blood tendrils in a cone in front of you. Enemies Hit by the tendrils take Physical damage and have Corrupted Blood inflicted on them.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Damage] = true, [SkillType.Trappable] = true, [SkillType.Totemable] = true, [SkillType.Mineable] = true, [SkillType.Chains] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.DamageOverTime] = true, [SkillType.Duration] = true, [SkillType.UsableWhileMoving] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -6808,7 +6808,6 @@ skills["ExsanguinatePlayer"] = {
 				"spell_maximum_base_physical_damage",
 				"quality_display_exsanguinate_beam_targets_is_gem",
 				"can_perform_skill_while_moving",
-				"global_bleed_on_hit",
 				"precise_cursor_targeting_uses_contact_point_height_offset",
 			},
 			notMinionStat = {
@@ -6880,7 +6879,6 @@ skills["ExsanguinatePlayer"] = {
 				"spell_minimum_base_physical_damage",
 				"spell_maximum_base_physical_damage",
 				"can_perform_skill_while_moving",
-				"global_bleed_on_hit",
 				"precise_cursor_targeting_uses_contact_point_height_offset",
 				"spell_damage_modifiers_apply_to_skill_dot",
 				"display_statset_hide_usage_stats",
