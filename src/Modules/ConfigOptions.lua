@@ -115,6 +115,9 @@ local configSettings = {
 	{ var = "detonateDeadCorpseLife", type = "count", label = "Enemy Corpse ^xE05030Life:", ifSkillData = "explodeCorpse", tooltip = "Sets the maximum ^xE05030life ^7of the target corpse for Detonate Dead and similar skills.\nFor reference, a level 70 monster has "..data.monsterLifeTable[70].." base ^xE05030life^7, and a level 80 monster has "..data.monsterLifeTable[80]..".", apply = function(val, modList, enemyModList)
 		modList:NewMod("SkillData", "LIST", { key = "corpseLife", value = val }, "Config")
 	end },
+	{ var = "leapDistanceTravelledPercent", type = "count", label = "Leap distance travelled (% of max):", ifSkillData = "addedAttackTimeByDistance", defaultState = 50, tooltip = "Leap Slam (1.0) and similar skills add up to a fixed time to their Attack Time based on the distance travelled.\nThe default, 50%, is the average of a leap of random length.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:LeapDistanceTravelledPercent", "BASE", m_max(m_min(val, 100), 0), "Config")
+	end },
 	{ var = "multiplierCurrentManaPercentage", type = "count", label = "Current ^x7070FFMana^7 %:", ifSkillData = "currentManaPercentage", defaultState = 100, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:CurrentManaPercentage", "BASE", m_max(m_min(val,100), 0), "Config")
 	end },

@@ -605,6 +605,13 @@ return function(mod, flag, skill)
 	mod("Speed", "BASE", nil, ModFlag.Attack),
 	div = 1000,
 },
+["skill_added_attack_time_by_distance_ms"] = {
+	-- 1.0 Leap Slam: "+0.65 seconds to Added Attack Time, plus up to 0.5 seconds based on distance travelled".
+	-- The distance share is a Configuration option (default 50%, the average); the value here is per 1% of it.
+	skill("addedAttackTimeByDistance", nil),
+	mod("Speed", "BASE", nil, ModFlag.Attack, 0, { type = "Multiplier", var = "LeapDistanceTravelledPercent" }),
+	div = 100000,
+},
 ["skill_minimum_use_time_ms"] = {
 	-- 1.0: travel skills with a minimum use time
 	skill("minimumUseTime", nil),
