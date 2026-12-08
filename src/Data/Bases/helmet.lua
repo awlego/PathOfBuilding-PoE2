@@ -821,7 +821,7 @@ itemBases["Runeforged Freebooter Cap"] = {
 	armour = { Evasion = 154, Ward = 240, },
 	req = { level = 80, dex = 115, },
 }
-itemBases["Runeforged Lace Hood"] = {
+itemBases["Runemastered Lace Hood"] = {
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,
