@@ -3295,6 +3295,8 @@ local specialModList = {
 	["non%-channelling spells cost an additional (%d+)%% of maximum energy shield"] = function(num) return { mod("ESCostBase", "BASE", 1, nil, 0, KeywordFlag.Spell, { type = "PercentStat", percent = num, stat = "EnergyShield", floor = true }, { type = "SkillType", skillType = SkillType.Channel, neg = true } )} end,
 	["non%-channelling spells consume a power charge if able to deal (%d+)%% more damage"] = function(num) return { mod("Damage", "MORE", num, nil, 0,KeywordFlag.Spell, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "MultiplierThreshold", var = "RemovablePowerCharge", threshold = 1 })} end,
 	["spells consume a power charge if able to deal (%d+)%% more damage"] = function(num) return { mod("Damage", "MORE", num, nil, 0, KeywordFlag.Spell, { type = "MultiplierThreshold", var = "RemovablePowerCharge", threshold = 1 })} end,
+	-- 1.0 wording of Price of Power; PoB does not track which Spells already consume Power Charges
+	["spells which do not already consume power charges consume a power charge if able to deal (%d+)%% more damage"] = function(num) return { mod("Damage", "MORE", num, nil, 0, KeywordFlag.Spell, { type = "MultiplierThreshold", var = "RemovablePowerCharge", threshold = 1 })} end,
 	["no inherent mana regeneration"] = { flag("Condition:NoInherentManaRegen") },
 	["%+1 ring slot"] = { flag("AdditionalRingSlot") },
 	["regenerate (%D+) equal to (%d+)%% of maximum (%D+) per second"] = function(_, resource1, num, resource2) return { mod( combineToUpper(resource1) .. "Regen", "BASE", 1, { type = "PercentStat", stat = combineToUpper(resource2), percent = num } )} end,
@@ -3588,6 +3590,10 @@ local specialModList = {
 	["has ([%+%-]%d+) to evasion rating per player level"] = function(num) return { mod("EvasionPerLevel", "BASE", num) } end,
 	["has ([%+%-]%d+) to maximum energy shield per player level"] = function(num) return { mod("EnergyShieldPerLevel", "BASE", num) } end,
 	["has ([%+%-]%d+) to maximum runic ward per player level"] = function(num) return { mod("WardPerLevel", "BASE", num) } end,
+	-- 1.0 Fists of Stone wording
+	["has ([%+%-]%d+) to evasion rating per (%d+) player levels"] = function(num, _, levels) return { mod("EvasionPerLevel", "BASE", num / tonumber(levels)) } end,
+	["has ([%+%-]%d+) to maximum energy shield per (%d+) player levels"] = function(num, _, levels) return { mod("EnergyShieldPerLevel", "BASE", num / tonumber(levels)) } end,
+	["has ([%+%-]%d+) to maximum runic ward per (%d+) player levels"] = function(num, _, levels) return { mod("WardPerLevel", "BASE", num / tonumber(levels)) } end,
 	["reflects your other ring"] = {
 		-- Display only. For Kalandra's Touch.
 	},
