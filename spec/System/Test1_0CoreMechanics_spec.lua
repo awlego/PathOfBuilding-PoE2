@@ -22,7 +22,9 @@ describe("1.0 core mechanics", function()
 	end
 
 	it("uses the 1.0 ailment and Impale constants", function()
-		assert.are.equals(3, data.misc.PoisonDurationBase)
+		assert.are.equals(4, data.misc.PoisonDurationBase)
+		assert.are.equals(5, data.misc.IgniteDurationBase)
+		assert.are.near(0.30, data.misc.BleedPercentBase, 1e-9)
 		assert.are.equals(8, data.misc.BleedDurationBase)
 		assert.are.equals(20, data.gameConstants["ImpaleMaximumStacks"])
 		assert.are.equals(15, data.misc.CompanionRevivalTimeBase)
