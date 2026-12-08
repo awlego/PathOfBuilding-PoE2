@@ -113,4 +113,22 @@ describe("Test1_0GemGapFill", function()
 		skill = build.calcsTab.mainEnv.player.mainSkill
 		assert.are.near(base * 1.45, skill.skillModList:More(skill.skillCfg, "Damage"), 1e-9)
 	end)
+
+	it("limits Rakiata's Flow to Empowered Spells and Attacks", function()
+		local flow = data.skills["SupportRakiatasFlowPlayer"]
+		assert.are.same({ SkillType.Spell, SkillType.Attack }, flow.requireSkillTypes)
+		local skill = mainSkillFor("Spark 20/0  1\nRakiata's Flow 1/0  1")
+		local supported = false
+		for _, effect in ipairs(skill.effectList) do
+			supported = supported or effect.grantedEffect.id == "SupportRakiatasFlowPlayer"
+		end
+		assert.is_true(supported)
+		local function invertChance()
+			local s = build.calcsTab.mainEnv.player.mainSkill
+			return s.skillModList:Sum("CHANCE", s.skillCfg, "HitsInvertEleResChance")
+		end
+		assert.are.equals(0, invertChance())
+		setConfig({ conditionEmpowered = true })
+		assert.are.equals(1, invertChance())
+	end)
 end)

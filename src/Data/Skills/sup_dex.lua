@@ -4692,10 +4692,12 @@ skills["SupportPursuitPlayerThree"] = {
 }
 skills["SupportRakiatasFlowPlayer"] = {
 	name = "Rakiata's Flow",
-	description = "Supports Skills that can cause Damaging Hits, causing those Hits to treat Enemy Elemental Resistances as inverted.",
+	-- 1.0 notes: "Now only supports Empowered Spells or Attacks (was any Skill that can Hit)". Gem compatibility can't
+	-- check Empowerment, so it supports Spells and Attacks and the statMap below gates the effect on "Is the skill Empowered?"
+	description = "Supports Empowered Spells or Attacks, causing their Hits to treat Enemy Elemental Resistances as inverted.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.Damage, SkillType.Attack, },
+	requireSkillTypes = { SkillType.Spell, SkillType.Attack, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "RakiataLineage",},
@@ -4709,6 +4711,12 @@ skills["SupportRakiatasFlowPlayer"] = {
 			label = "Rakiata's Flow",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"] = {
+					mod("HitsInvertEleResChance", "CHANCE", nil, 0, 0, { type = "Condition", var = "Empowered" }),
+					div = 100,
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
