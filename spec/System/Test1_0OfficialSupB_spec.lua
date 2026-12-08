@@ -101,7 +101,30 @@ describe("Test1_0OfficialSupB", function()
 		assert.is_true(build.calcsTab.mainOutput.TotalDot > 0)
 	end)
 
-	it("stops Profane Decay dealing damage", function()
+	it("stops Profane Decay and the Int-based Elemental Discharge dealing damage", function()
 		assert.is_true(data.skills["TriggeredDecayingHexPlayer"].statSets[1].previewUnknown)
+		assert.is_true(data.skills["TriggeredElementalDischargePlayer"].statSets[1].previewUnknown)
+	end)
+
+	it("sets the 1.0 gem tiers", function()
+		assert.are.equals(5, findGem("Heightened Curse").Tier)
+		assert.are.equals(2, findGem("Hex Bloom").Tier)
+		assert.are.equals(3, findGem("Persistent Ground I").Tier)
+	end)
+
+	it("gives Expanse 100% increased Area of Effect in the Increased Area of Effect family", function()
+		local expanse = data.skills["SupportExpansePlayer"]
+		assert.is_truthy(isValueInArray(expanse.gemFamily, "IncreasedAreaOfEffect"))
+		assert.are.same({ "base_skill_area_of_effect_+%", 100 }, expanse.statSets[1].constantStats[2])
+	end)
+
+	it("gives Medved's Felling 5% increased Attack Speed per 5 Rage", function()
+		equipItem("New Item\nWooden Club\nQuality: 0")
+		local skill = mainSkillFor("Boneshatter 20/0  1\nMedved's Felling 1/0  1")
+		local cfg = copyTable(skill.skillCfg, true)
+		local base = skill.skillModList:Sum("INC", cfg, "Speed")
+		setConfig({ multiplierRage = 20 })
+		skill = build.calcsTab.mainEnv.player.mainSkill
+		assert.are.equals(base + 20, skill.skillModList:Sum("INC", skill.skillCfg, "Speed"))
 	end)
 end)
