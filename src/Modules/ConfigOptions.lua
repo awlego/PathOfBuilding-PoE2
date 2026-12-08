@@ -687,6 +687,10 @@ local configSettings = {
 	{ var = "stormRainActiveArrows", type = "count", label = "# of Active Arrows:", ifSkill = "Storm Rain of the Conduit", apply = function(val, modList, enemyModList)
 		modList:NewMod("SkillData", "LIST", { key = "activeArrowMultiplier", value = val }, "Config", { type = "SkillName", skillName = "Storm Rain of the Conduit" })
 	end },
+	{ label = "Stormblast Bolts:", ifSkill = "Stormblast Bolts" },
+	{ var = "stormblastBoltsDetonator", type = "check", label = "Detonated by a Detonator skill?", ifSkill = "Stormblast Bolts", defaultState = true, tooltip = "Stormblast Bolts deal 30% more damage when detonated by a Detonator skill.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:StormblastBoltsDetonatedByDetonator", "FLAG", true, "Config")
+	end },
 	{ label = "Summon Companion:", ifSkillFlag = "summonBeast", includeTransfigured = true },
 	{ var = "summonCompanionEnableBuffs", type = "check", defaultState = true, label = "Enable buffs:", ifSkillFlag = "summonBeast", includeTransfigured = true, tooltip = "Enable any buff skills that your Companions have.", apply = function(val, modList, enemyModList)
 		modList:NewMod("SkillData", "LIST", { key = "enable", value = true }, "Config", { type = "SkillType", skillType = SkillType.Buff }, { type = "SkillName", skillName = "Companion", partialMatch = true, summonSkill = true })

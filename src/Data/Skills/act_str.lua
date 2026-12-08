@@ -13016,6 +13016,9 @@ skills["StormblastBoltsPlayer"] = {
 		[2] = {
 			label = "Explosion",
 			incrementalEffectiveness = 0.054999999701977,
+			baseMods = {
+				mod("Damage", "MORE", 30, 0, 0, { type = "Condition", var = "StormblastBoltsDetonatedByDetonator" }),
+			},
 			statDescriptionScope = "stormblast_bolts_statset_1",
 			baseFlags = {
 				attack = true,
