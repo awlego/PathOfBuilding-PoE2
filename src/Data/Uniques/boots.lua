@@ -260,14 +260,23 @@ Adds 1 to (30-50) Lightning damage to Attacks
 Drop Shocked Ground while moving, lasting 8 seconds
 ]],
 -- Boots: Evasion/Energy Shield
+-- Beetlebite (1.0): drops in Act 2 instead of from the King in the Mists, on the Threaded Shoes base (level 16).
 [[
 Beetlebite
-Velour Shoes
+{variant:1}Velour Shoes
+{variant:2}Threaded Shoes
 Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
-(20-30)% increased Movement Speed
+Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:2}Grants Skill: Level (1-20) Beetle Swarm
+{variant:1}(20-30)% increased Movement Speed
+{variant:2}(15-20)% increased Movement Speed
 (60-120)% increased Evasion and Energy Shield
+{variant:2}Adds (5-7) to (10-14) Physical Damage to Attacks
 Aggravate Bleeding on Enemies when they Enter your Presence
-100% increased Thorns damage
+{variant:1}100% increased Thorns damage
+{variant:2}50% chance to Knock Back Bleeding Enemies with Hits
 ]],[[
 Ghostmarch
 Threaded Shoes

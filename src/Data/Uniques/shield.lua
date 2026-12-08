@@ -153,15 +153,18 @@ Bloodbarrier
 Iron Buckler
 Variant: Pre 0.3.0
 Variant: Current
+Variant: 1.0 (Preview)
 League: Dawn of the Hunt
 Implicits: 1
 Grants Skill: Parry
 {variant:1}(20-30)% increased Block chance
-{variant:2}(10-15)% increased Block chance
+{variant:2,3}(10-15)% increased Block chance
 +(13-17)% to Chaos Resistance
 (5-10) Life Regeneration per second
-Inflict Corrupted Blood for 5 seconds on Block, dealing 50% of
-your maximum Life as Physical damage per second
+{variant:1,2}Inflict Corrupted Blood for 5 seconds on Block, dealing 50% of
+{variant:1,2}your maximum Life as Physical damage per second
+{variant:3}Inflict Corrupted Blood equal to 200% of your maximum Life when you Block
+{variant:3}Deal Physical Damage equal to 5% of target's Corrupted Blood when inflicting Parried
 ]],[[
 Calgyra's Arc
 Ornate Buckler

@@ -31,12 +31,17 @@ Byrnabas
 Wide Belt
 Variant: Pre 0.1.1
 Variant: Current
-Implicits: 2
+Variant: 1.0 (Preview): Lightning
+Variant: 1.0 (Preview): Cold
+Implicits: 3
 Has (1-2) Charm Slot
 (20-30)% increased Flask Charges gained
+{variant:3,4}Grants Skill: Level (1-20) Storm Caster
 +(40-60) to maximum Mana
 {variant:1}+(20-30)% to Lightning Resistance
-{variant:2}+(30-40)% to Lightning Resistance
+{variant:2,3}+(30-40)% to Lightning Resistance
+{variant:4}+(30-40)% to Cold Resistance
+{variant:3,4}Storm Skills have +1 to Limit
 (7-12) Life Regeneration per second
 Cannot be Shocked
 ]],[[
@@ -325,7 +330,8 @@ Minions have 25% increased maximum Life
 Minions Regenerate 1.2% of maximum Life per second
 -1.5 seconds to Minion Revival timer when you cast Bunkerbuster
 ]],
--- Molten Tenet: vaal.tools tooltip (the Plate Belt's implicits are shown at fixed rolls)
+-- Molten Tenet: Infernoclasp renamed and obtainable again (official 1.0 notes). The explicit ranges are the notes';
+-- the implicits are the fixed rolls the vaal.tools tooltip showed.
 [[
 Molten Tenet
 Plate Belt
@@ -333,9 +339,9 @@ Implicits: 2
 +157 to Armour
 Has 3 Charm Slots
 Gain 10% of Physical Damage as Extra Fire Damage
-+14 to Strength
-+42% to Fire Resistance
-+45% of Armour also applies to Fire Damage
++(10-20) to Strength
++(25-50)% to Fire Resistance
+(25-50)% of Armour also applies to Fire Damage
 Enemies in your Presence gain 10% of their Physical Damage as Extra Fire Damage
 10% of Fire Damage prevented Recouped as Life
 ]],
