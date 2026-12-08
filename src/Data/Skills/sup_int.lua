@@ -2409,6 +2409,7 @@ skills["SupportCracklingBarrierPlayer"] = {
 	addSkillTypes = { },
 	excludeSkillTypes = { SkillType.Minion, SkillType.UsedByTotem, },
 	gemFamily = { "CracklingBarrier",},
+	legacy = true,
 	ignoreMinionTypes = true,
 	levels = {
 		[1] = { levelRequirement = 0, },
@@ -4545,6 +4546,7 @@ skills["SupportExcisePlayer"] = {
 	addSkillTypes = { SkillType.SupportedByExcise, SkillType.Cooldown, },
 	excludeSkillTypes = { SkillType.Cooldown, SkillType.SupportedByExcise, SkillType.NOT, SkillType.AND, SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
 	gemFamily = { "GrantsCooldown",},
+	legacy = true,
 	ignoreMinionTypes = true,
 	levels = {
 		[1] = { cooldown = 8, levelRequirement = 0, storedUses = 1, },
@@ -4582,6 +4584,7 @@ skills["SupportExecratePlayer"] = {
 	addSkillTypes = { SkillType.SupportedByExecrate, SkillType.Cooldown, },
 	excludeSkillTypes = { SkillType.Cooldown, SkillType.SupportedByExecrate, SkillType.NOT, SkillType.AND, SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
 	gemFamily = { "GrantsCooldown",},
+	legacy = true,
 	ignoreMinionTypes = true,
 	levels = {
 		[1] = { cooldown = 8, levelRequirement = 0, storedUses = 1, },
