@@ -1633,8 +1633,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 							env.itemModDB:ScaleAddMod(mod, scale)
 						end
 					end
-				elseif item.type == "Focus" and calcLib.mod(nodesModsList, nil, "EffectOfBonusesFromFocus") ~=1 then
-					scale = calcLib.mod(nodesModsList, nil, "EffectOfBonusesFromFocus") - 1
+				elseif (item.type == "Focus" and calcLib.mod(nodesModsList, nil, "EffectOfBonusesFromFocus") ~=1) or (item.type == "Wand" and calcLib.mod(nodesModsList, nil, "EffectOfBonusesFromWand") ~= 1) then
+					-- Wand: Arcane Archery (official 1.0 notes: 50% reduced bonuses gained from Equipped Wand)
+					scale = calcLib.mod(nodesModsList, nil, item.type == "Wand" and "EffectOfBonusesFromWand" or "EffectOfBonusesFromFocus") - 1
 					local combinedList = new("ModList"):ModList()
 					for _, mod in ipairs(srcList) do
 						combinedList:MergeMod(mod)

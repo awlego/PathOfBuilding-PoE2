@@ -87,36 +87,77 @@ NOTABLES = [
         "evidence": "said, 1.0 patch notes (Hardy Traveller)",
         "note": "Changed by the 1.0 patch notes (%s) but not seen on the tree",
     },
+    {
+        # The official 1.0 notes fix its cast speed ("Fixed a bug causing the Casting Cascade and Effervescent Notable Passive
+        # Skills to not grant increased cast speed"), so it exists in 1.0, but the footage shows nothing at its 0.5 spot
+        "name": "Effervescent",
+        "stats": [
+            "4% increased Cast Speed for each different Spell you've Cast in the last eight seconds",
+        ],
+        "anchor": 33093,  # its own 0.5 spot
+        "evidence": "official 1.0 patch notes, Passive Skill Tree bug fixes",
+        "note": "Named in the %s but not found on the predicted tree; its 0.5 stats",
+    },
 ]
 
 # New keystones, each in its own group a short way outward from the anchor.
-# The 1.0 patch notes (PATCH_NOTES) name exactly four new keystones and say where each sits; their stat text below is the
-# notes' wording, which wins over the footage and the talks. Arcane Archery (said at ExileCon, Day2 6:05:31: "lets you use a
-# wand in your offhand with a bow") is not among them, so it is no longer placed on the tree.
+# The official 1.0 patch notes (pathofexile2.com/community/post/683, "Passive Skill Tree Changes") name six new keystones and
+# say where each sits; their stat text below is the notes' wording, which wins over the footage and the talks.
+# Where the footage shows a keystone at the stated spot, the keystone takes it (claim_near); see KEYSTONE_SWAPS and
+# KEYSTONE_RELOCATE for the 0.5 keystones that had been put on those spots by their art.
+OFFICIAL_NOTES = "official 1.0 patch notes"
 KEYSTONES = [
     {
-        "name": "Withering Collapse",
-        "footage_name": "Withering Disintegration",  # the name read off the keynote close-up (footage_1_0.json)
+        # the name read off the keynote close-up; the translated notes called it Withering Collapse
+        "name": "Withering Disintegration",
         "stats": [
-            "Withered you inflict also causes targets to take increased Chaos Damage from Hits",
-            "You cannot deal Damage over Time",
+            "Withered you inflict also increases Chaos Hit Damage Taken",
+            "You deal no Damage over Time",
         ],
         "flavourText": "Chaos will unmake the world, piece by piece.",
         "anchor": 3492,  # Void (chaos, top of the tree)
         "icon_from": 42680,  # Blackflame Covenant
-        "evidence": "patch notes ('to the northeast of the Witch and Sorceress starting area'); seen, Day1 2:56:12 as 'Withering Disintegration'",
+        "evidence": "official 1.0 patch notes ('to the north-east of the Witch/Sorceress starting location'); seen, Day1 2:56:12",
     },
     {
         "name": "Emergency Aid",
         "stats": [
-            "When your Companions are on Low Life, they use your Life Flasks",
+            "Your Companions use your Life Flasks when reaching Low Life",
         ],
         "anchor": 25100,  # Oasis (flasks)
-        # "to the southeast of the Duelist and Mercenary starting area": the only keystone there whose identity is open is the one
-        # the footage pass took for Oasis by its art (likely, not certain); Emergency Aid takes it (see KEYSTONE_SWAPS)
+        # "to the south-east of the Duelist/Mercenary starting location": one of the two keystones there whose art matches no
+        # 0.5 keystone (the footage pass took this one for Oasis by eye, likely, not certain; see KEYSTONE_RELOCATE)
         "claim_near": (5038, 6030),
         "icon_from": 25100,
-        "evidence": "patch notes ('Added a new Keystone, Emergency Aid, to the southeast of the Duelist and Mercenary starting area')",
+        "evidence": "official 1.0 patch notes ('to the south-east of the Duelist/Mercenary starting location')",
+    },
+    {
+        "name": "Trarthan Ingenuity",
+        "stats": [
+            "You can use Grenade Skills with any Main Hand Martial Weapon",
+            "Grenade Skills require consuming 10 Mana Flask Charges",
+        ],
+        "anchor": 14226,  # Dance with Death's 0.5 spot
+        # also "to the south-east of the Duelist/Mercenary starting location": the other keystone there whose art matches no 0.5
+        # keystone. It is where Dance with Death sat in 0.5 (taken for it by position), but the notes move Dance with Death
+        # to the Duelist area
+        "claim_near": (9088, 6375),
+        "icon_from": 32349,  # Giant's Blood (wield a weapon type anywhere)
+        "evidence": "official 1.0 patch notes ('to the south-east of the Duelist/Mercenary starting location')",
+    },
+    {
+        "name": "Arcane Archery",
+        "stats": [
+            "You can equip a Wand while wielding a Bow",
+            "50% reduced bonuses gained from Equipped Wand",
+        ],
+        "anchor": 49363,
+        # "to the east of the Ranger/Huntress starting location": the only keystone east of that start other than Heartstopper
+        # (in its 0.5 place). The footage pass took it for Wildsurge Incantation by eye (likely, not certain; art matcher
+        # rank 8); Wildsurge moves (see KEYSTONE_SWAPS)
+        "claim_near": (5842, 1011),
+        "icon_from": 61942,  # Lord of the Wilds (equip one weapon while wielding another)
+        "evidence": "official 1.0 patch notes ('to the east of the Ranger/Huntress starting location'); said, ExileCon Day2 6:05:31",
     },
     {
         "name": "Embrace the Night",
@@ -124,38 +165,53 @@ KEYSTONES = [
         "stats": [
             "You have no Spirit",
             "Base Maximum Nightguard is 100",
+            "+10 to Maximum Nightguard per Level",
             "Damage taken is Reserved from Nightguard before being taken from Life or Energy Shield",
             "Nightguard Reservation lasts for 5 seconds",
-            "+10 to Maximum Nightguard per Level",
         ],
         "anchor": 56063,  # Lingering Horror (chaos, near the Monk start)
         # the new keystone with a purple-black eye icon (Act 5 demo G 0:00:13-0:00:37, poe2db screenshot), north-east of the
         # Shadow/Monk start as the notes say
         "claim_near": (9133, -5552),
         "icon_from": 56349,  # Chaos Inoculation
-        "evidence": "patch notes ('to the northeast of the Shadow and Monk starting area'); said, Day1 3:01:49 'the old darkness mechanic the Acolyte had has been completely moved into a keystone on the main passive tree'",
+        "evidence": "official 1.0 patch notes ('to the north-east of the Shadow/Monk starting location'); said, Day1 3:01:49 'the old darkness mechanic the Acolyte had has been completely moved into a keystone on the main passive tree'",
     },
     {
         "name": "Indomitable Will",
         "stats": [
-            "Modifiers that increase Stun Threshold or Ailment Threshold by a percentage of maximum Energy Shield instead increase them by the same percentage of maximum Mana",
+            "Modifiers which add a percentage of maximum Energy Shield to your Stun or Ailment Threshold add a percentage of maximum Mana to your Stun or Ailment Threshold instead",
         ],
         "anchor": 3894,  # Eldritch Will (ES stun/ailment threshold)
         # the new keystone 2100 units from Eldritch Will, blue-white art (Day1 2:56:02 close-up, poe2db screenshot), north-west
         # of the Witch/Sorceress start as the notes say
         "claim_near": (-2559, -7738),
         "icon_from": 45918,  # Mind Over Matter
-        "evidence": "patch notes ('to the northwest of the Witch and Sorceress starting area'); said, Day2 6:07:02",
+        "evidence": "official 1.0 patch notes ('to the north-west of the Witch/Sorceress starting location'); said, Day2 6:07:02",
     },
 ]
 
-# Two keystones trade places before the spec keystones are placed: (0.5 keystone, position of the unidentified new keystone it
+# Keystones trade places before the spec keystones are placed: (0.5 keystone, position of the unidentified new keystone it
 # moves to, reason). Node ids stay, so builds that allocated the 0.5 keystone keep it.
 KEYSTONE_SWAPS = [
-    (25100, (-5046, -6057),
-     "The footage pass put Oasis on the keystone at (5038, 6030) by its art (likely, not certain), but the 1.0 patch notes put the new"
-     " Emergency Aid keystone south-east of the Duelist start, where that is the only open keystone. The notes do not remove Oasis,"
-     " so it takes the one new keystone nothing identifies (north-west of the Witch start). A guess"),
+    (49363, (-5046, -6057),
+     "The footage pass put Wildsurge Incantation on the keystone east of the Ranger start (5842, 1011) by eye (likely, not certain),"
+     " but the official 1.0 notes put the new Arcane Archery keystone there. The notes do not remove Wildsurge Incantation, so it"
+     " takes the one new keystone nothing identifies, north-west of the Witch start and 1600 units from its 0.5 spot (where a"
+     " new Pin cluster now sits). A guess"),
+]
+
+# 0.5 keystones the footage pass put on a spot the official notes give to a new keystone, with no unidentified keystone left
+# for them: an "Unknown Keystone" takes their footage spot (for the spec keystone to claim), and they move to a free spot near
+# `near` (x, y), linked to the nearest passive. The spot is a guess; the footage shows no keystone there.
+KEYSTONE_RELOCATE = [
+    (25100, (3733, 5789),
+     "The footage pass put Oasis on the keystone at (5038, 6030) by eye (likely, not certain), but the official 1.0 notes put two new"
+     " keystones (Emergency Aid, Trarthan Ingenuity) south-east of the Duelist start, where only two keystones match no 0.5 art. The"
+     " notes do not remove Oasis: placed by guess near its 0.5 spot, where the footage shows no keystone"),
+    (14226, (900, 6300),
+     "The official 1.0 notes rework Dance with Death and move it to the Duelist area; its 0.5 spot (east of the Ranger start) holds a"
+     " keystone whose art does not match it, taken for Trarthan Ingenuity. Placed by guess in the Duelist area, where the footage"
+     " shows no keystone"),
 ]
 
 # Tooltips hovered on the tree in Gingerhair's Act 5 demo video (poe2extractor extractions/act5_demo_gingerhair/;
@@ -431,11 +487,26 @@ REWORKS = {
     14540: {  # Unwavering Stance
         "stats": [
             "Cannot be Light Stunned",
-            "Hits taken while Sprinting build up 35% of a Heavy Stun instead of Heavy Stunning you",
-            "Bonuses from Sprinting are halved",
+            "Hits you take while Sprinting build up 35% Heavy Stun instead of Heavily Stunning",
+            "Sprint bonus is halved",
         ],
-        "evidence": "patch notes ('You cannot be Light Stunned. Hits taken while Sprinting build up 35% of a Heavy Stun, rather than Heavy"
-                    " Stunning you outright. Sprinting bonuses are halved'; replaces 'Cannot Dodge Roll or Sprint')",
+        "evidence": "official 1.0 patch notes (the three quoted lines; replaces 'Cannot Dodge Roll or Sprint')",
+    },
+    55048: {  # Pain Attunement
+        "stats": [
+            "Deal 20% more Damage for 8 seconds when you are Hit by an Enemy when on Low Life",
+            "Hits against you have 50% more Critical Damage Bonus",
+        ],
+        "evidence": "official 1.0 patch notes (the two quoted lines; replaces 30% less/more Critical Damage Bonus on Full/Low Life)",
+    },
+    14226: {  # Dance with Death (moved to the Duelist area: KEYSTONE_RELOCATE)
+        "stats": [
+            "Hits with Parry Heavily Stun Enemies unless you have Danced with Death",
+            "Gain Danced with Death when you Heavily Stun with Parry for 2 seconds per Monster Power",
+            "Hits taken while using Parry Heavily Stun you, unless you started using Parry in the past 0.5 seconds",
+            "Using Parry causes 20% Heavy Stun buildup on you",
+        ],
+        "evidence": "official 1.0 patch notes (the four quoted lines; replaces 25% more Skill Speed with an empty Off Hand)",
     },
 }
 
@@ -485,7 +556,15 @@ NOTABLE_CHANGES = {
     "Return to Nature": {"notes": "Return to Nature", "stats": ["25% increased Damage if you've Killed Recently",
                                                                "20% increased Skill Effect Duration for Plant Skills"]},
     "Spirit of the Wolf": {"notes": "Spirit Of The Wolf", "replace": {"8% increased Skill Speed while Shapeshifted": "6% increased Skill Speed while Shapeshifted"}},
-    "Split the Earth": {"notes": "Rending Earth", "stats": ["20% chance for Mace Slam Skills you use yourself to cause an additional Aftershock"]},
+    # official notes: "All sources of Slam Aftershock chance are now Surpassing"
+    "Split the Earth": {"notes": "Rending Earth", "stats": ["20% Surpassing chance for Mace Slam Skills you use yourself to cause an additional Aftershock"]},
+    # official 1.0 notes (both)
+    "Growing Peril": {"notes": "Growing Peril", "stats": ["1% increased Chaos Damage over Time per Capped Chaos Resistance"]},
+    # "description updated to clarify that it requires more support gems of one colour than any other"; PoB already counts it so
+    "Crystallised Immunities": {"notes": "Crystal Immunities", "stats": [
+        "Immune to Chill if more of your Socketed Support Gems are Blue than any other colour",
+        "Immune to Ignite if more of your Socketed Support Gems are Red than any other colour",
+        "Immune to Shock if more of your Socketed Support Gems are Green than any other colour"]},
     "Staunching": {"notes": "Staunching", "replace": {"Life Flasks gain 0.1 charges per Second": "Life Flasks gain 0.25 charges per Second"}},
     "Swift Claw": {"notes": "Swift Claw", "replace": {"10% increased Skill Speed while Shapeshifted": "8% increased Skill Speed while Shapeshifted"}},
     "Symbol of Defiance": {"notes": "Symbol of Defiance", "stats": ["Recover 8% of maximum Life and 8% of maximum Mana when you place a Banner"]},
@@ -512,8 +591,9 @@ def _scale(factor):
 STAT_RULES = [
     {"kinds": ("small",), "match": r"^3(% of (?:Physical |Elemental )?Damage taken Recouped as .+)$", "to": r"4\1",
      "note": "Small Passives that grant Recoup now provide 4% (was 3%)"},
-    {"kinds": ("small",), "match": r"^(\d+)(% increased Mana Recovery from Flasks)$", "to": _scale(2.5),
-     "note": "Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%)"},
+    # the official notes say "Mana Flask Recovery Rate Passive Skills" (the translated notes: Small Passives), so notables too
+    {"kinds": ("small", "notable"), "match": r"^(\d+)(% increased Mana Recovery from Flasks)$", "to": _scale(2.5),
+     "note": "Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%)"},
     {"kinds": ("small", "notable"), "match": r"^(\d+)(% increased Life Recovery from Flasks(?: used when on Low Life)?)$", "to": _scale(2),
      "note": "Passive Skills that increase Life Recovery from Flasks are now ~2 times their value, mostly 20% (was 10%)"},
     # both of the above apply; the smaller (Life) factor is used
@@ -534,6 +614,18 @@ STAT_RULES = [
     {"kinds": ("small", "notable"), "match": r"\bBreak (?:Armour (?:on|equal to)|\d+% of Armour on)\b", "to": None,
      "stand_in": {"small": "20% increased Damage against Enemies with Fully Broken Armour", "notable": "30% increased Damage against Enemies with Fully Broken Armour"},
      "note": "Sources of Armour Break were removed from the tree"},
+    # official notes: Blind is removed as a source, not only chance to Blind (Bastion of Light, Unsight)
+    {"kinds": ("small", "notable"), "match": r"^Blind Enemies\b|\bare Blinded$", "to": None,
+     "stand_in": {"small": "15% increased Damage with Hits against Blinded Enemies", "notable": "30% increased Damage with Hits against Blinded Enemies"},
+     "note": "Sources of Blind were removed from the tree (official 1.0 notes)"},
+    # official notes: "Removed sources of Bleeding and Poison from the Passive Skill Tree ... This includes sources of Incision"
+    {"kinds": ("small", "notable"), "match": r"chance to inflict Bleeding\b|\bapply Incision$", "to": None,
+     "stand_in": {"small": "10% increased Magnitude of Bleeding you inflict", "notable": "25% increased Magnitude of Bleeding you inflict"},
+     "note": "Sources of Bleeding and Incision were removed from the tree (official 1.0 notes)"},
+    # official notes: "All sources of Slam Aftershock chance are now Surpassing, and the amount of these stats available has been
+    # increased" (by how much is not given, so the values stay)
+    {"kinds": ("small", "notable"), "match": r"^(\d+)% chance (for .*to cause an additional Aftershock)$", "to": r"\1% Surpassing chance \2",
+     "note": "Slam Aftershock chance is now Surpassing (official 1.0 notes; the increase in value is not given)"},
     {"kinds": ("small", "notable"), "match": r"^(?!Companions).*chance to Poison\b", "to": None,
      "stand_in": {"small": "10% increased Magnitude of Poison you inflict", "notable": "25% increased Magnitude of Poison you inflict"},
      "note": "The Passive Skill Tree no longer grants chance to Poison (Player Changes)"},
@@ -567,9 +659,10 @@ FLASK_EFFECT_NOTE = ("Bonuses 'during Flask Effect' now last a fixed duration af
                      " given; PoB still treats it as while a Flask is active)")
 
 # Jewel sockets: "before we had 18 sockets on the highways, now there are around 60 sockets all
-# embedded into clusters" (said, Day1 2:57:05). The plain 0.5 highway sockets become attribute
-# nodes and sockets are spread evenly over notable clusters until the main tree has this many.
-TARGET_SOCKETS = 60
+# embedded into clusters" (said, Day1 2:57:05); the official 1.0 notes: "Jewel Sockets no longer appear on the main attribute
+# highways ... There are now 63 Jewel Sockets throughout the Passive Skill Tree, appearing behind Notables". The plain 0.5
+# highway sockets become attribute nodes; sockets the footage missed are added behind notables until the main tree has this many.
+TARGET_SOCKETS = 63
 
 # The 12 highway sockets of 0.5. The keynote shows four of them as attribute nodes and three still as sockets. The Act 5
 # demo shows three: all attribute nodes, and one of them (north-east) is a socket in the keynote. So the demo is the later

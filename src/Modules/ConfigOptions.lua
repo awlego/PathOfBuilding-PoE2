@@ -1586,6 +1586,13 @@ Huge sets the radius to 11.
 	{ var = "multiplierNonInstantSpellCastRecently", type = "count", label = "# of Non-Instant Spells Cast Recently:", ifMult = "NonInstantSpellCastRecently", implyCond = "CastSpellRecently", tooltip = "Only the number of different spells you cast count", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:NonInstantSpellCastRecently", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
+	-- 1.0 tree (package tree): Casting Cascade / Effervescent, and the reworked Pain Attunement
+	{ var = "multiplierDifferentSpellsCastPast8Seconds", type = "count", label = "# of different Spells Cast in the past 8s:", ifMult = "DifferentSpellsCastPast8Seconds", implyCond = "CastSpellRecently", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:DifferentSpellsCastPast8Seconds", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionHitOnLowLifePast8Seconds", type = "check", label = "Hit by an Enemy on Low Life in the past 8s?", ifCond = "HitOnLowLifePast8Seconds", tooltip = "Pain Attunement: you deal more Damage for 8 seconds after an Enemy Hits you while you are on Low Life", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:HitOnLowLifePast8Seconds", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "multiplierAppliedAilmentsRecently", type = "count", label = "# of Recently Applied Ailments:", ifMult = "AppliedAilmentsRecently", tooltip = "Number of recently applied ailments", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:AppliedAilmentsRecently", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },

@@ -34,8 +34,9 @@ describe("TestPredictedTree", function()
 		local expected = {
 			{ "Excruciation", "Notable" }, { "Thrill of the Hunt", "Notable" }, { "Practised Hunter", "Notable" },
 			{ "Tawhoa's Overgrowth", "Notable" }, { "Cataclysm", "Notable" }, { "Spring Forest", "Notable" },
-			{ "Shattering Claws", "Notable" }, { "Withering Collapse", "Keystone" }, { "Emergency Aid", "Keystone" },
-			{ "Embrace the Night", "Keystone" }, { "Indomitable Will", "Keystone" },
+			{ "Shattering Claws", "Notable" }, { "Withering Disintegration", "Keystone" }, { "Emergency Aid", "Keystone" },
+			{ "Embrace the Night", "Keystone" }, { "Indomitable Will", "Keystone" }, { "Trarthan Ingenuity", "Keystone" },
+			{ "Arcane Archery", "Keystone" }, { "Effervescent", "Notable" },
 		}
 		for _, entry in ipairs(expected) do
 			local node = findNode(tree, entry[1])
@@ -48,7 +49,8 @@ describe("TestPredictedTree", function()
 
 	it("parses the modelled lines of the new nodes", function()
 		local tree = main:LoadTree("1_0")
-		for _, name in ipairs({ "Excruciation", "Thrill of the Hunt", "Practised Hunter", "Withering Collapse", "Emergency Aid", "Embrace the Night", "Indomitable Will", "Unwavering Stance" }) do
+		for _, name in ipairs({ "Excruciation", "Thrill of the Hunt", "Practised Hunter", "Withering Disintegration", "Emergency Aid", "Embrace the Night", "Indomitable Will", "Unwavering Stance",
+			"Trarthan Ingenuity", "Arcane Archery", "Pain Attunement", "Dance with Death", "Growing Peril", "Crystallised Immunities" }) do
 			local ok, line = parsesCleanly(findNode(tree, name))
 			assert.is_true(ok, name .. ": " .. tostring(line))
 		end
@@ -67,10 +69,10 @@ describe("TestPredictedTree", function()
 				end
 			end
 		end
-		assert.are.equals(60, count)
-		-- all 60 are seen (the poe2db whole-tree screenshot circles every one), most of them new spots inside clusters
+		-- the official 1.0 notes give 63; the poe2db whole-tree screenshot circles 60, the other 3 are guessed behind notables
+		assert.are.equals(63, count)
 		assert.is_true(seenNew >= 15, seenNew)
-		assert.are.equals(0, guessed)
+		assert.are.equals(3, guessed)
 	end)
 
 	it("has no Critical Hit Chance on small passives", function()
@@ -105,7 +107,7 @@ describe("TestPredictedTree", function()
 		assert.are.near(before + mana * 0.5, build.calcsTab.mainOutput.StunThreshold, 1)
 	end)
 
-	it("Withering Collapse removes damage over time", function()
+	it("Withering Disintegration removes damage over time", function()
 		build.configTab.input.customMods = "You deal no Damage over Time"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
@@ -114,7 +116,7 @@ describe("TestPredictedTree", function()
 		assert.are.equals(1, build.calcsTab.mainEnv.player.modDB:More({ flags = ModFlag.Hit }, "Damage"))
 	end)
 
-	it("places the four keystones the 1.0 patch notes add where the notes say", function()
+	it("places the keystones the official 1.0 notes add or move where the notes say", function()
 		local tree = main:LoadTree("1_0")
 		local function start(class)
 			for _, node in pairs(tree.nodes) do
@@ -127,16 +129,22 @@ describe("TestPredictedTree", function()
 				end
 			end
 		end
-		local duelist, witch, monk = start("Duelist"), start("Witch"), start("Monk")
-		local aid, collapse, will, night = findNode(tree, "Emergency Aid"), findNode(tree, "Withering Collapse"), findNode(tree, "Indomitable Will"), findNode(tree, "Embrace the Night")
+		local duelist, witch, monk, ranger = start("Duelist"), start("Witch"), start("Monk"), start("Ranger")
+		local aid, collapse, will, night = findNode(tree, "Emergency Aid"), findNode(tree, "Withering Disintegration"), findNode(tree, "Indomitable Will"), findNode(tree, "Embrace the Night")
+		local ingenuity, archery, dance = findNode(tree, "Trarthan Ingenuity"), findNode(tree, "Arcane Archery"), findNode(tree, "Dance with Death")
 		assert.is_true(aid.x > duelist.x and aid.y > duelist.y, "Emergency Aid south-east of the Duelist start")
-		assert.is_true(collapse.x > witch.x and collapse.y < witch.y, "Withering Collapse north-east of the Witch start")
+		assert.is_true(ingenuity.x > duelist.x and ingenuity.y > duelist.y, "Trarthan Ingenuity south-east of the Duelist start")
+		assert.is_true(archery.x > ranger.x + 3000 and math.abs(archery.y - ranger.y) < 1000, "Arcane Archery east of the Ranger start")
+		assert.is_true(collapse.x > witch.x and collapse.y < witch.y, "Withering Disintegration north-east of the Witch start")
 		assert.is_true(will.x < witch.x and will.y < witch.y, "Indomitable Will north-west of the Witch start")
 		assert.is_true(night.x > monk.x and night.y < monk.y, "Embrace the Night north-east of the Monk start")
-		-- Arcane Archery is not among them; Oasis (whose art spot Emergency Aid took) is still on the tree
-		assert.is_nil(findNode(tree, "Arcane Archery"))
-		assert.is_not_nil(tree.nodes[25100])
+		-- Dance with Death moved to the Duelist area (south, between the Marauder and Ranger sectors)
+		local angle = math.deg(math.atan2(dance.y, dance.x))
+		assert.is_true(angle > 60 and angle < 120, "Dance with Death in the Duelist area: " .. angle)
+		-- the 0.5 keystones whose footage spots the new ones took are still on the tree, with their ids
 		assert.are.equals("Oasis", tree.nodes[25100].dn)
+		assert.are.equals("Dance with Death", tree.nodes[14226].dn)
+		assert.are.equals("Wildsurge Incantation", tree.nodes[49363].dn)
 	end)
 
 	it("applies the 1.0 patch notes to the tree", function()
@@ -153,6 +161,11 @@ describe("TestPredictedTree", function()
 					assert.is_nil(line:match("chance to Daze"), node.dn .. ": " .. line)
 					assert.is_nil(line:match("chance to Impale"), node.dn .. ": " .. line)
 					assert.is_nil(line:match("^%+2 to Maximum %a+ Charges"), node.dn .. ": " .. line)
+					-- official 1.0 notes: no Bleeding, Incision or Blind sources; Slam Aftershock chance is Surpassing
+					assert.is_nil(line:match("chance to inflict Bleeding"), node.dn .. ": " .. line)
+					assert.is_nil(line:match("apply Incision$"), node.dn .. ": " .. line)
+					assert.is_nil(line:match("^Blind Enemies"), node.dn .. ": " .. line)
+					assert.is_nil(line:match("%d%% chance for .*additional Aftershock"), node.dn .. ": " .. line)
 					if not line:match("^Companions") then
 						assert.is_nil(line:match("chance to Poison"), node.dn .. ": " .. line)
 					end
@@ -174,8 +187,8 @@ describe("TestPredictedTree", function()
 		assert.are.equals(100 + 10 * build.characterLevel, build.calcsTab.mainOutput.Darkness)
 	end)
 
-	it("Withering Collapse makes Withered raise Chaos Damage taken from Hits only", function()
-		build.configTab.input.customMods = "100% chance to inflict Withered for 2 seconds on Hit\nWithered you inflict also causes targets to take increased Chaos Damage from Hits"
+	it("Withering Disintegration makes Withered raise Chaos Damage taken from Hits only", function()
+		build.configTab.input.customMods = "100% chance to inflict Withered for 2 seconds on Hit\nWithered you inflict also increases Chaos Hit Damage Taken"
 		build.configTab.input.multiplierWitheredStackCount = 10
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
@@ -213,11 +226,13 @@ describe("TestPredictedTree", function()
 		assert.are.equals("Practised Hunter", tree.nodes[42714].dn)
 		assert.are.equals("Thrill of the Hunt", tree.nodes[22817].dn)
 		assert.are.equals("spoiled", findNode(tree, "Excruciation").predictionStatus)
-		-- the keystone the Excruciation cluster replaced is no longer there (the footage shows its art on a keystone far away)
+		-- the keystone the Excruciation cluster replaced is no longer there: it takes the unidentified keystone nearby (Arcane
+		-- Archery has the spot east of the Ranger start where the footage pass had put it by eye)
 		local old = findNode(main:LoadTree("0_5"), "Wildsurge Incantation")
 		local moved = findNode(tree, "Wildsurge Incantation")
-		assert.are.equals("moved", moved.predictionStatus)
-		assert.is_true(math.abs(moved.x - old.x) + math.abs(moved.y - old.y) > 5000)
+		assert.are.equals("guess", moved.predictionStatus)
+		local d = math.abs(moved.x - old.x) + math.abs(moved.y - old.y)
+		assert.is_true(d > 500 and d < 3000, d)
 	end)
 
 	it("keeps every 0.5 keystone and the nodes the game never draws", function()

@@ -1561,6 +1561,7 @@ local modTagList = {
 	["per poison on you, up to (%d+) per second"] = function(num) return { tag = { type = "Multiplier", var = "PoisonStacks", limit = tonumber(num), limitTotal = true } } end,
 	["for each poison you have inflicted recently"] = { tag = { type = "Multiplier", var = "PoisonAppliedRecently" } },
 	["per withered debuff on enemy"] = { tag = { type = "Multiplier", var = "WitheredStack", actor = "enemy", limit = 15 } },
+	["per capped chaos resistance"] = { tag = { type = "PerStat", stat = "ChaosResist" } }, -- Growing Peril (1.0)
 	["for each poison you have inflicted recently, up to a maximum of (%d+)%%"] = function(num) return { tag = { type = "Multiplier", var = "PoisonAppliedRecently", globalLimit = tonumber(num), globalLimitKey = "NoxiousStrike" } } end,
 	["for each time you have shocked a non%-shocked enemy recently, up to a maximum of (%d+)%%"] = function(num) return { tag = { type = "Multiplier", var = "ShockedNonShockedEnemyRecently", limit = tonumber(num), limitTotal = true } } end,
 	["for each shocked enemy you've killed recently"] = { tag = { type = "Multiplier", var = "ShockedEnemyKilledRecently" } },
@@ -2667,9 +2668,29 @@ local specialModList = {
 	["you can equip a non%-unique sceptre while wielding a talisman"] = { flag("LordOfTheWilds") },
 	-- Predicted 1.0 keystones (TreeData/1_0)
 	["you can wield a wand in your off hand while wielding a bow"] = { flag("ArcaneArchery") },
+	-- Official 1.0 notes keystone text (package tree)
+	["you can equip a wand while wielding a bow"] = { flag("ArcaneArchery") },
+	["(%d+)%% reduced bonuses gained from equipped wand"] = function(num) return { mod("EffectOfBonusesFromWand", "INC", -num) } end,
+	["you can use grenade skills with any main hand martial weapon"] = { flag("GrenadesWithAnyMartialWeapon") },
+	-- Casting Cascade / Effervescent (official 1.0 bug fix: they now grant the cast speed)
+	["(%d+)%% increased cast speed for each different spell you've cast in the last eight seconds"] = function(num) return { mod("Speed", "INC", num, nil, ModFlag.Cast, { type = "Multiplier", var = "DifferentSpellsCastPast8Seconds" }) } end,
+	["grenade skills require consuming (%d+) mana flask charges"] = { },
+	["your companions use your life flasks when reaching low life"] = { },
+	["modifiers which add a percentage of maximum energy shield to your stun or ailment threshold add a percentage of maximum mana to your stun or ailment threshold instead"] = { flag("Condition:ThresholdsFromManaInsteadOfEnergyShield") },
+	["deal (%d+)%% more damage for (%d+) seconds when you are hit by an enemy when on low life"] = function(num) return { mod("Damage", "MORE", num, { type = "Condition", var = "HitOnLowLifePast8Seconds" }) } end,
+	["hits against you have (%d+)%% more critical damage bonus"] = function(num) return { mod("EnemyModifier", "LIST", { mod = mod("CritMultiplier", "MORE", num) }) } end,
+	["hits you take while sprinting build up (%d+)%% heavy stun instead of heavily stunning"] = { },
+	["sprint bonus is halved"] = { },
+	["hits with parry heavily stun enemies unless you have danced with death"] = { },
+	["gain danced with death when you heavily stun with parry for (%d+) seconds per monster power"] = { },
+	["hits taken while using parry heavily stun you, unless you started using parry in the past ([%d%.]+) seconds"] = { },
+	["using parry causes (%d+)%% heavy stun buildup on you"] = { },
+	["immun[ei]t?y? to (%a+) if more of your socketed support gems are (%a+) than any other colou?r"] = function(_, ailment, color)
+		return { flag(firstToUpper(ailment) .. "Immune", { type = "Condition", var = "Majority" .. firstToUpper(color) .. "SocketedSupports" }) }
+	end,
 	["you deal no damage over time"] = { mod("Damage", "MORE", -100, nil, ModFlag.Dot) },
 	["you cannot deal damage over time"] = { mod("Damage", "MORE", -100, nil, ModFlag.Dot) },
-	-- Withered raises Damage over Time taken in 1.0; Withering Collapse adds Chaos Damage taken from Hits (CalcPerform)
+	-- Withered raises Damage over Time taken in 1.0; Withering Disintegration adds Chaos Damage taken from Hits (CalcPerform)
 	["withered you inflict also increases chaos hit damage taken"] = { flag("WitherAffectsChaosHits") },
 	-- 1.0 unique item changes (patch notes "Unique Item Changes"; see Data/Uniques, the "1.0 (Preview)" variants)
 	["withered you inflict also increases fire hit damage taken by enemies"] = { flag("WitherAffectsFireHits") },
@@ -3795,7 +3816,8 @@ local specialModList = {
 	["empowered slams have (%d+)%% chance to cause an aftershock"] = { },
 	["only one instance of this flask's effect can be active at a time"] = { }, -- 1.0 Melting Maelstrom (display only)
 	["(%d+)%% chance for .- skills you use yourself to cause an additional aftershock"] = { },
-	["(%d+)%% surpassing chance for .- skills you use yourself to cause an additional aftershock"] = { }, -- 1.0 Earthbreaker
+	["(%d+)%% surpassing chance for .- skills you use yourself to cause an additional aftershock"] = { },
+	["(%d+)%% surpassing chance for .- skills to cause an additional aftershock"] = { },
 	["(%d+)%% chance for .- skills to cause an additional aftershock"] = { },
 	["slams have (%d+)%% chance to cause an additional aftershock"] = { },
 	["hits break (%d+) armour"] = { },

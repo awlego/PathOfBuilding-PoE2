@@ -727,9 +727,9 @@ local function doActorMisc(env, actor)
 				enemyDB:NewMod("Damage", "INC", -reduction, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
 				output.WitherEnemyDamageReduction = reduction * m_min(enemyDB:GetMultiplier("WitheredStack") or 0, 10)
 			end
-			-- Withering Collapse (predicted 1.0 keystone): Withered also raises Chaos Damage taken from Hits
+			-- Withering Disintegration (1.0 keystone): Withered also raises Chaos Damage taken from Hits
 			if modDB:Flag(nil, "WitherAffectsChaosHits") then
-				enemyDB:NewMod("ChaosDamageTaken", "INC", effect, "Withering Collapse", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = 10 } )
+				enemyDB:NewMod("ChaosDamageTaken", "INC", effect, "Withering Disintegration", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = 10 } )
 			end
 		end
 		if modDB:Flag(nil, "Condition:CanInflictIncision") then

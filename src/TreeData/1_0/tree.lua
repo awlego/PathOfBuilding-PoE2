@@ -11590,7 +11590,7 @@ return {
 		},
 		[578]={
 			nodes={
-				[1]=49363
+				[1]=61809
 			},
 			orbits={
 				[1]=0
@@ -18004,7 +18004,7 @@ return {
 		},
 		[1105]={
 			nodes={
-				[1]=61809
+				[1]=61866
 			},
 			orbits={
 				[1]=0
@@ -22223,7 +22223,7 @@ return {
 		},
 		[1447]={
 			nodes={
-				[1]=14226
+				[1]=61867
 			},
 			orbits={
 				[1]=0
@@ -34054,7 +34054,7 @@ return {
 		},
 		[2601]={
 			nodes={
-				[1]=25100
+				[1]=49363
 			},
 			orbits={
 				[1]=0
@@ -34553,6 +34553,56 @@ return {
 			y=4027.1
 		},
 		[2651]={
+			nodes={
+				[1]=25100
+			},
+			orbits={
+				[1]=0
+			},
+			x=3909.78,
+			y=5612.22
+		},
+		[2652]={
+			nodes={
+				[1]=14226
+			},
+			orbits={
+				[1]=0
+			},
+			x=900,
+			y=6300
+		},
+		[2653]={
+			nodes={
+				[1]=61868
+			},
+			orbits={
+				[1]=0
+			},
+			x=-2880.29,
+			y=-1888.56
+		},
+		[2654]={
+			nodes={
+				[1]=61869
+			},
+			orbits={
+				[1]=0
+			},
+			x=-6462.14,
+			y=-10334.58
+		},
+		[2655]={
+			nodes={
+				[1]=61870
+			},
+			orbits={
+				[1]=0
+			},
+			x=243.68,
+			y=-4141.58
+		},
+		[2656]={
 			isAscendancyStart=true,
 			nodes={
 				[1]=62052
@@ -34563,7 +34613,7 @@ return {
 			x=6311.62,
 			y=15428.43
 		},
-		[2652]={
+		[2657]={
 			nodes={
 				[1]=62053
 			},
@@ -34573,7 +34623,7 @@ return {
 			x=5273.92,
 			y=14754.66
 		},
-		[2653]={
+		[2658]={
 			nodes={
 				[1]=62054
 			},
@@ -34583,7 +34633,7 @@ return {
 			x=5273.92,
 			y=14243.18
 		},
-		[2654]={
+		[2659]={
 			nodes={
 				[1]=62055
 			},
@@ -34593,7 +34643,7 @@ return {
 			x=5391.95,
 			y=13955.48
 		},
-		[2655]={
+		[2660]={
 			nodes={
 				[1]=62056
 			},
@@ -34603,7 +34653,7 @@ return {
 			x=5391.95,
 			y=13665.31
 		},
-		[2656]={
+		[2661]={
 			nodes={
 				[1]=62057
 			},
@@ -34613,7 +34663,7 @@ return {
 			x=5534.57,
 			y=14752.2
 		},
-		[2657]={
+		[2662]={
 			nodes={
 				[1]=62058
 			},
@@ -34623,7 +34673,7 @@ return {
 			x=5534.57,
 			y=14250.56
 		},
-		[2658]={
+		[2663]={
 			nodes={
 				[1]=62059
 			},
@@ -34633,7 +34683,7 @@ return {
 			x=5778.02,
 			y=14533.34
 		},
-		[2659]={
+		[2664]={
 			nodes={
 				[1]=62060
 			},
@@ -34643,7 +34693,7 @@ return {
 			x=5775.56,
 			y=13500.56
 		},
-		[2660]={
+		[2665]={
 			nodes={
 				[1]=62061
 			},
@@ -34653,7 +34703,7 @@ return {
 			x=6161.62,
 			y=13291.54
 		},
-		[2661]={
+		[2666]={
 			nodes={
 				[1]=62062
 			},
@@ -34663,7 +34713,7 @@ return {
 			x=6532.93,
 			y=13080.07
 		},
-		[2662]={
+		[2667]={
 			nodes={
 				[1]=62063
 			},
@@ -34673,7 +34723,7 @@ return {
 			x=6006.7,
 			y=14651.38
 		},
-		[2663]={
+		[2668]={
 			nodes={
 				[1]=62064
 			},
@@ -34683,7 +34733,7 @@ return {
 			x=6210.8,
 			y=14548.1
 		},
-		[2664]={
+		[2669]={
 			nodes={
 				[1]=62065
 			},
@@ -34693,7 +34743,7 @@ return {
 			x=6427.2,
 			y=14543.18
 		},
-		[2665]={
+		[2670]={
 			nodes={
 				[1]=62066
 			},
@@ -34703,7 +34753,7 @@ return {
 			x=6628.84,
 			y=14651.38
 		},
-		[2666]={
+		[2671]={
 			nodes={
 				[1]=62067
 			},
@@ -34713,7 +34763,7 @@ return {
 			x=5620.64,
 			y=14101.49
 		},
-		[2667]={
+		[2672]={
 			nodes={
 				[1]=62068
 			},
@@ -34723,7 +34773,7 @@ return {
 			x=5683.64,
 			y=14164.49
 		},
-		[2668]={
+		[2673]={
 			nodes={
 				[1]=62069
 			},
@@ -34733,7 +34783,7 @@ return {
 			x=5706.7,
 			y=14250.56
 		},
-		[2669]={
+		[2674]={
 			nodes={
 				[1]=62070
 			},
@@ -34743,7 +34793,7 @@ return {
 			x=5683.64,
 			y=14336.62
 		},
-		[2670]={
+		[2675]={
 			nodes={
 				[1]=62071
 			},
@@ -34753,7 +34803,7 @@ return {
 			x=5620.64,
 			y=14399.63
 		},
-		[2671]={
+		[2676]={
 			nodes={
 				[1]=62072
 			},
@@ -34763,7 +34813,7 @@ return {
 			x=5225.68,
 			y=13709.86
 		},
-		[2672]={
+		[2677]={
 			nodes={
 				[1]=62073
 			},
@@ -34773,7 +34823,7 @@ return {
 			x=5225.68,
 			y=13620.76
 		},
-		[2673]={
+		[2678]={
 			isAscendancyStart=true,
 			nodes={
 				[1]=180
@@ -34784,7 +34834,7 @@ return {
 			x=10219.78,
 			y=-13254.51
 		},
-		[2674]={
+		[2679]={
 			nodes={
 				[1]=181
 			},
@@ -34794,7 +34844,7 @@ return {
 			x=9589.78,
 			y=-13734.51
 		},
-		[2675]={
+		[2680]={
 			nodes={
 				[1]=182
 			},
@@ -34804,7 +34854,7 @@ return {
 			x=9132.28,
 			y=-13849.51
 		},
-		[2676]={
+		[2681]={
 			nodes={
 				[1]=183
 			},
@@ -34814,7 +34864,7 @@ return {
 			x=8689.78,
 			y=-13757.01
 		},
-		[2677]={
+		[2682]={
 			nodes={
 				[1]=184
 			},
@@ -34824,7 +34874,7 @@ return {
 			x=8414.78,
 			y=-13602.01
 		},
-		[2678]={
+		[2683]={
 			nodes={
 				[1]=185
 			},
@@ -34834,7 +34884,7 @@ return {
 			x=9389.78,
 			y=-13604.51
 		},
-		[2679]={
+		[2684]={
 			nodes={
 				[1]=186
 			},
@@ -34844,7 +34894,7 @@ return {
 			x=8934.78,
 			y=-13602.01
 		},
-		[2680]={
+		[2685]={
 			nodes={
 				[1]=187
 			},
@@ -34854,7 +34904,7 @@ return {
 			x=9847.28,
 			y=-13302.01
 		},
-		[2681]={
+		[2686]={
 			nodes={
 				[1]=188
 			},
@@ -34864,7 +34914,7 @@ return {
 			x=9844.78,
 			y=-13067.01
 		},
-		[2682]={
+		[2687]={
 			nodes={
 				[1]=189
 			},
@@ -34874,7 +34924,7 @@ return {
 			x=9752.28,
 			y=-12084.51
 		},
-		[2683]={
+		[2688]={
 			nodes={
 				[1]=190
 			},
@@ -34884,7 +34934,7 @@ return {
 			x=9469.78,
 			y=-11829.51
 		},
-		[2684]={
+		[2689]={
 			nodes={
 				[1]=191
 			},
@@ -34894,7 +34944,7 @@ return {
 			x=9047.28,
 			y=-11617.01
 		},
-		[2685]={
+		[2690]={
 			nodes={
 				[1]=192
 			},
@@ -34904,7 +34954,7 @@ return {
 			x=9957.28,
 			y=-11964.51
 		},
-		[2686]={
+		[2691]={
 			nodes={
 				[1]=193
 			},
@@ -34914,7 +34964,7 @@ return {
 			x=9669.78,
 			y=-11707.01
 		},
-		[2687]={
+		[2692]={
 			nodes={
 				[1]=194
 			},
@@ -34924,7 +34974,7 @@ return {
 			x=9254.78,
 			y=-11492.01
 		},
-		[2688]={
+		[2693]={
 			nodes={
 				[1]=195
 			},
@@ -34934,7 +34984,7 @@ return {
 			x=10159.78,
 			y=-11849.51
 		},
-		[2689]={
+		[2694]={
 			nodes={
 				[1]=196
 			},
@@ -34944,7 +34994,7 @@ return {
 			x=9882.28,
 			y=-11584.51
 		},
-		[2690]={
+		[2695]={
 			nodes={
 				[1]=197
 			},
@@ -34954,7 +35004,7 @@ return {
 			x=9459.78,
 			y=-11372.01
 		},
-		[2691]={
+		[2696]={
 			nodes={
 				[1]=198
 			},
@@ -34964,7 +35014,7 @@ return {
 			x=8144.78,
 			y=-12079.51
 		},
-		[2692]={
+		[2697]={
 			nodes={
 				[1]=199
 			},
@@ -34974,7 +35024,7 @@ return {
 			x=7993.23,
 			y=-11992.01
 		},
-		[2693]={
+		[2698]={
 			nodes={
 				[1]=200
 			},
@@ -34984,7 +35034,7 @@ return {
 			x=7969.78,
 			y=-12079.51
 		},
-		[2694]={
+		[2699]={
 			nodes={
 				[1]=201
 			},
@@ -34994,7 +35044,7 @@ return {
 			x=7993.23,
 			y=-12167.01
 		},
-		[2695]={
+		[2700]={
 			nodes={
 				[1]=202
 			},
@@ -35004,7 +35054,7 @@ return {
 			x=10051.32,
 			y=-11539.21
 		},
-		[2696]={
+		[2701]={
 			nodes={
 				[1]=203
 			},
@@ -35014,7 +35064,7 @@ return {
 			x=10006.03,
 			y=-11460.76
 		},
-		[2697]={
+		[2702]={
 			nodes={
 				[1]=204
 			},
@@ -35024,7 +35074,7 @@ return {
 			x=9927.57,
 			y=-11415.47
 		},
-		[2698]={
+		[2703]={
 			nodes={
 				[1]=205
 			},
@@ -35034,7 +35084,7 @@ return {
 			x=9836.99,
 			y=-11415.47
 		},
-		[2699]={
+		[2704]={
 			nodes={
 				[1]=206
 			},
@@ -35044,7 +35094,7 @@ return {
 			x=-8474.04,
 			y=-13728.34
 		},
-		[2700]={
+		[2705]={
 			nodes={
 				[1]=63484
 			},
@@ -35054,7 +35104,7 @@ return {
 			x=-9246.73,
 			y=-13525.94
 		},
-		[2701]={
+		[2706]={
 			nodes={
 				[1]=23880
 			},
@@ -35064,7 +35114,7 @@ return {
 			x=-9027.43,
 			y=-13522.76
 		},
-		[2702]={
+		[2707]={
 			nodes={
 				[1]=17754
 			},
@@ -35074,7 +35124,7 @@ return {
 			x=-9439.08,
 			y=-13374.95
 		},
-		[2703]={
+		[2708]={
 			nodes={
 				[1]=13174
 			},
@@ -35084,7 +35134,7 @@ return {
 			x=-8595.49,
 			y=-13509.9
 		},
-		[2704]={
+		[2709]={
 			nodes={
 				[1]=207
 			},
@@ -35094,7 +35144,7 @@ return {
 			x=-8845.19,
 			y=-13368.54
 		},
-		[2705]={
+		[2710]={
 			nodes={
 				[1]=208
 			},
@@ -35104,7 +35154,7 @@ return {
 			x=-9439.08,
 			y=-13089.06
 		},
-		[2706]={
+		[2711]={
 			nodes={
 				[1]=212
 			},
@@ -35114,7 +35164,7 @@ return {
 			x=-9614.53,
 			y=-12857.74
 		},
-		[2707]={
+		[2712]={
 			nodes={
 				[1]=209
 			},
@@ -35124,7 +35174,7 @@ return {
 			x=-8474.04,
 			y=-13898.34
 		},
-		[2708]={
+		[2713]={
 			nodes={
 				[1]=210
 			},
@@ -35134,7 +35184,7 @@ return {
 			x=-8389.04,
 			y=-13875.56
 		},
-		[2709]={
+		[2714]={
 			nodes={
 				[1]=211
 			},
@@ -35144,7 +35194,7 @@ return {
 			x=-8326.82,
 			y=-13813.34
 		},
-		[2710]={
+		[2715]={
 			nodes={
 				[1]=47442
 			},
@@ -35154,7 +35204,7 @@ return {
 			x=-6863.17,
 			y=-14651.61
 		},
-		[2711]={
+		[2716]={
 			nodes={
 				[1]=65518
 			},
@@ -35164,7 +35214,7 @@ return {
 			x=-6863.17,
 			y=-14451.61
 		},
-		[2712]={
+		[2717]={
 			nodes={
 				[1]=213
 			},
@@ -35174,7 +35224,7 @@ return {
 			x=-6563.37,
 			y=-13772.79
 		},
-		[2713]={
+		[2718]={
 			nodes={
 				[1]=3781
 			},
@@ -35184,7 +35234,7 @@ return {
 			x=15051.89,
 			y=-4800.33
 		},
-		[2714]={
+		[2719]={
 			nodes={
 				[1]=214
 			},
@@ -35194,7 +35244,7 @@ return {
 			x=15252.1,
 			y=-6004.64
 		},
-		[2715]={
+		[2720]={
 			nodes={
 				[1]=215
 			},
@@ -35204,7 +35254,7 @@ return {
 			x=14347.8,
 			y=-6004.64
 		},
-		[2716]={
+		[2721]={
 			nodes={
 				[1]=216
 			},
@@ -35214,7 +35264,7 @@ return {
 			x=14931.68,
 			y=-4680.12
 		},
-		[2717]={
+		[2722]={
 			nodes={
 				[1]=217
 			},
@@ -35224,7 +35274,7 @@ return {
 			x=14887.68,
 			y=-4756.33
 		},
-		[2718]={
+		[2723]={
 			nodes={
 				[1]=218
 			},
@@ -35234,7 +35284,7 @@ return {
 			x=14887.68,
 			y=-4844.33
 		},
-		[2719]={
+		[2724]={
 			nodes={
 				[1]=219
 			},
@@ -35311,7 +35361,10 @@ return {
 		[63]=61859,
 		[64]=61860,
 		[65]=61861,
-		[66]=62152
+		[66]=61868,
+		[67]=61869,
+		[68]=61870,
+		[69]=62152
 	},
 	["max_x"]=24237.612927058,
 	["max_y"]=24475.572859619,
@@ -35793,7 +35846,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2673,
+			group=2678,
 			icon="Art/2DArt/SkillIcons/passives/damage.dds",
 			isAscendancyStart=true,
 			name="Infiltrator",
@@ -35820,7 +35873,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2674,
+			group=2679,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Small Passive (not revealed)",
 			nodeOverlay={
@@ -35846,7 +35899,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2675,
+			group=2680,
 			icon="Art/2DArt/SkillIcons/passives/Invoker/InvokerGrantsMeditate.dds",
 			isNotable=true,
 			name="Expert Planning",
@@ -35875,7 +35928,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2676,
+			group=2681,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Small Passive (not revealed)",
 			nodeOverlay={
@@ -35897,7 +35950,7 @@ return {
 			ascendancyName="Infiltrator",
 			connections={
 			},
-			group=2677,
+			group=2682,
 			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeLingeringMirage.dds",
 			isNotable=true,
 			name="Perfect Crime",
@@ -35926,7 +35979,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2678,
+			group=2683,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Small Passive (not revealed)",
 			nodeOverlay={
@@ -35948,7 +36001,7 @@ return {
 			ascendancyName="Infiltrator",
 			connections={
 			},
-			group=2679,
+			group=2684,
 			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeMoreAccuracy.dds",
 			isNotable=true,
 			name="Stolen Sight",
@@ -35977,7 +36030,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2680,
+			group=2685,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Small Passive (not revealed)",
 			nodeOverlay={
@@ -35999,7 +36052,7 @@ return {
 			ascendancyName="Infiltrator",
 			connections={
 			},
-			group=2681,
+			group=2686,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaSpecialNode.dds",
 			isNotable=true,
 			name="Unknown Notable",
@@ -36026,7 +36079,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2682,
+			group=2687,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Small Passive (not revealed)",
 			nodeOverlay={
@@ -36052,7 +36105,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2683,
+			group=2688,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionPoison.dds",
 			isNotable=true,
 			name="Target: Maligaro's Workshop",
@@ -36081,7 +36134,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2684,
+			group=2689,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Small Passive (not revealed)",
 			nodeOverlay={
@@ -36107,7 +36160,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2685,
+			group=2690,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Small Passive (not revealed)",
 			nodeOverlay={
@@ -36133,7 +36186,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2686,
+			group=2691,
 			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeGrantsTwoAdditionalProjectiles.dds",
 			isNotable=true,
 			name="Target: The Lord's Labyrinth",
@@ -36162,7 +36215,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2687,
+			group=2692,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Small Passive (not revealed)",
 			nodeOverlay={
@@ -36188,7 +36241,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2688,
+			group=2693,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Small Passive (not revealed)",
 			nodeOverlay={
@@ -36230,7 +36283,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2689,
+			group=2694,
 			icon="Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistExtraRunes.dds",
 			isMultipleChoice=true,
 			isNotable=true,
@@ -36261,7 +36314,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2690,
+			group=2695,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Small Passive (not revealed)",
 			nodeOverlay={
@@ -36295,7 +36348,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2691,
+			group=2696,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds",
 			isMultipleChoice=true,
 			isNotable=true,
@@ -36319,7 +36372,7 @@ return {
 			ascendancyName="Infiltrator",
 			connections={
 			},
-			group=2692,
+			group=2697,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds",
 			isMultipleChoiceOption=true,
 			name="Maligaro's Perfection",
@@ -36343,7 +36396,7 @@ return {
 			ascendancyName="Infiltrator",
 			connections={
 			},
-			group=2693,
+			group=2698,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds",
 			isMultipleChoiceOption=true,
 			name="Izaro's Prototype",
@@ -36367,7 +36420,7 @@ return {
 			ascendancyName="Infiltrator",
 			connections={
 			},
-			group=2694,
+			group=2699,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds",
 			isMultipleChoiceOption=true,
 			name="Cadigan's Masterwork",
@@ -36391,7 +36444,7 @@ return {
 			ascendancyName="Infiltrator",
 			connections={
 			},
-			group=2695,
+			group=2700,
 			icon="Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistExtraRunes.dds",
 			isMultipleChoiceOption=true,
 			name="Leylines",
@@ -36415,7 +36468,7 @@ return {
 			ascendancyName="Infiltrator",
 			connections={
 			},
-			group=2696,
+			group=2701,
 			icon="Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistExtraRunes.dds",
 			isMultipleChoiceOption=true,
 			name="Remnants of Kalguur",
@@ -36439,7 +36492,7 @@ return {
 			ascendancyName="Infiltrator",
 			connections={
 			},
-			group=2697,
+			group=2702,
 			icon="Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistExtraRunes.dds",
 			isMultipleChoiceOption=true,
 			name="Conductive Runes",
@@ -36463,7 +36516,7 @@ return {
 			ascendancyName="Infiltrator",
 			connections={
 			},
-			group=2698,
+			group=2703,
 			icon="Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistExtraRunes.dds",
 			isMultipleChoiceOption=true,
 			name="Fragments of the Past",
@@ -36499,7 +36552,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2699,
+			group=2704,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
 			isMultipleChoice=true,
 			isNotable=true,
@@ -36523,7 +36576,7 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 			},
-			group=2704,
+			group=2709,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalistInfernalHeat.dds",
 			isNotable=true,
 			name="Vassal of K'Tash",
@@ -36551,7 +36604,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2705,
+			group=2710,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalistNode.dds",
 			name="Small Passive (not revealed)",
 			nodeOverlay={
@@ -36573,7 +36626,7 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 			},
-			group=2707,
+			group=2712,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
 			isMultipleChoiceOption=true,
 			name="Covenant of Beidat",
@@ -36597,7 +36650,7 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 			},
-			group=2708,
+			group=2713,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
 			isMultipleChoiceOption=true,
 			name="Covenant of Ghorr",
@@ -36621,7 +36674,7 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 			},
-			group=2709,
+			group=2714,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
 			isMultipleChoiceOption=true,
 			name="Covenant of K'Tash",
@@ -36645,7 +36698,7 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 			},
-			group=2706,
+			group=2711,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalFamiliar.dds",
 			isNotable=true,
 			name="Loyal Pack",
@@ -36669,7 +36722,7 @@ return {
 			ascendancyName="Blood Mage",
 			connections={
 			},
-			group=2712,
+			group=2717,
 			icon="Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageCurseInfiniteDuration.dds",
 			isNotable=true,
 			name="Blood Dominion",
@@ -36697,7 +36750,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2714,
+			group=2719,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaSpecialNode.dds",
 			isNotable=true,
 			name="Order of the Guardians",
@@ -36721,7 +36774,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2715,
+			group=2720,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaBreachWalk.dds",
 			isNotable=true,
 			name="Shared Teachings",
@@ -36745,7 +36798,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2716,
+			group=2721,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravelling.dds",
 			isMultipleChoiceOption=true,
 			name="Unravelling",
@@ -36769,7 +36822,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2717,
+			group=2722,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravelling.dds",
 			isMultipleChoiceOption=true,
 			name="Unravelling: Freeze",
@@ -36793,7 +36846,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2718,
+			group=2723,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravelling.dds",
 			isMultipleChoiceOption=true,
 			name="Unravelling: Ignite",
@@ -36817,7 +36870,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2719,
+			group=2724,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravelling.dds",
 			isMultipleChoiceOption=true,
 			name="Unravelling: Shock",
@@ -39572,7 +39625,7 @@ return {
 			name="Mana Flasks",
 			orbit=2,
 			orbitIndex=8,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="rule",
 			skill=1973,
 			stats={
@@ -42680,7 +42733,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2713,
+			group=2718,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravelling.dds",
 			isMultipleChoice=true,
 			isNotable=true,
@@ -45391,18 +45444,13 @@ return {
 			name="Crystallised Immunities",
 			orbit=2,
 			orbitIndex=8,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
-			recipe={
-				[1]="Isolation",
-				[2]="Isolation",
-				[3]="Suffering"
-			},
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: the Crystal Immunities notable (Crystallised Immunities) now has: Immune to Chill if more of your Socketed Support Gems are Blue than any other colour / Immune to Ignite if more of your Socketed Support Gems are Red than any other colour / Immune to Shock if more of your Socketed Support Gems are Green than any other colour (was: Immune to Chill if a majority of your Socketed Support Gems are Blue / Immune to Ignite if a majority of your Socketed Support Gems are Red / Immune to Shock if a majority of your Socketed Support Gems are Green)",
+			predictionStatus="spoiled",
 			skill=5332,
 			stats={
-				[1]="Immune to Chill if a majority of your Socketed Support Gems are Blue",
-				[2]="Immune to Ignite if a majority of your Socketed Support Gems are Red",
-				[3]="Immune to Shock if a majority of your Socketed Support Gems are Green"
+				[1]="Immune to Chill if more of your Socketed Support Gems are Blue than any other colour",
+				[2]="Immune to Ignite if more of your Socketed Support Gems are Red than any other colour",
+				[3]="Immune to Shock if more of your Socketed Support Gems are Green than any other colour"
 			},
 			stringId="attributes115"
 		},
@@ -45715,18 +45763,13 @@ return {
 			name="Behemoth",
 			orbit=2,
 			orbitIndex=8,
-			predictionNote="Seen in Day1 2:55:50 (centre of the tree)",
-			predictionStatus="same",
-			recipe={
-				[1]="Fear",
-				[2]="Isolation",
-				[3]="Greed"
-			},
+			predictionNote="Seen in Day1 2:55:50 (centre of the tree). 1.0 patch notes: Slam Aftershock chance is now Surpassing (official 1.0 notes; the increase in value is not given) (was: 3% increased maximum Life / 8% increased Area of Effect for Attacks / 5% chance for Slam Skills you use yourself to cause an additional Aftershock)",
+			predictionStatus="rule",
 			skill=5642,
 			stats={
 				[1]="3% increased maximum Life",
 				[2]="8% increased Area of Effect for Attacks",
-				[3]="5% chance for Slam Skills you use yourself to cause an additional Aftershock"
+				[3]="5% Surpassing chance for Slam Skills you use yourself to cause an additional Aftershock"
 			},
 			stringId="slam_area5"
 		},
@@ -49484,10 +49527,11 @@ return {
 			},
 			orbit=2,
 			orbitIndex=4,
+			predictionNote="1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes) (was: 10% increased Bleeding Duration / 20% chance for Attack Hits to apply Incision)",
+			predictionStatus="rule",
 			skill=8248,
 			stats={
-				[1]="10% increased Bleeding Duration",
-				[2]="20% chance for Attack Hits to apply Incision"
+				[1]="10% increased Bleeding Duration"
 			},
 			stringId="oracle_bleed1",
 			unlockConstraint={
@@ -51135,11 +51179,11 @@ return {
 			name="Bleed Chance",
 			orbit=3,
 			orbitIndex=16,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot (shifted 53 units)",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot (shifted 53 units). 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 5% chance to inflict Bleeding on Hit)",
+			predictionStatus="rule",
 			skill=8938,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="physical_witch6"
 		},
@@ -54040,7 +54084,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="rule",
 			skill=10472,
 			stats={
@@ -57157,11 +57201,11 @@ return {
 			name="Mace Aftershock Chance",
 			orbit=4,
 			orbitIndex=39,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Slam Aftershock chance is now Surpassing (official 1.0 notes; the increase in value is not given) (was: 8% chance for Mace Slam Skills you use yourself to cause an additional Aftershock)",
+			predictionStatus="rule",
 			skill=12276,
 			stats={
-				[1]="8% chance for Mace Slam Skills you use yourself to cause an additional Aftershock"
+				[1]="8% Surpassing chance for Mace Slam Skills you use yourself to cause an additional Aftershock"
 			},
 			stringId="mace11"
 		},
@@ -58322,7 +58366,7 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 			},
-			group=2703,
+			group=2708,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/Fireblood.dds",
 			isNotable=true,
 			name="Pyromantic Pact",
@@ -59574,14 +59618,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			recipe={
-				[1]="Melancholy",
-				[2]="Suffering",
-				[3]="Despair"
-			},
+			predictionNote="1.0 patch notes: the Growing Peril notable (Growing Peril) now has: 1% increased Chaos Damage over Time per Capped Chaos Resistance (was: 1% increased Chaos Damage over Time per Volatility)",
+			predictionStatus="spoiled",
 			skill=13844,
 			stats={
-				[1]="1% increased Chaos Damage over Time per Volatility"
+				[1]="1% increased Chaos Damage over Time per Capped Chaos Resistance"
 			},
 			stringId="DeliriumAnoint_GrowingPeril"
 		},
@@ -59808,11 +59849,11 @@ return {
 			name="Split the Earth",
 			orbit=4,
 			orbitIndex=33,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: the Rending Earth notable (Split the Earth) now has: 20% chance for Mace Slam Skills you use yourself to cause an additional Aftershock (was: 10% chance for Mace Slam Skills you use yourself to cause an additional Aftershock / Strike Skills you use yourself with Maces have 10% chance to deal Splash Damage)",
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: the Rending Earth notable (Split the Earth) now has: 20% Surpassing chance for Mace Slam Skills you use yourself to cause an additional Aftershock (was: 10% chance for Mace Slam Skills you use yourself to cause an additional Aftershock / Strike Skills you use yourself with Maces have 10% chance to deal Splash Damage)",
 			predictionStatus="spoiled",
 			skill=13980,
 			stats={
-				[1]="20% chance for Mace Slam Skills you use yourself to cause an additional Aftershock"
+				[1]="20% Surpassing chance for Mace Slam Skills you use yourself to cause an additional Aftershock"
 			},
 			stringId="mace15"
 		},
@@ -60136,20 +60177,30 @@ return {
 		},
 		[14226]={
 			connections={
+				[1]={
+					id=61487,
+					orbit=0
+				}
 			},
 			flavourText="You circle the black scorpion with enmity, daring it time and again.",
-			group=1447,
+			group=2652,
 			icon="Art/2DArt/SkillIcons/passives/DancewithDeathKeystone.dds",
 			isKeystone=true,
 			name="Dance with Death",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched) (shifted 30 units)",
-			predictionStatus="same",
+			predictionFrom={
+				[1]=9119.2,
+				[2]=6374.8
+			},
+			predictionNote="The official 1.0 notes rework Dance with Death and move it to the Duelist area; its 0.5 spot (east of the Ranger start) holds a keystone whose art does not match it, taken for Trarthan Ingenuity. Placed by guess in the Duelist area, where the footage shows no keystone. Reworked: official 1.0 patch notes (the four quoted lines; replaces 25% more Skill Speed with an empty Off Hand)",
+			predictionStatus="guess",
 			skill=14226,
 			stats={
-				[1]="25% more Skill Speed while Off Hand is empty and you have",
-				[2]="a One-Handed Martial Weapon equipped in your Main Hand"
+				[1]="Hits with Parry Heavily Stun Enemies unless you have Danced with Death",
+				[2]="Gain Danced with Death when you Heavily Stun with Parry for 2 seconds per Monster Power",
+				[3]="Hits taken while using Parry Heavily Stun you, unless you started using Parry in the past 0.5 seconds",
+				[4]="Using Parry causes 20% Heavy Stun buildup on you"
 			},
 			stringId="passive_keystone_dance_with_death"
 		},
@@ -60969,13 +61020,13 @@ return {
 				[1]=-4431.1,
 				[2]=7184.6
 			},
-			predictionNote="Reworked: patch notes ('You cannot be Light Stunned. Hits taken while Sprinting build up 35% of a Heavy Stun, rather than Heavy Stunning you outright. Sprinting bonuses are halved'; replaces 'Cannot Dodge Roll or Sprint')",
+			predictionNote="Reworked: official 1.0 patch notes (the three quoted lines; replaces 'Cannot Dodge Roll or Sprint')",
 			predictionStatus="rule",
 			skill=14540,
 			stats={
 				[1]="Cannot be Light Stunned",
-				[2]="Hits taken while Sprinting build up 35% of a Heavy Stun instead of Heavy Stunning you",
-				[3]="Bonuses from Sprinting are halved"
+				[2]="Hits you take while Sprinting build up 35% Heavy Stun instead of Heavily Stunning",
+				[3]="Sprint bonus is halved"
 			},
 			stringId="passive_keystone_unwavering_stance_"
 		},
@@ -66159,7 +66210,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2702,
+			group=2707,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalFamiliar.dds",
 			isNotable=true,
 			name="Loyal Hellhound",
@@ -68292,9 +68343,11 @@ return {
 			},
 			orbit=2,
 			orbitIndex=0,
+			predictionNote="1.0 patch notes: Slam Aftershock chance is now Surpassing (official 1.0 notes; the increase in value is not given) (was: 15% chance for Shapeshift Slam Skills you use yourself to cause an additional Aftershock)",
+			predictionStatus="rule",
 			skill=18972,
 			stats={
-				[1]="15% chance for Shapeshift Slam Skills you use yourself to cause an additional Aftershock"
+				[1]="15% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an additional Aftershock"
 			},
 			stringId="oracle_bear_addon2__",
 			unlockConstraint={
@@ -74239,11 +74292,11 @@ return {
 			name="Incision Chance",
 			orbit=7,
 			orbitIndex=14,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 20% chance for Attack Hits to apply Incision)",
+			predictionStatus="rule",
 			skill=22962,
 			stats={
-				[1]="20% chance for Attack Hits to apply Incision"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="bleed39"
 		},
@@ -75722,7 +75775,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2701,
+			group=2706,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalistNode.dds",
 			name="Mana",
 			nodeOverlay={
@@ -76075,7 +76128,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=2,
 			orbitIndex=9,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="rule",
 			skill=24045,
 			stats={
@@ -76422,7 +76475,7 @@ return {
 		[24287]={
 			connections={
 				[1]={
-					id=14226,
+					id=61867,
 					orbit=0
 				},
 				[2]={
@@ -77744,12 +77797,12 @@ return {
 		[25100]={
 			connections={
 				[1]={
-					id=46628,
-					orbit=-9
+					id=61047,
+					orbit=0
 				}
 			},
 			flavourText="The fewer there are, the less you have to share.",
-			group=2601,
+			group=2651,
 			icon="Art/2DArt/SkillIcons/passives/OasisKeystone2.dds",
 			isKeystone=true,
 			name="Oasis",
@@ -77759,7 +77812,7 @@ return {
 				[1]=3733.3,
 				[2]=5789.2
 			},
-			predictionNote="The footage pass put Oasis on the keystone at (5038, 6030) by its art (likely, not certain), but the 1.0 patch notes put the new Emergency Aid keystone south-east of the Duelist start, where that is the only open keystone. The notes do not remove Oasis, so it takes the one new keystone nothing identifies (north-west of the Witch start). A guess",
+			predictionNote="The footage pass put Oasis on the keystone at (5038, 6030) by eye (likely, not certain), but the official 1.0 notes put two new keystones (Emergency Aid, Trarthan Ingenuity) south-east of the Duelist start, where only two keystones match no 0.5 art. The notes do not remove Oasis: placed by guess near its 0.5 spot, where the footage shows no keystone",
 			predictionStatus="guess",
 			skill=25100,
 			stats={
@@ -81548,7 +81601,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=7,
 			orbitIndex=21,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="rule",
 			skill=27422,
 			stats={
@@ -82921,7 +82974,7 @@ return {
 			name="Mana Flasks",
 			orbit=2,
 			orbitIndex=4,
-			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="Seen in Day1 2:55:58 (Warrior start). 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="rule",
 			skill=28214,
 			stats={
@@ -85787,11 +85840,11 @@ return {
 				[1]=3091.2,
 				[2]=3616.1
 			},
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 68 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 68 units from its 0.5 position. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 20% chance for Attack Hits to apply Incision)",
 			predictionStatus="moved",
 			skill=29941,
 			stats={
-				[1]="20% chance for Attack Hits to apply Incision"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="bleed36"
 		},
@@ -93987,9 +94040,11 @@ return {
 			},
 			orbit=3,
 			orbitIndex=0,
+			predictionNote="1.0 patch notes: Slam Aftershock chance is now Surpassing (official 1.0 notes; the increase in value is not given) (was: 10% chance for Shapeshift Slam Skills you use yourself to cause an additional Aftershock)",
+			predictionStatus="rule",
 			skill=34490,
 			stats={
-				[1]="10% chance for Shapeshift Slam Skills you use yourself to cause an additional Aftershock"
+				[1]="10% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an additional Aftershock"
 			},
 			stringId="oracle_bear_addon1",
 			unlockConstraint={
@@ -98437,11 +98492,11 @@ return {
 				[1]=-7193,
 				[2]=6487.9
 			},
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 180 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 180 units from its 0.5 position. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 5% chance to inflict Bleeding on Hit)",
 			predictionStatus="moved",
 			skill=36894,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="jagged_ground2"
 		},
@@ -99546,17 +99601,12 @@ return {
 			name="Rhythm of Fire",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
-			recipe={
-				[1]="Guilt",
-				[2]="Guilt",
-				[3]="Ire"
-			},
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Slam Aftershock chance is now Surpassing (official 1.0 notes; the increase in value is not given) (was: 20% increased Fire Damage / 5% chance for Slam Skills to cause an additional Aftershock)",
+			predictionStatus="rule",
 			skill=37619,
 			stats={
 				[1]="20% increased Fire Damage",
-				[2]="5% chance for Slam Skills to cause an additional Aftershock"
+				[2]="5% Surpassing chance for Slam Skills to cause an additional Aftershock"
 			},
 			stringId="fire76"
 		},
@@ -99986,15 +100036,11 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			recipe={
-				[1]="Contempt",
-				[2]="Fear",
-				[3]="Despair"
-			},
+			predictionNote="1.0 patch notes: Sources of Blind were removed from the tree (official 1.0 notes) (was: Blind Enemies 3 metres in front of you every 0.25 seconds while your Shield is raised / Raise Shield inflicts Parried for 2 seconds on Hit)",
+			predictionStatus="rule",
 			skill=37846,
 			stats={
-				[1]="Blind Enemies 3 metres in front of you every 0.25 seconds while your Shield is raised",
-				[2]="Raise Shield inflicts Parried for 2 seconds on Hit"
+				[1]="Raise Shield inflicts Parried for 2 seconds on Hit"
 			},
 			stringId="DeliriumAnoint_BastionOfLight"
 		},
@@ -104109,11 +104155,11 @@ return {
 			name="Bleed Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 5% chance to inflict Bleeding on Hit)",
+			predictionStatus="rule",
 			skill=40276,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="physical19"
 		},
@@ -109702,11 +109748,11 @@ return {
 				[1]=-6735.4,
 				[2]=6365.3
 			},
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 181 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 181 units from its 0.5 position. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 5% chance to inflict Bleeding on Hit)",
 			predictionStatus="moved",
 			skill=43778,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="jagged_ground1"
 		},
@@ -116206,12 +116252,11 @@ return {
 				[1]=-5775.6,
 				[2]=4912
 			},
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 165 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 165 units from its 0.5 position. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes) (was: 5% chance to inflict Bleeding on Hit / Empowered Attacks deal 10% increased Damage)",
 			predictionStatus="moved",
 			skill=47371,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit",
-				[2]="Empowered Attacks deal 10% increased Damage"
+				[1]="Empowered Attacks deal 10% increased Damage"
 			},
 			stringId="warcries4"
 		},
@@ -116382,7 +116427,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2710,
+			group=2715,
 			icon="Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageNode.dds",
 			name="Life Flasks",
 			nodeOverlay={
@@ -117139,10 +117184,11 @@ return {
 			},
 			orbit=2,
 			orbitIndex=10,
+			predictionNote="1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes) (was: 10% increased Bleeding Duration / 20% chance for Attack Hits to apply Incision)",
+			predictionStatus="rule",
 			skill=48079,
 			stats={
-				[1]="10% increased Bleeding Duration",
-				[2]="20% chance for Attack Hits to apply Incision"
+				[1]="10% increased Bleeding Duration"
 			},
 			stringId="oracle_bleed2",
 			unlockConstraint={
@@ -118750,16 +118796,11 @@ return {
 			name="Altered Brain Chemistry",
 			orbit=2,
 			orbitIndex=15,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 25% increased Mana Recovery from Flasks / 10% increased Mana Recovery Rate during Effect of any Mana Flask). 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
 			predictionStatus="rule",
-			recipe={
-				[1]="Ire",
-				[2]="Envy",
-				[3]="Guilt"
-			},
 			skill=48974,
 			stats={
-				[1]="25% increased Mana Recovery from Flasks",
+				[1]="62% increased Mana Recovery from Flasks",
 				[2]="10% increased Mana Recovery Rate during Effect of any Mana Flask"
 			},
 			stringId="mana_flasks10"
@@ -119495,12 +119536,12 @@ return {
 		[49363]={
 			connections={
 				[1]={
-					id=144,
-					orbit=0
+					id=46628,
+					orbit=-9
 				}
 			},
 			flavourText="The world is a pattern, moving in natural waves.\nWith enough force, those waves can be made to converge...",
-			group=578,
+			group=2601,
 			icon="Art/2DArt/SkillIcons/passives/DruidWildsurgeIncantation.dds",
 			isKeystone=true,
 			name="Wildsurge Incantation",
@@ -119510,8 +119551,8 @@ return {
 				[1]=-3496.2,
 				[2]=-6579.2
 			},
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched), 12034 units from its 0.5 position (identified by eye from its art (diagonal lightning streaks); likely, not certain)",
-			predictionStatus="moved",
+			predictionNote="The footage pass put Wildsurge Incantation on the keystone east of the Ranger start (5842, 1011) by eye (likely, not certain), but the official 1.0 notes put the new Arcane Archery keystone there. The notes do not remove Wildsurge Incantation, so it takes the one new keystone nothing identifies, north-west of the Witch start and 1600 units from its 0.5 spot (where a new Pin cluster now sits). A guess",
+			predictionStatus="guess",
 			skill=49363,
 			stats={
 				[1]="Storm and Plant Spells:",
@@ -119681,11 +119722,11 @@ return {
 			name="Incision Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched) (shifted 38 units)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched) (shifted 38 units). 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 20% chance for Attack Hits to apply Incision)",
+			predictionStatus="rule",
 			skill=49473,
 			stats={
-				[1]="20% chance for Attack Hits to apply Incision"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="bleed42"
 		},
@@ -120273,7 +120314,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=2,
 			orbitIndex=20,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="rule",
 			skill=49799,
 			stats={
@@ -123214,17 +123255,11 @@ return {
 			name="Unsight",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched)",
-			predictionStatus="same",
-			recipe={
-				[1]="Suffering",
-				[2]="Disgust",
-				[3]="Despair"
-			},
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched). 1.0 patch notes: Sources of Blind were removed from the tree (official 1.0 notes) (was: Enemies near Enemies you Mark are Blinded / Enemies you Mark cannot deal Critical Hits)",
+			predictionStatus="rule",
 			skill=51602,
 			stats={
-				[1]="Enemies near Enemies you Mark are Blinded",
-				[2]="Enemies you Mark cannot deal Critical Hits"
+				[1]="Enemies you Mark cannot deal Critical Hits"
 			},
 			stringId="marks27"
 		},
@@ -127273,7 +127308,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=3,
 			orbitIndex=23,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="rule",
 			skill=53958,
 			stats={
@@ -129058,17 +129093,11 @@ return {
 				[1]=-983.5,
 				[2]=4006.5
 			},
-			predictionNote="Moved 177 units (nearest node of the same type in Day1 2:57:06-2:57:25 (pan, stitched))",
+			predictionNote="Moved 177 units (nearest node of the same type in Day1 2:57:06-2:57:25 (pan, stitched)). 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes) (was: 10% chance to inflict Bleeding on Hit / 15% increased Magnitude of Bleeding you inflict)",
 			predictionStatus="moved",
-			recipe={
-				[1]="Fear",
-				[2]="Suffering",
-				[3]="Ire"
-			},
 			skill=54990,
 			stats={
-				[1]="10% chance to inflict Bleeding on Hit",
-				[2]="15% increased Magnitude of Bleeding you inflict"
+				[1]="15% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="bleed6"
 		},
@@ -129200,12 +129229,12 @@ return {
 				[1]=-8287.8,
 				[2]=-6378.5
 			},
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot, 81 units from its 0.5 position",
-			predictionStatus="moved",
+			predictionNote="Reworked: official 1.0 patch notes (the two quoted lines; replaces 30% less/more Critical Damage Bonus on Full/Low Life)",
+			predictionStatus="rule",
 			skill=55048,
 			stats={
-				[1]="30% less Critical Damage Bonus when on Full Life",
-				[2]="30% more Critical Damage Bonus when on Low Life"
+				[1]="Deal 20% more Damage for 8 seconds when you are Hit by an Enemy when on Low Life",
+				[2]="Hits against you have 50% more Critical Damage Bonus"
 			},
 			stringId="passive_keystone_pain_attunement"
 		},
@@ -130623,11 +130652,11 @@ return {
 			name="Incision Chance",
 			orbit=4,
 			orbitIndex=58,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 20% chance for Attack Hits to apply Incision)",
+			predictionStatus="rule",
 			skill=55724,
 			stats={
-				[1]="20% chance for Attack Hits to apply Incision"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="bleed43"
 		},
@@ -135818,11 +135847,11 @@ return {
 			name="Incision Chance",
 			orbit=7,
 			orbitIndex=10,
-			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched)",
-			predictionStatus="same",
+			predictionNote="Seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 20% chance for Attack Hits to apply Incision)",
+			predictionStatus="rule",
 			skill=58848,
 			stats={
-				[1]="20% chance for Attack Hits to apply Incision"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="bleed40"
 		},
@@ -137932,11 +137961,12 @@ return {
 			},
 			orbit=7,
 			orbitIndex=16,
+			predictionNote="1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes) (was: 3% increased Movement Speed / 20% increased Bleeding Duration / 40% chance for Attack Hits to apply Incision)",
+			predictionStatus="rule",
 			skill=60014,
 			stats={
 				[1]="3% increased Movement Speed",
-				[2]="20% increased Bleeding Duration",
-				[3]="40% chance for Attack Hits to apply Incision"
+				[2]="20% increased Bleeding Duration"
 			},
 			stringId="oracle_bleed3",
 			unlockConstraint={
@@ -138272,11 +138302,11 @@ return {
 			name="Bleed Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 5% chance to inflict Bleeding on Hit)",
+			predictionStatus="rule",
 			skill=60241,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="physical16"
 		},
@@ -139049,11 +139079,11 @@ return {
 				[1]=3333.8,
 				[2]=3389.1
 			},
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 65 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 65 units from its 0.5 position. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 20% chance for Attack Hits to apply Incision)",
 			predictionStatus="moved",
 			skill=60829,
 			stats={
-				[1]="20% chance for Attack Hits to apply Incision"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="bleed35"
 		},
@@ -141714,11 +141744,11 @@ return {
 			name="Incision Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). Stats are a guess copied from Incision Chance, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). Stats are a guess copied from Incision Chance, whose art it looks like. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 20% chance for Attack Hits to apply Incision)",
 			predictionStatus="new",
 			skill=61107,
 			stats={
-				[1]="20% chance for Attack Hits to apply Incision"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="predicted_small_3511"
 		},
@@ -141730,7 +141760,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61108,
 			stats={
@@ -141794,11 +141824,11 @@ return {
 			name="Bleeding Chance on Critical",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched) replaces 0.5 Perfectly Placed Knife. Stats are a guess copied from Bleeding Chance on Critical, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:26-2:57:39 (zoomed pan, stitched) replaces 0.5 Perfectly Placed Knife. Stats are a guess copied from Bleeding Chance on Critical, whose art it looks like. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 10% chance to inflict Bleeding on Critical Hit with Attacks)",
 			predictionStatus="new",
 			skill=61111,
 			stats={
-				[1]="10% chance to inflict Bleeding on Critical Hit with Attacks"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="predicted_small_3515"
 		},
@@ -145633,7 +145663,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61285,
 			stats={
@@ -145657,7 +145687,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61286,
 			stats={
@@ -145725,7 +145755,7 @@ return {
 			name="Mana Flasks",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61289,
 			stats={
@@ -145846,7 +145876,7 @@ return {
 			name="Mana Flasks",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61295,
 			stats={
@@ -145927,7 +145957,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61299,
 			stats={
@@ -145947,12 +145977,11 @@ return {
 			name="Empowered Attack Damage and Bleeding Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Empowered Attack Damage and Bleeding Chance, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Empowered Attack Damage and Bleeding Chance, whose art it looks like. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes) (was: 5% chance to inflict Bleeding on Hit / Empowered Attacks deal 10% increased Damage)",
 			predictionStatus="new",
 			skill=61300,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit",
-				[2]="Empowered Attacks deal 10% increased Damage"
+				[1]="Empowered Attacks deal 10% increased Damage"
 			},
 			stringId="predicted_small_3691"
 		},
@@ -145992,7 +146021,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61302,
 			stats={
@@ -146012,7 +146041,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61303,
 			stats={
@@ -146173,12 +146202,11 @@ return {
 			name="Empowered Attack Damage and Bleeding Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Empowered Attack Damage and Bleeding Chance, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Empowered Attack Damage and Bleeding Chance, whose art it looks like. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes) (was: 5% chance to inflict Bleeding on Hit / Empowered Attacks deal 10% increased Damage)",
 			predictionStatus="new",
 			skill=61311,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit",
-				[2]="Empowered Attacks deal 10% increased Damage"
+				[1]="Empowered Attacks deal 10% increased Damage"
 			},
 			stringId="predicted_small_3701"
 		},
@@ -146237,7 +146265,7 @@ return {
 			name="Mana Flasks",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61313,
 			stats={
@@ -146392,7 +146420,7 @@ return {
 			name="Mana Flasks",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61320,
 			stats={
@@ -146408,7 +146436,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61321,
 			stats={
@@ -146758,7 +146786,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61339,
 			stats={
@@ -146798,7 +146826,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61341,
 			stats={
@@ -146838,7 +146866,7 @@ return {
 			name="Mana Flasks",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flasks, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61343,
 			stats={
@@ -146899,7 +146927,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61346,
 			stats={
@@ -146952,12 +146980,11 @@ return {
 			name="Empowered Attack Damage and Bleeding Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Empowered Attack Damage and Bleeding Chance, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Empowered Attack Damage and Bleeding Chance, whose art it looks like. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes) (was: 5% chance to inflict Bleeding on Hit / Empowered Attacks deal 10% increased Damage)",
 			predictionStatus="new",
 			skill=61350,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit",
-				[2]="Empowered Attacks deal 10% increased Damage"
+				[1]="Empowered Attacks deal 10% increased Damage"
 			},
 			stringId="predicted_small_3735"
 		},
@@ -147005,7 +147032,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61353,
 			stats={
@@ -147104,12 +147131,11 @@ return {
 			name="Empowered Attack Damage and Bleeding Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Empowered Attack Damage and Bleeding Chance, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Empowered Attack Damage and Bleeding Chance, whose art it looks like. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes) (was: 5% chance to inflict Bleeding on Hit / Empowered Attacks deal 10% increased Damage)",
 			predictionStatus="new",
 			skill=61358,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit",
-				[2]="Empowered Attacks deal 10% increased Damage"
+				[1]="Empowered Attacks deal 10% increased Damage"
 			},
 			stringId="predicted_small_3740"
 		},
@@ -147881,7 +147907,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61397,
 			stats={
@@ -147914,7 +147940,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61399,
 			stats={
@@ -148232,11 +148258,11 @@ return {
 			name="Bleeding Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Bleeding Chance, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Bleeding Chance, whose art it looks like. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 5% chance to inflict Bleeding on Hit)",
 			predictionStatus="new",
 			skill=61412,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="predicted_small_3786"
 		},
@@ -148485,11 +148511,11 @@ return {
 			name="Bleeding Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Bleeding Chance, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Bleeding Chance, whose art it looks like. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 5% chance to inflict Bleeding on Hit)",
 			predictionStatus="new",
 			skill=61425,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="predicted_small_3797"
 		},
@@ -148529,11 +148555,11 @@ return {
 			name="Bleeding Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Bleeding Chance, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Bleeding Chance, whose art it looks like. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 5% chance to inflict Bleeding on Hit)",
 			predictionStatus="new",
 			skill=61427,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="predicted_small_3799"
 		},
@@ -149072,11 +149098,11 @@ return {
 			name="Bleeding Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Bleeding Chance, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Bleeding Chance, whose art it looks like. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 5% chance to inflict Bleeding on Hit)",
 			predictionStatus="new",
 			skill=61454,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="predicted_small_3821"
 		},
@@ -150845,12 +150871,11 @@ return {
 			name="Bleed Duration",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:55:58 (Warrior start). Stats are a guess copied from Bleed Duration, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:55:58 (Warrior start). Stats are a guess copied from Bleed Duration, whose art it looks like. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes) (was: 10% increased Bleeding Duration / 20% chance for Attack Hits to apply Incision)",
 			predictionStatus="new",
 			skill=61535,
 			stats={
-				[1]="10% increased Bleeding Duration",
-				[2]="20% chance for Attack Hits to apply Incision"
+				[1]="10% increased Bleeding Duration"
 			},
 			stringId="predicted_small_3895"
 		},
@@ -151248,11 +151273,11 @@ return {
 			name="Indomitable Will",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Keystone from the patch notes ('to the northwest of the Witch and Sorceress starting area'); said, Day2 6:07:02. Assigned to the nearest unidentified new keystone to the position the notes give; which keystone it is, is a guess",
+			predictionNote="Keystone from the official 1.0 patch notes ('to the north-west of the Witch/Sorceress starting location'); said, Day2 6:07:02. Assigned to the nearest unidentified new keystone to the position the notes give; which keystone it is, is a guess",
 			predictionStatus="guess",
 			skill=61553,
 			stats={
-				[1]="Modifiers that increase Stun Threshold or Ailment Threshold by a percentage of maximum Energy Shield instead increase them by the same percentage of maximum Mana"
+				[1]="Modifiers which add a percentage of maximum Energy Shield to your Stun or Ailment Threshold add a percentage of maximum Mana to your Stun or Ailment Threshold instead"
 			},
 			stringId="predicted_keystone_3913"
 		},
@@ -151405,17 +151430,17 @@ return {
 			group=2365,
 			icon="Art/2DArt/SkillIcons/passives/FireSpellsBecomeChaosSpellsKeystone.dds",
 			isKeystone=true,
-			name="Withering Collapse",
+			name="Withering Disintegration",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Tooltip shown on the tree in the keynote (seen, Day1 2:56:12 (keystone above the top highway, beside Dark Entries)). The 1.0 patch notes name it Withering Collapse and give its text (seen as Withering Disintegration)",
+			predictionNote="Tooltip shown on the tree in the keynote (seen, Day1 2:56:12 (keystone above the top highway, beside Dark Entries))",
 			predictionStatus="spoiled",
 			skill=61561,
 			stats={
-				[1]="Withered you inflict also causes targets to take increased Chaos Damage from Hits",
-				[2]="You cannot deal Damage over Time"
+				[1]="Withered you inflict also increases Chaos Hit Damage Taken",
+				[2]="You deal no Damage over Time"
 			},
-			stringId="predicted_withering_collapse"
+			stringId="predicted_withering_disintegration"
 		},
 		[61562]={
 			connections={
@@ -152526,17 +152551,16 @@ return {
 				}
 			},
 			group=2415,
-			icon="Art/2DArt/SkillIcons/passives/HeraldBuffEffectNode2.dds",
+			icon="Art/2DArt/SkillIcons/passives/castspeed.dds",
 			isNotable=true,
-			name="Unknown Notable (Agonising Calamity?)",
+			name="Effervescent",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). Stats are a guess copied from Agonising Calamity, whose art it looks like",
-			predictionStatus="new",
+			predictionNote="Named in the official 1.0 patch notes, Passive Skill Tree bug fixes but not found on the predicted tree; its 0.5 stats. Assigned to the nearest unidentified new notable to the 0.5 Effervescent cluster; which node it is, is a guess",
+			predictionStatus="guess",
 			skill=61613,
 			stats={
-				[1]="40% increased Chaos Damage while affected by Herald of Plague",
-				[2]="40% increased Physical Damage while affected by Herald of Blood"
+				[1]="4% increased Cast Speed for each different Spell you've Cast in the last eight seconds"
 			},
 			stringId="predicted_notable_3971"
 		},
@@ -152557,11 +152581,11 @@ return {
 			name="Unknown Notable (Altered Brain Chemistry?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) replaces 0.5 Life Flask Charge Generation. Stats are a guess copied from Altered Brain Chemistry, whose art it looks like. 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
+			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) replaces 0.5 Life Flask Charge Generation. Stats are a guess copied from Altered Brain Chemistry, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 25% increased Mana Recovery from Flasks / 10% increased Mana Recovery Rate during Effect of any Mana Flask). 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
 			predictionStatus="new",
 			skill=61614,
 			stats={
-				[1]="25% increased Mana Recovery from Flasks",
+				[1]="62% increased Mana Recovery from Flasks",
 				[2]="10% increased Mana Recovery Rate during Effect of any Mana Flask"
 			},
 			stringId="predicted_notable_3972"
@@ -152599,11 +152623,11 @@ return {
 			name="Unknown Notable (Altered Brain Chemistry?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) replaces 0.5 Life Flask Charges. Stats are a guess copied from Altered Brain Chemistry, whose art it looks like. 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
+			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom) replaces 0.5 Life Flask Charges. Stats are a guess copied from Altered Brain Chemistry, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 25% increased Mana Recovery from Flasks / 10% increased Mana Recovery Rate during Effect of any Mana Flask). 1.0 patch notes: Bonuses 'during Flask Effect' now last a fixed duration after using a Flask instead (the duration is not given; PoB still treats it as while a Flask is active)",
 			predictionStatus="new",
 			skill=61616,
 			stats={
-				[1]="25% increased Mana Recovery from Flasks",
+				[1]="62% increased Mana Recovery from Flasks",
 				[2]="10% increased Mana Recovery Rate during Effect of any Mana Flask"
 			},
 			stringId="predicted_notable_3973"
@@ -153800,13 +153824,13 @@ return {
 			name="Unknown Notable (Crystallised Immunities?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Crystallised Immunities, whose art it looks like",
+			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Crystallised Immunities, whose art it looks like. 1.0 patch notes: the Crystal Immunities notable (Crystallised Immunities) now has: Immune to Chill if more of your Socketed Support Gems are Blue than any other colour / Immune to Ignite if more of your Socketed Support Gems are Red than any other colour / Immune to Shock if more of your Socketed Support Gems are Green than any other colour (was: Immune to Chill if a majority of your Socketed Support Gems are Blue / Immune to Ignite if a majority of your Socketed Support Gems are Red / Immune to Shock if a majority of your Socketed Support Gems are Green)",
 			predictionStatus="new",
 			skill=61673,
 			stats={
-				[1]="Immune to Chill if a majority of your Socketed Support Gems are Blue",
-				[2]="Immune to Ignite if a majority of your Socketed Support Gems are Red",
-				[3]="Immune to Shock if a majority of your Socketed Support Gems are Green"
+				[1]="Immune to Chill if more of your Socketed Support Gems are Blue than any other colour",
+				[2]="Immune to Ignite if more of your Socketed Support Gems are Red than any other colour",
+				[3]="Immune to Shock if more of your Socketed Support Gems are Green than any other colour"
 			},
 			stringId="predicted_notable_4028"
 		},
@@ -153852,13 +153876,13 @@ return {
 			name="Unknown Notable (Crystallised Immunities?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Crystallised Immunities, whose art it looks like",
+			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Crystallised Immunities, whose art it looks like. 1.0 patch notes: the Crystal Immunities notable (Crystallised Immunities) now has: Immune to Chill if more of your Socketed Support Gems are Blue than any other colour / Immune to Ignite if more of your Socketed Support Gems are Red than any other colour / Immune to Shock if more of your Socketed Support Gems are Green than any other colour (was: Immune to Chill if a majority of your Socketed Support Gems are Blue / Immune to Ignite if a majority of your Socketed Support Gems are Red / Immune to Shock if a majority of your Socketed Support Gems are Green)",
 			predictionStatus="new",
 			skill=61675,
 			stats={
-				[1]="Immune to Chill if a majority of your Socketed Support Gems are Blue",
-				[2]="Immune to Ignite if a majority of your Socketed Support Gems are Red",
-				[3]="Immune to Shock if a majority of your Socketed Support Gems are Green"
+				[1]="Immune to Chill if more of your Socketed Support Gems are Blue than any other colour",
+				[2]="Immune to Ignite if more of your Socketed Support Gems are Red than any other colour",
+				[3]="Immune to Shock if more of your Socketed Support Gems are Green than any other colour"
 			},
 			stringId="predicted_notable_4030"
 		},
@@ -153981,13 +154005,13 @@ return {
 			name="Unknown Notable (Crystallised Immunities?)",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Crystallised Immunities, whose art it looks like",
+			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Crystallised Immunities, whose art it looks like. 1.0 patch notes: the Crystal Immunities notable (Crystallised Immunities) now has: Immune to Chill if more of your Socketed Support Gems are Blue than any other colour / Immune to Ignite if more of your Socketed Support Gems are Red than any other colour / Immune to Shock if more of your Socketed Support Gems are Green than any other colour (was: Immune to Chill if a majority of your Socketed Support Gems are Blue / Immune to Ignite if a majority of your Socketed Support Gems are Red / Immune to Shock if a majority of your Socketed Support Gems are Green)",
 			predictionStatus="new",
 			skill=61680,
 			stats={
-				[1]="Immune to Chill if a majority of your Socketed Support Gems are Blue",
-				[2]="Immune to Ignite if a majority of your Socketed Support Gems are Red",
-				[3]="Immune to Shock if a majority of your Socketed Support Gems are Green"
+				[1]="Immune to Chill if more of your Socketed Support Gems are Blue than any other colour",
+				[2]="Immune to Ignite if more of your Socketed Support Gems are Red than any other colour",
+				[3]="Immune to Shock if more of your Socketed Support Gems are Green than any other colour"
 			},
 			stringId="predicted_notable_4035"
 		},
@@ -154582,11 +154606,11 @@ return {
 			name="Incision Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Incision Chance, whose art it looks like",
+			predictionNote="New passive seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Incision Chance, whose art it looks like. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 20% chance for Attack Hits to apply Incision)",
 			predictionStatus="new",
 			skill=61706,
 			stats={
-				[1]="20% chance for Attack Hits to apply Incision"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="predicted_small_4060"
 		},
@@ -156789,21 +156813,22 @@ return {
 		[61809]={
 			connections={
 				[1]={
-					id=7526,
-					orbit=9
+					id=144,
+					orbit=0
 				}
 			},
-			group=1105,
-			icon="Art/2DArt/SkillIcons/passives/OasisKeystone2.dds",
+			group=578,
+			icon="Art/2DArt/SkillIcons/passives/DruidAnimism.dds",
 			isKeystone=true,
-			name="Emergency Aid",
+			name="Arcane Archery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Keystone from the patch notes ('Added a new Keystone, Emergency Aid, to the southeast of the Duelist and Mercenary starting area'). Assigned to the nearest unidentified new keystone to the position the notes give; which keystone it is, is a guess",
+			predictionNote="Keystone from the official 1.0 patch notes ('to the east of the Ranger/Huntress starting location'); said, ExileCon Day2 6:05:31. Assigned to the nearest unidentified new keystone to the position the notes give; which keystone it is, is a guess",
 			predictionStatus="guess",
 			skill=61809,
 			stats={
-				[1]="When your Companions are on Low Life, they use your Life Flasks"
+				[1]="You can equip a Wand while wielding a Bow",
+				[2]="50% reduced bonuses gained from Equipped Wand"
 			},
 			stringId="predicted_keystone_4157"
 		},
@@ -157527,11 +157552,11 @@ return {
 			name="Incision Chance",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Incision Chance, whose art it looks like",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Incision Chance, whose art it looks like. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 20% chance for Attack Hits to apply Incision)",
 			predictionStatus="new",
 			skill=61843,
 			stats={
-				[1]="20% chance for Attack Hits to apply Incision"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="predicted_small_4186"
 		},
@@ -157547,7 +157572,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="New passive seen in Day1 2:57:06-2:57:25 (pan, stitched). Stats are a guess copied from Mana Flask Recovery, whose art it looks like. 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="new",
 			skill=61844,
 			stats={
@@ -157620,15 +157645,15 @@ return {
 			name="Embrace the Night",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="Keystone from the patch notes ('to the northeast of the Shadow and Monk starting area'); said, Day1 3:01:49 'the old darkness mechanic the Acolyte had has been completely moved into a keystone on the main passive tree'. Assigned to the nearest unidentified new keystone to the position the notes give; which keystone it is, is a guess",
+			predictionNote="Keystone from the official 1.0 patch notes ('to the north-east of the Shadow/Monk starting location'); said, Day1 3:01:49 'the old darkness mechanic the Acolyte had has been completely moved into a keystone on the main passive tree'. Assigned to the nearest unidentified new keystone to the position the notes give; which keystone it is, is a guess",
 			predictionStatus="guess",
 			skill=61849,
 			stats={
 				[1]="You have no Spirit",
 				[2]="Base Maximum Nightguard is 100",
-				[3]="Damage taken is Reserved from Nightguard before being taken from Life or Energy Shield",
-				[4]="Nightguard Reservation lasts for 5 seconds",
-				[5]="+10 to Maximum Nightguard per Level"
+				[3]="+10 to Maximum Nightguard per Level",
+				[4]="Damage taken is Reserved from Nightguard before being taken from Life or Energy Shield",
+				[5]="Nightguard Reservation lasts for 5 seconds"
 			},
 			stringId="predicted_keystone_4191"
 		},
@@ -157992,6 +158017,105 @@ return {
 			},
 			stringId="predicted_notable_4206"
 		},
+		[61866]={
+			connections={
+				[1]={
+					id=7526,
+					orbit=9
+				}
+			},
+			group=1105,
+			icon="Art/2DArt/SkillIcons/passives/OasisKeystone2.dds",
+			isKeystone=true,
+			name="Emergency Aid",
+			orbit=0,
+			orbitIndex=0,
+			predictionNote="Keystone from the official 1.0 patch notes ('to the south-east of the Duelist/Mercenary starting location'). Assigned to the nearest unidentified new keystone to the position the notes give; which keystone it is, is a guess",
+			predictionStatus="guess",
+			skill=61866,
+			stats={
+				[1]="Your Companions use your Life Flasks when reaching Low Life"
+			},
+			stringId="predicted_keystone_61866"
+		},
+		[61867]={
+			connections={
+			},
+			group=1447,
+			icon="Art/2DArt/SkillIcons/passives/GiantBloodKeystone.dds",
+			isKeystone=true,
+			name="Trarthan Ingenuity",
+			orbit=0,
+			orbitIndex=0,
+			predictionNote="Keystone from the official 1.0 patch notes ('to the south-east of the Duelist/Mercenary starting location'). Assigned to the nearest unidentified new keystone to the position the notes give; which keystone it is, is a guess",
+			predictionStatus="guess",
+			skill=61867,
+			stats={
+				[1]="You can use Grenade Skills with any Main Hand Martial Weapon",
+				[2]="Grenade Skills require consuming 10 Mana Flask Charges"
+			},
+			stringId="predicted_keystone_61867"
+		},
+		[61868]={
+			connections={
+				[1]={
+					id=13233,
+					orbit=0
+				}
+			},
+			group=2653,
+			icon="Art/2DArt/SkillIcons/passives/MasteryBlank.dds",
+			isJewelSocket=true,
+			name="Jewel Socket",
+			orbit=0,
+			orbitIndex=0,
+			predictionNote="Guessed jewel socket: the official 1.0 notes give 63 sockets 'appearing behind Notables', the footage shows 60; added behind Radial Force, the notable farthest from any socket",
+			predictionStatus="guess",
+			skill=61868,
+			stats={
+			},
+			stringId="predicted_jewel_slot_behind_0"
+		},
+		[61869]={
+			connections={
+				[1]={
+					id=2999,
+					orbit=0
+				}
+			},
+			group=2654,
+			icon="Art/2DArt/SkillIcons/passives/MasteryBlank.dds",
+			isJewelSocket=true,
+			name="Jewel Socket",
+			orbit=0,
+			orbitIndex=0,
+			predictionNote="Guessed jewel socket: the official 1.0 notes give 63 sockets 'appearing behind Notables', the footage shows 60; added behind Final Barrage, the notable farthest from any socket",
+			predictionStatus="guess",
+			skill=61869,
+			stats={
+			},
+			stringId="predicted_jewel_slot_behind_1"
+		},
+		[61870]={
+			connections={
+				[1]={
+					id=9642,
+					orbit=0
+				}
+			},
+			group=2655,
+			icon="Art/2DArt/SkillIcons/passives/MasteryBlank.dds",
+			isJewelSocket=true,
+			name="Jewel Socket",
+			orbit=0,
+			orbitIndex=0,
+			predictionNote="Guessed jewel socket: the official 1.0 notes give 63 sockets 'appearing behind Notables', the footage shows 60; added behind Dampening Shield, the notable farthest from any socket",
+			predictionStatus="guess",
+			skill=61870,
+			stats={
+			},
+			stringId="predicted_jewel_slot_behind_2"
+		},
 		[61896]={
 			connections={
 				[1]={
@@ -158060,11 +158184,11 @@ return {
 			name="Bleed Chance",
 			orbit=3,
 			orbitIndex=12,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot (shifted 47 units)",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot (shifted 47 units). 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 5% chance to inflict Bleeding on Hit)",
+			predictionStatus="rule",
 			skill=61905,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="physical_witch5_"
 		},
@@ -158575,7 +158699,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2651,
+			group=2656,
 			icon="Art/2DArt/SkillIcons/passives/damage.dds",
 			isAscendancyStart=true,
 			name="Knight",
@@ -158602,7 +158726,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2652,
+			group=2657,
 			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds",
 			name="Glory Generation",
 			nodeOverlay={
@@ -158629,7 +158753,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2653,
+			group=2658,
 			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianAlliesGainAttack.dds",
 			isNotable=true,
 			name="Glorious Entrance",
@@ -158661,7 +158785,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2654,
+			group=2659,
 			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds",
 			name="Glory Generation",
 			nodeOverlay={
@@ -158692,7 +158816,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2655,
+			group=2660,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonSpeedBloodlustedEnemy.dds",
 			isMultipleChoice=true,
 			isNotable=true,
@@ -158720,7 +158844,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2656,
+			group=2661,
 			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds",
 			name="Banner Duration",
 			nodeOverlay={
@@ -158763,7 +158887,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2657,
+			group=2662,
 			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds",
 			isMultipleChoice=true,
 			isNotable=true,
@@ -158791,7 +158915,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2658,
+			group=2663,
 			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds",
 			name="Armour and Evasion",
 			nodeOverlay={
@@ -158818,7 +158942,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2659,
+			group=2664,
 			icon="Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBlockChance.dds",
 			isNotable=true,
 			name="Honourbound",
@@ -158848,7 +158972,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2660,
+			group=2665,
 			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds",
 			name="Empowered Attack Damage",
 			nodeOverlay={
@@ -158871,7 +158995,7 @@ return {
 			ascendancyName="Knight",
 			connections={
 			},
-			group=2661,
+			group=2666,
 			icon="Art/2DArt/SkillIcons/passives/Shaman/ShamanPickEleDmg.dds",
 			isNotable=true,
 			name="Bound by Oath",
@@ -158899,7 +159023,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2662,
+			group=2667,
 			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds",
 			name="Companion Damage",
 			nodeOverlay={
@@ -158922,7 +159046,7 @@ return {
 			ascendancyName="Knight",
 			connections={
 			},
-			group=2663,
+			group=2668,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerCompanionDmgWeapon.dds",
 			isNotable=true,
 			name="Esteemed Mentor",
@@ -158946,7 +159070,7 @@ return {
 			ascendancyName="Knight",
 			connections={
 			},
-			group=2664,
+			group=2669,
 			icon="Art/2DArt/SkillIcons/passives/Warbringer/WarbringerCanBlockAllDamageShieldNotRaised.dds",
 			isNotable=true,
 			name="Righteous Bastion",
@@ -158974,7 +159098,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2665,
+			group=2670,
 			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianNode.dds",
 			name="Block",
 			nodeOverlay={
@@ -158997,7 +159121,7 @@ return {
 			ascendancyName="Knight",
 			connections={
 			},
-			group=2666,
+			group=2671,
 			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds",
 			isMultipleChoiceOption=true,
 			name="Maraketh Standard",
@@ -159021,7 +159145,7 @@ return {
 			ascendancyName="Knight",
 			connections={
 			},
-			group=2667,
+			group=2672,
 			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds",
 			isMultipleChoiceOption=true,
 			name="Karui Standard",
@@ -159045,7 +159169,7 @@ return {
 			ascendancyName="Knight",
 			connections={
 			},
-			group=2668,
+			group=2673,
 			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds",
 			isMultipleChoiceOption=true,
 			name="Vaal Standard",
@@ -159069,7 +159193,7 @@ return {
 			ascendancyName="Knight",
 			connections={
 			},
-			group=2669,
+			group=2674,
 			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds",
 			isMultipleChoiceOption=true,
 			name="Ezomyte Standard",
@@ -159093,7 +159217,7 @@ return {
 			ascendancyName="Knight",
 			connections={
 			},
-			group=2670,
+			group=2675,
 			icon="Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds",
 			isMultipleChoiceOption=true,
 			name="Kalguuran Standard",
@@ -159117,7 +159241,7 @@ return {
 			ascendancyName="Knight",
 			connections={
 			},
-			group=2671,
+			group=2676,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonSpeedBloodlustedEnemy.dds",
 			isMultipleChoiceOption=true,
 			name="Commanding Crusade (option 1)",
@@ -159142,7 +159266,7 @@ return {
 			ascendancyName="Knight",
 			connections={
 			},
-			group=2672,
+			group=2677,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonSpeedBloodlustedEnemy.dds",
 			isMultipleChoiceOption=true,
 			name="Commanding Crusade (option 2)",
@@ -161412,7 +161536,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2700,
+			group=2705,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalistNode.dds",
 			name="Flammability Magnitude",
 			nodeOverlay={
@@ -161491,7 +161615,7 @@ return {
 			name="Mana Flask Recovery",
 			orbit=2,
 			orbitIndex=22,
-			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Small Passives that grant Mana Flask Recovery are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
+			predictionNote="Seen in Act 5 demo G 0:00:13-0:00:37 (medium zoom). 1.0 patch notes: Mana Flask Recovery Rate Passive Skills are now ~2.5 times their value, mostly 25% (was 10%) (was: 10% increased Mana Recovery from Flasks)",
 			predictionStatus="rule",
 			skill=63517,
 			stats={
@@ -163836,11 +163960,11 @@ return {
 			name="Bleed Chance",
 			orbit=7,
 			orbitIndex=20,
-			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot (shifted 51 units)",
-			predictionStatus="same",
+			predictionNote="Seen in poe2db.tw passive-1.0 whole-tree screenshot (shifted 51 units). 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 5% chance to inflict Bleeding on Hit)",
+			predictionStatus="rule",
 			skill=64996,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="physical_witch9"
 		},
@@ -164439,11 +164563,11 @@ return {
 				[1]=-1305.7,
 				[2]=8391.7
 			},
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 67 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 67 units from its 0.5 position. 1.0 patch notes: Sources of Bleeding and Incision were removed from the tree (official 1.0 notes); what replaced it is not given, so '10% increased Magnitude of Bleeding you inflict' stands in (a guess) (was: 5% chance to inflict Bleeding on Hit)",
 			predictionStatus="moved",
 			skill=65322,
 			stats={
-				[1]="5% chance to inflict Bleeding on Hit"
+				[1]="10% increased Magnitude of Bleeding you inflict"
 			},
 			stringId="bleed10"
 		},
@@ -164744,7 +164868,7 @@ return {
 			ascendancyName="Blood Mage",
 			connections={
 			},
-			group=2711,
+			group=2716,
 			icon="Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageSaguineTides.dds",
 			isNotable=true,
 			name="Sanguine Tides",
