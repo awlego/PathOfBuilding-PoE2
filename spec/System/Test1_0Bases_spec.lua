@@ -75,8 +75,8 @@ describe("1.0 weapon base changes", function()
 	end)
 
 	it("round shields grant Parry", function()
-		assert.are.equals("Grants Skill: Parry", data.itemBases["Hardwood Targe"].implicit)
-		assert.are.equals("Grants Skill: Raise Shield", data.itemBases["Splintered Tower Shield"].implicit)
+		assert.are.equals("Grants Skill: Level (1-20) Parry", data.itemBases["Hardwood Targe"].implicit)
+		assert.are.equals("Grants Skill: Level (1-20) Raise Shield", data.itemBases["Splintered Tower Shield"].implicit)
 	end)
 
 	it("parses the new implicit lines", function()

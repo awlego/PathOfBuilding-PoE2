@@ -92,7 +92,7 @@ describe("1.0 mechanics, second pass", function()
 		for name, base in pairs(bases) do
 			if base.itemClass == "Round Shield" then
 				assert.are.equals("Shield", base.type)
-				assert.is_truthy(base.implicit and base.implicit:match("Grants Skill: Parry"), name)
+				assert.is_truthy(base.implicit and base.implicit:match("Grants Skill: Level %(1%-20%) Parry"), name)
 			end
 		end
 	end)
