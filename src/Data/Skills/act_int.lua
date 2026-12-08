@@ -18116,7 +18116,7 @@ skills["SummonSkeletalArsonistsPlayer"] = {
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
 				{ "minion_base_resummon_time_ms", 12000 },
-				{ "skeletal_graft_buff_effect_magnitude", 15 },
+				{ "skeletal_graft_buff_effect_magnitude", 20 },
 			},
 			stats = {
 				"is_resummoning_minion",
@@ -18240,7 +18240,7 @@ skills["SummonSkeletalBrutesPlayer"] = {
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
 				{ "minion_base_resummon_time_ms", 12000 },
-				{ "skeletal_graft_buff_effect_magnitude", 60 },
+				{ "skeletal_graft_buff_effect_magnitude", 25 },
 			},
 			stats = {
 				"is_resummoning_minion",
@@ -18364,7 +18364,7 @@ skills["SummonSkeletalClericsPlayer"] = {
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
 				{ "minion_base_resummon_time_ms", 12000 },
-				{ "skeletal_graft_buff_effect_magnitude", 30 },
+				{ "skeletal_graft_buff_effect_magnitude", 15 },
 			},
 			stats = {
 				"is_resummoning_minion",
@@ -18488,7 +18488,7 @@ skills["SummonSkeletalFrostMagesPlayer"] = {
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
 				{ "minion_base_resummon_time_ms", 12000 },
-				{ "skeletal_graft_buff_effect_magnitude", 35 },
+				{ "skeletal_graft_buff_effect_magnitude", 10 },
 			},
 			stats = {
 				"is_resummoning_minion",
@@ -18621,7 +18621,7 @@ skills["SummonSkeletalReaversPlayer"] = {
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
 				{ "minion_base_resummon_time_ms", 12000 },
-				{ "skeletal_graft_buff_effect_magnitude", 6 },
+				{ "skeletal_graft_buff_effect_magnitude", 20 },
 				{ "attack_speed_+%_per_rage", 3 },
 			},
 			stats = {
@@ -18745,7 +18745,7 @@ skills["SummonSkeletalSnipersPlayer"] = {
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
 				{ "minion_base_resummon_time_ms", 12000 },
-				{ "skeletal_graft_buff_effect_magnitude", 15 },
+				{ "skeletal_graft_buff_effect_magnitude", 25 },
 			},
 			stats = {
 				"is_resummoning_minion",
@@ -18869,7 +18869,7 @@ skills["SummonSkeletalStormMagesPlayer"] = {
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
 				{ "minion_base_resummon_time_ms", 12000 },
-				{ "skeletal_graft_buff_effect_magnitude", 25 },
+				{ "skeletal_graft_buff_effect_magnitude", 20 },
 			},
 			stats = {
 				"is_resummoning_minion",
@@ -18996,7 +18996,7 @@ skills["SummonSkeletalWarriorsPlayer"] = {
 				{ "minion_base_resummon_time_ms", 12000 },
 				{ "first_X_minions_have_0_base_spirit_reservation", 2 },
 				{ "skill_desired_initial_amount", 2 },
-				{ "skeletal_graft_buff_effect_magnitude", 15 },
+				{ "skeletal_graft_buff_effect_magnitude", 10 },
 			},
 			stats = {
 				"is_resummoning_minion",

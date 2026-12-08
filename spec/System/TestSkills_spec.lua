@@ -1351,7 +1351,8 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 		local baseFireball = build.calcsTab.mainOutput.TotalDPS
 
-		build.skillsTab:PasteSocketGroup("Skeletal Storm Mage 20/0  1")
+		-- 1.0 preview: Storm Mages grant Mana Regeneration, Frost Mages Damage as extra Cold
+		build.skillsTab:PasteSocketGroup("Skeletal Frost Mage 20/0  1")
 		runCallback("OnFrame")
 
 		-- if one works they all do, surely
