@@ -172,7 +172,7 @@ Variant: Pre 0.1.1
 Variant: Current
 Variant: 1.0 (Preview)
 Implicits: 1
-{variant:3}Grants Skill: Level (1-20) Chandler's Flame
+{variant:3}Grants Skill: Level (1-20) Candlemaker's Incinerate
 (50-80)% increased Energy Shield
 {variant:2}(20-40)% increased Fire Damage
 {variant:3}(30-50)% increased Fire Damage

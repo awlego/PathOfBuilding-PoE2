@@ -566,12 +566,12 @@ gems["Metadata/Items/Gems/SkillGemFirewalker"] = {
 	naturalMaxLevel = 20,
 }
 
-gems["Metadata/Items/Gems/SkillGemChandlersFlame"] = {
-	name = "Chandler's Flame",
-	baseTypeName = "Chandler's Flame",
-	gameId = "Metadata/Items/Gems/SkillGemChandlersFlame",
-	variantId = "ChandlersFlame",
-	grantedEffectId = "ChandlersFlamePlayer",
+gems["Metadata/Items/Gems/SkillGemCandlemakersIncinerate"] = {
+	name = "Candlemaker's Incinerate",
+	baseTypeName = "Candlemaker's Incinerate",
+	gameId = "Metadata/Items/Gems/SkillGemCandlemakersIncinerate",
+	variantId = "CandlemakersIncinerate",
+	grantedEffectId = "CandlemakersIncineratePlayer",
 	tags = { grants_active_skill = true, spell = true, fire = true, channelling = true, area = true },
 	gemType = "Spell",
 	tagString = "Spell, Fire, Channel, Area",
