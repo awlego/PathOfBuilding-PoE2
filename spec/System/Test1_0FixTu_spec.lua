@@ -28,4 +28,43 @@ describe("1.0 fixes (fixtu)", function()
 		assert.is_true(output.ManaRecovery > 0)
 		assert.are.near(output.ManaRecovery * 0.30, output.LifeRecovery, 0.01)
 	end)
+
+	local function parse(line)
+		modLib.parseModCache[line] = nil
+		return modLib.parseMod(line)
+	end
+
+	it("knows the tree's additional Aftershock chance lines (display only)", function()
+		for _, line in ipairs({
+			"20% chance for Mace Slam Skills you use yourself to cause an additional Aftershock",
+			"15% chance for Shapeshift Slam Skills you use yourself to cause an additional Aftershock",
+			"25% chance for Slam Skills you use yourself to cause an additional Aftershock",
+			"5% chance for Slam Skills to cause an additional Aftershock",
+			"Slams have 20% chance to cause an additional Aftershock",
+		}) do
+			local mods, extra = parse(line)
+			assert.are.same({}, mods, line)
+			assert.is_nil(extra, line)
+		end
+	end)
+
+	it("reads 'within 2 metres' as the old Close Range condition", function()
+		local mods, extra = parse("15% increased Melee Damage with Hits within 2 metres")
+		assert.is_nil(extra)
+		assert.are.equals("Damage", mods[1].name)
+		assert.are.same({ type = "Condition", var = "AtCloseRange" }, mods[1][1])
+
+		mods, extra = parse("3% increased Attack Speed per Enemy within 2 metres")
+		assert.is_nil(extra)
+		assert.are.same({ type = "Condition", var = "AtCloseRange" }, mods[1][1])
+		assert.are.same({ type = "Multiplier", var = "NearbyEnemies" }, mods[1][2])
+
+		mods, extra = parse("16% increased Accuracy Rating within 2 metres")
+		assert.is_nil(extra)
+		assert.are.equals("AccuracyVsEnemy", mods[1].name)
+
+		-- "against enemies within N metres" keeps its distance check
+		mods = parse("30% increased Stun Buildup against enemies within 2 metres")
+		assert.are.equals("MultiplierThreshold", mods[1][1].type)
+	end)
 end)
