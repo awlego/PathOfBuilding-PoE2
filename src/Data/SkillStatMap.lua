@@ -3176,6 +3176,16 @@ return function(mod, flag, skill)
 ["multishot_empowered_skill_all_damage_%_to_gain_as_cold"] = {
 	mod("DamageGainAsCold", "BASE", nil, ModFlag.Projectile, 0, { type = "Condition", var = "EmpoweredByPrimalBounty" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Primal Bounty" }),
 },
+-- Unbound Avatar (1.0 preview): more Elemental Damage, and all Damage contributes to Elemental Ailments, while Unbound
+["ailment_bearer_elemental_damage_+%_final"] = {
+	mod("ElementalDamage", "MORE", nil, 0, 0, { type = "Condition", var = "Unbound" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Unbound Avatar" }),
+},
+["unbound_avatar_all_damage_contributes_to_elemental_ailments"] = {
+	flag("CanShock", { type = "Condition", var = "Unbound" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Unbound Avatar" }),
+	flag("CanIgnite", { type = "Condition", var = "Unbound" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Unbound Avatar" }),
+	flag("CanChill", { type = "Condition", var = "Unbound" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Unbound Avatar" }),
+	flag("CanFreeze", { type = "Condition", var = "Unbound" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Unbound Avatar" }),
+},
 -- Display only
 ["quality_display_base_additional_arrows_is_gem"] = {
 	-- Display only
