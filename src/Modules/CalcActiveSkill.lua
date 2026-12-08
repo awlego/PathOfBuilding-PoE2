@@ -771,7 +771,9 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 			skillModList:NewMod("Damage", "MORE", -100 * activeSkill.actor.minionData.damageFixup, "Damage Fixup", ModFlag.Attack)
 			skillModList:NewMod("Speed", "MORE", 100 * activeSkill.actor.minionData.damageFixup, "Damage Fixup", ModFlag.Attack)
 		elseif activeSkill.actor.minionData.damage ~= 1 then
-			skillModList:NewMod("AddedDamage", "MORE", (activeSkill.actor.minionData.damage - 1) * 100, activeSkill.actor.minionData.name .." Damage Multiplier", ModFlag.Attack, { type = "SkillName", skillNameList = { "Spectre", "Companion" }, partialMatch = true, summonSkill = true, neg = true })
+			-- 1.0: "High-power Minions are intended to gain more benefit from flat added Attack Damage than weaker ones. Due to an
+			-- unrelated bug, this was not applying to Spectres and Tamed Beasts. This has now been fixed" (Quadrillas gain 100% more)
+			skillModList:NewMod("AddedDamage", "MORE", (activeSkill.actor.minionData.damage - 1) * 100, activeSkill.actor.minionData.name .." Damage Multiplier", ModFlag.Attack)
 		end
 	end
 	if skillModList:Flag(activeSkill.skillCfg, "DisableSkill") and not skillModList:Flag(activeSkill.skillCfg, "EnableSkill") then
@@ -1105,8 +1107,11 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 			end
 			local attackTime = minion.minionData.attackTime
 			local damageTable = (monsterDamage or minion.minionData.hostile) and env.data.monsterDamageTable or env.data.monsterAllyDamageTable
-			minion.hiddenDamageFixup = monsterDamage and (round(env.data.monsterAllyDamageTable[minion.level] / damageTable[minion.level] * data.misc.SpectreBeastDamageFixup, 2) - 1) or 0
-			local damage = floor(damageTable[minion.level]) * minion.minionData.damage
+			-- 1.0: "Calculations intended to set the base Physical Attack Damage of a Spectre or Tamed Beast were instead applying to
+			-- all of their damage." The ally/monster damage table ratio now only sets their base Attack damage; it no longer
+			-- multiplies Spell damage or flat added damage. The server-side 25% more damage still applies to all damage.
+			minion.hiddenDamageFixup = monsterDamage and (data.misc.SpectreBeastDamageFixup - 1) or 0
+			local damage = floor((monsterDamage and env.data.monsterAllyDamageTable or damageTable)[minion.level]) * minion.minionData.damage
 			if not minion.minionData.baseDamageIgnoresAttackSpeed then -- minions with this flag do not factor attack time into their base damage
 				 damage = damage * attackTime
 			end

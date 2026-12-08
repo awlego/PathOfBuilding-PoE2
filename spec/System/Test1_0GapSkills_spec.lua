@@ -123,6 +123,20 @@ describe("Official 1.0 notes, round 2: skill and support gaps", function()
 		assert.is_true((out.AverageHit or 0) > 0)
 	end)
 
+	it("scales only a Spectre's base Attack damage by level, and its added damage by its power", function()
+		build.skillsTab:PasteSocketGroup("Spectre: Quadrilla 20/0  1")
+		local _, skill = rebuild()
+		local minion = skill.minion
+		local minionData = data.minions["Metadata/Monsters/Quadrilla/Quadrilla"]
+		local damage = math.floor(data.monsterAllyDamageTable[minion.level]) * minionData.damage
+		assert.are.equals(math.floor(damage * (1 - minionData.damageSpread)), minion.weaponData1.PhysicalMin)
+		-- only the server-side 25% more is left as an all-damage multiplier
+		assert.are.near(0.25, minion.hiddenDamageFixup, 0.0001)
+		-- "Quadrillas gain 100% more added damage"
+		local minionSkill = minion.mainSkill or minion.activeSkillList[1]
+		assert.are.near(2, minionSkill.skillModList:More(minionSkill.skillCfg, "AddedDamage"), 0.0001)
+	end)
+
 	it("adds up to 0.5 s to Leap Slam's attack time by distance, 50% by default", function()
 		build.itemsTab:CreateDisplayItemFromRaw("New Item\nPlated Mace")
 		build.itemsTab:AddDisplayItem()
