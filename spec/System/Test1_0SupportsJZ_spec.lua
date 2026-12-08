@@ -21,10 +21,10 @@ describe("1.0 support gem changes (Jagged Ground ... Xibaqua's Rending)", functi
 
 	it("renames gems and keeps their ids", function()
 		local renames = {
-			SupportJaggedGroundPlayerTwo = "Fractured Ground",
-			SupportOverchargePlayer = "Overamplify",
+			SupportJaggedGroundPlayerTwo = "Tectonic Ground",
+			SupportOverchargePlayer = "Overamplification",
 			SupportPinPlayer = "Pin",
-			SupportNovaProjectilesTwoPlayer = "Projectile Burst",
+			SupportNovaProjectilesTwoPlayer = "Burst Nova",
 			SupportProjectileAccelerationPlayerTwo = "Phasing",
 			SupportProjectileDecelerationPlayer = "Heavy Projectiles I",
 			SupportProjectileDecelerationPlayerTwo = "Heavy Projectiles II",

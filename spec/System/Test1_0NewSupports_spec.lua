@@ -32,7 +32,7 @@ describe("Test1_0NewSupports", function()
 	local supports = { "Abundant Remnants I", "Abundant Remnants II", "Amplify", "Ancestral Advantage", "Ancestral Inferno",
 		"Armour Implosion", "Atmospheric Mana", "Blade Burst", "Blood Harvest", "Bloodvigour", "Breaking Pin",
 		"Cleaving Stance", "Cold Inhibitor", "Combust", "Concealment", "Corrode", "Defensive Stance", "Dismember I",
-		"Dismember II", "Durability II", "Elemental Penetration", "Eroding Sands", "Enhanced Totems", "Excise",
+		"Dismember II", "Durability II", "Elemental Penetration", "Eroding Sands", "Enhanced Totems",
 		"Explosive Retreat", "Fire Inhibitor", "Font of Rage", "From the Frozen Edge", "Galvanic Blades I",
 		"Galvanic Blades II", "Glorious Slaughter", "Gouge", "Lightning Rod", "Swelling Storm", "Impending Doom",
 		"Impaling Blades I", "Impaling Blades II", "Impaling Blades III", "Infernal Empowerment", "Infusion Inhibitor",

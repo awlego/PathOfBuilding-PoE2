@@ -1556,11 +1556,20 @@ function SkillsTabClass:FindSkillGem(nameSpec)
 		"^"..nameSpec:gsub(" ",""):gsub("%a", ".*%0"), -- Global abbreviation ("CtoF" -> "Cold to Fire")
 		"^"..nameSpec:gsub(" ",""):gsub("%a", function(a) return ".*".."["..a:upper()..a:lower().."]" end), -- Case insensitive global abbreviation ("ctof" -> "Cold to Fire")
 	}
+	-- A support and an active gem can share a name (1.0: Elemental Conflux); "<Name> Support" picks the support,
+	-- and the plain name picks the active gem
+	local baseNameGem = self.build.data.gems[self.build.data.gemForBaseName[nameSpec:lower()] or ""]
+	if baseNameGem and nameSpec:lower():match(" support$") then
+		return nil, baseNameGem
+	end
 	for i, pattern in ipairs(patternList) do
 		local foundGemData
 		for gemId, gemData in pairs(self.build.data.gems) do
 			if (" "..gemData.name):match(pattern) then
 				if foundGemData then
+					if i == 1 and baseNameGem then
+						return nil, baseNameGem
+					end
 					return "Ambiguous gem name '" .. nameSpec .. "': matches '" .. foundGemData.name .. "', '" .. gemData.name .. "'"
 				end
 				foundGemData = gemData

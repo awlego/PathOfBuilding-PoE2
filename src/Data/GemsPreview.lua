@@ -436,7 +436,7 @@ end
 
 -- 1.0 patch notes: gem gap-fill, round two (see the matching section of Data/Skills/act_preview.lua). Break Endurance and
 -- Break Posture are the 0.5 export's entries (removed in 9c93232fb), with Break Endurance moved into the Armour Break
--- family by the notes; Dreamer's Knell and Arctic Spark (Empowered Sparks II) are from poe2db.tw.
+-- family by the notes; Dreamer's Knell and Polar Sparks (Empowered Sparks II) are from poe2db.tw.
 gems["Metadata/Items/Gems/SkillGemEnduranceChargeOnArmourBreakSupport"] = {
 	name = "Break Endurance",
 	gameId = "Metadata/Items/Gem/SupportGemBreakEndurance",
@@ -498,7 +498,7 @@ gems["Metadata/Items/Gems/SkillGemDreamersKnellSupport"] = {
 	naturalMaxLevel = 1,
 }
 gems["Metadata/Items/Gems/SkillGemEmpoweredSparksSupportTwo"] = {
-	name = "Arctic Spark",
+	name = "Polar Sparks",
 	gameId = "Metadata/Items/Gems/SupportGemEmpoweredSparksTwo",
 	variantId = "EmpoweredSparksSupportTwo",
 	grantedEffectId = "SupportEmpoweredSparksPlayerTwo",

@@ -1,5 +1,5 @@
 -- 1.0 patch notes, gem gap-fill round two: gems the export lacks (Break Endurance, Break Posture, Dreamer's Knell,
--- Arctic Spark) and the newly calculated Charge Inhibitor, Perfection and Tasalio's Rhythm values
+-- Polar Sparks) and the newly calculated Charge Inhibitor, Perfection and Tasalio's Rhythm values
 -- (Data/Skills/act_preview.lua "1.0 patch notes: gem gap-fill (round two)", Data/Skills/sup_dex.lua).
 describe("Test1_0GemGapFill", function()
 	before_each(function()
@@ -39,7 +39,7 @@ describe("Test1_0GemGapFill", function()
 	end
 
 	it("has the support gems the notes bring back or rename", function()
-		for _, name in ipairs({ "Break Endurance", "Break Posture", "Dreamer's Knell", "Arctic Spark" }) do
+		for _, name in ipairs({ "Break Endurance", "Break Posture", "Dreamer's Knell", "Polar Sparks" }) do
 			local gem = findGem(name)
 			assert.is_not_nil(gem, name)
 			assert.is_true(gem.grantedEffect.support, name)
