@@ -1196,6 +1196,7 @@ return {
 		{ breakdown = "MainHand.IgniteDPS" },
 		{ breakdown = "OffHand.IgniteDPS" },
 	}, },
+	{ label = "Armour Break /s", haveOutput = "IgniteArmourBreakPerSecond", { format = "{1:output:IgniteArmourBreakPerSecond}", { breakdown = "IgniteArmourBreakPerSecond" } } },
 	{ label = "Burning Ground", haveOutput = "BurningGroundFromIgnite", { format = "{0:output:BurningGroundDPS}", { breakdown = "BurningGroundDPS" } } },
 	{ label = "Ignite Duration", { format = "{2:output:IgniteDuration}s",
 		{ breakdown = "IgniteDuration" },

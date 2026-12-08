@@ -7197,6 +7197,12 @@ skills["HammerOfTheGodsPlayer"] = {
 			label = "Hammer of the Gods",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "hammer_of_the_gods",
+			statMap = {
+				-- 1.0 notes: "Hammer of the Gods: Hammerfall duration is now unscalable."
+				["hammer_of_the_gods_hammerfall_duration_is_unscalable"] = {
+					skill("durationUnscalable", true),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				area = true,
@@ -7214,6 +7220,7 @@ skills["HammerOfTheGodsPlayer"] = {
 				{ "active_skill_generates_mp_%_glory_per_heavy_stun", 100 },
 			},
 			stats = {
+				"hammer_of_the_gods_hammerfall_duration_is_unscalable",
 				"is_area_damage",
 				"can_perform_skill_while_moving",
 				"global_always_hit",
@@ -13784,6 +13791,7 @@ skills["MoltenBlastPlayer"] = {
 			statMap = {
 				["molten_blast_ignite_damage_%_dealt_as_armour_break"] = {
 					flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
+					mod("IgniteDamageAsArmourBreak", "BASE", nil),
 				},
 			},
 			baseFlags = {
