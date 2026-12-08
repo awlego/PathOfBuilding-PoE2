@@ -19932,6 +19932,8 @@ skills["SoulrendPlayer"] = {
 			-- No numbers were given (Soul Extraction's are in act_preview.lua); the Decay engine is the mech package's.
 			label = "Against a target with Decay",
 			previewUnknown = true,
+			requireCondition = "EnemyDecaying",
+			requireConditionLabel = "An enemy affected by Decay",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "soulrend",
 			baseFlags = {
