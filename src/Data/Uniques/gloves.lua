@@ -24,10 +24,12 @@ Implicits: 1
 Dreadfist
 Bolstered Mitts
 League: Dawn of the Hunt
+Variant: Current
+Variant: 1.0 (Preview)
 (60-100)% increased Armour
 (20-30)% increased Critical Damage Bonus
 Critical Hits inflict Impale
-Critical Hits cannot Extract Impale
+{variant:1}Critical Hits cannot Extract Impale
 (20-31) to (32-49) Physical Thorns damage
 ]],[[
 Facebreaker
@@ -383,7 +385,8 @@ Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
 Adds 1 to 10 Lightning Damage to Attacks per 20 Intelligence
 ]],[[
 Killjoy
-Linen Wraps
+{variant:1,2}Linen Wraps
+{variant:3}Buckled Wraps
 Variant: Pre 0.1.1
 Variant: Current
 Variant: 1.0 (Preview)

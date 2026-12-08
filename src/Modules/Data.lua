@@ -346,8 +346,8 @@ data.misc = { -- magic numbers
 -- The player-side Command Skill line is not restricted to Undead Minions' Command Skills.
 data.archonOfUndeathStats = {
 	"Undead Minions deal 25% more Damage",
+	-- 1.0: only Command Skills of Undead Minions (the 0.5 player-side copy of this line would count the same cooldown twice)
 	"Undead Minions have 100% increased Cooldown Recovery Rate for Command Skills",
-	"100% increased Cooldown Recovery Rate for Command Skills",
 	"Temporary Minion Skills have 100% more Limit of Minions summoned",
 }
 -- The buff also has "10% reduced Movement Speed Penalty with Command Skills", which has no calculation

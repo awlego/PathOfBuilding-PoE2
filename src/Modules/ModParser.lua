@@ -1578,6 +1578,8 @@ local modTagList = {
 	["per enemy killed by you or your totems recently"] = { tag = { type = "Multiplier", varList = { "EnemyKilledRecently","EnemyKilledByTotemsRecently" } } },
 	["per nearby enemy, up to %+?(%d+)%%"] = function(num) return { tag = { type = "Multiplier", var = "NearbyEnemies", limit = num, limitTotal = true } } end,
 	["per enemy in close range"] = { tagList = { { type = "Condition", var = "AtCloseRange" }, { type = "Multiplier", var = "NearbyEnemies" } } },
+	-- 1.0 drops the "Close Range" wording for "2 metres" (guessed phrasing; same condition)
+	["per enemy within 2 metres"] = { tagList = { { type = "Condition", var = "AtCloseRange" }, { type = "Multiplier", var = "NearbyEnemies" } } },
 	["to you and allies"] = { },
 	["for each impale on enemy"] = { tag = { type = "Multiplier", var = "ImpaleStacks", actor = "enemy" } },
 	["per impale on enemy"] = { tag = { type = "Multiplier", var = "ImpaleStacks", actor = "enemy" } },
@@ -2110,6 +2112,7 @@ local modTagList = {
 	["if you've dodge rolled recently"] = { tag = { type = "Condition", var = "DodgeRolledRecently" } },
 	-- Enemy status conditions
 	["at close range"] = { tag = { type = "Condition", var = "AtCloseRange" } },
+	["within 2 metres"] = { tag = { type = "Condition", var = "AtCloseRange" } }, -- 1.0 wording for Close Range
 	["against rare [ao][nr]d? unique enemies"] = { tag = { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" } },
 	["by s?l?a?i?n? rare [ao][nr]d? unique enemies"] = { tag = { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" } },
 	["against unique enemies"] = { tag = { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" } },
@@ -2707,7 +2710,7 @@ local specialModList = {
 	["recover (%d+)%% of maximum life and (%d+)%% of maximum mana when you place a banner"] = { },
 	["remove all damaging ailments from you when you place a banner"] = { },
 	["life flasks used on you grant guard equal to (%d+)%% of the flask's life recovery for (%d+) seconds"] = { },
-	["(%d+)%% of mana recovery from flasks also applies to life"] = { },
+	["(%d+)%% of mana recovery from flasks also applies to life"] = function(num) return { mod("ManaFlaskRecoveryAppliesToLife", "BASE", num) } end,
 	["impales inflicted on targets pinned by you have (%d+)%% increased magnitude"] = function(num) return {
 		mod("ImpaleEffect", "INC", num, { type = "ActorCondition", actor = "enemy", var = "Pinned" }),
 	} end,
@@ -2764,6 +2767,8 @@ local specialModList = {
 	["off hand accuracy is equal to main hand accuracy while wielding a sword"] = { flag("Condition:OffHandAccuracyIsMainHandAccuracy", { type = "Condition", var = "UsingSword" }) },
 	["(%d+)%% increased accuracy rating at close range"] = function(num) return { mod("AccuracyVsEnemy", "INC", num, { type = "Condition", var = "AtCloseRange" } ) } end,
 	["(%d+)%% more accuracy rating at close range"] = function(num) return { mod("AccuracyVsEnemy", "MORE", num, { type = "Condition", var = "AtCloseRange" } ) } end,
+	["(%d+)%% increased accuracy rating within 2 metres"] = function(num) return { mod("AccuracyVsEnemy", "INC", num, { type = "Condition", var = "AtCloseRange" } ) } end,
+	["(%d+)%% more accuracy rating within 2 metres"] = function(num) return { mod("AccuracyVsEnemy", "MORE", num, { type = "Condition", var = "AtCloseRange" } ) } end,
 	["(%d+)%% increased accuracy rating against unique enemies"] = function(num) return { mod("AccuracyVsEnemy", "INC", num, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" } ) } end,
 	["(%d+)%% more accuracy rating against unique enemies"] = function(num) return { mod("AccuracyVsEnemy", "MORE", num, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" } ) } end,
 	["(%d+)%% chance to defend with (%d+)%% of armour"] = function(numChance, _, numArmourMultiplier) return {
@@ -3736,6 +3741,10 @@ local specialModList = {
 	["grants skill: shrapnel trap"] = { }, -- Display-only; predicted 1.0 trap bases grant it through CharacterMeleeSkills (Modules/Data.lua).
 	-- Display-only 1.0 mace base implicits (no calc support for Aftershock chance, flat armour break or Sundered Armour).
 	["empowered slams have (%d+)%% chance to cause an aftershock"] = { },
+	["only one instance of this flask's effect can be active at a time"] = { }, -- 1.0 Melting Maelstrom (display only)
+	["(%d+)%% chance for .- skills you use yourself to cause an additional aftershock"] = { },
+	["(%d+)%% chance for .- skills to cause an additional aftershock"] = { },
+	["slams have (%d+)%% chance to cause an additional aftershock"] = { },
 	["hits break (%d+) armour"] = { },
 	["(%d+)%% chance to inflict sundered armour when hitting enemies with fully broken armour"] = { },
 	["grants skill: (%D+)"] = function(_, skill) return grantedExtraSkill(skill, 1) end,

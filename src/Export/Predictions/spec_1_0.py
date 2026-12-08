@@ -529,8 +529,9 @@ STAT_RULES = [
     {"kinds": ("small", "notable"), "match": r"chance to Impale\b", "to": None,
      "stand_in": {"small": "12% increased Impale Magnitude", "notable": "30% increased Impale Magnitude"},
      "note": "Chance to Impale was removed from the tree"},
-    # sources = lines that inflict Armour Break; "Break X% increased Armour" (more break from what already breaks) stays
-    {"kinds": ("small", "notable"), "match": r"\bBreak Armour (?:on|equal to)\b", "to": None,
+    # sources = lines that inflict Armour Break ("Break Armour on/equal to ...", "Break N% of Armour on <event>");
+    # "Break X% increased Armour" (more break from what already breaks) stays
+    {"kinds": ("small", "notable"), "match": r"\bBreak (?:Armour (?:on|equal to)|\d+% of Armour on)\b", "to": None,
      "stand_in": {"small": "20% increased Damage against Enemies with Fully Broken Armour", "notable": "30% increased Damage against Enemies with Fully Broken Armour"},
      "note": "Sources of Armour Break were removed from the tree"},
     {"kinds": ("small", "notable"), "match": r"^(?!Companions).*chance to Poison\b", "to": None,

@@ -52,12 +52,14 @@ Source: Drops from unique{Kosis, The Revelation}
 Variant: Pre 0.2.0
 Variant: Pre 0.4.0
 Variant: Current
+Variant: 1.0 (Preview)
 Effect is not removed when Unreserved Mana is Filled
 (200-250)% increased Duration
 {variant:1,2}Every 3 seconds during Effect, deal 50% of Mana spent in those seconds as Chaos Damage to Enemies within 3 metres
-{variant:3}Every 3 seconds during Effect, deal 100% of Mana spent in those seconds as Chaos Damage to Enemies within 3 metres
+{variant:3,4}Every 3 seconds during Effect, deal 100% of Mana spent in those seconds as Chaos Damage to Enemies within 3 metres
 {variant:1}Recover all Mana when Used
 Deals 25% of current Mana as Chaos Damage to you when Effect ends
+{variant:4}Only one instance of this Flask's Effect can be active at a time
 ]],[[
 Uhtred's Chalice
 Transcendent Mana Flask
