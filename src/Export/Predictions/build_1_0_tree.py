@@ -662,6 +662,59 @@ def swap_places(a, b):
     cur_pos[a], cur_pos[b] = pos(na), pos(nb)
 
 
+def place_free(p, gaps=((260, 110), (220, 90), (180, 70))):
+    """Nearest free spot around p anywhere on the tree (seen or not), plus a passive to link it to with a short,
+    unobstructed line. For nodes the official notes require where the footage shows none."""
+    for min_gap, edge_gap in gaps:
+        for r in (0, 250, 350, 450, 600, 750, 900, 1100, 1300, 1600, 2000):
+            for step in range(1 if r == 0 else 24):
+                ang = step * math.pi / 12
+                q = (p[0] + math.sin(ang) * r, p[1] - math.cos(ang) * r)
+                if clearance(q) < min_gap or edge_clear(q) < edge_gap:
+                    continue
+                targets = sorted((math.dist(q, c), k) for k, c in cur_pos.items() if kind(nodes[k]) in ("small", "notable", "attribute"))[:6]
+                for d, t in targets:
+                    if d > 700:
+                        break
+                    if not any(segment_dist(c, q, cur_pos[t]) < 90 for kk, c in cur_pos.items() if kk != t):
+                        return q, t
+    return None, None
+
+
+def relocate_keystone(k, near, why):
+    """Leave an "Unknown Keystone" on keystone k's footage spot (taking over its group slot and links) and move k to a free spot."""
+    n = nodes[k]
+    ph = str(new_id())
+    nodes[ph] = {"connections": [c for c in n.get("connections", [])], "group": n["group"], "icon": n["icon"], "isKeystone": True,
+                 "name": "Unknown Keystone (%s?)" % n["name"], "orbit": n["orbit"], "orbitIndex": n["orbitIndex"], "skill": int(ph),
+                 "stats": list(n.get("stats", [])), "stringId": "predicted_keystone_%s" % ph}
+    g = groups[n["group"] - 1]
+    g["nodes"] = [int(ph) if str(m) == k else m for m in g["nodes"]]
+    for v in nodes.values():
+        for c in v.get("connections", []):
+            if str(c["id"]) == k:
+                c["id"] = int(ph)
+    mark(ph, "new", (n.get("predictionNote", "") + ". " if n.get("predictionNote") else "") + "Keystone seen here; the footage pass took it for %s" % n["name"])
+    was = cur_pos[k]
+    cur_pos[ph] = was
+    del cur_pos[k]
+    q, t = place_free(near)
+    if q is None:
+        raise SystemExit("no free spot near %s for %s" % (near, n["name"]))
+    g2 = new_group(*q)
+    groups[g2 - 1]["nodes"].append(int(k))
+    n["group"], n["orbit"], n["orbitIndex"], n["connections"] = g2, 0, 0, []
+    connect(k, t)
+    cur_pos[k] = pos(n)
+    n["predictionFrom"] = [round(pos05[k][0], 1), round(pos05[k][1], 1)]
+    mark(k, "guess", why)
+    log.append("keystone %-26s moved from the footage spot (%d, %d) to a guessed free spot (%d, %d), linked to %s  [guess]"
+               % (n["name"], was[0], was[1], q[0], q[1], nodes[t].get("name")))
+
+
+for nid, near, why in getattr(spec, "KEYSTONE_RELOCATE", []):
+    relocate_keystone(str(nid), near, why)
+
 for nid, (x, y), why in getattr(spec, "KEYSTONE_SWAPS", []):
     a = str(nid)
     b = min((k for k, v in nodes.items() if on_tree(v) and kind(v) == "keystone" and str(v.get("name", "")).startswith("Unknown")),
@@ -706,7 +759,10 @@ for nid, entry in spec.REWORKS.items():
     n = nodes[k]
     log.append("rework   %-26s %s -> %s  [%s]" % (n["name"], " / ".join(n["stats"]), " / ".join(entry["stats"]), entry["evidence"]))
     n["stats"] = list(entry["stats"])
-    mark(k, "rule", "Reworked: %s" % entry["evidence"])
+    if n.get("predictionStatus") == "guess":  # moved by guess as well: keep that note
+        n["predictionNote"] += ". Reworked: %s" % entry["evidence"]
+    else:
+        mark(k, "rule", "Reworked: %s" % entry["evidence"])
 
 # ======================================================================= 4. rules
 CRIT_LINE = re.compile(r"Critical Hit Chance")
@@ -936,6 +992,43 @@ for g, k, _ in chosen:
                 "name": "Jewel Socket", "orbit": n["orbit"], "orbitIndex": n["orbitIndex"], "skill": int(k), "stats": [],
                 "stringId": "predicted_jewel_slot_" + k}
     mark(k, "guess", "Guessed jewel socket (replaces the small passive %s). Outside the footage, sockets are spread over clusters at the density seen inside it" % n.get("name"))
+# The whole tree is seen now, so sockets still missing from the stated count (the footage missed them) are added as new nodes
+# "behind Notables" (official 1.0 notes): behind the notable farthest from every socket, pointing away from the tree's centre.
+behind = []
+refresh_positions()
+for _ in range(want - len(chosen)):
+    taken = [cur_pos[k] for k, v in nodes.items() if on_tree(v) and v.get("isJewelSocket") and v.get("name") == "Jewel Socket"]
+    cands = sorted(((min(math.dist(cur_pos[k], p) for p in taken), k) for k, v in nodes.items()
+                    if on_tree(v) and kind(v) == "notable" and not v.get("ascendancyName") and len(adj[k]) <= 2
+                    and math.hypot(*cur_pos[k]) > 3000), reverse=True)
+    spot = None
+    for _, a in cands:
+        ax, ay = cur_pos[a]
+        out = math.atan2(ax, -ay)  # angle as the tree measures it: 0 = up, clockwise
+        for r in (220, 280, 340, 420):
+            for da in (0, 20, -20, 40, -40, 60, -60):
+                ang = out + math.radians(da)
+                q = (ax + math.sin(ang) * r, ay - math.cos(ang) * r)
+                if clearance(q) >= 170 and edge_clear(q) >= 70 and not any(segment_dist(c, q, cur_pos[a]) < 90 for kk, c in cur_pos.items() if kk != a):
+                    spot = (q, a)
+                    break
+            if spot:
+                break
+        if spot:
+            break
+    if not spot:
+        break
+    q, a = spot
+    k = make_node(q[0], q[1], "socket", None, [], None, "guess",
+                  "Guessed jewel socket: the official 1.0 notes give 63 sockets 'appearing behind Notables', the footage shows %d; added"
+                  " behind %s, the notable farthest from any socket" % (len(sockets_now), nodes[a].get("name")),
+                  "predicted_jewel_slot_behind_%d" % len(behind))
+    connect(k, a)
+    cur_pos[k] = q
+    adj[k].add(a)
+    adj[a].add(k)
+    behind.append(k)
+    log.append("sockets  guessed socket behind %s at (%d, %d)  [official 1.0 notes: 63 sockets]" % (nodes[a].get("name"), q[0], q[1]))
 sockets = sorted(int(k) for k, v in nodes.items() if on_tree(v) and v.get("isJewelSocket"))
 tree["jewelSlots"] = sockets
 sockets = [k for k in sockets if nodes[str(k)].get("name") == "Jewel Socket"]
