@@ -185,7 +185,7 @@ end
 gems["Metadata/Items/Gems/SkillGemMoltenForge"] = singleAttributeGem("Molten Forge", "MoltenForge", "MoltenForgePlayer", "Attack", "AoE, Slam, Trigger, Sustained, Duration", "One Hand Mace, Two Hand Mace", "str")
 gems["Metadata/Items/Gems/SkillGemSoulExtraction"] = singleAttributeGem("Soul Extraction", "SoulExtraction", "SoulExtractionPlayer", "Spell", "AoE, Sustained, Chaos, Duration, Channelling", nil, "int")
 gems["Metadata/Items/Gems/SkillGemSoulExtraction"].tags.spell = true
-gems["Metadata/Items/Gems/SkillGemDemonMagus"] = singleAttributeGem("Demon Magus", "DemonMagus", "DemonMagusPlayer", "Minion", "Minion, Companion, Persistent, Meta", nil, "int")
+gems["Metadata/Items/Gems/SkillGemDemonMagus"] = singleAttributeGem("Summon Demon Magus", "DemonMagus", "DemonMagusPlayer", "Minion", "Minion, Companion, Persistent, Meta", nil, "int")
 gems["Metadata/Items/Gems/SkillGemDemonMagus"].tags.minion = true
 
 -- Support gems. poe2db shows "Support Requirements: +5 Str/Dex/Int"; Tier was not shown, 1 is a placeholder.
@@ -338,10 +338,10 @@ end
 -- 1.0 patch notes: skills granted by new or reworked ascendancy notables (see the "1.0 patch notes: ascendancy changes"
 -- section of Data/Skills/act_preview.lua). Like other ascendancy skills: no gem item, no requirements.
 for _, def in ipairs({
-	{ "Domination", "Domination", "Spell", "Spell, AoE, Curse, Minion, Duration", { "spell", "area", "curse", "minion", "duration" } },
-	{ "BloodVessel", "Blood Vessel", "Spell", "Spell, AoE, Physical, Duration", { "spell", "area", "physical", "duration" } },
-	{ "Flamekeeper", "Flamekeeper", "Minion", "Minion, Companion, Persistent", { "minion", "companion", "persistent" } },
-	{ "WayOfTheDreamer", "Way of the Dreamer", "Spell", "AoE, Travel, Chaos", { "area", "travel", "chaos" } },
+	{ "Dominate", "Dominate", "Spell", "Spell, AoE, Curse, Minion, Duration", { "spell", "area", "curse", "minion", "duration" } },
+	{ "BloodReservoir", "Blood Reservoir", "Spell", "Spell, AoE, Physical, Duration", { "spell", "area", "physical", "duration" } },
+	{ "KeeperOfTheFlame", "Keeper of the Flame", "Minion", "Minion, Companion, Persistent", { "minion", "companion", "persistent" } },
+	{ "DreamersPath", "Dreamer's Path", "Spell", "AoE, Travel, Chaos", { "area", "travel", "chaos" } },
 }) do
 	local tags = { grants_active_skill = true }
 	for _, tag in ipairs(def[5]) do

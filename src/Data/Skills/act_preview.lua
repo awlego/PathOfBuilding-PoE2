@@ -1616,13 +1616,13 @@ previewSkill({
 })
 skills["SoulExtractionPlayer"].skillTypes[SkillType.Attack] = nil
 
--- Demon Magus (level 20): a Reviving Companion that casts socketed Spells. Meta minion mechanics are not modelled.
+-- Summon Demon Magus (level 20; poe2db's "Demon Magus", named by the official 1.0 notes): a Reviving Companion that casts socketed Spells. Meta minion mechanics are not modelled.
 previewSkill({
-	id = "DemonMagusPlayer", name = "Demon Magus", color = 3, weaponTypes = nil,
+	id = "DemonMagusPlayer", name = "Summon Demon Magus", color = 3, weaponTypes = nil,
 	types = { SkillType.Minion, SkillType.Companion, SkillType.Persistent, SkillType.Meta, SkillType.CreatesMinion, SkillType.CreatesDemonMinion },
 	description = "Summon a Reviving Demon Magus which casts socketed Spells." .. P2DB .. "level 20: Cost of Spells cast by the Minion are paid by you; Spells cast by the Minion cost 50% less; the Minion deals 15% more Damage per different socketed Skill. Not modelled.)",
 	spec = { mana = 0 },
-	statSets = { silentStatSet("Demon Magus") },
+	statSets = { silentStatSet("Summon Demon Magus") },
 })
 skills["DemonMagusPlayer"].skillTypes[SkillType.Attack] = nil
 
@@ -2335,33 +2335,33 @@ ascendancySkill({
 
 ----------------------------------------------------------------------------------- 1.0 patch notes: ascendancy changes
 -- Skills granted by the ascendancy notables the 1.0 patch notes add or rework (poe2db.tw/us/Version_1.0.0, translated
--- from the Tencent notes; TreeData/1_0, spec_1_0.ASCENDANCY_PATCHES). The notes describe each skill but give no
+-- from the Tencent notes; names from the official English notes, pathofexile2.com/community/post/683; TreeData/1_0,
+-- spec_1_0.ASCENDANCY_PATCHES). The notes describe each skill but give no
 -- numbers, so every part that would deal damage or grant a buff is a numberless stat set, disabled with a "Preview:"
 -- reason. The Infernal Pact skills of the notes are the Covenants in the Infernalist section below (vaal.tools names).
 local PATCH_NOTES = " (Preview, 1.0 patch notes: "
 
--- Blood Mage: Blood Dominion
+-- Blood Mage: Dominion of Blood ("Blood Dominion" in the translated notes)
 ascendancySkill({
-	id = "DominationPlayer", name = "Domination", color = 3, weaponTypes = nil,
+	id = "DominatePlayer", name = "Dominate", color = 3, weaponTypes = nil,
 	types = { SkillType.Spell, SkillType.Area, SkillType.AppliesCurse, SkillType.Minion, SkillType.CreatesMinion, SkillType.Duration },
-	description = "After a short delay, Curses all targets in an area. Cursed monsters are summoned under your control for a short duration when defeated." .. PATCH_NOTES .. "granted by Blood Dominion. The Curse's effect, the delay and the summoned monsters have no known numbers.)",
+	description = "Curses all targets in an area after a short delay, summoning any slain monsters under your control for a short duration." .. PATCH_NOTES .. "granted by Dominion of Blood. The Curse's effect, the delay and the summoned monsters have no known numbers.)",
 	spec = { mana = 0 },
-	statSets = { unknownStatSet("Domination", { spell = true, area = true, curse = true }) },
+	statSets = { unknownStatSet("Dominate", { spell = true, area = true, curse = true }) },
 })
 
 -- Blood Mage: Blood Barbs (reworked) grants Exsanguinate. The notes' description (chaining tendrils of blood in a cone,
 -- Physical Damage) matches 0.5's exported Exsanguinate (Data/Skills/act_int.lua), so that skill is granted. The notes say
 -- the tendrils inflict Corrupted Blood rather than Bleeding, so its Bleed on Hit is removed there; set the "Enemy
--- Corrupted Blood" config option for the Corrupted Blood effect. The notes' name is a translation of the Chinese one
--- and may not be GGG's English name.
+-- Corrupted Blood" config option for the Corrupted Blood effect. The official English notes confirm the name.
 
--- Blood Mage: Sanguine Tides ("Tide of Blood", reworked)
+-- Blood Mage: Sanguine Tides (reworked; "Tide of Blood" in the translated notes) grants Blood Reservoir ("Blood Vessel")
 ascendancySkill({
-	id = "BloodVesselPlayer", name = "Blood Vessel", color = 3, weaponTypes = nil,
+	id = "BloodReservoirPlayer", name = "Blood Reservoir", color = 3, weaponTypes = nil,
 	types = { SkillType.Spell, SkillType.Damage, SkillType.Physical, SkillType.Area, SkillType.Duration, SkillType.Buff },
-	description = "While active, stores blood equal to a portion of the Life you recover from Leech. When used, violently sprays out the stored blood, damaging nearby enemies over a short duration." .. PATCH_NOTES .. "granted by Sanguine Tides (\"Tide of Blood\"). The stored portion and the damage have no known numbers.)",
+	description = "While active, stores blood equal to a percentage of the Life you recover from Leech. Using this Skill violently expels the stored blood, damaging enemies around you for a short duration." .. PATCH_NOTES .. "granted by Sanguine Tides. The stored portion and the damage have no known numbers.)",
 	spec = { mana = 0 },
-	statSets = { unknownStatSet("Blood Spray", { spell = true, area = true, duration = true }) },
+	statSets = { unknownStatSet("Expelled blood", { spell = true, area = true, duration = true }) },
 })
 
 -- Infernalist: Loyal Hellhound's Infernal Hounds are no longer Companions and have a Command Skill (granted with Summon
@@ -2375,22 +2375,22 @@ local houndCommand = ascendancySkill({
 })
 houndCommand.hidden = true
 
--- Acolyte of Chayula: Order of the Guardians
+-- Acolyte of Chayula: Order of the Keepers ("Order of the Guardians" in the translated notes) grants Keeper of the Flame
 ascendancySkill({
-	id = "FlamekeeperPlayer", name = "Flamekeeper", color = 2, weaponTypes = nil,
+	id = "KeeperOfTheFlamePlayer", name = "Keeper of the Flame", color = 2, weaponTypes = nil,
 	types = { SkillType.Minion, SkillType.Companion, SkillType.Persistent, SkillType.CreatesMinion, SkillType.CreatesCompanion },
-	description = "Summons the Flamekeeper Companion, which attacks using the Quarterstaff socketed in this Skill." .. PATCH_NOTES .. "granted by Order of the Guardians. The Flamekeeper, its reservation and its socketed Quarterstaff are not modelled.)",
+	description = "Grants you a Companion, a Keeper of the Flame, which uses socketed Quarterstaff Attacks." .. PATCH_NOTES .. "granted by Order of the Keepers. The Keeper, its reservation and its socketed Quarterstaff Attacks are not modelled.)",
 	spec = { mana = 0 },
-	statSets = { silentStatSet("Flamekeeper"), unknownStatSet("Flamekeeper Quarterstaff attacks", { attack = true, melee = true }) },
+	statSets = { silentStatSet("Keeper of the Flame"), unknownStatSet("Keeper Quarterstaff attacks", { attack = true, melee = true }) },
 })
 
--- Acolyte of Chayula: Shared Teachings
+-- Acolyte of Chayula: Shared Teachings grants Dreamer's Path ("Way of the Dreamer" in the translated notes)
 ascendancySkill({
-	id = "WayOfTheDreamerPlayer", name = "Way of the Dreamer", color = 2, weaponTypes = nil,
+	id = "DreamersPathPlayer", name = "Dreamer's Path", color = 2, weaponTypes = nil,
 	types = { SkillType.Travel, SkillType.Area, SkillType.Chaos, SkillType.Damage },
-	description = "Take the place of the Flamekeeper and detonate the body you leave behind. Melee Hits from you and the Flamekeeper grant each other Flame-Forged, each stack of which causes Attacks to gain extra Chaos Damage." .. PATCH_NOTES .. "granted by Shared Teachings. The detonation and Flame-Forged have no known numbers.)",
+	description = "Take the position of your Keeper of the Flame, exploding the body you left behind. You or your Keepers' Melee Hits grant the other Flame Training, Gaining extra Chaos damage with Attacks per stack." .. PATCH_NOTES .. "granted by Shared Teachings. The explosion and Flame Training have no known numbers.)",
 	spec = { mana = 0 },
-	statSets = { unknownStatSet("Body detonation", { area = true }), unknownStatSet("Flame-Forged", { }) },
+	statSets = { unknownStatSet("Body explosion", { area = true }), unknownStatSet("Flame Training", { }) },
 })
 
 
@@ -2771,7 +2771,7 @@ end
 ------------------------------------------------------------------------------------------- Infernalist (Witch ascendancy)
 -- Skills granted by the reworked Infernalist (TreeData/1_0, spec_1_0.INFERNALIST). Source: vaal.tools/release-1-0/infernalist,
 -- tooltips at level 13 (Requires Level 52): Pyromantic Pact (Gingerhair 6:21), the Covenants (Apollo Play 0:19, Hax 8:00).
--- Demon Magus (Vassal of K'Tash) is the gem from the poe2db sweep above.
+-- Summon Demon Magus (Vassal of K'Tash) is the gem from the poe2db sweep above.
 local INFERNALIST = " (Preview, Infernalist ascendancy: "
 local notChannelledSpell = { { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "SkillType", skillType = SkillType.Spell } }
 
