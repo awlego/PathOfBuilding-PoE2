@@ -169,7 +169,7 @@ Variant: Pre 0.1.1
 Variant: Current
 Variant: 1.0 (Preview)
 Implicits: 3
-{variant:3}Grants Skill: Level (1-20) Geyser
+{variant:3}Grants Skill: Level 19 Geyser
 (30-40)% increased Mana Recovery from Flasks
 Has (1-2) Charm Slot
 {variant:1,2}(-25-25)% reduced Flask Life Recovery rate

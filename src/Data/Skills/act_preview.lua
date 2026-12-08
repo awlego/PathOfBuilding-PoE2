@@ -2896,18 +2896,106 @@ end
 ------------------------------------------------------- 1.0 official notes (package p12/uniq-a): reworked unique skills
 -- Skills granted by reworked uniques in the official English 1.0 notes (Aerisvane's Wings to Infernoclasp) that the
 -- translated notes left out. The notes give only descriptions, so each is a numberless stub like the rework skills above.
-uniqueReworkSkill("GuillotinePlayer", "Guillotine", 1, { "Area", "Physical" }, "Apron of Emiran", "Drop the Executioner's Guillotine from the sky on your unsuspecting foes, inflicting massive Bleeding and Culling enemies. Killing enemies with this Skill grants the Executioner Buff, making your Culling Strikes much more effective.")
+-- Guillotine (p13/uniqgap): poe2db.tw/us/Guillotine shows a level 13 tooltip (Requires Level 52, 92 Str, Any Martial
+-- Weapon): Attack, AoE, Melee, Slam, Physical, Duration; Cooldown 10.00s; Attack Speed 50% of base; Attack Damage 423%;
+-- Culling Strike; Can't be Evaded; Inflicts Bleeding on Hit; impact radius 2.2 metres; fall delay 2.5 seconds; 5% chance
+-- per enemy Power to gain Executioner for 20 seconds on Killing Blow. Quality: 0-20% more Bleeding Magnitude. Other levels
+-- follow the shared attack damage curve (gemLevels). The fall delay and Executioner chance are not modelled.
+ascendancySkill({
+	id = "GuillotinePlayer", name = "Guillotine", color = 1, weaponTypes = nil, fromItem = true, attack = true,
+	types = { SkillType.Melee, SkillType.Slam, SkillType.Area, SkillType.Physical, SkillType.Duration, SkillType.Cooldown },
+	description = "Manifest the Executioner's guillotine to Slam your target after a short delay, dealing immense Bleeding damage and Culling enemies if their life is low enough. (Preview, granted by Apron of Emiran. poe2db level 13: Attack Damage 423%, Attack Speed 50% of base, Cooldown 10 seconds, Culling Strike, Can't be Evaded, Inflicts Bleeding on Hit, impact radius 2.2 metres, 2.5 second fall delay, 5% chance per enemy Power to gain Executioner for 20 seconds on Killing Blow. Other levels follow the shared attack damage curve; the delay and the Executioner chance are not modelled.)",
+	spec = { damage = 4.23, mana = 0, cooldown = 10, attackSpeed = -50 },
+	statSets = {
+		statSet("Guillotine", { attack = true, melee = true, area = true }, nil, {
+			{ "active_skill_base_area_of_effect_radius", 22 },
+		}, { "is_area_damage" }, {
+			flag("CanCull"),
+			flag("CannotBeEvaded"),
+			mod("BleedChance", "BASE", 100),
+		}),
+	},
+})
 uniqueReworkSkill("OakswornFlamePlayer", "Oaksworn Flame", 1, { "Fire", "Area" }, "Ashrend", "Creates Volcanic Oaksworn roots around you. Standing over them grants a powerful Fire damage boost.")
-uniqueReworkSkill("BeetleSwarmPlayer", "Beetle Swarm", 2, { "Persistent", "Physical", "Area" }, "Beetlebite", "Passively spawns beetles around you, and more from nearby corpses. The beetles run towards your enemies, exploding and Breaking significant amounts of Armour.")
+uniqueReworkSkill("BeetleSwarmPlayer", "Beetle Swarm", 2, { "Persistent", "Physical", "Area", "Minion", "CreatesMinion" }, "Beetlebite", "Passively spawns beetles around you, and more from nearby corpses. The beetles run towards your enemies, exploding and Breaking significant amounts of Armour. poe2db level 19 (p13/uniqgap): Maximum 10 Beetles, 2 seconds between summoning Beetles, 0.9 seconds between Corpse consumptions, 2 Beetles per Corpse consumed, Cooldown Recovery Rate modifiers also apply to both; the explosion's damage and Armour Break were not shown")
 uniqueReworkSkill("StormCasterPlayer", "Storm Caster", 3, { "Persistent", "Lightning", "Cold", "Area", "Storm" }, "Byrnabas", "Creates a Lightning Tornado or Cold Tornado periodically sweeping through enemies.")
-uniqueReworkSkill("BlessingOfLunarisPlayer", "Blessing of Lunaris", 3, { "Buff", "Cold" }, "The Everlasting Gaze", "Costs Energy Shield to grant you a Cold damage Buff. Hitting enemies with Cold Skills calls down the aid of Lunaris, sending Moonbeams at your foes.")
-uniqueReworkSkill("ArcticTombPlayer", "Arctic Tomb", 3, { "Buff", "Cold", "Area" }, "Icetomb", "Shield yourself with a frozen barrier of up to 10 stages. Each stage grants you 10% more Armour. When you are Hit the barrier is destroyed, dealing an icy blast around you.")
+-- Blessing of Lunaris (p13/uniqgap): poe2db.tw/us/Blessing_of_Lunaris, level 19 (the level The Everlasting Gaze grants,
+-- poe2db's "Deferred" item): Spell, Buff, AoE, Trigger, Cold, Duration; Cost 240 Energy Shield; Cooldown 20.00s. The Buff
+-- grants 51% of Spell damage Gained as extra Cold damage for 10 seconds; while it is active your Cold Spells call down
+-- Moonbeams on Hit: Cooldown 2.50s, Instant, Critical Hit Chance 12%, 273 to 409 Cold Damage, 100% more Freeze Buildup,
+-- radius 2.4 metres, on the target Hit and up to 4 others within 6 metres. Only level 19 was shown: the Buff keeps 51% at
+-- every level and the Moonbeam follows the Radiance spell curve (normalised to level 19), as for Frostflame.
+do
+local moonbeamSet = statSet("Moonbeam", { spell = true, hit = true, area = true }, nil, { }, { "spell_minimum_base_cold_damage", "spell_maximum_base_cold_damage" }, {
+	skill("hitTimeOverride", 2.5),
+	mod("EnemyFreezeBuildup", "MORE", 100),
+})
+for gemLevel, entry in ipairs(moonbeamSet.levels) do
+	entry[1] = roundTo(273 * radianceSpellCurve[gemLevel] / radianceSpellCurve[19], 0)
+	entry[2] = roundTo(409 * radianceSpellCurve[gemLevel] / radianceSpellCurve[19], 0)
+	entry.statInterpolation = { 1, 1 }
+end
+local blessingOfLunaris = ascendancySkill({
+	id = "BlessingOfLunarisPlayer", name = "Blessing of Lunaris", color = 3, weaponTypes = nil, fromItem = true,
+	types = { SkillType.Spell, SkillType.Buff, SkillType.Area, SkillType.Cold, SkillType.Duration, SkillType.Cooldown, SkillType.Damage },
+	description = "Offer your Energy Shield to Lunaris to receive a blessing, gaining bonus Cold damage for yourself. While the Buff is active, your Cold Spells call down Moonbeams on Hit. (Preview, granted by The Everlasting Gaze at level 19: Cost 240 Energy Shield, Cooldown 20 seconds; the Buff grants 51% of Spell damage Gained as extra Cold damage for 10 seconds. Moonbeam: Cooldown 2.5 seconds, 273 to 409 Cold Damage, 12% Critical Hit Chance, 100% more Freeze Buildup, hits the target and up to 4 others. Moonbeam DPS is one hit per cooldown. The Buff is applied as always active; its uptime and the Energy Shield cost are not modelled. Only level 19 was shown.)",
+	spec = { mana = 0, cooldown = 20 },
+	statSets = {
+		statSet("Blessing of Lunaris", { }, nil, { }, { }, {
+			mod("DamageGainAsCold", "BASE", 51, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Blessing of Lunaris" }),
+		}),
+		moonbeamSet,
+	},
+})
+for _, entry in ipairs(blessingOfLunaris.levels) do
+	entry.critChance = 12
+end
+end
+-- Arctic Tomb (p13/uniqgap): "for up to 10 Maximum stages. Each stage grants you 10% more Armour" (official notes). The
+-- stage count is the "# of Arctic Tomb stages" config. The icy blast when Hit has no numbers.
+ascendancySkill({
+	id = "ArcticTombPlayer", name = "Arctic Tomb", color = 3, weaponTypes = nil, fromItem = true,
+	types = { SkillType.Buff, SkillType.Cold, SkillType.Area },
+	description = "Shield yourself with a frozen barrier of up to 10 stages. Each stage grants you 10% more Armour. When you are Hit the barrier is destroyed, dealing an icy blast around you. (Preview, 1.0 patch notes, granted by Icetomb. The stages are the '# of Arctic Tomb stages' Configuration input; the icy blast has no published numbers.)",
+	spec = { mana = 0 },
+	statSets = {
+		statSet("Arctic Tomb", { }, nil, { }, { }, {
+			mod("Armour", "MORE", 10, 0, 0, { type = "Multiplier", var = "ArcticTombStage", limit = 10 }, { type = "GlobalEffect", effectType = "Buff", effectName = "Arctic Tomb" }),
+		}),
+		unknownStatSet("Icy Blast", { spell = true, area = true }),
+	},
+})
 uniqueReworkSkill("WarmthPlayer", "Warmth", 3, { "Aura", "Buff", "Persistent", "Area" }, "Igniferis", "A free Persistent Aura that grants Life Regeneration, Life Recoup, Mana Recoup and Recoup Speed to you and nearby Allies.")
 
 ------------------------------------------------- 1.0 official notes (package p12/uniq-b): unique rework skills
 -- Skills granted by reworked uniques in the official 1.0 notes (pathofexile2.com post 683) that the branch lacked. The
 -- notes only describe them, so like the rework skills above they are numberless previewUnknown stubs.
-uniqueReworkSkill("GeyserPlayer", "Geyser", 3, { "Cold", "Area", "Triggered", "Damage" }, "Keelhaul", "Triggered on a nearby enemy when you use a Flask. Creates a geyser of water that hits enemies with freezing Cold Damage.")
+-- Geyser (p13/uniqgap): poe2db.tw/us/Geyser, level 19 (the level Keelhaul grants, poe2db's "Deferred" item): Spell, AoE,
+-- Trigger, Sustained, Cold, Duration; Cast Time 0.80s; Critical Hit Chance 13%; 35 to 52 Cold Damage; pulses every 0.15
+-- seconds; 100% more Chill Magnitude; 100% more Freeze Buildup; radius 1.2 metres; duration 6 seconds. DPS is an enemy
+-- standing in one geyser. Only level 19 was shown: other levels follow the Radiance spell curve (normalised to level 19).
+do
+local geyserSet = statSet("Geyser", { spell = true, hit = true, area = true, duration = true }, nil, { }, { "spell_minimum_base_cold_damage", "spell_maximum_base_cold_damage" }, {
+	skill("hitTimeOverride", 0.15),
+	mod("EnemyChillMagnitude", "MORE", 100),
+	mod("EnemyFreezeBuildup", "MORE", 100),
+})
+for gemLevel, entry in ipairs(geyserSet.levels) do
+	entry[1] = roundTo(35 * radianceSpellCurve[gemLevel] / radianceSpellCurve[19], 0)
+	entry[2] = roundTo(52 * radianceSpellCurve[gemLevel] / radianceSpellCurve[19], 0)
+	entry.statInterpolation = { 1, 1 }
+end
+local geyser = ascendancySkill({
+	id = "GeyserPlayer", name = "Geyser", color = 3, weaponTypes = nil, fromItem = true, castTime = 0.8,
+	types = { SkillType.Spell, SkillType.Cold, SkillType.Area, SkillType.Triggered, SkillType.Sustained, SkillType.Duration, SkillType.Damage },
+	description = "Create a geyser of water out of the ground that rapidly hits enemies with freezing Cold damage. (Preview, granted by Keelhaul at level 19 and Triggered when you use a Flask: 35 to 52 Cold Damage, 13% Critical Hit Chance, pulses every 0.15 seconds for 6 seconds, 100% more Chill Magnitude and Freeze Buildup. DPS is an enemy standing in one geyser; how often you use Flasks is not modelled. Only level 19 was shown.)",
+	spec = { mana = 0 },
+	statSets = { geyserSet },
+})
+for _, entry in ipairs(geyser.levels) do
+	entry.critChance = 13
+end
+end
 uniqueReworkSkill("SelfSacrificePlayer", "Self Sacrifice", 3, { "Buff" }, "Ligurium Talisman", "Sacrifice your Life to Regenerate more of it back as Energy Shield.")
 uniqueReworkSkill("SirensScalesPlayer", "Siren's Scales", 3, { "Buff", "Persistent" }, "Nightscale", "A persistent Buff which, while active, drains Mana and reduces Physical and Cold Damage taken.")
 uniqueReworkSkill("PowerLeylinesPlayer", "Power Leylines", 3, { "Buff", "Persistent" }, "Powertread", "Lets you see powerful Leylines on the ground, which grant you Power Charges while you stand on them.")

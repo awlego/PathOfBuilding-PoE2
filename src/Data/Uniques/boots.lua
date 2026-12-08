@@ -276,7 +276,7 @@ Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
 Variant: Current
 Variant: 1.0 (Preview)
 Implicits: 1
-{variant:2}Grants Skill: Level (1-20) Beetle Swarm
+{variant:2}Grants Skill: Level 19 Beetle Swarm
 {variant:1}(20-30)% increased Movement Speed
 {variant:2}(15-20)% increased Movement Speed
 (60-120)% increased Evasion and Energy Shield
