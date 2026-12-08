@@ -15745,7 +15745,7 @@ skills["BearRampagePlayer"] = {
 		[1] = { attackSpeedMultiplier = -30, baseMultiplier = 0.795, levelRequirement = 0, cost = { Mana = 14, RagePerMinute = 240, }, },
 		[2] = { attackSpeedMultiplier = -30, baseMultiplier = 0.8798, levelRequirement = 3, cost = { Mana = 16, RagePerMinute = 240, }, },
 		[3] = { attackSpeedMultiplier = -30, baseMultiplier = 0.9646, levelRequirement = 6, cost = { Mana = 19, RagePerMinute = 240, }, },
-		[4] = { attackSpeedMultiplier = -30, levelRequirement = 10, cost = { Mana = 21, RagePerMinute = 240, }, },
+		[4] = { attackSpeedMultiplier = -30, baseMultiplier = 1.06, levelRequirement = 10, cost = { Mana = 21, RagePerMinute = 240, }, },
 		[5] = { attackSpeedMultiplier = -30, baseMultiplier = 1.1554, levelRequirement = 14, cost = { Mana = 24, RagePerMinute = 240, }, },
 		[6] = { attackSpeedMultiplier = -30, baseMultiplier = 1.2508, levelRequirement = 18, cost = { Mana = 27, RagePerMinute = 240, }, },
 		[7] = { attackSpeedMultiplier = -30, baseMultiplier = 1.3462, levelRequirement = 22, cost = { Mana = 30, RagePerMinute = 240, }, },
