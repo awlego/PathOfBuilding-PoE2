@@ -203,7 +203,7 @@ skills["SupportAncestralCallPlayerTwo"] = {
 }
 skills["SupportArmourBreakPlayer"] = {
 	name = "Armour Break I",
-	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have a chance to gain an Endurance Charge.",
+	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have 10% chance per Power of that enemy to gain an Endurance Charge. This chance can Surpass 100%. (1.0: same effect as Break Endurance. Not modelled: PoB has no enemy Power input.)",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -233,7 +233,7 @@ skills["SupportArmourBreakPlayer"] = {
 }
 skills["SupportArmourBreakPlayerTwo"] = {
 	name = "Armour Break II",
-	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have a chance to gain an Endurance Charge.",
+	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have 10% chance per Power of that enemy to gain an Endurance Charge. This chance can Surpass 100%. (1.0: same effect as Break Endurance. Not modelled: PoB has no enemy Power input.)",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -252,7 +252,6 @@ skills["SupportArmourBreakPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "chance_to_gain_endurance_charge_on_armour_break_%", 15 },
 			},
 			stats = {
 			},
@@ -264,7 +263,7 @@ skills["SupportArmourBreakPlayerTwo"] = {
 }
 skills["SupportArmourBreakPlayerThree"] = {
 	name = "Armour Break III",
-	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have a chance to gain an Endurance Charge.",
+	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have 10% chance per Power of that enemy to gain an Endurance Charge. This chance can Surpass 100%. (1.0: same effect as Break Endurance. Not modelled: PoB has no enemy Power input.)",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -283,7 +282,6 @@ skills["SupportArmourBreakPlayerThree"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "chance_to_gain_endurance_charge_on_armour_break_%", 20 },
 			},
 			stats = {
 			},
@@ -2843,7 +2841,7 @@ skills["SupportDoubleBarrelPlayer"] = {
 }
 skills["SupportDoubleBarrelPlayerTwo"] = {
 	name = "Double Barrel II",
-	description = "Supports Crossbow Ammunition Skills, causing them to load an extra bolt at the cost of reload speed.",
+	description = "Supports Crossbow Ammunition Skills, causing them to load an extra bolt.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.CrossbowAmmoSkill, SkillType.CrossbowSkill, },
