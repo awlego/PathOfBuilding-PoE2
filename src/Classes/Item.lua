@@ -2146,6 +2146,11 @@ function ItemClass:BuildAndParseRaw()
 	self:ParseRaw(raw)
 end
 
+-- Jewel Sockets the item has, counting the one an augment creates (Cadigan's Epiphany)
+function ItemClass:GetJewelSocketCount()
+	return m_max(self.jewelSocketCount or 0, self.augmentJewelSocket and 1 or 0)
+end
+
 -- Rebuild rune modifiers using the item's runes
 function ItemClass:UpdateRunes()
 	if self.requirements and self.requirements.naturalLevel then
@@ -2190,9 +2195,27 @@ function ItemClass:UpdateRunes()
 	end
 	local baseType, specificType = self:GetSocketedAugmentTypes()
 	local soulCoreTypes = self.socketedSoulCoreTypes
+	-- an augment that destroys the item's augment sockets for a Jewel Socket (Cadigan's Epiphany) leaves only itself
+	local function destroysSockets(name)
+		local rune = data.itemMods.Runes[name]
+		for _, mod in ipairs({ rune and rune[baseType] or { }, rune and rune[specificType] or { } }) do
+			for _, line in ipairs(mod) do
+				if line:match("^Destroys all Augment Sockets") then
+					return true
+				end
+			end
+		end
+		return false
+	end
+	local socketsDestroyed = false
+	for i = 1, self.itemSocketCount do
+		if self.runes[i] and destroysSockets(self.runes[i]) then
+			socketsDestroyed = true
+		end
+	end
 	for i = 1, self.itemSocketCount do
 		local name = self.runes[i]
-		if name and name ~= "None" then
+		if name and name ~= "None" and (not socketsDestroyed or destroysSockets(name)) then
 			local rune = data.itemMods.Runes[name]
 			local gatheredMods = { }
 			if rune then
@@ -2928,6 +2951,8 @@ function ItemClass:BuildModList()
 		self.sockets = newSockets
 	end
 	self.socketedJewelEffectModifier = 1 + calcLocal(baseList, "SocketedJewelEffect", "INC", 0) / 100
+	-- Cadigan's Epiphany's Jewel Socket; an imported item may already list it among its sockets
+	self.augmentJewelSocket = calcLocal(baseList, "AugmentSocketsToJewelSocket", "FLAG", 0) or nil
 	self:BuildModListsForSlots(baseList)
 	self.activeBondedState = nil
 end

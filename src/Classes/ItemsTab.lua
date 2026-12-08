@@ -4176,9 +4176,9 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		socketString = socketString:gsub(" $", "")
 		tooltip:AddLine(fontSizeBig, "^x7F7F7FSockets: " .. socketString, "FONTIN SC")
 	end
-	if item.jewelSocketCount > 0 then
+	if item:GetJewelSocketCount() > 0 then
 		local socketString = ""
-		for _ = 1, item.jewelSocketCount do
+		for _ = 1, item:GetJewelSocketCount() do
 			socketString = socketString .. "J "
 		end
 		socketString = socketString:gsub(" $", "")

@@ -137,7 +137,7 @@ function ItemSlotClass:Populate()
 	local jewelSocketCount = 0
 	if self.selItemId > 0 then
 		local selItem = self.itemsTab.items[self.selItemId]
-		jewelSocketCount = selItem.jewelSocketCount or 0
+		jewelSocketCount = selItem:GetJewelSocketCount()
 	end
 	for i, jewelSocket in ipairs(self.jewelSocketList) do
 		jewelSocket.inactive = i > jewelSocketCount

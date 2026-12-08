@@ -1458,7 +1458,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				-- Check if the item in the parent slot has enough Jewel Sockets
 				local parentItem = env.player.itemList[slot.parentSlot.slotName]
 				local parentSlotHidden = slot.parentSlot.slotName == "Ring 3" and not (modDB:Flag(nil, "AdditionalRingSlot") or nodesModsList:Flag(nil, "AdditionalRingSlot"))
-				if parentSlotHidden or not parentItem or parentItem.jewelSocketCount < slot.slotNum then
+				if parentSlotHidden or not parentItem or parentItem:GetJewelSocketCount() < slot.slotNum then
 					item = nil
 				else
 					scale = parentItem.socketedJewelEffectModifier
