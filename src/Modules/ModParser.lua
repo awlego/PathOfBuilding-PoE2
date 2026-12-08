@@ -2677,8 +2677,8 @@ local specialModList = {
 		mod("Armour", "MORE", num, { type = "Multiplier", var = "Valour", limit = tonumber(limit), limitTotal = true }),
 		mod("Evasion", "MORE", num, { type = "Multiplier", var = "Valour", limit = tonumber(limit), limitTotal = true }),
 	} end,
-	-- Runic Surge (Keeper of the Arc) ramps the reduction between two values and back; modelled as the average of the two
-	["take (%d+)%% less damage from hits, gradually decreasing to (%d+)%% over a duration before increasing back to %d+%%"] = function(high, _, low) return { mod("DamageTakenWhenHit", "MORE", -(tonumber(high) + tonumber(low)) / 2) } end,
+	-- Runic Influx (Keeper of the Arc) ramps the reduction between two values and back; modelled as the average of the two
+	["take (%d+)%% less damage from hits, gradually decreasing to (%d+)%% over %d+ seconds before increasing back to %d+%%"] = function(high, _, low) return { mod("DamageTakenWhenHit", "MORE", -(tonumber(high) + tonumber(low)) / 2) } end,
 	["take (%d+)%% less damage over time, gradually increasing to (%d+)%% over %d+ seconds before decreasing again"] = function(low, _, high) return { mod("DamageTaken", "MORE", -(tonumber(high) + tonumber(low)) / 2, nil, ModFlag.Dot) } end,
 	-- Biting Gale (Kingsguard rework)
 	["while you have an endurance charge, all hits against you are deflected"] = { flag("AllHitsDeflected", { type = "StatThreshold", stat = "EnduranceCharges", threshold = 1 }) },
@@ -2721,10 +2721,23 @@ local specialModList = {
 	["you cannot be inflicted with flammability"] = { },
 	["knocking back enemies with fully broken armour inflicts sundered armour"] = { },
 	["bleeding enemies you kill with hits shatter"] = { },
+	-- 1.0 unique rebalances (official notes)
+	["poison you inflict is necrotic"] = { flag("PoisonCanStack"), mod("PoisonStacks", "OVERRIDE", math.huge) }, -- Splinter of Lorrata: Necrotic Poisons ignore the Poison limit
+	["ignore strength requirement of main hand weapon"] = { flag("IgnoreMainHandWeaponStrRequirement") }, -- Treefingers
+	["life recovery from flasks can overflow maximum life"] = { },
+	["lose (%d+)%% of current runic ward when effect ends to gain (%d+)%% of that amount as guard for %d+ seconds"] = { },
+	["gain (%d+) glory per second during life flask effect"] = { },
+	["gain %d+ rage when a life flask ends if you have at least %d+ strength"] = { },
+	["(%d+)%% less life flask recovery"] = function(num) return { mod("FlaskLifeRecovery", "MORE", -num) } end, -- Reverie
+	["gain arcane surge when you use a mana flask"] = { flag("Condition:ArcaneSurge", { type = "Condition", var = "UsingManaFlask" }) }, -- Midnight Braid
+	["non%-channelling skills deal (%d+)%% increased spell damage per (%d+) maximum life"] = function(num, _, div) return { mod("Damage", "INC", num, nil, ModFlag.Spell, 0, { type = "SkillType", skillType = SkillType.Channel, neg = true }, { type = "PerStat", stat = "Life", div = tonumber(div) }) } end, -- Rathpith Globe
+	["%d+%% reduced maximum divinity per corrupted item equipped"] = { },
+	["possessed by spirit of the boar"] = { }, -- Edyrn's Tusks: the Boar spirit's effect is not described
+	["wind skills which can be boosted by elemental ground surfaces can be boosted by multiple elemental ground surfaces"] = { },
 	["wind skills have %d+%% chance to count as being empowered by %a+ ground"] = { },
 	["you gain %d+ valour per metre you move"] = { },
 	["alternating every %d+ seconds:"] = { },
-	["runic surge:"] = { },
+	["runic influx:"] = { },
 	["lose %d+ endurance charge when you take damage from a deflected hit"] = { },
 	["gain %d+ explosive rhythm every %d+ times you use a grenade skill"] = { },
 	["remove all explosive rhythm on reaching %d+ to gain explosive fervour for %d+ seconds"] = { },

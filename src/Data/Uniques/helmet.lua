@@ -487,8 +487,8 @@ Requires Level 62
 {variant:2,3}Alternating every 5 seconds:
 {variant:2,3}Take 40% less Damage from Hits
 {variant:2,3}Take 40% less Damage over time
-{variant:4}Runic Surge:
-{variant:4}Take 40% less Damage from Hits, gradually decreasing to 10% over a duration before increasing back to 40%
+{variant:4}Runic Influx:
+{variant:4}Take 40% less Damage from Hits, gradually decreasing to 10% over 10 seconds before increasing back to 40%
 {variant:4}Take 10% less Damage over Time, gradually increasing to 40% over 10 seconds before decreasing again
 ]],[[
 Vestige of Darkness

@@ -1748,7 +1748,7 @@ return {
 		},
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Helmets/FourHelmetDex3VerisiumUnique1",
-			["name"] = "Runeforged Lace Hood",
+			["name"] = "Runemastered Lace Hood",
 		},
 	},
 	["Laced Boots"] = {

@@ -81,13 +81,15 @@ Riveted Mitts
 Variant: Pre 0.1.1
 Variant: Pre 0.4.0
 Variant: Current
+Variant: 1.0 (Preview)
 (30-60)% increased Armour
 {variant:1}Adds (3-5) to (6-8) Physical Damage to Attacks
-{variant:2,3}Adds (6-10) to (12-16) Physical Damage to Attacks
-{variant:2,3}5% reduced Attack Speed
-{variant:3}+(15-20) to Strength
-{variant:2,3}(20-30)% increased Stun Buildup
+{variant:2,3,4}Adds (6-10) to (12-16) Physical Damage to Attacks
+{variant:2,3,4}5% reduced Attack Speed
+{variant:3,4}+(15-20) to Strength
+{variant:2,3,4}(20-30)% increased Stun Buildup
 Giant's Blood
+{variant:4}Ignore Strength Requirement of Main Hand Weapon
 ]],
 -- Gloves: Evasion
 [[

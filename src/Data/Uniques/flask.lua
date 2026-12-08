@@ -19,10 +19,12 @@ Source: Drops from unique{Olroth, Origin of the Fall}
 Version: Pre 0.4.0
 Version: Pre 0.5.0
 Version: Current
+Version: 1.0 (Preview)
 {version:1,2}Instant Recovery
 (100-150)% increased Charges per use
 {version:3}Regenerate (2.5-5)% of maximum Runic Ward per second during Effect
 {version:3}Gain Guard equal to Current Runic Ward for 10 seconds when Effect ends
+{version:4}Lose 50% of Current Runic Ward when Effect ends to gain 200% of that amount as Guard for 10 seconds
 {version:1}Excess Life Recovery added as Guard for 10 seconds
 {version:2}Excess Life Recovery added as Guard for 20 seconds
 ]],[[

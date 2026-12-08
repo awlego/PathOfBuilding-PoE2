@@ -51,9 +51,12 @@ Implicits: 3
 Guiding Palm of the Eye
 Shrine Sceptre
 League: Dawn of the Hunt
+Variant: Current
+Variant: 1.0 (Preview)
 Requires Level 65
 Implicits: 1
 Grants Skill: Level (1-20) Purity of Ice
+{variant:2}50% reduced Spirit
 Gain 25% of Damage as Extra Cold Damage
 Allies in your Presence deal (15-23) to (28-35) added Attack Cold Damage
 50% of your Base Life Regeneration is granted to Allies in your Presence
@@ -64,9 +67,12 @@ Grants effect of Guided Freezing Shrine
 Guiding Palm of the Heart
 Shrine Sceptre
 League: Dawn of the Hunt
+Variant: Current
+Variant: 1.0 (Preview)
 Requires Level 65
 Implicits: 1
 Grants Skill: Level (1-20) Purity of Fire
+{variant:2}50% reduced Spirit
 Gain 25% of Damage as Extra Fire Damage
 Allies in your Presence deal (15-23) to (28-35) added Attack Fire Damage
 50% of your Base Life Regeneration is granted to Allies in your Presence
@@ -77,9 +83,12 @@ Grants effect of Guided Meteoric Shrine
 Guiding Palm of the Mind
 Shrine Sceptre
 League: Dawn of the Hunt
+Variant: Current
+Variant: 1.0 (Preview)
 Requires Level 65
 Implicits: 1
 Grants Skill: Level (1-20) Purity of Lightning
+{variant:2}50% reduced Spirit
 Gain 25% of Damage as Extra Lightning Damage
 Allies in your Presence deal 1 to (56-70) added Attack Lightning Damage
 50% of your Base Life Regeneration is granted to Allies in your Presence
@@ -90,9 +99,12 @@ Grants effect of Guided Tempest Shrine
 Palm of the Dreamer
 Shrine Sceptre
 League: Dawn of the Hunt
+Variant: Current
+Variant: 1.0 (Preview)
 Requires Level 65
 Implicits: 1
 Grants Skill: Level (1-20) Impurity
+{variant:2}100% reduced Spirit
 Allies in your Presence deal (13-17) to (25-37) added Attack Chaos Damage
 +(7-13) to all Attributes
 23% reduced Light Radius
@@ -103,9 +115,12 @@ Grants effect of Dreaming Gloom Shrine
 Sacred Flame
 Shrine Sceptre
 Source: Drops from unique{Arbiter of Ash} in normal{The Burning Monolith}
+Variant: Current
+Variant: 1.0 (Preview)
 Requires Level 55
 Implicits: 1
 Grants Skill: Level (1-20) Purity of Fire
+{variant:2}50% reduced Spirit
 Gain (40-60)% of Damage as Extra Fire Damage
 Allies in your Presence Regenerate (2-3)% of their Maximum Life per second
 Allies in your Presence Gain (20-30)% of Damage as Extra Fire Damage

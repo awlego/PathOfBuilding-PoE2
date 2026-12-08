@@ -70,12 +70,14 @@ Variant: Pre 0.1.1
 Variant: Pre 0.4.0
 Variant: Pre 0.5.0
 Variant: Current
+Variant: 1.0 (Preview)
 {variant:1}(300-400)% increased Armour
 {variant:2}(400-500)% increased Armour
 {variant:3}(700-800)% increased Armour
-{variant:4}(500-600)% increased Armour
+{variant:4,5}(500-600)% increased Armour
 {variant:1}+5% to all Maximum Elemental Resistances
 {variant:2,3,4}-(5-1)% to all Maximum Elemental Resistances
+{variant:5}-(10-5)% to all Maximum Elemental Resistances
 +(200-300) to Stun Threshold
 Take no Extra Damage from Critical Hits
 ]],[[
@@ -87,8 +89,10 @@ Variant: 1.0 (Preview)
 (120-160)% increased Armour
 {variant:1}10% chance to inflict Bleeding on Hit
 {variant:2}50% chance to inflict Bleeding on Hit
-50% reduced Slowing Potency of Debuffs on You
+{variant:1,2}50% reduced Slowing Potency of Debuffs on You
 (15-20) to (25-30) Physical Thorns damage
+{variant:3}Cannot be Heavy Stunned while Sprinting
+{variant:3}Possessed by Spirit of the Boar
 ]],[[
 Geofri's Sanctuary
 Revered Vestments
@@ -500,11 +504,13 @@ Belly of the Beast
 Explorer Armour
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
 (100-150)% increased Armour and Evasion
 +(100-150) to maximum Life
 +(100-150) to Stun Threshold
 Life Recovery from Flasks is instant
-{variant:2}(25-30) to (35-40) Physical Thorns damage
+{variant:3}Life Recovery from Flasks can Overflow Maximum Life
+{variant:2,3}(25-30) to (35-40) Physical Thorns damage
 ]],[[
 Coat of Red
 Chain Mail
@@ -529,8 +535,11 @@ Enemies in your Presence have no Elemental Resistances
 ]],[[
 Doryani's Prototype
 Scale Mail
+Variant: Current
+Variant: 1.0 (Preview)
 (50-100)% increased Armour and Evasion
 +(60-80) to maximum Life
+{variant:2}-(20-40)% to Lightning Resistance
 +100% of Armour also applies to Lightning Damage
 Enemies in your Presence have Lightning Resistance equal to yours
 Lightning Resistance does not affect Lightning damage taken
@@ -547,11 +556,14 @@ League: Dawn of the Hunt
 Banners always have maximum Valour
 ]],[[
 Irongrasp
-Vagabond Armour
+{variant:1,2}Vagabond Armour
+{variant:3}Knight Armour
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
 (100-150)% increased Armour and Evasion
 {variant:2}+(20-30) to Strength
+{variant:3}+100 to Strength
 +(100-150) to Stun Threshold
 Iron Grip
 Iron Will
@@ -653,7 +665,10 @@ Life Leech can Overflow Maximum Life
 Decree of Loyalty
 Ancient Mail
 League: Runes of Aldur
-(200-300)% increased Armour and Energy Shield
+Variant: Current
+Variant: 1.0 (Preview)
+{variant:1}(200-300)% increased Armour and Energy Shield
+{variant:2}(100-200)% increased Armour and Energy Shield
 +(15-25) to Strength and Intelligence
 +(1-5)% to Maximum Chaos Resistance
 Convert 1% of maximum Life to twice as much Armour per 1% Chaos Resistance above 0%
@@ -662,9 +677,12 @@ Damage over Time cannot bypass your Energy Shield
 ]],[[
 Enfolding Dawn
 Pilgrim Vestments
+Variant: Current
+Variant: 1.0 (Preview)
 (50-100)% increased Armour and Energy Shield
 +100 to Spirit
-+(5-15)% to all Elemental Resistances
+{variant:1}+(5-15)% to all Elemental Resistances
+{variant:2}+(10-20)% to all Elemental Resistances
 Gain no inherent bonus from Intelligence
 ]],[[
 Reverie
@@ -672,20 +690,22 @@ Shaman Mantle
 Variant: Pre 0.1.1
 Variant: 0.5.0
 Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 1
-{variant:3}Grants Skill: Level (1-20) Rite of Restoration
+{variant:3,4}Grants Skill: Level (1-20) Rite of Restoration
 (100-150)% increased Armour and Energy Shield
 -10% to Fire Resistance
 {variant:1}+(13-17)% to Chaos Resistance
-{variant:2,3}+(17-23)% to Chaos Resistance
+{variant:2,3,4}+(17-23)% to Chaos Resistance
 {variant:1}(25-50)% increased Flask Charges gained
 {variant:2}(20-30)% increased Flask Charges gained
 {variant:1,2}50% less Flask Charges used
-{variant:3}Cannot use Life Flasks
-{variant:3}Non-Unique Life Flasks apply their Effects constantly
-{variant:3}Recovery from Life Flasks cannot be Instant
-{variant:3}Recovery from your Life Flasks cannot be applied to anything other than you
+{variant:3,4}Cannot use Life Flasks
+{variant:3,4}Non-Unique Life Flasks apply their Effects constantly
+{variant:3,4}Recovery from Life Flasks cannot be Instant
+{variant:3,4}Recovery from your Life Flasks cannot be applied to anything other than you
 {variant:3}(40-60)% less Life Flask Recovery
+{variant:4}(60-70)% less Life Flask Recovery
 ]],[[
 Icetomb
 Mail Vestments
@@ -849,9 +869,12 @@ Redflare Conduit
 Anchorite Garb
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
+{variant:3}(80-100)% increased Evasion and Energy Shield
 +(50-70) to maximum Mana
 {variant:1}+(20-30)% to Lightning Resistance
-{variant:2}+(20-30)% to Lightning Resistance
+{variant:2,3}+(20-30)% to Lightning Resistance
+{variant:3}+3 to Maximum Power Charges
 20% chance to gain a Power Charge on Hit
 Lose all Power Charges on reaching maximum Power Charges
 Shocks you when you reach maximum Power Charges

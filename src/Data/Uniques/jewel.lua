@@ -8,11 +8,14 @@ Diamond
 Source: Drops from unique{Trialmaster} in normal{The Trial of Chaos}
 Variant: Pre 0.4.0
 Variant: Current
+Variant: 1.0 (Preview)
 Limited to: 1
 {variant:1}(0-100)% increased Effect of Jewel Socket Passive Skills
 {variant:1}containing Corrupted Magic Jewels
 {variant:2}(0-150)% increased Effect of Jewel Socket Passive Skills
 {variant:2}containing Corrupted Magic Jewels
+{variant:3}(13-127)% increased Effect of Jewel Socket Passive Skills
+{variant:3}containing Corrupted Magic Jewels
 ]],[[
 Controlled Metamorphosis
 Diamond

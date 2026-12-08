@@ -62,13 +62,17 @@ Sacred Focus
 League: Dawn of the Hunt
 Variant: Pre 0.4.0
 Variant: Current
+Variant: 1.0 (Preview)
 (60-100)% increased Energy Shield
 +(60-100) to maximum Life
-Non-Channelling Spells cost an additional 6% of your maximum Life
+{variant:1,2}Non-Channelling Spells cost an additional 6% of your maximum Life
+{variant:3}Non-Channelling Spells cost an additional 7% of your maximum Life
 {variant:1}Non-Channelling Spells have 5% increased Critical Hit Chance per 100 maximum Life
 {variant:2}Non-Channelling Spells have 3% increased Critical Hit Chance per 100 maximum Life
+{variant:3}Non-Channelling Skills have 1% increased Spell Critical Hit Chance per 100 maximum Life
 {variant:1}Non-Channelling Spells deal 10% increased Damage per 100 maximum Life
 {variant:2}Non-Channelling Spells deal 6% increased Damage per 100 maximum Life
+{variant:3}Non-Channelling Skills deal 7% increased Spell Damage per 100 maximum Life
 ]],[[
 Serpent's Lesson
 Tonal Focus

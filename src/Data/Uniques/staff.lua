@@ -221,7 +221,7 @@ Variant: His Winnowing Flame
 Variant: Elemental Damage and Ailment Duration
 Variant: Spirit and Spirit Reservation Efficiency
 Variant: Chaos Damage and Curse
-Variant: Spell Physical Damage and Bleed Chance
+Variant: Spell Physical Damage and Pin Buildup
 Variant: Chaos Damage and Explode
 Variant: Unholy Might
 Implicits: 7

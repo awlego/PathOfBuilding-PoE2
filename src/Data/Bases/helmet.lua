@@ -822,7 +822,7 @@ itemBases["Runeforged Freebooter Cap"] = {
 	req = { level = 80, dex = 115, },
 }
 -- 1.0 notes: the Radiant Grief Runemastered Verisium Upgrade no longer grants (30-50)% increased Ignite Magnitude
-itemBases["Runeforged Lace Hood"] = {
+itemBases["Runemastered Lace Hood"] = {
 	type = "Helmet",
 	subType = "Evasion",
 	quality = 20,

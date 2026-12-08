@@ -50,7 +50,8 @@ Implicits: 3
 Grants Skill: Spear Throw
 Grants Skill: Level (1-20) Righteous Descent
 25% increased Melee Strike Range with this weapon
-(150-250)% increased Physical Damage
+{variant:1}(150-250)% increased Physical Damage
+{variant:2}(100-150)% increased Physical Damage
 Adds 1 to (200-300) Lightning Damage
 {variant:1}+(5-8)% to Critical Hit Chance
 {variant:2}+(3-7)% to Critical Hit Chance
@@ -74,12 +75,14 @@ Hardwood Spear
 League: Dawn of the Hunt
 Variant: Pre 0.3.0
 Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 1
 Grants Skill: Spear Throw
 Adds (2-3) to (6-8) Physical Damage
-{variant:2}Deal no Elemental Damage
+{variant:2,3}Deal no Elemental Damage
 20% increased Melee Strike Range with this weapon
-Any number of Poisons from this Weapon can affect a target at the same time
+{variant:1,2}Any number of Poisons from this Weapon can affect a target at the same time
+{variant:3}Poison you inflict is Necrotic
 Always Poison on Hit with this weapon
 ]],[[
 Skysliver

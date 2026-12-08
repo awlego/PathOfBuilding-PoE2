@@ -61,12 +61,15 @@ Legionstride
 Rough Greaves
 Variant: Pre 0.1.1
 Variant: Current
-{variant:2}+(50-70) to Armour
+Variant: 1.0 (Preview)
+{variant:2,3}+(50-70) to Armour
 {variant:1}(50-80)% increased Armour
 {variant:1}+(30-50) to Stun Threshold
-{variant:2}+(50-70) to Stun Threshold
+{variant:2,3}+(50-70) to Stun Threshold
 +10% to Block chance
 -10 Physical damage taken from Projectile Attacks
+{variant:3}20% increased Movement Speed while Sprinting
+{variant:3}100% increased Block chance while Sprinting
 ]],[[
 Trampletoe
 Trimmed Greaves
