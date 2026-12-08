@@ -617,7 +617,7 @@ TRAP_LADDER_LEVELS = [1, 6, 11, 16, 21, 26, 33, 39, 45, 50, 54, 59, 65]
 # "Crit chance is gone from the tree" (said, Day2 6:10:20; you can still reach ~60% crit from gear).
 REMOVE_CRIT_CHANCE = True
 
-# Knight, the Duelist's first ascendancy (the second, Master of Arms, comes later). The Duelist shares the Mercenary's
+# Knight, the Duelist's first ascendancy (the second, Master at Arms, comes later). The Duelist shares the Mercenary's
 # start (DUELIST, ['Duelist', 'Mercenary'] in 0.5) and gets no class art of its own.
 # Source: vaal.tools/release-1-0/knight, which collects ExileCon 2026 Day 1 close-ups (2:27:40-2:30:17, 5:34:56-5:35:01)
 # and an r/PathOfExile2 post of the full tree from a Chinese world tour client (1y47o00; "translated" entries below
