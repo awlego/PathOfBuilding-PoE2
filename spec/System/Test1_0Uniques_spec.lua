@@ -50,7 +50,7 @@ local newLines = {
 	["Foxshade"] = { "+(80-120) to Evasion Rating", "20% increased Movement Speed when on Full Life" },
 	["Quatl's Molt"] = { "+(17-31)% to Chaos Resistance" },
 	["Gloomform"] = { "(100-150)% increased Evasion and Energy Shield", "Evasion Rating is doubled while Sprinting" },
-	["Biting Gale"] = { "While you have an Endurance Charge, all Hits against you are Deflected", "10% reduced amount of Damage prevented by Deflection", "Lose 1 Endurance Charge when you take Damage from a Deflected Hit" },
+	["The Biting Gale"] = { "While you have an Endurance Charge, all Hits against you are Deflected", "-10% to amount of Damage Prevented by Deflection", "Lose 1 Endurance Charge when you take Damage from a Deflected Hit" },
 	["Coward's Legacy"] = { "5% increased Movement Speed", "You are Cursed with Despair", "You are always considered to be on Low Life" },
 	["Headhunter"] = { "+(10-20) to Strength", "+(10-20) to Dexterity" },
 	["Blackflame"] = { "Withered you inflict also increases Fire Hit Damage taken by Enemies" },
@@ -72,13 +72,35 @@ local newLines = {
 	["Alpha's Howl"] = { "+60 to Spirit", "Packleader" },
 	["Ezomyte Peak"] = { "+(100-160) to Stun Threshold", "(15-25)% increased Area of Effect" },
 	["Idle Hands"] = { "12% increased Skill Speed while on Full Mana" },
+	-- official 1.0 notes (package p12/uniq-b)
+	["Keelhaul"] = { "50% reduced Flask Life Recovery rate", "50% reduced Flask Mana Recovery rate", "Life Flasks gain (1-2) charges per Second", "Mana Flasks gain (1-2) charges per Second" },
+	["Lifesprig"] = { "(5-10) Life Regeneration per second if you've used a Spell Recently", "After spending 200 Mana, your next Plant Skill will be Overgrown" },
+	["Nebuloch"] = { "(40-75)% increased Critical Hit Chance", "Attacks consume an Endurance Charge to gain 150% of Damage as extra Chaos Damage" },
+	["Pragmatism"] = { "(200-260)% increased Armour and Evasion", "+17% to Chaos Resistance", "+(1-3) Charm Slots", "Charms cannot be Used", "Grants Wildwood Empowerment Bonuses based on your Charms" },
+	["The Pandemonius"] = { "Hits against Frozen Enemies treat Monster Elemental Resistance values as inverted", "+(50-100)% to Cold Resistance" },
+	["Powertread"] = { "(15-20)% increased Movement Speed", "20% chance for Remnants to be Power Charge Remnants instead" },
+	["Radiant Grief"] = { "+(25-35)% to Fire Resistance", "+(30-50) to maximum Life", "Increases and Reductions to Light Radius also apply to Ignite Magnitude" },
+	["Rondel of Fragility"] = { "10% increased Skill Speed", "(12-15)% increased Critical Hit Chance", "(20-30)% increased Damage", "-10% to all Elemental Resistances" },
+	["Surefooted Sigil"] = { "+(10-15) to Dexterity", "Skills which Leap into the air grant Agility when you land" },
+	["Stone of Lazhwar"] = { "(20-30)% increased Mana Cost Efficiency", "+5% to Block Chance per 10% of maximum Mana you have", "Lose 5% of maximum Mana when you Block" },
+	["Trampletoe"] = { "20% increased Movement Speed" },
+	["The Dancing Mirage"] = { },
+	["Titanrot Cataphract"] = { "Cannot be Light Stunned" },
+	["Umbilicus Immortalis"] = { "(20-30)% increased Life Recovery from Flasks", "Undead Minions cannot be Killed", "Undead Minions deal 5% less Damage per 5% of maximum Life they have missing", "Life Flasks gain 0.5 charges per Second" },
+	["Windscream"] = { "(15-20)% increased Movement Speed", "Whispers of Doom" },
+	["Xoph's Blood"] = { "(10-20)% of Non-Fire Damage taken as Fire Damage", "Avatar of Fire" },
+	["Zerphi's Serape"] = { "(210-270)% increased Evasion and Energy Shield", "Life Regeneration can Overflow maximum Life", "(-50-0)% less Life Regeneration Rate", "Lose 1% of maximum Life per second while you have a Soul", "(2-4)% increased Life Regeneration rate per Soul", "Soul Eater" },
+	["Ligurium Talisman"] = { },
 }
 
 local grants = {
 	["Birth of Fury"] = "FirewalkerPlayer", ["Candlemaker"] = "ChandlersFlamePlayer", ["Gloomform"] = "ShadowIllusionPlayer",
-	["The Infinite Pursuit"] = "BoneSpearThicketPlayer", ["Obern's Bastion"] = "BastionOfLightPlayer", ["Quatl's Molt"] = "VenomousSerpentPlayer",
-	["Thunderstep"] = "ThunderousImpactPlayer", ["Tidebreaker"] = "PlummetingAnchorPlayer", ["Myris Uxor"] = "ExecutionerPlayer",
+	["The Infinite Pursuit"] = "BonespearFieldPlayer", ["Obern's Bastion"] = "BastionOfLightPlayer", ["Quatl's Molt"] = "SerpentBearerPlayer",
+	["Thunderstep"] = "ThunderousImpactPlayer", ["Tidebreaker"] = "AnchorDropPlayer", ["Myris Uxor"] = "ExecutionerPlayer",
 	["Alpha's Howl"] = "WerewolfPackPlayer", ["Idle Hands"] = "IdleHandsPlayer",
+	["Keelhaul"] = "GeyserPlayer", ["Ligurium Talisman"] = "SelfSacrificePlayer", ["Nightscale"] = "SirensScalesPlayer",
+	["Powertread"] = "PowerLeylinesPlayer", ["Rondel of Fragility"] = "EmpowerMedallionPlayer", ["The Dancing Mirage"] = "DancingMiragesPlayer",
+	["Titanrot Cataphract"] = "StoneWardPlayer", ["The Pandemonius"] = "HeartOfIcePlayer",
 }
 
 describe("1.0 unique changes (preview)", function()
@@ -95,7 +117,7 @@ describe("1.0 unique changes (preview)", function()
 	for name, lines in pairs(newLines) do
 		it(name .. " parses its new lines on the 1.0 (Preview) variant", function()
 			local item = newItem(name)
-			if name ~= "Biting Gale" and name ~= "The Unborn Lich" then
+			if name ~= "The Biting Gale" and name ~= "The Unborn Lich" then
 				assert.are.equals("1.0 (Preview)", item.variantList[#item.variantList])
 				assert.are.equals(#item.variantList, item.variant)
 			end
@@ -162,7 +184,7 @@ describe("1.0 unique changes (preview)", function()
 	end)
 
 	it("Biting Gale always deflects with an Endurance Charge and Valour adds more Armour and Evasion", function()
-		build.itemsTab:CreateDisplayItemFromRaw("Rarity: UNIQUE\n" .. findRaw("Biting Gale"))
+		build.itemsTab:CreateDisplayItemFromRaw("Rarity: UNIQUE\n" .. findRaw("The Biting Gale"))
 		build.itemsTab:AddDisplayItem()
 		build.itemsTab:CreateDisplayItemFromRaw("Rarity: UNIQUE\n" .. findRaw("The Knight-errant"))
 		build.itemsTab:AddDisplayItem()

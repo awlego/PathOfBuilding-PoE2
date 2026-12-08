@@ -142,26 +142,30 @@ Full Plate
 25% reduced Endurance Charge Duration
 Recover 5% of maximum Life for each Endurance Charge consumed
 ]],[[
-Biting Gale
+The Biting Gale
 Full Plate
 (70-100)% increased Armour
 +(60-80) to maximum Life
 +(10-15)% to all Elemental Resistances
 While you have an Endurance Charge, all Hits against you are Deflected
-10% reduced amount of Damage prevented by Deflection
+-10% to amount of Damage Prevented by Deflection
 Lose 1 Endurance Charge when you take Damage from a Deflected Hit
 ]],[[
 Titanrot Cataphract
 Maraketh Cuirass
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Stone Ward
 {variant:1}(200-300)% increased Armour
-{variant:2}(400-500)% increased Armour
+{variant:2,3}(400-500)% increased Armour
 {variant:1}(10-20)% increased Strength
-{variant:2}(15-30)% increased Strength
+{variant:2,3}(15-30)% increased Strength
 10% reduced Dexterity
 10% reduced Intelligence
 You have no Life Regeneration
+{variant:3}Cannot be Light Stunned
 ]],[[
 Wandering Reliquary
 Steel Plate
@@ -269,7 +273,7 @@ Variant: Pre 0.3.0
 Variant: Current
 Variant: 1.0 (Preview)
 Implicits: 1
-{variant:4}Grants Skill: Level (1-20) Venomous Serpent
+{variant:4}Grants Skill: Level (1-20) Serpent Bearer
 {variant:2,3,4}(60-80)% increased Evasion Rating
 {variant:1}+(30-50) to maximum Life
 {variant:2,3,4}+(60-80) to maximum Life
@@ -582,11 +586,18 @@ Enemies in your Presence are Intimidated
 Pragmatism
 Explorer Armour
 Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
+Variant: Current
+Variant: 1.0 (Preview)
 Requires Level 52
-(200-300)% increased Armour and Evasion
+{variant:1}(200-300)% increased Armour and Evasion
+{variant:2}(200-260)% increased Armour and Evasion
 +(10-20)% to all Elemental Resistances
--17% to Chaos Resistance
-Charms use no Charges
+{variant:1}-17% to Chaos Resistance
+{variant:2}+17% to Chaos Resistance
+{variant:2}+(1-3) Charm Slots
+{variant:1}Charms use no Charges
+{variant:2}Charms cannot be Used
+{variant:2}Grants Wildwood Empowerment Bonuses based on your Charms
 ]],[[
 The Sunken Vessel
 Knight Armour
@@ -765,8 +776,11 @@ The Dancing Mirage
 Wayfarer Jacket
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Dancing Mirages
 {variant:1}(60-100)% increased Evasion and Energy Shield
-{variant:2}(150-200)% increased Evasion and Energy Shield
+{variant:2,3}(150-200)% increased Evasion and Energy Shield
 +(10-20)% to Lightning Resistance
 20% less Damage taken if you have not been Hit Recently
 100% increased Evasion Rating if you have been Hit Recently
@@ -822,13 +836,21 @@ Variant: Current
 The Effect of Chill on you is reversed
 ]],[[
 Zerphi's Serape
-Scalper's Jacket
+{variant:1}Scalper's Jacket
+{variant:2}Torment Jacket
 League: Dawn of the Hunt
-(60-80)% increased Evasion and Energy Shield
-+(40-60) to maximum Mana
-50% increased Attribute Requirements
-(-30-30)% reduced Life Regeneration rate
-(-30-30)% reduced Mana Regeneration Rate
+Variant: Current
+Variant: 1.0 (Preview)
+{variant:1}(60-80)% increased Evasion and Energy Shield
+{variant:2}(210-270)% increased Evasion and Energy Shield
+{variant:1}+(40-60) to maximum Mana
+{variant:1}50% increased Attribute Requirements
+{variant:1}(-30-30)% reduced Life Regeneration rate
+{variant:1}(-30-30)% reduced Mana Regeneration Rate
+{variant:2}Life Regeneration can Overflow maximum Life
+{variant:2}(-50-0)% less Life Regeneration Rate
+{variant:2}Lose 1% of maximum Life per second while you have a Soul
+{variant:2}(2-4)% increased Life Regeneration rate per Soul
 Soul Eater
 ]],
 -- Body: Armour/Evasion/Energy Shield

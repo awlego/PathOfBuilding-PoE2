@@ -80,5 +80,7 @@ describe("Radiant Grief (1.0 preview)", function()
 		-- 20% per second, +30% Ignite Magnitude from the helmet's own 30% increased Light Radius
 		assert.are.near(200 * 0.2 * 1.3 * (1 - fireResist / 100), output.IgniteDPS, 0.01)
 		assert.are.equals(output.IgniteDPS, output.CombinedDPS)
+		-- official 1.0 notes: the helmet's 30% increased Light Radius also applies to Radiance's Area of Effect
+		assert.are.equals(30, radiance.skillModList:Sum("INC", radiance.skillCfg, "AreaOfEffect"))
 	end)
 end)

@@ -821,6 +821,7 @@ itemBases["Runeforged Freebooter Cap"] = {
 	armour = { Evasion = 154, Ward = 240, },
 	req = { level = 80, dex = 115, },
 }
+-- 1.0 notes: the Radiant Grief Runemastered Verisium Upgrade no longer grants (30-50)% increased Ignite Magnitude
 itemBases["Runeforged Lace Hood"] = {
 	type = "Helmet",
 	subType = "Evasion",
@@ -828,8 +829,7 @@ itemBases["Runeforged Lace Hood"] = {
 	hidden = true,
 	socketLimit = 3,
 	tags = { armour = true, default = true, dex_armour = true, helmet = true, maraketh_basetype = true, runeforged = true, },
-	implicit = "(30-50)% increased Ignite Magnitude",
-	implicitModTypes = { { "elemental_damage", "damage", "elemental", "fire", "ailment" }, },
+	implicitModTypes = { },
 	armour = { Evasion = 90, Ward = 72, },
 	req = { level = 38, dex = 54, },
 }
