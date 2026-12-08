@@ -3166,7 +3166,7 @@ skills["SupportElementalArmamentPlayerThree"] = {
 }
 skills["SupportHeavyStunEndurancePlayerOne"] = {
 	name = "Enduring Impact I",
-	description = "Supports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun. ",
+	description = "Supports any skill that Hits enemies. When Supported Skills Heavy Stun an enemy, you have +10% chance per Power of that enemy to gain an Endurance Charge. This chance can Surpass 100%. (Not modelled: PoB has no enemy Power input.)",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -3184,8 +3184,6 @@ skills["SupportHeavyStunEndurancePlayerOne"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "chance_to_gain_endurance_charge_on_heavy_stunning_non_unique_enemy_%", 30 },
-				{ "gain_x_endurance_charges_on_heavy_stunning_unique_enemy", 1 },
 			},
 			stats = {
 			},
@@ -3197,7 +3195,7 @@ skills["SupportHeavyStunEndurancePlayerOne"] = {
 }
 skills["SupportHeavyStunEndurancePlayerTwo"] = {
 	name = "Enduring Impact II",
-	description = "Supports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun. ",
+	description = "Supports any skill that Hits enemies. When Supported Skills Heavy Stun an enemy, you have +15% chance per Power of that enemy to gain an Endurance Charge. This chance can Surpass 100%. (Not modelled: PoB has no enemy Power input.)",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -3215,8 +3213,6 @@ skills["SupportHeavyStunEndurancePlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "chance_to_gain_endurance_charge_on_heavy_stunning_non_unique_enemy_%", 30 },
-				{ "gain_x_endurance_charges_on_heavy_stunning_unique_enemy", 3 },
 			},
 			stats = {
 			},
