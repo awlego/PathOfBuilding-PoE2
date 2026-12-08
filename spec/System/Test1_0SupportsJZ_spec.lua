@@ -31,7 +31,7 @@ describe("1.0 support gem changes (Jagged Ground ... Xibaqua's Rending)", functi
 			SupportRefractionPlayerThree = "Subjugation",
 			SupportInterludePlayerTwo = "Remnant Resonance",
 			SupportStunPlayerThree = "Relentless Stun",
-			SupportSwiftAfflictionPlayerThree = "Sudden Torment",
+			SupportSwiftAfflictionPlayerThree = "Acute Affliction",
 			SupportThrillOfTheKillPlayer = "Thrill of the Kill I",
 			SupportUpheavalPlayerTwo = "Seismic Upheaval",
 			SupportProfanityPlayerTwo = "Pervasive Profanity",

@@ -4789,7 +4789,7 @@ skills["SupportRapidAttacksPlayerTwo"] = {
 	}
 }
 skills["SupportRapidAttacksPlayerThree"] = {
-	name = "Rapid Attacks III",
+	name = "Frantic Rapid Attacks",
 	description = "Supports Attacks, causing them to Attack faster at the cost of Damage.",
 	color = 2,
 	support = true,
@@ -4803,7 +4803,7 @@ skills["SupportRapidAttacksPlayerThree"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Rapid Attacks III",
+			label = "Frantic Rapid Attacks",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -5602,7 +5602,7 @@ skills["SupportSwiftAfflictionPlayerTwo"] = {
 	}
 }
 skills["SupportSwiftAfflictionPlayerThree"] = {
-	name = "Sudden Torment",
+	name = "Acute Affliction",
 	description = "Supports any skill that deals damage, causing effects with a duration of one second or less to deal more non-Ailment damage over time.",
 	color = 2,
 	support = true,
@@ -5615,7 +5615,7 @@ skills["SupportSwiftAfflictionPlayerThree"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Sudden Torment",
+			label = "Acute Affliction",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {

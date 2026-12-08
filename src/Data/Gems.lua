@@ -208,7 +208,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemRapidAttacksSupportThree"] = {
-		name = "Rapid Attacks III",
+		name = "Frantic Rapid Attacks",
 		gameId = "Metadata/Items/Gems/SupportGemMartialTempoThree",
 		variantId = "RapidAttacksSupportThree",
 		grantedEffectId = "SupportRapidAttacksPlayerThree",
@@ -8636,7 +8636,7 @@ return {
 			warcry = true,
 		},
 		gemType = "Support",
-		gemFamily = "Wrathful Cry",
+		gemFamily = "Enraged Warcry",
 		tagString = "Warcry",
 		reqStr = 100,
 		reqDex = 0,
@@ -10394,7 +10394,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemSwiftAfflictionSupportThree"] = {
-		name = "Sudden Torment",
+		name = "Acute Affliction",
 		gameId = "Metadata/Items/Gem/SupportGemSwiftAfflictionThree",
 		variantId = "SwiftAfflictionSupportThree",
 		grantedEffectId = "SupportSwiftAfflictionPlayerThree",
