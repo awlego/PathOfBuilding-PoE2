@@ -4269,6 +4269,47 @@ function calcs.offence(env, actor, activeSkill)
 
 		output.DpsMultiplier = ( skillData.dpsMultiplier or 1 ) * calcLib.mod(skillModList, skillCfg, "DPS")
 
+		-- 1.0 Aftershocks: an Aftershock repeats the Hit of a Slam you use yourself. All Aftershock chance is Surpassing,
+		-- so every 100% is one sure Aftershock and the rest is the chance of one more: expected Aftershocks = chance / 100.
+		local aftershockSrc = activeSkill.activeEffect.srcInstance
+		if activeSkill.skillTypes[SkillType.Slam] and not activeSkill.skillTypes[SkillType.Triggered] and not activeSkill.skillTypes[SkillType.UsedByProxy] and not skillFlags.totem
+			and not skillData.triggered and not (aftershockSrc and aftershockSrc.triggered) and skillFlags.area then
+			-- (only the Slam's area Hit repeats: parts such as Falling Thunder's Projectiles are not Aftershocks)
+			local aftershockBase = skillModList:Sum("BASE", cfg, "AftershockChance")
+			local aftershockInc = skillModList:Sum("INC", cfg, "AftershockChance")
+			local incPer250ms = skillModList:Sum("BASE", cfg, "AftershockChanceIncPer250msAttackTime")
+			if incPer250ms ~= 0 and skillFlags.attack and (output.Speed or 0) > 0 then
+				-- Reverberate: increased chance per 250 ms of attack time
+				aftershockInc = aftershockInc + incPer250ms * m_floor(1000 / output.Speed / 250)
+			end
+			local aftershockChance = aftershockBase * (1 + aftershockInc / 100) * skillModList:More(cfg, "AftershockChance")
+			local aftershocks = m_max(aftershockChance / 100 + skillModList:Sum("BASE", cfg, "AftershockCount"), 0)
+			if aftershocks > 0 then
+				local aftershockDamage = calcLib.mod(skillModList, cfg, "AftershockDamage")
+				if activeSkill.skillTypes[SkillType.CreatesFissure] then
+					-- 1.0: all skills which create Molten Fissures deal 70% less damage with Aftershocks
+					aftershockDamage = aftershockDamage * (1 - data.misc.MoltenFissureAftershockDamageLess / 100)
+				end
+				output.AftershockChance = aftershockChance
+				output.AftershocksPerUse = aftershocks
+				output.AftershockDamageMod = aftershockDamage
+				output.AftershockDpsMultiplier = 1 + aftershocks * aftershockDamage
+				output.DpsMultiplier = output.DpsMultiplier * output.AftershockDpsMultiplier
+				if breakdown then
+					breakdown.AftershockDpsMultiplier = {
+						s_format("%.2f%% ^8(Surpassing Aftershock chance)", aftershockChance),
+					}
+					if aftershocks ~= aftershockChance / 100 then
+						t_insert(breakdown.AftershockDpsMultiplier, s_format("+ %g ^8(additional Aftershocks)", aftershocks - aftershockChance / 100))
+					end
+					t_insert(breakdown.AftershockDpsMultiplier, s_format("= %.3f ^8(Aftershocks per use)", aftershocks))
+					t_insert(breakdown.AftershockDpsMultiplier, s_format("x %.3f ^8(Aftershock damage modifier)", aftershockDamage))
+					t_insert(breakdown.AftershockDpsMultiplier, s_format("+ 1 ^8(the Slam itself)"))
+					t_insert(breakdown.AftershockDpsMultiplier, s_format("= %.3f", output.AftershockDpsMultiplier))
+				end
+			end
+		end
+
 		local hitRate = output.HitChance / 100 * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier
 
 		local enemyRarity = (enemyDB:Flag(nil, "Condition:Unique") and "Unique" or (enemyDB:Flag(nil, "Condition:RareOrUnique") and "Rare" or "Normal"))
@@ -4945,6 +4986,9 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("AverageDamage", "DPS")
 		combineStat("PvpAverageDamage", "DPS")
 		combineStat("DpsMultiplier", "DPS")
+		combineStat("AftershockChance", "AVERAGE")
+		combineStat("AftershocksPerUse", "AVERAGE")
+		combineStat("AftershockDpsMultiplier", "AVERAGE")
 		combineStat("TotalDPS", "DPS")
 		combineStat("PvpTotalDPS", "DPS")
 		combineStat("LifeLeech", "DPS")
