@@ -102,7 +102,7 @@ itemBases["Seaglass Spear"] = {
 	weapon = { PhysicalMin = 29, PhysicalMax = 53, CritChanceBase = 7.5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 51, str = 29, dex = 71, int = 50, },
 }
-itemBases["Sword Spear"] = {
+itemBases["Bladed Spear"] = {
 	type = "Spear",
 	quality = 20,
 	socketLimit = 3,

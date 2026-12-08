@@ -47,7 +47,7 @@ itemBases["Toxic Quiver"] = {
 itemBases["Serrated Quiver"] = {
 	type = "Quiver",
 	tags = { default = true, quiver = true, },
-	implicit = "Attack Hits have (15-20)% chance to Maim Enemies",
+	implicit = "Attacks have (15-20)% chance to Maim on Hit",
 	implicitModTypes = { { "attack" }, },
 	req = { level = 44, },
 }

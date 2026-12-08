@@ -123,7 +123,7 @@ describe("Test1_0Items", function()
 		end
 	end)
 
-	it("Ancient Potent Liquid Sorrow's radius mod upgrades to Large", function()
+	it("Ancient Potent Liquid Melancholy's radius mod upgrades to Large", function()
 		local mod = data.itemMods.Jewel.CraftedJewelRadiusExtraLargeSize
 		assert.are.equals("Upgrades Radius to Large", mod[1])
 		local mods, extra = modLib.parseMod(mod[1])
@@ -137,5 +137,40 @@ describe("Test1_0Items", function()
 				assert.are.equals(0, weight)
 			end
 		end
+	end)
+
+	it("applies the official 1.0 jewel critical damage pool changes", function()
+		local jewel = data.itemMods.Jewel
+		for _, id in ipairs({ "JewelAttackCriticalDamage", "JewelSpellCriticalDamage", "JewelSpearCriticalDamage",
+			"JewelRadiusAttackCriticalDamage", "JewelRadiusSpellCriticalDamage", "JewelRadiusSpearCriticalDamage" }) do
+			for _, weight in ipairs(jewel[id].weightVal) do
+				assert.are.equals(0, weight)
+			end
+		end
+		for _, id in ipairs({ "JewelCriticalDamage", "JewelCriticalAilmentEffect" }) do
+			assert.are.same({ "strjewel", "dexjewel", "intjewel", "jewel" }, jewel[id].weightKey)
+			assert.are.same({ 1, 1, 1, 0 }, jewel[id].weightVal)
+		end
+	end)
+
+	it("applies the official 1.0 belt implicits", function()
+		assert.is_truthy(data.itemBases["Rawhide Belt"].implicit:find("(30-40)% increased Life Recovery from Flasks", 1, true))
+		assert.is_truthy(data.itemBases["Linen Belt"].implicit:find("(30-40)% increased Mana Recovery from Flasks", 1, true))
+		assert.is_truthy(data.itemBases["Fine Belt"].implicit:find("Flasks gain (0.25-0.33) charges per Second", 1, true))
+		local mods, extra = modLib.parseMod("Flasks gain 0.3 charges per Second")
+		assert.is_nil(extra)
+		assert.are.equals("FlaskChargesGenerated", mods[1].name)
+	end)
+
+	it("lowers the Medved's soul percentage mods to 1-15%", function()
+		assert.are.equals("(1-15)% increased maximum Life", data.itemMods.Item.SoulInfluenceIncreasedLifePercent[1])
+		assert.are.equals("(1-15)% increased Spirit", data.itemMods.Item.SoulInfluenceIncreasedSpiritPercent[1])
+	end)
+
+	it("renames Sword Spear to Bladed Spear and keeps the old name loading", function()
+		assert.is_not_nil(data.itemBases["Bladed Spear"])
+		assert.is_true(data.itemBases["Sword Spear"].hidden)
+		local item = new("Item"):Item("Rarity: NORMAL\nSword Spear")
+		assert.are.equals("Spear", item.base.type)
 	end)
 end)

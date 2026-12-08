@@ -85,7 +85,7 @@ itemBases["Blackfire Crossbow"] = {
 	tags = { crossbow = true, default = true, karui_basetype = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "(30-40)% increased Magnitude of Ignite",
 	implicitModTypes = { { "elemental", "fire", "ailment" }, },
-	weapon = { FireMin = 6, FireMax = 36, CritChanceBase = 7, AttackRateBase = 1.5, Range = 120, ReloadTimeBase = 0.85, },
+	weapon = { PhysicalMin = 19, PhysicalMax = 74, FireMin = 6, FireMax = 36, CritChanceBase = 7, AttackRateBase = 1.5, Range = 120, ReloadTimeBase = 0.85, },
 	req = { level = 45, str = 45, dex = 45, },
 }
 itemBases["Piercing Crossbow"] = {
@@ -161,7 +161,7 @@ itemBases["Twin Crossbow"] = {
 	tags = { crossbow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Rain Skills fire 1 additional Projectile",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 19, PhysicalMax = 76, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 1.1, },
+	weapon = { PhysicalMin = 19, PhysicalMax = 76, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.8, },
 	req = { level = 54, str = 53, dex = 53, },
 }
 itemBases["Cannonade Crossbow"] = {
@@ -286,7 +286,7 @@ itemBases["Gemini Crossbow"] = {
 	tags = { crossbow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Rain Skills fire 1 additional Projectile",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 26, PhysicalMax = 104, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.8, },
+	weapon = { PhysicalMin = 26, PhysicalMax = 104, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 1.1, },
 	req = { level = 78, str = 89, dex = 89, },
 }
 itemBases["Siege Crossbow"] = {

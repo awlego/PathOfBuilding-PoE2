@@ -1326,7 +1326,7 @@ itemBases["Enlightened Robe"] = {
 	implicit = "(40-50)% increased Mana Regeneration Rate",
 	implicitModTypes = { { "resource", "mana" }, },
 	armour = { EnergyShield = 138, MovementPenalty = 0.03, },
-	req = { level = 68, int = 121, },
+	req = { level = 67, int = 121, },
 }
 itemBases["Arcane Raiment"] = {
 	type = "Body Armour",
@@ -1581,7 +1581,7 @@ itemBases["Runeforged Enlightened Robe"] = {
 	implicit = "(40-50)% increased Mana Regeneration Rate",
 	implicitModTypes = { { "resource", "mana" }, },
 	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 68, int = 121, },
+	req = { level = 67, int = 121, },
 }
 itemBases["Runeforged Arcane Raiment"] = {
 	type = "Body Armour",
