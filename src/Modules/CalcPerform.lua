@@ -1618,7 +1618,7 @@ function calcs.perform(env, skipEHP)
 			activeSkill.infoTrigger = "Saviour"
 		end
 	end
-	local purpleFlameCount = modDB:Sum("BASE", nil, "Multiplier:PurpleFlamesCount")
+	local purpleFlameCount = m_min(modDB:Sum("BASE", nil, "Multiplier:PurpleFlamesCount"), 10)
 	if purpleFlameCount > 0 and maxPurpleFlameChaosGain > 0 then
 		modDB:NewMod("DamageGainAsChaos", "BASE", maxPurpleFlameChaosGain * purpleFlameCount, "Into the Breach", { type = "GlobalEffect", effectType = "Buff", effectName = "Into the Breach" })
 	end

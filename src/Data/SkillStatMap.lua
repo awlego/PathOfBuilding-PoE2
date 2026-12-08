@@ -3161,6 +3161,14 @@ return function(mod, flag, skill)
 ["breach_flame_chaos_addition_%"] = {
 	mod("BreachFlameChaosGain", "BASE", nil),
 },
+-- Mantra of Destruction: the Empowered Quarterstaff Attack gains damage as Chaos, and each
+-- Purple Flame of Chayula collected from kills with it grants a further global gain
+["mantra_of_destruction_grant_all_damage_%_to_gain_as_chaos_with_attacks"] = {
+	mod("DamageGainAsChaos", "BASE", nil, bit.bor(ModFlag.Attack, ModFlag.Staff), 0, { type = "Condition", var = "EmpoweredByMantraOfDestruction" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mantra of Destruction" }),
+},
+["mantra_of_destruction_purple_flame_all_damage_%_gained_as_chaos"] = {
+	mod("DamageGainAsChaos", "BASE", nil, 0, 0, { type = "Multiplier", var = "PurpleFlamesCount" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Purple Flames of Chayula" }),
+},
 -- Display only
 ["quality_display_base_additional_arrows_is_gem"] = {
 	-- Display only

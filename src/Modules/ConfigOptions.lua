@@ -490,9 +490,9 @@ local configSettings = {
 	{ var = "intensifyIntensity", type = "count", label = "# of Intensity:", ifSkill = { "Intensify", "Crackling Lance", "Pinpoint" }, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:Intensity", "BASE", val, "Config")
 	end },
-	{ label = "Into the Breach:", ifSkill = "Into the Breach" },
-	{ var = "purpleFlameStacks", type = "count", label = "Purple Flames collected:", tooltip = "Number of Purple Flames of Chayula collected (max 10).", ifSkill = "Into the Breach", defaultState = 10, apply = function(val, modList, enemyModList)
-		modList:NewMod("Multiplier:PurpleFlamesCount", "BASE", m_min(val, 10), "Config")
+	{ label = "Purple Flames of Chayula:", ifSkill = { "Into the Breach", "Mantra of Destruction" } },
+	{ var = "purpleFlameStacks", type = "count", label = "Purple Flames collected:", tooltip = "Number of Purple Flames of Chayula you have.\nInto the Breach: max 10.\nMantra of Destruction: one per kill with the Empowered Attack, each with its own duration.", ifSkill = { "Into the Breach", "Mantra of Destruction" }, defaultState = 10, apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:PurpleFlamesCount", "BASE", val, "Config")
 	end },
 	{ label = "Leylines:", ifSkill = "Leylines" },
 	{ var = "onLeyline", type = "check", label = "Are you on a Leyline?", ifSkill = "Leylines", apply = function(val, modList, enemyModList)
@@ -511,6 +511,11 @@ local configSettings = {
 	{ label = "Manabond:", ifSkill = "Manabond" },
 	{ var = "manabondMissingUnreservedManaPercentage", type = "count", label = "Missing Unreserved ^x7070FFMana^7 %:", tooltip = "Ignores values outside the 0-100 range, defaults to 100% if not specified. \nA more realistic value would be to match your Arcane Cloak spend %.", ifSkill = "Manabond", apply = function(val, modList, enemyModList)
 		modList:NewMod("SkillData", "LIST", { key = "ManabondMissingUnreservedManaPercentage", value = m_max(m_min(val,100), 0) }, "Config", { type = "SkillName", skillName = "Manabond" })
+	end },
+	{ label = "Mantra of Destruction:", ifSkill = "Mantra of Destruction" },
+	{ var = "mantraOfDestructionEmpowered", type = "check", label = "Is the attack Empowered by Mantra?", ifSkill = "Mantra of Destruction", tooltip = "Mantra of Destruction Empowers your next Quarterstaff Attack, causing it to gain a percentage of its damage as extra Chaos damage.\nOnly one Attack is Empowered per use of the Mantra.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:EmpoweredByMantraOfDestruction", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+		modList:NewMod("Condition:Empowered", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ label = "Meat Shield:", ifSkill = "Meat Shield" },
 	{ var = "meatShieldEnemyNearYou", type = "check", label = "Is the enemy near you?", ifSkill = "Meat Shield", apply = function(val, modList, enemyModList)
