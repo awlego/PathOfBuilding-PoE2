@@ -7132,6 +7132,8 @@ skills["SupportMysticismPlayer"] = {
 			statMap = {
 				["support_spell_damage_spirit_cost_spell_damage_+%_final_on_full_energy_shield"] = {
 					mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism I" }),
+					-- 1.0: Mysticism converts Mana costs to Energy Shield costs
+					flag("ManaCostsConvertedToEnergyShield", { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism I" }),
 				},
 			},
 			baseFlags = {
@@ -7167,6 +7169,8 @@ skills["SupportMysticismPlayerTwo"] = {
 			statMap = {
 				["support_spell_damage_spirit_cost_spell_damage_+%_final_on_full_energy_shield"] = {
 					mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism II" }),
+					-- 1.0: Mysticism converts Mana costs to Energy Shield costs
+					flag("ManaCostsConvertedToEnergyShield", { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism II" }),
 				},
 				["mysticism_buff_effect_+%"] = {
 					-- Only the Mysticism buff itself (CalcPerform reads <BuffName>Effect per buff)
@@ -8649,7 +8653,7 @@ skills["SupportVolatilityPlayer"] = {
 }
 skills["SupportWildfirePlayer"] = {
 	name = "Wildfire",
-	description = "Supports any skill that Hits enemies, Spreading Ignites it inflicts to nearby enemies after a delay.",
+	description = "Supports any skill that Hits enemies, Spreading Ignites it inflicts to nearby enemies after a delay. (1.0: Ignites Spread every 0.5 seconds, previously 1 second. Spreading is not modelled.)",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
