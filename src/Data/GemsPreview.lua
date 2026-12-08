@@ -320,10 +320,11 @@ do
 	gems["Metadata/Items/Gems/SkillGemCloakOfDarkness"] = shadowGem("Cloak of Darkness", "CloakOfDarkness", "CloakOfDarknessPlayer", "Buff", "Buff, Persistent", nil, true)
 	gems["Metadata/Items/Gems/SkillGemCloakOfDarkness"].Tier = 14
 	-- No gem tooltips: no requirements are known
-	gems["Metadata/Items/Gems/SkillGemLacerate"] = shadowGem("Lacerate", "Lacerate", "LaceratePlayer", "Attack", "AoE, Melee, Physical", "One Hand Sword, Two Hand Sword, One Hand Axe, Two Hand Axe", false)
+	-- Jagged Edge: the official name for the notes' Lacerate (see act_preview.lua); the game-file id is kept
+	gems["Metadata/Items/Gems/SkillGemLacerate"] = shadowGem("Jagged Edge", "Lacerate", "LaceratePlayer", "Attack", "AoE, Melee, Physical", "One Hand Sword, Two Hand Sword, One Hand Axe, Two Hand Axe", false)
 	gems["Metadata/Items/Gems/SkillGemCobraLash"] = shadowGem("Cobra Lash", "CobraLash", "CobraLashPlayer", "Attack", "Projectile, Chaos", nil, false)
 	gems["Metadata/Items/Gems/SkillGemGladiatorsProwess"] = shadowGem("Gladiator's Prowess", "GladiatorsProwess", "GladiatorsProwessPlayer", "Unknown", "", nil, false)
-	gems["Metadata/Items/Gems/SkillGemSandSurge"] = shadowGem("Sand Surge", "SandSurge", "SandSurgePlayer", "Unknown", "", nil, false)
+	gems["Metadata/Items/Gems/SkillGemSandblast"] = shadowGem("Sandblast", "Sandblast", "SandblastPlayer", "Unknown", "", nil, false)
 	gems["Metadata/Items/Gems/SkillGemShockAndAwe"] = shadowGem("Shock and Awe", "ShockAndAwe", "ShockAndAwePlayer", "Unknown", "", nil, false)
 	-- Scrap Collector: level 12 tooltip "Requires Level 46, 46 Dex, 46 Int", Tier 4 (poe2db), Persistent, Remnant
 	local scrap = gems["Metadata/Items/Gems/SkillGemScrapCollector"]
@@ -726,5 +727,13 @@ gems["Metadata/Items/Gems/SkillGemIdleHands"] = {
 	Tier = 0,
 	naturalMaxLevel = 20,
 }
+
+-- p12/classes: new skills named only in the official 1.0 notes (see the p12/classes block of Data/Skills/act_preview.lua).
+-- No requirements are known.
+gems["Metadata/Items/Gems/SkillGemEviscerate"] = shadowGem("Eviscerate", "Eviscerate", "EvisceratePlayer", "Unknown", "", nil, false)
+gems["Metadata/Items/Gems/SkillGemSkewer"] = shadowGem("Skewer", "Skewer", "SkewerPlayer", "Unknown", "", nil, false)
+gems["Metadata/Items/Gems/SkillGemVipersBite"] = shadowGem("Viper's Bite", "VipersBite", "VipersBitePlayer", "Unknown", "", nil, false)
+gems["Metadata/Items/Gems/SkillGemWeaversTrap"] = shadowGem("Weaver's Trap", "WeaversTrap", "WeaversTrapPlayer", "Unknown", "Trap", nil, false)
+gems["Metadata/Items/Gems/SkillGemSpiritsOfSolerai"] = shadowGem("Spirits of Solerai", "SpiritsOfSolerai", "SpiritsOfSoleraiPlayer", "Unknown", "Persistent", nil, false)
 
 return gems
