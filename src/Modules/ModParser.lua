@@ -3575,7 +3575,7 @@ local specialModList = {
 	["walk the paths not taken"] = { },
 	-- 1.0 ascendancy changes (predicted tree): Forced Outcome's roll-down penalty, and lines PoB has nothing to model with
 	["inevitable critical hits have (%d+)%% less critical damage bonus for each time you failed to critically hit"] = function(num) return { mod("InevitableCritBonusLessPerFail", "MAX", num) } end,
-	["skills can store up to twice their maximum glory"] = { },
+	["skills can store up to %a+ their maximum glory"] = { }, -- twice / double (official 1.0 wording)
 	["summon (%d+) additional infernal hounds"] = { },
 	["gain the benefits of bonded modifiers on runes and idols"] = {
 		flag("CanUseBonded"),
@@ -3743,6 +3743,7 @@ local specialModList = {
 	["empowered slams have (%d+)%% chance to cause an aftershock"] = { },
 	["only one instance of this flask's effect can be active at a time"] = { }, -- 1.0 Melting Maelstrom (display only)
 	["(%d+)%% chance for .- skills you use yourself to cause an additional aftershock"] = { },
+	["(%d+)%% surpassing chance for .- skills you use yourself to cause an additional aftershock"] = { }, -- 1.0 Earthbreaker
 	["(%d+)%% chance for .- skills to cause an additional aftershock"] = { },
 	["slams have (%d+)%% chance to cause an additional aftershock"] = { },
 	["hits break (%d+) armour"] = { },

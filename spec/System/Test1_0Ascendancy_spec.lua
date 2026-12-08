@@ -95,7 +95,8 @@ describe("Test1_0Ascendancy", function()
 			["Banners gain 5 Glory per second"] = true,
 			["Summon 2 additional Infernal Hounds"] = true,
 			["Hit damage is taken from Mana before Life if your current Mana is higher than your current Life"] = true,
-			["Skills can store up to twice their maximum Glory"] = true,
+			["Skills can store up to double their maximum Glory"] = true,
+			["35% Surpassing chance for Slam Skills you use yourself to cause an additional Aftershock"] = true,
 		}
 		local tree = main:LoadTree("1_0")
 		local checked = 0
