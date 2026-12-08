@@ -8694,7 +8694,7 @@ skills["FlickerStrikePlayer"] = {
 				area = true,
 			},
 			baseMods = {
-				mod("Speed", "MORE", 285, ModFlag.Attack),
+				mod("Speed", "MORE", 185, ModFlag.Attack),
 			},
 			constantStats = {
 				{ "flicker_strike_additional_flickers_from_power_charges", 2 },

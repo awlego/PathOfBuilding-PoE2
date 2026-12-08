@@ -653,7 +653,7 @@ statMap = {
 		-- Override
 	},
 },
-#baseMod mod("Speed", "MORE", 285, ModFlag.Attack)
+#baseMod mod("Speed", "MORE", 185, ModFlag.Attack)
 #mods
 #skillEnd
 
