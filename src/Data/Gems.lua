@@ -1258,7 +1258,7 @@ return {
 		naturalMaxLevel = 20,
 	},
 	["Metadata/Items/Gems/SkillGemBlindSupport"] = {
-		name = "Ambush",
+		name = "Surprise Attack",
 		gameId = "Metadata/Items/Gems/SupportGemBlind",
 		variantId = "BlindSupport",
 		grantedEffectId = "SupportBlindPlayer",
@@ -1275,7 +1275,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemBlindSupportTwo"] = {
-		name = "Blind Efficacy",
+		name = "Blinding Potency",
 		gameId = "Metadata/Items/Gems/SupportGemBlindTwo",
 		variantId = "BlindSupportTwo",
 		grantedEffectId = "SupportBlindPlayerTwo",
@@ -2862,7 +2862,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemBrutalitySupportThree"] = {
-		name = "Brute Force",
+		name = "Pure Brutality",
 		gameId = "Metadata/Items/Gems/SupportGemBrutalityThree",
 		variantId = "BrutalitySupportThree",
 		grantedEffectId = "SupportBrutalityPlayerThree",
@@ -7337,7 +7337,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemAmbushSupport"] = {
-		name = "Ambush",
+		name = "Find Weakness",
 		gameId = "Metadata/Items/Gems/SupportGemAmbush",
 		variantId = "AmbushSupport",
 		grantedEffectId = "SupportAmbushPlayer",
@@ -11813,7 +11813,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemAmmoConservationSupportThree"] = {
-		name = "Ammo Conservation III",
+		name = "Measured Ammo Conservation",
 		gameId = "Metadata/Items/Gem/SupportGemAmmoConservationThree",
 		variantId = "AmmoConservationSupportThree",
 		grantedEffectId = "SupportAmmoConservationPlayerThree",
@@ -13218,7 +13218,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemBiddingSupportThree"] = {
-		name = "Bidding III",
+		name = "Master's Will",
 		gameId = "Metadata/Items/Gem/SupportGemBiddingThree",
 		variantId = "BiddingSupportThree",
 		grantedEffectId = "SupportBiddingPlayerThree",

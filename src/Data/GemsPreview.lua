@@ -214,7 +214,7 @@ for _, def in ipairs({
 	{ "Elemental Penetration", "ElementalPenetration", "SupportElementalPenetrationPlayer", "Lightning, Cold, Fire", "int" },
 	{ "Overchannel", "Overchannel", "SupportOverchannelPlayer", "Trigger, Channelling", "dex" },
 	{ "Sandstorm", "Sandstorm", "SupportSandstormPlayer", "Lightning", "dex" },
-	{ "Galvanising Blades", "GalvanisingBlades", "SupportGalvanisingBladesPlayer", "", "dex" },
+	{ "Galvanising Blades I", "GalvanisingBlades", "SupportGalvanisingBladesPlayer", "", "dex", "Galvanising Blades" },
 	{ "Eroding Sands", "ErodingSands", "SupportErodingSandsPlayer", "Physical", "str" },
 	{ "Shattering Parry", "ShatteringParry", "SupportShatteringParryPlayer", "Physical", "dex" },
 	{ "Rending Blade", "RendingBlade", "SupportRendingBladePlayer", "", "dex" },
@@ -374,7 +374,7 @@ for _, def in ipairs({
 	{ "Open Wound II", "OpenWoundPreviewTwo", "SupportOpenWoundPreviewPlayerTwo", "Physical", "str", "Open Wound" },
 	{ "Wind Blades", "WindBladesPreview", "SupportWindBladesPreviewPlayer", "Attack, Melee, Physical", "dex" },
 	{ "Durability II", "DurabilityPreviewTwo", "SupportDurabilityPreviewPlayerTwo", "", "dex", "Durability" },
-	{ "Font of Rage", "FontOfRagePreview", "SupportFontOfRagePreviewPlayer", "Totem", "str", "Font" },
+	{ "Font of Anger", "FontOfAngerPreview", "SupportFontOfAngerPreviewPlayer", "Totem", "str", "Font" },
 	{ "Ancestral Advantage", "AncestralAdvantagePreview", "SupportAncestralAdvantagePreviewPlayer", "Attack, Melee", "str" },
 	{ "Impaling Blade III", "ImpalingBladePreviewThree", "SupportImpalingBladePreviewPlayerThree", "Attack, AoE, Melee, Strike, Trigger", "dex", "Impaling Blade" },
 	{ "Impaling Blade I", "ImpalingBladePreview", "SupportImpalingBladePreviewPlayer", "Attack, AoE, Melee, Strike, Trigger", "dex", "Impaling Blade" },
@@ -383,53 +383,53 @@ for _, def in ipairs({
 	{ "Ancestral Inferno", "AncestralInfernoPreview", "SupportAncestralInfernoPreviewPlayer", "", "str" },
 	{ "Armour Implosion", "ArmourImplosionPreview", "SupportArmourImplosionPreviewPlayer", "Physical", "str" },
 	{ "Atmospheric Mana", "AtmosphericManaPreview", "SupportAtmosphericManaPreviewPlayer", "", "int" },
-	{ "Blade Burst", "BladeBurstPreview", "SupportBladeBurstPreviewPlayer", "", "dex" },
-	{ "Blood Harvest", "BloodHarvestPreview", "SupportBloodHarvestPreviewPlayer", "Physical", "str" },
+	{ "Blade Eruption", "BladeEruptionPreview", "SupportBladeEruptionPreviewPlayer", "", "dex" },
+	{ "Blood Reave", "BloodReavePreview", "SupportBloodReavePreviewPlayer", "Physical", "str" },
 	{ "Breaking Pin", "BreakingPinPreview", "SupportBreakingPinPreviewPlayer", "Physical", "dex" },
 	{ "Cleaving Stance", "CleavingStancePreview", "SupportCleavingStancePreviewPlayer", "", "str" },
 	{ "Cold Inhibitor", "ColdInhibitorPreview", "SupportColdInhibitorPreviewPlayer", "Cold", "dex" },
-	{ "Combust", "CombustPreview", "SupportCombustPreviewPlayer", "Fire", "str" },
-	{ "Corrode", "CorrodePreview", "SupportCorrodePreviewPlayer", "Chaos", "int" },
+	{ "Combustion", "CombustionPreview", "SupportCombustionPreviewPlayer", "Fire", "str" },
+	{ "Decay", "DecayPreview", "SupportDecayPreviewPlayer", "Chaos", "int" },
 	{ "Defensive Stance", "DefensiveStancePreview", "SupportDefensiveStancePreviewPlayer", "", "str" },
 	{ "Dismember I", "DismemberPreview", "SupportDismemberPreviewPlayer", "Physical", "str", "Dismember" },
 	{ "Dismember II", "DismemberPreviewTwo", "SupportDismemberPreviewPlayerTwo", "Physical", "str", "Dismember" },
-	{ "Enhanced Totems", "EnhancedTotemsPreview", "SupportEnhancedTotemsPreviewPlayer", "Totem", "str" },
+	{ "Escalating Totems", "EscalatingTotemsPreview", "SupportEscalatingTotemsPreviewPlayer", "Totem", "str" },
 	{ "Explosive Retreat", "ExplosiveRetreatPreview", "SupportExplosiveRetreatPreviewPlayer", "", "dex" },
 	{ "Fire Inhibitor", "FireInhibitorPreview", "SupportFireInhibitorPreviewPlayer", "Fire", "dex" },
-	{ "Lightning Rod Pillar", "LightningRodPillarPreview", "SupportLightningRodPillarPreviewPlayer", "Lightning", "dex" },
-	{ "Swelling Storm", "SwellingStormPreview", "SupportSwellingStormPreviewPlayer", "", "int" },
+	{ "Grounding Rod", "GroundingRodPreview", "SupportGroundingRodPreviewPlayer", "Lightning", "dex" },
+	{ "Growing Storm", "GrowingStormPreview", "SupportGrowingStormPreviewPlayer", "", "int" },
 	{ "Infusion Inhibitor", "InfusionInhibitorPreview", "SupportInfusionInhibitorPreviewPlayer", "", "dex" },
 	{ "Lightning Inhibitor", "LightningInhibitorPreview", "SupportLightningInhibitorPreviewPlayer", "Lightning", "dex" },
-	{ "Lunar Barrage", "LunarBarragePreview", "SupportLunarBarragePreviewPlayer", "Projectile, Cold", "dex" },
+	{ "Lunar Bombardment", "LunarBombardmentPreview", "SupportLunarBombardmentPreviewPlayer", "Projectile, Cold", "dex" },
 	{ "Multitrap", "MultitrapPreview", "SupportMultitrapPreviewPlayer", "Trap", "dex" },
-	{ "Paramount Fury", "ParamountFuryPreview", "SupportParamountFuryPreviewPlayer", "", "str" },
-	{ "Preset Fuse", "PresetFusePreview", "SupportPresetFusePreviewPlayer", "Grenade", "str" },
+	{ "Overpowering Fury", "OverpoweringFuryPreview", "SupportOverpoweringFuryPreviewPlayer", "", "str" },
+	{ "Planned Fuse", "PlannedFusePreview", "SupportPlannedFusePreviewPlayer", "Grenade", "str" },
 	{ "Prolonged Electrocution", "ProlongedElectrocutionPreview", "SupportProlongedElectrocutionPreviewPlayer", "Lightning", "dex" },
 	{ "Puppet Master I", "PuppetMasterPreview", "SupportPuppetMasterPreviewPlayer", "Minion", "int", "Puppet Master" },
 	{ "Puppet Master II", "PuppetMasterPreviewTwo", "SupportPuppetMasterPreviewPlayerTwo", "Minion", "int", "Puppet Master" },
 	{ "Quench", "QuenchPreview", "SupportQuenchPreviewPlayer", "", "int" },
-	{ "Rescue", "RescuePreview", "SupportRescuePreviewPlayer", "", "str" },
+	{ "Reprieve", "ReprievePreview", "SupportReprievePreviewPlayer", "", "str" },
 	{ "Resilient Shades I", "ResilientShadesPreview", "SupportResilientShadesPreviewPlayer", "", "int", "Resilient Shades" },
 	{ "Resilient Shades II", "ResilientShadesPreviewTwo", "SupportResilientShadesPreviewPlayerTwo", "", "int", "Resilient Shades" },
 	{ "Searing Flame III", "SearingFlamePreviewThree", "SupportSearingFlamePreviewPlayerThree", "Fire", "str", "Searing Flame" },
-	{ "Sharpened Blade", "SharpenedBladePreview", "SupportSharpenedBladePreviewPlayer", "", "dex" },
-	{ "Easy Target", "EasyTargetPreview", "SupportEasyTargetPreviewPlayer", "", "dex" },
-	{ "Spectral Fusillade", "SpectralFusilladePreview", "SupportSpectralFusilladePreviewPlayer", "Projectile", "dex" },
+	{ "Sharpened Blades", "SharpenedBladesPreview", "SupportSharpenedBladesPreviewPlayer", "", "dex" },
+	{ "Sitting Duck", "SittingDuckPreview", "SupportSittingDuckPreviewPlayer", "", "dex" },
+	{ "Spectral Staggershot", "SpectralStaggershotPreview", "SupportSpectralStaggershotPreviewPlayer", "Projectile", "dex" },
 	{ "Spectral Twinshot", "SpectralTwinshotPreview", "SupportSpectralTwinshotPreviewPlayer", "Projectile", "dex" },
 	{ "Splintering Ice", "SplinteringIcePreview", "SupportSplinteringIcePreviewPlayer", "Cold", "int" },
-	{ "Staggering Ground", "StaggeringGroundPreview", "SupportStaggeringGroundPreviewPlayer", "", "str" },
-	{ "Blacktongue's Lesson", "BlacktonguesLessonPreview", "SupportBlacktonguesLessonPreviewPlayer", "Lineage" },
-	{ "Wolfbane", "WolfbanePreview", "SupportWolfbanePreviewPlayer", "Lineage" },
-	{ "Siri's Lure", "SirisLurePreview", "SupportSirisLurePreviewPlayer", "Lineage" },
+	{ "Unstable Ground", "UnstableGroundPreview", "SupportUnstableGroundPreviewPlayer", "", "str" },
+	{ "Darktongue's Reproach", "DarktonguesReproachPreview", "SupportDarktonguesReproachPreviewPlayer", "Lineage" },
+	{ "Greatwolf's Bane", "GreatwolfsBanePreview", "SupportGreatwolfsBanePreviewPlayer", "Lineage" },
+	{ "Hyrri's Draw", "HyrrisDrawPreview", "SupportHyrrisDrawPreviewPlayer", "Lineage" },
 	{ "Innocence's Ambition", "InnocencesAmbitionPreview", "SupportInnocencesAmbitionPreviewPlayer", "Lineage" },
-	{ "Lanra's Hurricane", "LanrasHurricanePreview", "SupportLanrasHurricanePreviewPlayer", "Lineage" },
-	{ "Meginord's Hubris", "MeginordsHubrisPreview", "SupportMeginordsHubrisPreviewPlayer", "Lineage" },
-	{ "Ngamahu's Flame", "NgamahusFlamePreview", "SupportNgamahusFlamePreviewPlayer", "Lineage" },
+	{ "Lundara's Gale", "LundarasGalePreview", "SupportLundarasGalePreviewPlayer", "Lineage" },
+	{ "Meginord's Pride", "MeginordsPridePreview", "SupportMeginordsPridePreviewPlayer", "Lineage" },
+	{ "Ngamahu's Fire", "NgamahusFirePreview", "SupportNgamahusFirePreviewPlayer", "Lineage" },
 	{ "Sevira's Devotion", "SevirasDevotionPreview", "SupportSevirasDevotionPreviewPlayer", "Lineage" },
 	{ "Sevira's Malice", "SevirasMalicePreview", "SupportSevirasMalicePreviewPlayer", "Lineage" },
-	{ "Shiras' Thirst", "ShirasThirstPreview", "SupportShirasThirstPreviewPlayer", "Lineage" },
-	{ "Sorei's Wrath", "SoreisWrathPreview", "SupportSoreisWrathPreviewPlayer", "Lineage" },
-	{ "Verdant Lure", "VerdantLurePreview", "SupportVerdantLurePreviewPlayer", "Lineage" },
+	{ "Silas' Hunger", "SilasHungerPreview", "SupportSilasHungerPreviewPlayer", "Lineage" },
+	{ "Solerai's Spite", "SoleraisSpitePreview", "SupportSoleraisSpitePreviewPlayer", "Lineage" },
+	{ "Viridi's Lead", "ViridisLeadPreview", "SupportViridisLeadPreviewPlayer", "Lineage" },
 }) do
 	gems["Metadata/Items/Gems/SkillGem" .. def[2] .. "Support"] = supportGem(def[1], def[2], def[3], def[4], def[5], def[6])
 end
@@ -747,17 +747,6 @@ gems["Metadata/Items/Gems/SkillGemGuillotine"] = {
 	tags = { grants_active_skill = true, area = true, physical = true },
 	gemType = "Area",
 	tagString = "Area, Physical",
-
--- 1.0 official notes (package p12/uniq-b): skills granted by reworked uniques, see act_preview.lua
-gems["Metadata/Items/Gems/SkillGemGeyser"] = {
-	name = "Geyser",
-	baseTypeName = "Geyser",
-	gameId = "Metadata/Items/Gems/SkillGemGeyser",
-	variantId = "Geyser",
-	grantedEffectId = "GeyserPlayer",
-	tags = { grants_active_skill = true, cold = true, area = true, trigger = true },
-	gemType = "",
-	tagString = "Cold, Area, Trigger",
 	reqStr = 0,
 	reqDex = 0,
 	reqInt = 0,
@@ -822,6 +811,61 @@ gems["Metadata/Items/Gems/SkillGemBlessingOfLunaris"] = {
 	tags = { grants_active_skill = true, buff = true, cold = true },
 	gemType = "Buff",
 	tagString = "Buff, Cold",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemArcticTomb"] = {
+	name = "Arctic Tomb",
+	baseTypeName = "Arctic Tomb",
+	gameId = "Metadata/Items/Gems/SkillGemArcticTomb",
+	variantId = "ArcticTomb",
+	grantedEffectId = "ArcticTombPlayer",
+	tags = { grants_active_skill = true, buff = true, cold = true, area = true },
+	gemType = "Buff",
+	tagString = "Buff, Cold, Area",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemWarmth"] = {
+	name = "Warmth",
+	baseTypeName = "Warmth",
+	gameId = "Metadata/Items/Gems/SkillGemWarmth",
+	variantId = "Warmth",
+	grantedEffectId = "WarmthPlayer",
+	tags = { grants_active_skill = true, aura = true, buff = true, persistent = true, area = true },
+	gemType = "Aura",
+	tagString = "Aura, Buff, Persistent, Area",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+-- 1.0 official notes (package p12/uniq-b): skills granted by reworked uniques, see act_preview.lua
+gems["Metadata/Items/Gems/SkillGemGeyser"] = {
+	name = "Geyser",
+	baseTypeName = "Geyser",
+	gameId = "Metadata/Items/Gems/SkillGemGeyser",
+	variantId = "Geyser",
+	grantedEffectId = "GeyserPlayer",
+	tags = { grants_active_skill = true, cold = true, area = true, trigger = true },
+	gemType = "",
+	tagString = "Cold, Area, Trigger",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
 
 gems["Metadata/Items/Gems/SkillGemSelfSacrifice"] = {
 	name = "Self Sacrifice",
@@ -839,16 +883,6 @@ gems["Metadata/Items/Gems/SkillGemSelfSacrifice"] = {
 	naturalMaxLevel = 20,
 }
 
-gems["Metadata/Items/Gems/SkillGemArcticTomb"] = {
-	name = "Arctic Tomb",
-	baseTypeName = "Arctic Tomb",
-	gameId = "Metadata/Items/Gems/SkillGemArcticTomb",
-	variantId = "ArcticTomb",
-	grantedEffectId = "ArcticTombPlayer",
-	tags = { grants_active_skill = true, buff = true, cold = true, area = true },
-	gemType = "Buff",
-	tagString = "Buff, Cold, Area",
-
 gems["Metadata/Items/Gems/SkillGemSirensScales"] = {
 	name = "Siren's Scales",
 	baseTypeName = "Siren's Scales",
@@ -864,16 +898,6 @@ gems["Metadata/Items/Gems/SkillGemSirensScales"] = {
 	Tier = 0,
 	naturalMaxLevel = 20,
 }
-
-gems["Metadata/Items/Gems/SkillGemWarmth"] = {
-	name = "Warmth",
-	baseTypeName = "Warmth",
-	gameId = "Metadata/Items/Gems/SkillGemWarmth",
-	variantId = "Warmth",
-	grantedEffectId = "WarmthPlayer",
-	tags = { grants_active_skill = true, aura = true, buff = true, persistent = true, area = true },
-	gemType = "Aura",
-	tagString = "Aura, Buff, Persistent, Area",
 
 gems["Metadata/Items/Gems/SkillGemPowerLeylines"] = {
 	name = "Power Leylines",
@@ -938,5 +962,18 @@ gems["Metadata/Items/Gems/SkillGemStoneWard"] = {
 	Tier = 0,
 	naturalMaxLevel = 20,
 }
+
+-- p12/sup-a: new supports of the official English 1.0.0 notes that the branch lacked (see the matching block at the end
+-- of Data/Skills/act_preview.lua). Attributes are a guess from the gem's theme.
+for _, def in ipairs({
+	{ "Beguiling Shades", "BeguilingShadesPreview", "SupportBeguilingShadesPreviewPlayer", "", "int" },
+	{ "Bloodthirst", "BloodthirstPreview", "SupportBloodthirstPreviewPlayer", "Physical", "str" },
+	{ "Excision", "ExcisionPreview", "SupportExcisionPreviewPlayer", "", "int" },
+	{ "Imminent Doom", "ImminentDoomPreview", "SupportImminentDoomPreviewPlayer", "", "int" },
+	{ "Pinned", "PinnedPreview", "SupportPinnedPreviewPlayer", "Physical", "dex" },
+	{ "Skitterbots", "SkitterbotsPreview", "SupportSkitterbotsPreviewPlayer", "", "int" },
+}) do
+	gems["Metadata/Items/Gems/SkillGem" .. def[2] .. "Support"] = supportGem(def[1], def[2], def[3], def[4], def[5])
+end
 
 return gems

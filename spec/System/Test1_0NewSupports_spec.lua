@@ -5,42 +5,22 @@ describe("Test1_0NewSupports", function()
 		newBuild()
 	end)
 
-	-- Patch note name (poe2db translation) -> PoB gem name, where English footage showed the gem under another name
-	local renamed = {
-		["Amplify"] = "Amplification",
-		["Bloodvigour"] = "Bloodlust",
-		["Concealment"] = "Conceal",
-		["From the Frozen Edge"] = "From the Icy Brink",
-		["Galvanic Blades I"] = "Galvanising Blades",
-		["Galvanic Blades II"] = "Galvanising Blades II",
-		["Glorious Slaughter"] = "Glorious Carnage",
-		["Lightning Rod"] = "Lightning Rod Pillar",
-		["Impaling Blades I"] = "Impaling Blade I",
-		["Impaling Blades II"] = "Impaling Blade II",
-		["Impaling Blades III"] = "Impaling Blade III",
-		["Open Wounds"] = "Open Wound",
-		["Open Wounds II"] = "Open Wound II",
-		["Overloaded Channelling"] = "Overchannel",
-		["Resilient Shroud I"] = "Resilient Shades I",
-		["Resilient Shroud II"] = "Resilient Shades II",
-		["Volatile Shroud"] = "Volatile Shades",
-		["Windblade"] = "Wind Blades",
-	}
-	local lineage = { "Blacktongue's Lesson", "Wolfbane", "Siri's Lure", "Innocence's Ambition", "Lanra's Hurricane",
-		"Meginord's Hubris", "Ngamahu's Flame", "Sevira's Devotion", "Sevira's Malice", "Shiras' Thirst", "Sorei's Wrath",
-		"Verdant Lure" }
-	local supports = { "Abundant Remnants I", "Abundant Remnants II", "Amplify", "Ancestral Advantage", "Ancestral Inferno",
-		"Armour Implosion", "Atmospheric Mana", "Blade Burst", "Blood Harvest", "Bloodvigour", "Breaking Pin",
-		"Cleaving Stance", "Cold Inhibitor", "Combust", "Concealment", "Corrode", "Defensive Stance", "Dismember I",
-		"Dismember II", "Durability II", "Elemental Penetration", "Eroding Sands", "Enhanced Totems",
-		"Explosive Retreat", "Fire Inhibitor", "Font of Rage", "From the Frozen Edge", "Galvanic Blades I",
-		"Galvanic Blades II", "Glorious Slaughter", "Gouge", "Lightning Rod", "Swelling Storm", "Impending Doom",
-		"Impaling Blades I", "Impaling Blades II", "Impaling Blades III", "Infernal Empowerment", "Infusion Inhibitor",
-		"Lightning Inhibitor", "Lunar Barrage", "Multitrap", "Open Wounds", "Open Wounds II", "Overloaded Channelling",
-		"Paramount Fury", "Pin", "Preset Fuse", "Prolonged Electrocution", "Puppet Master I", "Puppet Master II", "Quench",
-		"Rescue", "Resilient Shroud I", "Resilient Shroud II", "Sandstorm", "Searing Flame III", "Sharpened Blade",
-		"Shattering Parry", "Easy Target", "Spectral Fusillade", "Spectral Twinshot", "Splintering Ice",
-		"Staggering Ground", "Vampirism", "Volatile Shroud", "Windblade" }
+	-- The official English names of the 1.0.0 notes (pathofexile2.com/community/post/683)
+	local lineage = { "Darktongue's Reproach", "Greatwolf's Bane", "Hyrri's Draw", "Innocence's Ambition", "Lundara's Gale",
+		"Meginord's Pride", "Ngamahu's Fire", "Sevira's Devotion", "Sevira's Malice", "Silas' Hunger", "Solerai's Spite",
+		"Viridi's Lead" }
+	local supports = { "Abundant Remnants I", "Abundant Remnants II", "Amplification", "Ancestral Advantage",
+		"Ancestral Inferno", "Armour Implosion", "Atmospheric Mana", "Beguiling Shades", "Blade Eruption", "Blood Reave",
+		"Bloodthirst", "Breaking Pin", "Cleaving Stance", "Cold Inhibitor", "Combustion", "Conceal", "Decay",
+		"Defensive Stance", "Dismember I", "Dismember II", "Durability II", "Elemental Penetration", "Eroding Sands",
+		"Escalating Totems", "Excision", "Explosive Retreat", "Fire Inhibitor", "Font of Anger", "From the Icy Brink",
+		"Galvanising Blades I", "Galvanising Blades II", "Glorious Carnage", "Gouge", "Grounding Rod", "Growing Storm",
+		"Imminent Doom", "Impaling Blade I", "Impaling Blade II", "Impaling Blade III", "Infernal Empowerment",
+		"Infusion Inhibitor", "Lightning Inhibitor", "Lunar Bombardment", "Multitrap", "Open Wound", "Open Wound II",
+		"Overchannel", "Overpowering Fury", "Pinned", "Planned Fuse", "Prolonged Electrocution", "Puppet Master I",
+		"Puppet Master II", "Quench", "Reprieve", "Resilient Shades I", "Resilient Shades II", "Sandstorm",
+		"Searing Flame III", "Sharpened Blades", "Shattering Parry", "Sitting Duck", "Skitterbots", "Spectral Staggershot",
+		"Spectral Twinshot", "Splintering Ice", "Unstable Ground", "Vampirism", "Volatile Shades", "Wind Blades" }
 
 	local function findGem(name)
 		for _, gem in pairs(data.gems) do
@@ -53,11 +33,7 @@ describe("Test1_0NewSupports", function()
 	it("has every new support gem of the patch notes", function()
 		for _, list in ipairs({ supports, lineage }) do
 			for _, noteName in ipairs(list) do
-				local gem = findGem(renamed[noteName] or noteName)
-				-- Pin I is renamed Pin by the support changes; either name will do here
-				if noteName == "Pin" then
-					gem = gem or findGem("Pin I")
-				end
+				local gem = findGem(noteName)
 				assert.is_not_nil(gem, noteName)
 				assert.is_true(gem.grantedEffect.support, noteName)
 				assert.is_falsy(gem.grantedEffect.legacy, noteName)
