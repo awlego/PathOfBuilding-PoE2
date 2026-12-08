@@ -2560,6 +2560,31 @@ function calcs.offence(env, actor, activeSkill)
 			skillData[damageType.."Max"] = base
 		end
 	end
+	-- Blood Boil (1.0): each Blood Boil applied makes the target take a percentage of its Corrupted Blood as Physical
+	-- Damage over 1 second, per Blood Boil on it. Averaged over the application interval; the enemy's Corrupted Blood
+	-- comes from the "Enemy Corrupted Blood" config, and its maximum Life from the base Life for the enemy level.
+	if skillData.bloodBoilCorruptedBloodPermyriad and skillData.bloodBoilInterval and skillData.bloodBoilInterval > 0 then
+		local corruptedBloodPercent = m_min(enemyDB:Sum("BASE", nil, "Multiplier:CorruptedBloodPercent"), 50)
+		local enemyLife = (env.enemyLevel and data.monsterLifeTable[env.enemyLevel] or 100) * (env.data.mapLevelLifeMult[env.enemyLevel] or 1)
+		local boils = skillModList:Sum("BASE", skillCfg, "Multiplier:BloodBoilsOnEnemy")
+		if boils <= 0 then
+			boils = m_max(m_floor((output.Duration or 0) / skillData.bloodBoilInterval), 1)
+		end
+		local corruptedBlood = enemyLife * corruptedBloodPercent / 100
+		local perApplication = corruptedBlood * skillData.bloodBoilCorruptedBloodPermyriad / 10000 * boils
+		skillData.PhysicalDot = perApplication / m_max(skillData.bloodBoilInterval, 1)
+		output.BloodBoilsOnEnemy = boils
+		if breakdown then
+			breakdown.BloodBoilsOnEnemy = {
+				s_format("%d ^8(enemy base maximum Life at level %d)", enemyLife, env.enemyLevel or 0),
+				s_format("x %d%% ^8(enemy Corrupted Blood, from config)", corruptedBloodPercent),
+				s_format("x %.4f%% ^8(Physical Damage per Blood Boil)", skillData.bloodBoilCorruptedBloodPermyriad / 100),
+				s_format("x %d ^8(Blood Boils on the enemy)", boils),
+				s_format("= %.1f ^8(Physical Damage over 1 second per application)", perApplication),
+				s_format("/ %.2fs ^8(application interval, at least 1 second)", m_max(skillData.bloodBoilInterval, 1)),
+			}
+		end
+	end
 
 	-- Cache global damage disabling flags
 	local canDeal = { }

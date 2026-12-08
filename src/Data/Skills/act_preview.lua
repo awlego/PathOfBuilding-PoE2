@@ -2368,14 +2368,16 @@ ascendancySkill({
 })
 
 -- Infernalist: Loyal Hellhound's Infernal Hounds are no longer Companions and have a Command Skill (granted with Summon
--- Infernal Hound, see Data/Gems.lua). The skill's name is not in the notes.
+-- Infernal Hound, see Data/Gems.lua). Name, cast time and text from the ExileCon 2026 Day 1 tooltip (vaal.tools/release-1-0);
+-- the explosion is dealt by the Hound (minion skill InfernalHoundInstabilityMinion, asctree block at the end of this file).
 local houndCommand = ascendancySkill({
-	id = "CommandInfernalHoundChargePlayer", name = "Command: Infernal Hound", color = 3, weaponTypes = nil,
+	id = "CommandInfernalHoundChargePlayer", name = "Command: Instability", color = 3, weaponTypes = nil,
 	types = { SkillType.CommandsMinions, SkillType.Fire, SkillType.Area },
-	description = "Commands your Infernal Hounds to charge at a target and explode, dealing Fire Damage." .. PATCH_NOTES .. "granted with Summon Infernal Hound by Loyal Hellhound. Its name, cost and damage are not known.)",
+	description = "Activate to Command one of your Infernal Hounds to charge at a target, leap at it and explode, dealing a large amount of Fire damage." .. PATCH_NOTES .. "granted with Summon Infernal Hound by Loyal Hellhound; ExileCon 2026 Day 1 tooltip: Cast Time 1.00s, deals 1632 to 2447 Fire Damage, explosion radius 1.9 metres at level 20. The damage is calculated as the Hound's minion skill.)",
 	spec = { mana = 0 },
-	statSets = { unknownStatSet("Charge and explode", { area = true }) },
+	statSets = { silentStatSet("Command: Instability") },
 })
+houndCommand.castTime = 1
 houndCommand.hidden = true
 
 -- Acolyte of Chayula: Order of the Keepers ("Order of the Guardians" in the translated notes) grants Keeper of the Flame
@@ -2933,5 +2935,51 @@ for _, def in ipairs({
 		description = "(1.0 patch notes: new support gem" .. (def[5] and ("; " .. def[5]) or "") .. NO_TOOLTIP,
 	})
 end
+
+------------------------------------------------------------------- p13/asctree: official 1.0.0 notes, ascendancy gaps
+-- Infernalist: the Infernal Hound's Command: Instability explosion (ExileCon 2026 Day 1 tooltip at level 20, via
+-- vaal.tools/release-1-0: "Deals 1632 to 2447 Fire Damage", "Explosion radius is 1.9 metres", Cast Time 1.00s).
+-- Only the level 20 numbers are known, so they are fixed values that do not scale with the Hound's level.
+skills["InfernalHoundInstabilityMinion"] = {
+	name = "Instability",
+	hidden = true,
+	icon = "Art/2DArt/SkillIcons/WitchSummonInfernalFamiliar.dds",
+	description = "Charge at a target, leap at it and explode, dealing a large amount of Fire damage.",
+	skillTypes = { [SkillType.Area] = true, [SkillType.Spell] = true, [SkillType.Fire] = true, [SkillType.Damage] = true, },
+	castTime = 1,
+	qualityStats = { },
+	altQualityStats = { },
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Instability",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+				spell = true,
+				area = true,
+			},
+			constantStats = {
+				{ "active_skill_base_area_of_effect_radius", 19 },
+			},
+			stats = {
+				"spell_minimum_base_fire_damage",
+				"spell_maximum_base_fire_damage",
+				"is_area_damage",
+				"is_commandable_skill",
+				"base_skill_show_average_damage_instead_of_dps",
+			},
+			notMinionStat = {
+				"spell_minimum_base_fire_damage",
+				"spell_maximum_base_fire_damage",
+			},
+			levels = {
+				[1] = { 1632, 2447, statInterpolation = { 1, 1, }, actorLevel = 1, },
+			},
+		},
+	}
+}
 
 end

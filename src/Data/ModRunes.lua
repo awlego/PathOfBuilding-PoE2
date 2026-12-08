@@ -2111,6 +2111,7 @@ return {
 	["Vision Rune"] = {
 		["weapon"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = true,
 				"+90 to Accuracy Rating",
 				statOrder = { 835 },
@@ -2127,6 +2128,7 @@ return {
 		},
 		["wand"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = false,
 				"20% increased Critical Hit Chance for Spells",
 				statOrder = { 978 },
@@ -2143,6 +2145,7 @@ return {
 		},
 		["staff"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = false,
 				"20% increased Critical Hit Chance for Spells",
 				statOrder = { 978 },
@@ -2159,6 +2162,7 @@ return {
 		},
 		["armour"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = false,
 				"12% increased Life and Mana Recovery from Flasks",
 				statOrder = { 6641 },
@@ -2777,6 +2781,7 @@ return {
 	["Lesser Vision Rune"] = {
 		["weapon"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = true,
 				"+60 to Accuracy Rating",
 				statOrder = { 835 },
@@ -2793,6 +2798,7 @@ return {
 		},
 		["wand"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = false,
 				"16% increased Critical Hit Chance for Spells",
 				statOrder = { 978 },
@@ -2809,6 +2815,7 @@ return {
 		},
 		["staff"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = false,
 				"16% increased Critical Hit Chance for Spells",
 				statOrder = { 978 },
@@ -2825,6 +2832,7 @@ return {
 		},
 		["armour"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = false,
 				"8% increased Life and Mana Recovery from Flasks",
 				statOrder = { 6641 },
@@ -3443,6 +3451,7 @@ return {
 	["Greater Vision Rune"] = {
 		["weapon"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = true,
 				"+120 to Accuracy Rating",
 				statOrder = { 835 },
@@ -3459,6 +3468,7 @@ return {
 		},
 		["wand"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = false,
 				"24% increased Critical Hit Chance for Spells",
 				statOrder = { 978 },
@@ -3475,6 +3485,7 @@ return {
 		},
 		["staff"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = false,
 				"24% increased Critical Hit Chance for Spells",
 				statOrder = { 978 },
@@ -3491,6 +3502,7 @@ return {
 		},
 		["armour"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = false,
 				"16% increased Life and Mana Recovery from Flasks",
 				statOrder = { 6641 },
@@ -4109,6 +4121,7 @@ return {
 	["Perfect Vision Rune"] = {
 		["weapon"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = true,
 				"+150 to Accuracy Rating",
 				statOrder = { 835 },
@@ -4125,6 +4138,7 @@ return {
 		},
 		["wand"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = false,
 				"28% increased Critical Hit Chance for Spells",
 				statOrder = { 978 },
@@ -4141,6 +4155,7 @@ return {
 		},
 		["staff"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = false,
 				"28% increased Critical Hit Chance for Spells",
 				statOrder = { 978 },
@@ -4157,6 +4172,7 @@ return {
 		},
 		["armour"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "Vision Runes can no longer be obtained."
 				localMod = false,
 				"20% increased Life and Mana Recovery from Flasks",
 				statOrder = { 6641 },
@@ -7536,6 +7552,7 @@ return {
 	["Legacy of Kingsguard"] = {
 		["body armour"] = {
 				type = "Rune",
+				unobtainable = true, -- 1.0 patch notes: "The Legacy of Kingsguard Rune has been disabled, existing items are unaffected by these changes."
 				limit = 1,
 				limitId = "AldursLegacyLimit1",
 				isSocketBound = true,

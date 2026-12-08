@@ -1053,6 +1053,14 @@ function calcs.actionSpeedMod(actor)
     else
         actionSpeedSum = modDB:Sum("INC", nil, "ActionSpeed")
         tempChainsSum =  modDB:Sum("INC", nil, "TemporalChainsActionSpeed")
+        -- 1.0 Legacy of Wanderlust: "reduced Slowing Potency of Debuffs on You" scales the slowing part
+        local slowPotency = m_max(calcLib.mod(modDB, nil, "SelfSlowPotency"), 0)
+        if slowPotency ~= 1 then
+            local positive = modDB:SumPositiveValues("INC", nil, "ActionSpeed")
+            local tempPositive = modDB:SumPositiveValues("INC", nil, "TemporalChainsActionSpeed")
+            actionSpeedSum = positive + (actionSpeedSum - positive) * slowPotency
+            tempChainsSum = tempPositive + (tempChainsSum - tempPositive) * slowPotency
+        end
     end
 
     local actionSpeedMod = 1 + (m_max(-data.misc.TemporalChainsEffectCap, tempChainsSum) + actionSpeedSum) / 100
@@ -3724,6 +3732,11 @@ function calcs.perform(env, skipEHP)
 	-- Heightened Charges' ConsumedPowerChargeEffect and Quarterstaff's
 	-- ExtraConsumablePowerCharges are picked up live and update on gem toggles.
 	local hollowFormCharges = env.build.configTab.input["hollowFormPowerChargesConsumed"] or 0
+	-- 1.0: "You cannot gain Power Charges while using this Skill", so a channel can only consume the charges you had
+	-- when it started: at most your maximum Power Charges
+	if output.PowerChargesMax then
+		hollowFormCharges = m_min(hollowFormCharges, output.PowerChargesMax)
+	end
 	if hollowFormCharges > 0 then
 		local hollowFormSkill
 		for _, activeSkill in ipairs(env.player.activeSkillList) do

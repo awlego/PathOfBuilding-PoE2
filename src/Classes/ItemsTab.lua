@@ -2285,7 +2285,7 @@ for name, runeMods in pairs(data.itemMods.Runes) do
 			end
 		end
 		local order = (runeMod.statOrder and runeMod.statOrder[1]) or (runeMod.bonded and runeMod.bonded.statOrder and runeMod.bonded.statOrder[1]) or 0
-		t_insert(runeModLines, { name = name, label = runeMod[1], lines = lines, modLines = modLines, mods = mods, req = runeMod.levelReq, order = order, slot = slotType, type = runeMod.type, group = #lines, isSocketBound = runeMod.isSocketBound, localMod = runeMod.localMod, limit = runeMod.limit, canSocketInChakraSlots = runeMod.canSocketInChakraSlots, canSocketInUniqueItems = runeMod.canSocketInUniqueItems, canSocketInJewellery = runeMod.canSocketInJewellery })
+		t_insert(runeModLines, { name = name, label = runeMod[1], lines = lines, modLines = modLines, mods = mods, req = runeMod.levelReq, order = order, slot = slotType, type = runeMod.type, group = #lines, isSocketBound = runeMod.isSocketBound, localMod = runeMod.localMod, limit = runeMod.limit, canSocketInChakraSlots = runeMod.canSocketInChakraSlots, canSocketInUniqueItems = runeMod.canSocketInUniqueItems, canSocketInJewellery = runeMod.canSocketInJewellery, unobtainable = runeMod.unobtainable })
 	end
 end
 table.sort(runeModLines, function(a, b)
@@ -2313,8 +2313,14 @@ function ItemsTabClass:GetValidRunesForItem(item)
 	local soulCoreTypes = item.socketedSoulCoreTypes
 	local uniqueItem = item.rarity == "UNIQUE" or item.rarity == "RELIC"
 	local jewellery = item.type == "Ring" or item.type == "Amulet" or item.type == "Belt"
+	local socketed = { }
+	for _, name in ipairs(item.runes or { }) do
+		socketed[name] = true
+	end
 	for _, rune in ipairs(runeModLines) do
-		if rune.slot == "None" then
+		if rune.unobtainable and not socketed[rune.name] then
+			-- 1.0: no longer obtainable (Vision Runes) or disabled (Legacy of Kingsguard); kept for items that have it
+		elseif rune.slot == "None" then
 			t_insert(runes, rune)
 		elseif (rune.slot == baseType or rune.slot == specificType or (rune.type == "SoulCore" and soulCoreTypes[rune.slot])) and (not socketedItemType or rune.type == socketedItemType) and (not uniqueItem or rune.canSocketInUniqueItems) and (not jewellery or rune.canSocketInJewellery)
 			and not (uniqueItem and item.title and rune.name == "Legacy of " .. item.title) then -- 1.0: Aldur's Legacy runes cannot go back into their own unique
@@ -3775,7 +3781,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 		else
 			local listMod = modList[controls.modSelect.selIndex]
 			for _, line in ipairs(listMod.mod) do
-				t_insert(item.explicitModLines, { line = line, modTags = listMod.mod.modTags, [listMod.type] = true, fractured = listMod.essence and listMod.essence.fractured or nil })
+				t_insert(item.explicitModLines, { line = line, modTags = listMod.mod.modTags, [listMod.type] = true, fractured = (listMod.essence and listMod.essence.fractured) or (listMod.emotion and listMod.emotion.fractured) or nil })
 			end
 		end
 		item:BuildAndParseRaw()
