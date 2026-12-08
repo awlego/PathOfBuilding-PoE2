@@ -23994,7 +23994,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ground Surfaces created by Supported Skills gain {0}% increased Area of Effect per second, up to a maximum of {1}%"
+				text="Ground Surfaces created by Supported Skills gain {0}% more Radius per second, up to a maximum of {1}% more"
 			},
 			[2]={
 				[1]={
@@ -24015,7 +24015,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ground Surfaces created by Supported Skills lose {0}% increased Area of Effect per second, up to a maximum of {1}%"
+				text="Ground Surfaces created by Supported Skills have {0}% less Radius per second, up to a maximum of {1}% less"
 			}
 		},
 		stats={

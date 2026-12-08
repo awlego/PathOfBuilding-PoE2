@@ -4213,7 +4213,7 @@ skills["TriggeredEmpoweredSparkPlayer"] = {
 }
 skills["SupportEncroachingGroundPlayer"] = {
 	name = "Encroaching Ground",
-	description = "Supports Skills that create Ground Surfaces, causing those Surfaces to grow over time, up to a limit.",
+	description = "Supports Skills that create Ground Surfaces, causing those Surfaces to grow over time, gaining 10% more Radius per second up to a maximum of 50% more.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.CreatesGroundEffect, },
@@ -4231,8 +4231,8 @@ skills["SupportEncroachingGroundPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_ground_effect_area_of_effect_+%_final_per_second", 20 },
-				{ "support_ground_effect_area_of_effect_+%_final_per_second_max", 100 },
+				{ "support_ground_effect_area_of_effect_+%_final_per_second", 10 },
+				{ "support_ground_effect_area_of_effect_+%_final_per_second_max", 50 },
 			},
 			stats = {
 			},
