@@ -543,6 +543,15 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	else
 		-- Set weapon flags
 		local weaponTypes = { activeGrantedEffect.weaponTypes }
+		if skillTypes[SkillType.Grenade] and activeGrantedEffect.weaponTypes and activeSkill.actor.modDB:Flag(nil, "GrenadesWithAnyMartialWeapon") then
+			-- Trarthan Ingenuity (1.0 keystone): Grenade Skills with any Main Hand Martial Weapon
+			weaponTypes[1] = { }
+			for wType, info in pairs(env.data.weaponTypeInfo) do
+				if wType ~= "None" and wType ~= "Wand" and wType ~= "Fishing Rod" then -- martial weapons (Staff covers Quarterstaves)
+					weaponTypes[1][wType] = true
+				end
+			end
+		end
 		for _, skillEffect in pairs(activeSkill.effectList) do
 			if skillEffect.grantedEffect.support and skillEffect.grantedEffect.weaponTypes then
 				t_insert(weaponTypes, skillEffect.grantedEffect.weaponTypes)

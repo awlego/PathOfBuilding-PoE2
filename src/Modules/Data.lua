@@ -413,6 +413,7 @@ data.cursePriority = {
 data.keystones = {
 	"Acrobatics",
 	"Ancestral Bond",
+	"Arcane Archery",
 	"Avatar of Fire",
 	"Blackflame Covenant",
 	"Blood Magic",
@@ -442,13 +443,14 @@ data.keystones = {
 	"Resonance",
 	"Ritual Cadence",
 	"Scarred Faith",
+	"Trarthan Ingenuity",
 	"Trusted Kinship",
 	"Unwavering Stance",
 	"Vaal Pact",
 	"Walker of the Wilds",
 	"Whispers of Doom",
 	"Wildsurge Incantation",
-	"Withering Collapse",
+	"Withering Disintegration",
 	"Zealot's Oath",
 }
 
