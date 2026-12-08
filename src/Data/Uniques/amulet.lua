@@ -202,8 +202,11 @@ Implicits: 1
 ]],[[
 Ligurium Talisman
 Lapis Amulet
+Variant: Current
+Variant: 1.0 (Preview)
 Requires Level 35
-Implicits: 1
+Implicits: 2
+{variant:2}Grants Skill: Level (1-20) Self Sacrifice
 {tags:attribute}+(10-15) to Intelligence
 {tags:defences}+(30-40) to maximum Energy Shield
 +(25-35) to Spirit
@@ -215,12 +218,15 @@ Lapis Amulet
 Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
 Variant: Pre 0.4.0
 Variant: Current
+Variant: 1.0 (Preview)
 Requires Level 52
-Implicits: 1
+Implicits: 2
+{variant:3}Grants Skill: Level (1-20) Heart of Ice
 {tags:attribute}+(10-15) to Intelligence
 {variant:1}{tags:cold}+(20-30)% to Cold Resistance
-{variant:2}{tags:cold}+(50-100)% to Cold Resistance
-{tags:cold}Damage Penetrates 75% Cold Resistance
+{variant:2,3}{tags:cold}+(50-100)% to Cold Resistance
+{variant:1,2}{tags:cold}Damage Penetrates 75% Cold Resistance
+{variant:3}Hits against Frozen Enemies treat Monster Elemental Resistance values as inverted
 Blind Chilled enemies on Hit
 ]],[[
 Revered Resin
@@ -233,12 +239,19 @@ Life Flasks gain (0.17-0.25) charges per Second
 ]],[[
 Rondel of Fragility
 Lunar Amulet
-Implicits: 1
+Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 2
+{variant:2}Grants Skill: Level (1-20) Empower Medallion
 {tags:defences}+(20-30) to maximum Energy Shield
-{tags:speed}(15-30)% increased Skill Speed
-(20-30)% increased Critical Hit Chance
-{tags:fire,cold,lightning}-30% to all Elemental Resistances
-(30-50)% increased Damage
+{variant:1}{tags:speed}(15-30)% increased Skill Speed
+{variant:2}{tags:speed}10% increased Skill Speed
+{variant:1}(20-30)% increased Critical Hit Chance
+{variant:2}(12-15)% increased Critical Hit Chance
+{variant:1}{tags:fire,cold,lightning}-30% to all Elemental Resistances
+{variant:2}{tags:fire,cold,lightning}-10% to all Elemental Resistances
+{variant:1}(30-50)% increased Damage
+{variant:2}(20-30)% increased Damage
 ]],[[
 Serpent's Egg
 Gold Amulet
@@ -252,18 +265,27 @@ Gain an additional Charge when you gain a Charge
 Stone of Lazhwar
 Lapis Amulet
 League: Dawn of the Hunt
+Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 1
 {tags:attribute}+(10-15) to Intelligence
 {tags:mana}+(50-100) to maximum Mana
 {tags:caster,speed}(15-25)% increased Cast Speed
-+(15-25)% to Block Chance while holding a Focus
+{variant:1}+(15-25)% to Block Chance while holding a Focus
+{variant:2}(20-30)% increased Mana Cost Efficiency
+{variant:2}+5% to Block Chance per 10% of maximum Mana you have
+{variant:2}Lose 5% of maximum Mana when you Block
 ]],[[
 Surefooted Sigil
 Jade Amulet
+Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 1
 {tags:attribute}+(10-15) to Dexterity
 {tags:life}+(40-60) to maximum Life
-{tags:attribute}+(5-15) to Dexterity
+{variant:1}{tags:attribute}+(5-15) to Dexterity
+{variant:2}{tags:attribute}+(10-15) to Dexterity
+{variant:2}Skills which Leap into the air grant Agility when you land
 +1 metre to Dodge Roll distance
 50% increased Evasion Rating if you've Dodge Rolled Recently
 ]],[[
@@ -296,16 +318,19 @@ Amber Amulet
 Variant: Pre 0.3.0
 Variant: Pre 0.4.0
 Variant: Current
+Variant: 1.0 (Preview)
 Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
 Requires Level 52
 Implicits: 1
 {tags:attribute}+(10-15) to Strength
 {tags:life}(10-20)% increased maximum Life
 {variant:1,2}{tags:fire}+(30-40)% to Fire Resistance
-{variant:3}{tags:fire}+(50-100)% to Fire Resistance
+{variant:3,4}{tags:fire}+(50-100)% to Fire Resistance
 {variant:1}Enemies in your Presence have +1% to Fire Resistance
 {variant:2}Enemies in your Presence have -10% to Fire Resistance
-{variant:3}Enemies in your Presence have -25% to Fire Resistance
+{variant:3,4}Enemies in your Presence have -25% to Fire Resistance
+{variant:4}(10-20)% of Non-Fire Damage taken as Fire Damage
+{variant:4}Avatar of Fire
 ]],[[
 Yoke of Suffering
 Bloodstone Amulet

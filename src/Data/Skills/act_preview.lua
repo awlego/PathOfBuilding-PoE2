@@ -2323,11 +2323,11 @@ end
 uniqueReworkSkill("FlamewalkerPlayer", "Flamewalker", 3, { "Fire" }, "Birth of Fury", "While active, stride forth with the glorious aid of Ngamahu, leaving a trail of Ignited Ground with every step. Ignites inflicted by this Skill are able to Spread.")
 uniqueReworkSkill("CandlemakersIncineratePlayer", "Candlemaker's Incinerate", 3, { "Spell", "Fire", "Channel", "Area" }, "The Candlemaker", "Conjures a torrent of Fire from your hand, Igniting enemies in front of you. The flames grow stronger the longer you Channel. Consumes a Fire Infusion if possible to gain massively increased Range and apply Exposure.")
 uniqueReworkSkill("ShadowIllusionPlayer", "Shadow Illusion", 3, { "Buff", "Persistent" }, "Gloomform", "While the Skill is active, each Dodge Roll creates a short-lived Shade. Shades created this way have 1 Life and explode if destroyed by an enemy Hit. Being Hit while Sprinting also triggers the same explosion.")
-uniqueReworkSkill("BoneSpearThicketPlayer", "Bone Spear Thicket", 3, { "Area", "Physical", "Duration" }, "The Infinite Pursuit", "Stomp the ground to cause a field of Bone Spears to burst from the ground in front of you. The Bone Spears last for a duration and explode when touched by an enemy, dealing damage and inflicting Maim and Impale.")
+uniqueReworkSkill("BonespearFieldPlayer", "Bonespear Field", 3, { "Area", "Physical", "Duration" }, "The Infinite Pursuit", "Stomps the ground, causing a field of bone spears to burst out of the ground in front of you. The spears remain for a duration, or explode when enemies touch them, damaging, Maiming and Impaling them.")
 uniqueReworkSkill("BastionOfLightPlayer", "Bastion of Light", 3, { "Buff", "Persistent", "Area" }, "Obern's Bastion", "While stationary, Bastion of Light begins to charge. Once fully charged, it creates Consecrated Ground beneath you and grants you the Bastion of Light Buff, which provides Life Regeneration, Movement Speed, immunity to Elemental Ailments and immunity to Light Stun.")
-uniqueReworkSkill("VenomousSerpentPlayer", "Venomous Serpent", 2, { "Chaos", "Area", "Persistent" }, "Quatl's Molt", "While the Skill is active, venom is stored during Sprinting. When the Sprint ends, the Skill is triggered, releasing the stored venom to deal damage to surrounding enemies and inflict Corrupting Poison.")
+uniqueReworkSkill("SerpentBearerPlayer", "Serpent Bearer", 2, { "Chaos", "Area", "Persistent" }, "Quatl's Molt", "While active, this Skill stores Venom while you Sprint. When your Sprint ends, this Skill is Triggered to unleash the stored Venom to damage and apply Necrotic Poison to enemies around you.")
 uniqueReworkSkill("ThunderousImpactPlayer", "Thunderous Impact", 3, { "Lightning", "Area", "Triggerable" }, "Thunderstep", "Triggered when you land after using a Leap Skill. Slams the ground with the power of thunder, dealing Attack Damage that is not based on your equipped weapon and leaving Shocked Ground in the area.")
-uniqueReworkSkill("PlummetingAnchorPlayer", "Plummeting Anchor", 1, { "Area", "Physical", "Triggerable" }, "Tidebreaker", "After you Heavy Stun a Rare or Unique enemy, the Sea King will help you call down a giant anchor. After a short delay, the anchor falls onto the target and Slams the ground, dealing massive damage and Crushing enemies.")
+uniqueReworkSkill("AnchorDropPlayer", "Anchor Drop", 1, { "Area", "Physical", "Triggerable" }, "Tidebreaker", "After Heavy Stunning a Rare or Unique enemy, you receive the aid of the Brine King, who sends a massive Anchor falling from the sky onto your target. It Slams into the ground after a short delay, dealing immense damage and Crushing enemies.")
 ascendancySkill({
 	id = "ExecutionerPlayer", name = "Executioner", color = 1, weaponTypes = nil, fromItem = true,
 	types = { SkillType.Buff, SkillType.Persistent },
@@ -2729,6 +2729,8 @@ local radianceSet = statSet("Radiance (guessed)", { area = true, hit = true }, n
 	mod("EnemyIgniteChance", "BASE", 100),
 	flag("NeverCrit"),
 	skill("ailmentSourceOnly", true),
+	-- official 1.0 notes: increases to Light Radius also apply to Radiance's Area of Effect
+	flag("LightRadiusAppliesToAreaOfEffectFull"),
 })
 for gemLevel, entry in ipairs(radianceSet.levels) do
 	local base = roundTo(200 * radianceSpellCurve[gemLevel] / radianceSpellCurve[19], 0)
@@ -2899,5 +2901,17 @@ uniqueReworkSkill("StormCasterPlayer", "Storm Caster", 3, { "Persistent", "Light
 uniqueReworkSkill("BlessingOfLunarisPlayer", "Blessing of Lunaris", 3, { "Buff", "Cold" }, "The Everlasting Gaze", "Costs Energy Shield to grant you a Cold damage Buff. Hitting enemies with Cold Skills calls down the aid of Lunaris, sending Moonbeams at your foes.")
 uniqueReworkSkill("ArcticTombPlayer", "Arctic Tomb", 3, { "Buff", "Cold", "Area" }, "Icetomb", "Shield yourself with a frozen barrier of up to 10 stages. Each stage grants you 10% more Armour. When you are Hit the barrier is destroyed, dealing an icy blast around you.")
 uniqueReworkSkill("WarmthPlayer", "Warmth", 3, { "Aura", "Buff", "Persistent", "Area" }, "Igniferis", "A free Persistent Aura that grants Life Regeneration, Life Recoup, Mana Recoup and Recoup Speed to you and nearby Allies.")
+
+
+------------------------------------------------- 1.0 official notes (package p12/uniq-b): unique rework skills
+-- Skills granted by reworked uniques in the official 1.0 notes (pathofexile2.com post 683) that the branch lacked. The
+-- notes only describe them, so like the rework skills above they are numberless previewUnknown stubs.
+uniqueReworkSkill("GeyserPlayer", "Geyser", 3, { "Cold", "Area", "Triggered", "Damage" }, "Keelhaul", "Triggered on a nearby enemy when you use a Flask. Creates a geyser of water that hits enemies with freezing Cold Damage.")
+uniqueReworkSkill("SelfSacrificePlayer", "Self Sacrifice", 3, { "Buff" }, "Ligurium Talisman", "Sacrifice your Life to Regenerate more of it back as Energy Shield.")
+uniqueReworkSkill("SirensScalesPlayer", "Siren's Scales", 3, { "Buff", "Persistent" }, "Nightscale", "A persistent Buff which, while active, drains Mana and reduces Physical and Cold Damage taken.")
+uniqueReworkSkill("PowerLeylinesPlayer", "Power Leylines", 3, { "Buff", "Persistent" }, "Powertread", "Lets you see powerful Leylines on the ground, which grant you Power Charges while you stand on them.")
+uniqueReworkSkill("EmpowerMedallionPlayer", "Empower Medallion", 3, { "Buff" }, "Rondel of Fragility", "Grants a stacking Buff that increases the effect of Modifiers on this Amulet.")
+uniqueReworkSkill("DancingMiragesPlayer", "Dancing Mirages", 2, { "Movement", "Travel" }, "The Dancing Mirage", "Retrace your steps, teleporting to your past location and gaining 10 Tailwind stacks.")
+uniqueReworkSkill("StoneWardPlayer", "Stone Ward", 1, { "Buff", "Persistent", "Guard" }, "Titanrot Cataphract", "Builds up stone when you prevent damage. After building up enough, forms the stone into your own suit of armour, granting you Guard for a duration.")
 
 end

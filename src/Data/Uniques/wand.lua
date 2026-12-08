@@ -47,12 +47,16 @@ Gain (10-15) Mana per enemy killed
 ]],[[
 Lifesprig
 Attuned Wand
+Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 1
 Grants Skill: Level (1-20) Mana Drain
 +(10-20) to maximum Mana
 +(1-3) to Level of all Spell Skills
 (5-10)% increased Cast Speed
-Leeches 1% of maximum Life when you Cast a Spell
+{variant:1}Leeches 1% of maximum Life when you Cast a Spell
+{variant:2}(5-10) Life Regeneration per second if you've used a Spell Recently
+{variant:2}After spending 200 Mana, your next Plant Skill will be Overgrown
 ]],[[
 Liminal Coil
 Twisted Wand

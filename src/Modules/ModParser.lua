@@ -2682,6 +2682,34 @@ local specialModList = {
 	["take (%d+)%% less damage over time, gradually increasing to (%d+)%% over %d+ seconds before decreasing again"] = function(low, _, high) return { mod("DamageTaken", "MORE", -(tonumber(high) + tonumber(low)) / 2, nil, ModFlag.Dot) } end,
 	-- Biting Gale (Kingsguard rework)
 	["while you have an endurance charge, all hits against you are deflected"] = { flag("AllHitsDeflected", { type = "StatThreshold", stat = "EnduranceCharges", threshold = 1 }) },
+	-- 1.0 reworked uniques, official notes (package uniq-b)
+	["(%d+) life regeneration per second if you've used a spell recently"] = function(num) return { mod("LifeRegen", "BASE", num, { type = "Condition", var = "CastSpellRecently" }) } end,
+	-- Nebuloch: same "Endurance Charge available" uptime input as the 0.5 crit line
+	["attacks consume an endurance charge to gain (%d+)%% of damage as extra chaos damage"] = function(num) return {
+		flag("Condition:HaveNebulochCrit"),
+		mod("DamageGainAsChaos", "BASE", num / 100, nil, ModFlag.Hit, { type = "Multiplier", var = "NebulochCritUptime", limit = 100 }, { type = "SkillType", skillType = SkillType.Attack }),
+	} end,
+	["blind chilled enemies on hit"] = { mod("BlindChance", "BASE", 100, { type = "ActorCondition", actor = "enemy", var = "Chilled" }) },
+	["hits against frozen enemies treat monster elemental resistance values as inverted"] ={ mod("HitsInvertEleResChance", "CHANCE", 1, { type = "ActorCondition", actor = "enemy", var = "Frozen" }) },
+	-- Stone of Lazhwar: "per 10% of maximum Mana you have" is taken at full Mana
+	["%+(%d+)%% to block chance per 10%% of maximum mana you have"] = function(num) return { mod("BlockChance", "BASE", num * 10) } end,
+	["(%d+)%% of non%-fire damage taken as fire damage"] = function(num) return {
+		mod("PhysicalDamageTakenAsFire", "BASE", num), mod("ColdDamageTakenAsFire", "BASE", num),
+		mod("LightningDamageTakenAsFire", "BASE", num), mod("ChaosDamageTakenAsFire", "BASE", num),
+	} end,
+	-- Zerphi's Serape: Souls are the Soul Eater stacks
+	["lose (%d+)%% of maximum life per second while you have a soul"] = function(num) return { mod("LifeDegenPercent", "BASE", num, { type = "MultiplierThreshold", var = "SoulEater", threshold = 1 }) } end,
+	["(%d+)%% increased life regeneration rate per soul"] = function(num) return { mod("LifeRegen", "INC", num, { type = "Multiplier", var = "SoulEater" }) } end,
+	["after spending %d+ mana, your next plant skill will be overgrown"] = { },
+	["charms cannot be used"] = { },
+	["grants wildwood empowerment bonuses based on your charms"] = { },
+	["%d+%% chance for remnants to be power charge remnants instead"] = { },
+	["skills which leap into the air grant agility when you land"] = { },
+	["lose %d+%% of maximum mana when you block"] = { },
+	["undead minions cannot be killed"] = { },
+	["undead minions deal %d+%% less damage per %d+%% of maximum life they have missing"] = { },
+	["life regeneration can overflow maximum life"] = { },
+	["%+%d+ metres? to dodge roll distance"] = { },
 	["you are always considered to be on low life"] = { flag("Condition:LowLife") },
 	["you have blood magic"] = { flag("CostLifeInsteadOfMana") },
 	["attacks gain added physical damage equal to (%d+)%% of their life cost"] = function(num) return { mod("AttackLifeCostAsAddedPhysical", "BASE", num) } end,

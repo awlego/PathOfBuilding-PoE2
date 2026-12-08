@@ -46,7 +46,7 @@ Variant: Pre 0.1.1
 Variant: Current
 Variant: 1.0 (Preview)
 Implicits: 1
-{variant:3}Grants Skill: Level (1-20) Bone Spear Thicket
+{variant:3}Grants Skill: Level (1-20) Bonespear Field
 {variant:1,2}10% increased Movement Speed
 {variant:3}15% increased Movement Speed
 (100-150)% increased Armour
@@ -72,8 +72,10 @@ Trampletoe
 Trimmed Greaves
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
 {variant:1}10% increased Movement Speed
 {variant:2}15% increased Movement Speed
+{variant:3}20% increased Movement Speed
 (50-100)% increased Armour
 50% increased Attribute Requirements
 Deal 30% of Overkill damage to enemies within 2 metres of the enemy killed
@@ -111,7 +113,6 @@ Gain 0% to 40% increased Movement Speed at random when Hit, until Hit again
 ]],[[
 Thunderstep
 Steeltoe Boots
-Source: No longer obtainable
 Variant: Pre 0.1.1
 Variant: Current
 Variant: 1.0 (Preview)
@@ -164,12 +165,15 @@ Windscream
 Feathered Sandals
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
 {variant:1}(10-15)% increased Movement Speed
 {variant:2}(10-20)% increased Movement Speed
+{variant:3}(15-20)% increased Movement Speed
 (50-100)% increased Energy Shield
 +(10-20) to Intelligence
-{variant:2}Curse Skills have (10-20)% increased Cast Speed
+{variant:2,3}Curse Skills have (10-20)% increased Cast Speed
 Curses have no Activation Delay
+{variant:3}Whispers of Doom
 ]],[[
 Wondertrap
 Silk Slippers
@@ -293,13 +297,17 @@ Hunting Shoes
 Variant: Pre 0.1.1
 Variant: Pre 0.4.0
 Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:4}Grants Skill: Level (1-20) Power Leylines
 {variant:1,2}(10-15)% increased Movement Speed
-{variant:3}(15-20)% increased Movement Speed
+{variant:3,4}(15-20)% increased Movement Speed
 (60-80)% increased Evasion and Energy Shield
 +(10-20) to Intelligence
 +1 to Maximum Power Charges
 {variant:1}8% increased Critical Damage Bonus per Power Charge
 {variant:2,3}12% increased Critical Damage Bonus per Power Charge
+{variant:4}20% chance for Remnants to be Power Charge Remnants instead
 ]],
 -- Boots: Armour/Evasion/Energy Shield
 [[

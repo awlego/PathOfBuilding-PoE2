@@ -69,10 +69,14 @@ Grants Skill: Level (1-20) Thundergod's Wrath
 Nebuloch
 Brigand Mace
 League: Dawn of the Hunt
+Variant: Current
+Variant: 1.0 (Preview)
 Adds (39-48) to (69-79) Physical Damage
+{variant:2}(40-75)% increased Critical Hit Chance
 +(20-30)% to Critical Damage Bonus
 Adds (25-36) to (44-55) Chaos damage
-Attacks consume an Endurance Charge to Critically Hit
+{variant:1}Attacks consume an Endurance Charge to Critically Hit
+{variant:2}Attacks consume an Endurance Charge to gain 150% of Damage as extra Chaos Damage
 Take 100 Chaos damage per second per Endurance Charge
 ]],[[
 Olrovasara
@@ -255,7 +259,7 @@ League: Dawn of the Hunt
 Variant: Current
 Variant: 1.0 (Preview)
 Implicits: 1
-{variant:2}Grants Skill: Level (1-20) Plummeting Anchor
+{variant:2}Grants Skill: Level (1-20) Anchor Drop
 {variant:1}(120-150)% increased Physical Damage
 {variant:2}(140-180)% increased Physical Damage
 +(2-3) to Level of all Melee Skills

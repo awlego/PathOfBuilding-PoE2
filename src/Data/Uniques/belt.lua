@@ -167,15 +167,21 @@ Keelhaul
 Linen Belt
 Variant: Pre 0.1.1
 Variant: Current
-Implicits: 2
+Variant: 1.0 (Preview)
+Implicits: 3
+{variant:3}Grants Skill: Level (1-20) Geyser
 (30-40)% increased Mana Recovery from Flasks
 Has (1-2) Charm Slot
-(-25-25)% reduced Flask Life Recovery rate
-(-25-25)% reduced Flask Mana Recovery rate
+{variant:1,2}(-25-25)% reduced Flask Life Recovery rate
+{variant:1,2}(-25-25)% reduced Flask Mana Recovery rate
+{variant:3}50% reduced Flask Life Recovery rate
+{variant:3}50% reduced Flask Mana Recovery rate
 {variant:1}Life Flasks gain (0-0.25) charges per Second
 {variant:2}Life Flasks gain 0.25 charges per Second
+{variant:3}Life Flasks gain (1-2) charges per Second
 {variant:1}Mana Flasks gain (0-0.25) charges per Second
 {variant:2}Mana Flasks gain 0.25 charges per Second
+{variant:3}Mana Flasks gain (1-2) charges per Second
 ]],[[
 Mageblood
 Utility Belt
@@ -271,18 +277,25 @@ You lose 5% of maximum Energy Shield per second
 Excess Life Recovery from Leech is applied to Energy Shield
 ]],[[
 Umbilicus Immortalis
-Linen Belt
+{variant:1}Linen Belt
+{variant:2}Rawhide Belt
 League: Rise of the Abyssal
+Variant: Current
+Variant: 1.0 (Preview)
 Requires Level 24
-Implicits: 2
-(30-40)% increased Mana Recovery from Flasks
+Implicits: 3
+{variant:1}(30-40)% increased Mana Recovery from Flasks
+{variant:2}(30-40)% increased Life Recovery from Flasks
 Has (1-2) Charm Slot
-(30-40)% reduced Flask Effect Duration
+{variant:1}(30-40)% reduced Flask Effect Duration
 +(20-30) to Intelligence
 Minions have (20-30)% increased maximum Life
 Your Life Flask also applies to your Minions
-Minions cannot Die while affected by a Life Flask
-(20-30)% increased Flask Charges gained
+{variant:1}Minions cannot Die while affected by a Life Flask
+{variant:2}Undead Minions cannot be Killed
+{variant:2}Undead Minions deal 5% less Damage per 5% of maximum Life they have missing
+{variant:1}(20-30)% increased Flask Charges gained
+{variant:2}Life Flasks gain 0.5 charges per Second
 ]],[[
 Waistgate
 Heavy Belt
