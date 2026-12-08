@@ -907,7 +907,7 @@ INFERNALIST = {
             "stats": ["Grants Skill: Pyromantic Pact", "Gain 5% of Damage as Extra Fire Damage"], "icon": "Fireblood"},
             "changed for 1.0, Apollo Play 0:28; moved to Loyal Hellhound's place"),
         "vassal": (None, (55.115, 25.380, 5.481), "new", {
-            "name": "Vassal of K'Tash", "kind": "notable", "stats": ["Grants Skill: Demon Magus"], "icon": "InfernalistInfernalHeat"},
+            "name": "Vassal of K'Tash", "kind": "notable", "stats": ["Grants Skill: Summon Demon Magus"], "icon": "InfernalistInfernalHeat"},
             "new for 1.0, Apollo Play 0:30; it takes the 0.5 Pyromantic Pact's place"),
         "spell2": ("63894", (33.478, 30.259, 3.617), "same", {}, "0.5.5 node, same place"),
         "s_middle": (None, (39.834, 33.942, 3.617), "new", {
@@ -975,6 +975,8 @@ INFERNALIST = {
 # (an anchor that is removed or moved means its 0.5 spot), choices [(parent, fan direction (0 = right, clockwise),
 # radius, [(id, name, stats)])].
 PATCH_NOTES = "1.0 patch notes"
+# The official English 1.0.0 notes (pathofexile2.com/community/post/683), which give GGG's names
+OFFICIAL_NOTES = "official 1.0 patch notes"
 ASCENDANCY_PATCHES = [
     {"ascendancy": "Oracle", "source": PATCH_NOTES, "stats": {
         "30904": (["Hit damage is taken from Mana before Life if your current Mana is higher than your current Life", "15% less maximum Life",
@@ -1003,12 +1005,12 @@ ASCENDANCY_PATCHES = [
         "42275": (["35% Surpassing chance for Slam Skills you use yourself to cause an additional Aftershock"],
                   "Earthbreaker: 35% Surpassing chance for an additional Aftershock (was 25% chance)"),
     }},
-    {"ascendancy": "Blood Mage", "source": PATCH_NOTES,
+    {"ascendancy": "Blood Mage", "source": OFFICIAL_NOTES,
      "stats": {
          "26282": (["Grants Skill: Exsanguinate"], "Blood Barbs reworked: grants Exsanguinate"),
-         "65518": (["Grants Skill: Blood Vessel"], "Tide of Blood (Sanguine Tides) reworked: grants Blood Vessel; now requires Vitality Siphon"),
+         "65518": (["Grants Skill: Blood Reservoir"], "Sanguine Tides reworked: grants Blood Reservoir; now requires Vitality Siphon"),
      },
-     "removed": {"52703": "Gore Spike: removed in the 1.0 patch notes (Blood Dominion takes its slot, a guess)"},
+     "removed": {"52703": "Gore Spike: removed in the 1.0 patch notes (Dominion of Blood takes its slot, a guess)"},
      # Sanguine Tides now requires Vitality Siphon: it and the Life Flasks small before it move below Vitality Siphon
      "unlink": [("8415", "47442")],
      "move": {
@@ -1016,28 +1018,28 @@ ASCENDANCY_PATCHES = [
          "65518": (("23416", 0, 400), "Sanguine Tides now requires Vitality Siphon: moved below it"),
      },
      "new": {
-         "dominion": {"id": 213, "name": "Blood Dominion", "kind": "notable", "at": ("52703",), "stats": ["Grants Skill: Domination"],
+         "dominion": {"id": 213, "name": "Dominion of Blood", "kind": "notable", "at": ("52703",), "stats": ["Grants Skill: Dominate"],
                       "icon": "Bloodmage/BloodMageCurseInfiniteDuration",
                       "evidence": "new in the 1.0 patch notes; put in the removed Gore Spike's slot"},
      },
      "links": [("23416", "47442"), ("48551", "dominion")],
      },
-    {"ascendancy": "Acolyte of Chayula", "source": PATCH_NOTES,
+    {"ascendancy": "Acolyte of Chayula", "source": OFFICIAL_NOTES,
      "stats": {
          "59759": (["+10% to Maximum Chaos Resistance", "Chaos Resistance is doubled", "20% of Physical Damage taken as Chaos Damage"],
                    "Chayula's Gift now also takes 20% of Physical Damage as Chaos Damage"),
      },
-     "removed": {"18826": "Inner Turmoil: removed in the 1.0 patch notes (Order of the Guardians takes its slot, a guess)"},
+     "removed": {"18826": "Inner Turmoil: removed in the 1.0 patch notes (Order of the Keepers takes its slot, a guess)"},
      # Unravelling now requires Waking Dream: it moves beside Waking Dream and Shared Teachings takes its old slot
      "unlink": [("47344", "3781")],
      "move": {"3781": (("50098", -400, 77), "Unravelling now requires Waking Dream: moved beside it")},
      "new": {
-         "guardians": {"id": 214, "name": "Order of the Guardians", "kind": "notable", "at": ("18826",), "stats": ["Grants Skill: Flamekeeper"],
+         "guardians": {"id": 214, "name": "Order of the Keepers", "kind": "notable", "at": ("18826",), "stats": ["Grants Skill: Keeper of the Flame"],
                        "icon": "AcolyteofChayula/AcolyteOfChayulaSpecialNode",
                        "evidence": "new in the 1.0 patch notes; put in the removed Inner Turmoil's slot"},
-         "teachings": {"id": 215, "name": "Shared Teachings", "kind": "notable", "at": ("3781",), "stats": ["Grants Skill: Way of the Dreamer"],
+         "teachings": {"id": 215, "name": "Shared Teachings", "kind": "notable", "at": ("3781",), "stats": ["Grants Skill: Dreamer's Path"],
                        "icon": "AcolyteofChayula/AcolyteOfChayulaBreachWalk",
-                       "evidence": "new in the 1.0 patch notes; put in Unravelling's old slot, behind Order of the Guardians"},
+                       "evidence": "new in the 1.0 patch notes; put in Unravelling's old slot, behind Order of the Keepers"},
      },
      "links": [("17923", "guardians"), ("guardians", "47344"), ("47344", "teachings"), ("50098", "3781")],
      "choices": [("3781", 180, 170, [
@@ -1047,4 +1049,32 @@ ASCENDANCY_PATCHES = [
          (219, "Unravelling: Shock", ["Chaos Damage from Hits also Contributes to Shock Chance"]),
      ])],
      },
+    # Official 1.0 notes for ascendancies the translated notes did not change. Extra key: names {id: (name, evidence)}
+    {"ascendancy": "Deadeye", "source": OFFICIAL_NOTES, "stats": {
+        "30": (["Gain Tailwind on Skill use"], "Gathering Winds no longer mentions losing all Tailwind when Hit (the default behaviour of Tailwind)"),
+    }},
+    {"ascendancy": "Pathfinder", "source": OFFICIAL_NOTES, "stats": {
+        "61991": (["Cannot be Heavy Stunned while Sprinting", "40% less Movement Speed Penalty from using Skills while moving"],
+                  "Running Assault: 40% less Movement Speed Penalty from using Skills while moving (was 30%)"),
+        "40": (["60% of Evasion Rating also grants Elemental Damage reduction"], "Sustainable Practices: 60% (was 50%)"),
+    }},
+    {"ascendancy": "Spirit Walker", "source": OFFICIAL_NOTES, "names": {
+        "765": ("The M\u00f3rrigan's Balance", "renamed from The Catha's Balance: the two aspects of the Goddess were mixed up"),
+        "27773": ("The Catha's Guidance", "renamed from The M\u00f3rrigan's Guidance: the two aspects of the Goddess were mixed up"),
+    }},
+    {"ascendancy": "Lich", "source": OFFICIAL_NOTES, "stats": {
+        "2516": (["Spells which do not already consume Power Charges consume a Power Charge if able to deal 40% more Damage"],
+                 "Price of Power now says it does not affect Spells that already consume Power Charges (not a functional change)"),
+    }},
+    {"ascendancy": "Disciple of Varashta", "source": OFFICIAL_NOTES,
+     "stats": {"64591": (["Grants Skill: Ruzhan's Gambit"], "Ruzhan's Trap and its Skill are renamed Ruzhan's Gambit")},
+     "names": {"64591": ("Ruzhan's Gambit", "renamed from Ruzhan's Trap")},
+     },
+    {"ascendancy": "Invoker", "source": OFFICIAL_NOTES, "stats": {
+        "23587": (["Gain 15% of Damage as Extra Cold Damage", "On Freezing Enemies create Chilled Ground"], "I am the Blizzard...: 15% (was 10%)"),
+        "7621": (["Gain 15% of Damage as Extra Lightning Damage", "25% chance on Shocking Enemies to created Shocked Ground"],
+                 "I am the Thunder...: 15% (was 10%)"),
+        "65173": (["Physical Damage Reduction from Armour is based on your combined Armour and Evasion Rating", "25% less Evasion Rating"],
+                  "...and Protect me from Harm: 25% less Evasion Rating (was 35%)"),
+    }},
 ]

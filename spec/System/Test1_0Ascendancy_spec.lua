@@ -49,8 +49,8 @@ describe("Test1_0Ascendancy", function()
 		local tree = main:LoadTree("1_0")
 		assert.is_nil(findNode(tree, "Blood Mage", "Gore Spike"))
 		assert.is_nil(findNode(tree, "Acolyte of Chayula", "Inner Turmoil"))
-		assert.are.equals("Blood Dominion", tree.nodes[213].dn)
-		assert.are.equals("Order of the Guardians", tree.nodes[214].dn)
+		assert.are.equals("Dominion of Blood", tree.nodes[213].dn)
+		assert.are.equals("Order of the Keepers", tree.nodes[214].dn)
 		assert.are.equals("Shared Teachings", tree.nodes[215].dn)
 		local old = main:LoadTree("0_5")
 		assert.is_not_nil(findNode(old, "Blood Mage", "Gore Spike"))
@@ -63,7 +63,7 @@ describe("Test1_0Ascendancy", function()
 		local tree = main:LoadTree("1_0")
 		local tides = findNode(tree, "Blood Mage", "Sanguine Tides")
 		local flasks = findNode(tree, "Blood Mage", "Life Flasks")
-		assert.are.equals("Grants Skill: Blood Vessel", tides.sd[1])
+		assert.are.equals("Grants Skill: Blood Reservoir", tides.sd[1])
 		assert.is_true(linked(tree, findNode(tree, "Blood Mage", "Vitality Siphon"), flasks))
 		assert.is_true(linked(tree, flasks, tides))
 		assert.is_false(linked(tree, findNode(tree, "Blood Mage", "Sanguimancy"), flasks))
@@ -97,14 +97,16 @@ describe("Test1_0Ascendancy", function()
 			["Hit damage is taken from Mana before Life if your current Mana is higher than your current Life"] = true,
 			["Skills can store up to double their maximum Glory"] = true,
 			["35% Surpassing chance for Slam Skills you use yourself to cause an additional Aftershock"] = true,
+			["Grants Skill: Ruzhan's Gambit"] = true, -- a command of the Ruzhan minion, not a skill PoB grants
 		}
 		local tree = main:LoadTree("1_0")
 		local checked = 0
 		for _, node in pairs(tree.nodes) do
-			if node.ascendancyName and node.predictionNote and node.predictionNote:match("1%.0 patch notes") then
+			-- nodes only renamed keep their 0.5 lines
+			if node.ascendancyName and node.predictionNote and node.predictionNote:match("1%.0 patch notes") and not node.predictionNote:match("^[^:]+: renamed from") then
 				for i, line in ipairs(node.sd) do
 					local mods = node.mods[i]
-					local parsed = mods and not mods.extra and #mods.list > 0
+					local parsed = mods and not mods.extra and #(mods.list or { }) > 0
 					if line:match("^Grants Skill: ") then
 						parsed = parsed and mods.list[1].name == "ExtraSkill"
 					end
@@ -120,17 +122,17 @@ describe("Test1_0Ascendancy", function()
 		local spec = build.spec
 		spec:SelectClass(spec.tree.classNameMap["Witch"])
 		spec:SelectAscendClass(spec.tree.ascendNameMap["Blood Mage"].ascendClassId)
-		allocPath(spec, "Blood Mage", "Blood Dominion")
+		allocPath(spec, "Blood Mage", "Dominion of Blood")
 		allocPath(spec, "Blood Mage", "Blood Barbs")
 		allocPath(spec, "Blood Mage", "Sanguine Tides")
-		for _, name in ipairs({ "Domination", "Exsanguinate", "Blood Vessel" }) do
+		for _, name in ipairs({ "Dominate", "Exsanguinate", "Blood Reservoir" }) do
 			assert.is_not_nil(activeSkill(name), name)
 		end
 
 		spec:SelectClass(spec.tree.classNameMap["Monk"])
 		spec:SelectAscendClass(spec.tree.ascendNameMap["Acolyte of Chayula"].ascendClassId)
 		allocPath(spec, "Acolyte of Chayula", "Shared Teachings")
-		for _, name in ipairs({ "Flamekeeper", "Way of the Dreamer" }) do
+		for _, name in ipairs({ "Keeper of the Flame", "Dreamer's Path" }) do
 			assert.is_not_nil(activeSkill(name), name)
 		end
 	end)

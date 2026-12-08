@@ -561,6 +561,11 @@ local configSettings = {
 			modList:NewMod("Condition:PrideMaxEffect", "FLAG", true, "Config")
 		end
 	end },
+	{ label = "Primal Bounty:", ifSkill = "Primal Bounty" },
+	{ var = "primalBountyEmpowered", type = "check", label = "Is the skill Empowered by Primal Bounty?", ifSkill = "Primal Bounty", tooltip = "Primal Bounty Empowers your next Projectile Skill, which flies faster and gains a percentage of its Damage as extra Cold Damage.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:EmpoweredByPrimalBounty", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+		modList:NewMod("Condition:Empowered", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ label = "Rage Vortex:", ifSkill = "Rage Vortex" },
 	{ var = "sacrificedRageCount", type = "count", label = "Amount of ^xFF9922Rage ^7Sacrificed (if not maximum):", ifSkill = "Rage Vortex", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:RageSacrificedStacks", "BASE", val, "Config")

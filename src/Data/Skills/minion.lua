@@ -1874,7 +1874,7 @@ skills["LivingBombFireDjinn"] = {
 	}
 }
 skills["FireRuneFireDjinn"] = {
-	name = "Ruzhan's Trap",
+	name = "Ruzhan's Gambit",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressFireDjinnFlameRunes.dds",
 	description = "Command Ruzhan to hurl his greatsword, spreading hazardous runes on the ground where it lands. If an enemy steps on a rune, it erupts in a fiery tornado that deals Spell damage.",

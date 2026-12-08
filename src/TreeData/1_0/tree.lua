@@ -35452,10 +35452,12 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes",
+			predictionNote="Deadeye: Gathering Winds no longer mentions losing all Tailwind when Hit (the default behaviour of Tailwind) (official 1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=30,
 			stats={
-				[1]="Gain Tailwind on Skill use",
-				[2]="Lose all Tailwind when Hit"
+				[1]="Gain Tailwind on Skill use"
 			},
 			stringId="AscendancyRanger1Notable3"
 		},
@@ -35474,9 +35476,12 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes",
+			predictionNote="Pathfinder: Sustainable Practices: 60% (was 50%) (official 1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=40,
 			stats={
-				[1]="50% of Evasion Rating also grants Elemental Damage reduction"
+				[1]="60% of Evasion Rating also grants Elemental Damage reduction"
 			},
 			stringId="AscendancyRanger3Notable5"
 		},
@@ -36592,7 +36597,7 @@ return {
 			predictionStatus="new",
 			skill=207,
 			stats={
-				[1]="Grants Skill: Demon Magus"
+				[1]="Grants Skill: Summon Demon Magus"
 			},
 			stringId="AscendancyInfernalistPredicted11"
 		},
@@ -36725,7 +36730,7 @@ return {
 			group=2717,
 			icon="Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageCurseInfiniteDuration.dds",
 			isNotable=true,
-			name="Blood Dominion",
+			name="Dominion of Blood",
 			nodeOverlay={
 				alloc="Blood MageFrameLargeAllocated",
 				path="Blood MageFrameLargeCanAllocate",
@@ -36733,12 +36738,12 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="1.0 patch notes",
+			predictionFrom="official 1.0 patch notes",
 			predictionNote="Blood Mage: new in the 1.0 patch notes; put in the removed Gore Spike's slot",
 			predictionStatus="guess",
 			skill=213,
 			stats={
-				[1]="Grants Skill: Domination"
+				[1]="Grants Skill: Dominate"
 			},
 			stringId="AscendancyBloodMagePatch213"
 		},
@@ -36753,7 +36758,7 @@ return {
 			group=2719,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaSpecialNode.dds",
 			isNotable=true,
-			name="Order of the Guardians",
+			name="Order of the Keepers",
 			nodeOverlay={
 				alloc="Acolyte of ChayulaFrameLargeAllocated",
 				path="Acolyte of ChayulaFrameLargeCanAllocate",
@@ -36761,12 +36766,12 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="1.0 patch notes",
+			predictionFrom="official 1.0 patch notes",
 			predictionNote="Acolyte of Chayula: new in the 1.0 patch notes; put in the removed Inner Turmoil's slot",
 			predictionStatus="guess",
 			skill=214,
 			stats={
-				[1]="Grants Skill: Flamekeeper"
+				[1]="Grants Skill: Keeper of the Flame"
 			},
 			stringId="AscendancyAcolyteofChayulaPatch214"
 		},
@@ -36785,12 +36790,12 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="1.0 patch notes",
-			predictionNote="Acolyte of Chayula: new in the 1.0 patch notes; put in Unravelling's old slot, behind Order of the Guardians",
+			predictionFrom="official 1.0 patch notes",
+			predictionNote="Acolyte of Chayula: new in the 1.0 patch notes; put in Unravelling's old slot, behind Order of the Keepers",
 			predictionStatus="guess",
 			skill=215,
 			stats={
-				[1]="Grants Skill: Way of the Dreamer"
+				[1]="Grants Skill: Dreamer's Path"
 			},
 			stringId="AscendancyAcolyteofChayulaPatch215"
 		},
@@ -36809,7 +36814,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="1.0 patch notes",
+			predictionFrom="official 1.0 patch notes",
 			predictionNote="Acolyte of Chayula: option 1 of Unravelling, from the 1.0 patch notes; placed beside it",
 			predictionStatus="spoiled",
 			skill=216,
@@ -36833,7 +36838,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="1.0 patch notes",
+			predictionFrom="official 1.0 patch notes",
 			predictionNote="Acolyte of Chayula: option 2 of Unravelling, from the 1.0 patch notes; placed beside it",
 			predictionStatus="spoiled",
 			skill=217,
@@ -36857,7 +36862,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="1.0 patch notes",
+			predictionFrom="official 1.0 patch notes",
 			predictionNote="Acolyte of Chayula: option 3 of Unravelling, from the 1.0 patch notes; placed beside it",
 			predictionStatus="spoiled",
 			skill=218,
@@ -36881,7 +36886,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="1.0 patch notes",
+			predictionFrom="official 1.0 patch notes",
 			predictionNote="Acolyte of Chayula: option 4 of Unravelling, from the 1.0 patch notes; placed beside it",
 			predictionStatus="spoiled",
 			skill=219,
@@ -37885,7 +37890,7 @@ return {
 			group=1591,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerCompanionDmgWeapon.dds",
 			isNotable=true,
-			name="The Catha's Balance",
+			name="The Mórrigan's Balance",
 			nodeOverlay={
 				alloc="Spirit WalkerFrameLargeAllocated",
 				path="Spirit WalkerFrameLargeCanAllocate",
@@ -37893,6 +37898,9 @@ return {
 			},
 			orbit=6,
 			orbitIndex=48,
+			predictionFrom="official 1.0 patch notes",
+			predictionNote="Spirit Walker: renamed from The Catha's Balance: the two aspects of the Goddess were mixed up (official 1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=765,
 			stats={
 				[1]="Companions gain added Attack damage equal to 60% of your main hand Weapon's damage"
@@ -40345,9 +40353,12 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes",
+			predictionNote="Lich: Price of Power now says it does not affect Spells that already consume Power Charges (not a functional change) (official 1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=2516,
 			stats={
-				[1]="Spells consume a Power Charge if able to deal 40% more Damage"
+				[1]="Spells which do not already consume Power Charges consume a Power Charge if able to deal 40% more Damage"
 			},
 			stringId="AscendancyWitch3Notable7"
 		},
@@ -42745,7 +42756,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="1.0 patch notes",
+			predictionFrom="official 1.0 patch notes",
 			predictionNote="Acolyte of Chayula: Unravelling now requires Waking Dream: moved beside it",
 			predictionStatus="guess",
 			skill=3781,
@@ -48762,9 +48773,12 @@ return {
 			},
 			orbit=5,
 			orbitIndex=15,
+			predictionFrom="official 1.0 patch notes",
+			predictionNote="Invoker: I am the Thunder...: 15% (was 10%) (official 1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=7621,
 			stats={
-				[1]="Gain 10% of Damage as Extra Lightning Damage",
+				[1]="Gain 15% of Damage as Extra Lightning Damage",
 				[2]="25% chance on Shocking Enemies to created Shocked Ground"
 			},
 			stringId="AscendancyMonk2Notable3"
@@ -75379,9 +75393,12 @@ return {
 			},
 			orbit=5,
 			orbitIndex=9,
+			predictionFrom="official 1.0 patch notes",
+			predictionNote="Invoker: I am the Blizzard...: 15% (was 10%) (official 1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=23587,
 			stats={
-				[1]="Gain 10% of Damage as Extra Cold Damage",
+				[1]="Gain 15% of Damage as Extra Cold Damage",
 				[2]="On Freezing Enemies create Chilled Ground"
 			},
 			stringId="AscendancyMonk2Notable4"
@@ -79730,8 +79747,8 @@ return {
 			},
 			orbit=5,
 			orbitIndex=66,
-			predictionFrom="1.0 patch notes",
-			predictionNote="Blood Mage: Blood Barbs reworked: grants Exsanguinate (1.0 patch notes)",
+			predictionFrom="official 1.0 patch notes",
+			predictionNote="Blood Mage: Blood Barbs reworked: grants Exsanguinate (official 1.0 patch notes)",
 			predictionStatus="spoiled",
 			skill=26282,
 			stats={
@@ -82201,7 +82218,7 @@ return {
 			group=1591,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividWisps.dds",
 			isNotable=true,
-			name="The Mórrigan's Guidance",
+			name="The Catha's Guidance",
 			nodeOverlay={
 				alloc="Spirit WalkerFrameLargeAllocated",
 				path="Spirit WalkerFrameLargeCanAllocate",
@@ -82209,6 +82226,9 @@ return {
 			},
 			orbit=3,
 			orbitIndex=16,
+			predictionFrom="official 1.0 patch notes",
+			predictionNote="Spirit Walker: renamed from The Mórrigan's Guidance: the two aspects of the Goddess were mixed up (official 1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=27773,
 			stats={
 				[1]="Gain a Vivid Wisp when Vivid Stampede ends",
@@ -116437,7 +116457,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="1.0 patch notes",
+			predictionFrom="official 1.0 patch notes",
 			predictionNote="Blood Mage: Life Flasks small moved with Sanguine Tides, to sit between it and Vitality Siphon",
 			predictionStatus="guess",
 			skill=47442,
@@ -137345,8 +137365,8 @@ return {
 			},
 			orbit=8,
 			orbitIndex=4,
-			predictionFrom="1.0 patch notes",
-			predictionNote="Acolyte of Chayula: Chayula's Gift now also takes 20% of Physical Damage as Chaos Damage (1.0 patch notes)",
+			predictionFrom="official 1.0 patch notes",
+			predictionNote="Acolyte of Chayula: Chayula's Gift now also takes 20% of Physical Damage as Chaos Damage (official 1.0 patch notes)",
 			predictionStatus="spoiled",
 			skill=59759,
 			stats={
@@ -158555,10 +158575,13 @@ return {
 			},
 			orbit=9,
 			orbitIndex=96,
+			predictionFrom="official 1.0 patch notes",
+			predictionNote="Pathfinder: Running Assault: 40% less Movement Speed Penalty from using Skills while moving (was 30%) (official 1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=61991,
 			stats={
 				[1]="Cannot be Heavy Stunned while Sprinting",
-				[2]="30% less Movement Speed Penalty from using Skills while moving"
+				[2]="40% less Movement Speed Penalty from using Skills while moving"
 			},
 			stringId="AscendancyRanger3Notable1_"
 		},
@@ -163430,7 +163453,7 @@ return {
 			group=641,
 			icon="Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/FireDjinnFlameRunes.dds",
 			isNotable=true,
-			name="Ruzhan's Trap",
+			name="Ruzhan's Gambit",
 			nodeOverlay={
 				alloc="Disciple of VarashtaFrameLargeAllocated",
 				path="Disciple of VarashtaFrameLargeCanAllocate",
@@ -163438,9 +163461,12 @@ return {
 			},
 			orbit=9,
 			orbitIndex=106,
+			predictionFrom="official 1.0 patch notes",
+			predictionNote="Disciple of Varashta: Ruzhan's Trap and its Skill are renamed Ruzhan's Gambit (official 1.0 patch notes); Disciple of Varashta: renamed from Ruzhan's Trap (official 1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=64591,
 			stats={
-				[1]="Grants Skill: Ruzhan's Trap"
+				[1]="Grants Skill: Ruzhan's Gambit"
 			},
 			stringId="AscendancySorceress3Notable16"
 		},
@@ -164196,10 +164222,13 @@ return {
 			},
 			orbit=9,
 			orbitIndex=139,
+			predictionFrom="official 1.0 patch notes",
+			predictionNote="Invoker: ...and Protect me from Harm: 25% less Evasion Rating (was 35%) (official 1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=65173,
 			stats={
 				[1]="Physical Damage Reduction from Armour is based on your combined Armour and Evasion Rating",
-				[2]="35% less Evasion Rating"
+				[2]="25% less Evasion Rating"
 			},
 			stringId="AscendancyMonk2Notable2_"
 		},
@@ -164879,12 +164908,12 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="1.0 patch notes",
+			predictionFrom="official 1.0 patch notes",
 			predictionNote="Blood Mage: Sanguine Tides now requires Vitality Siphon: moved below it",
 			predictionStatus="guess",
 			skill=65518,
 			stats={
-				[1]="Grants Skill: Blood Vessel"
+				[1]="Grants Skill: Blood Reservoir"
 			},
 			stringId="AscendancyWitch2Notable9"
 		}
