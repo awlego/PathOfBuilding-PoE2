@@ -7423,7 +7423,7 @@ return {
 		naturalMaxLevel = 20,
 	},
 	["Metadata/Items/Gems/SkillGemBountySupport"] = {
-		name = "Bounty I",
+		name = "Bounty",
 		gameId = "Metadata/Items/Gems/SupportGemBounty",
 		variantId = "BountySupport",
 		grantedEffectId = "SupportBountyPlayer",

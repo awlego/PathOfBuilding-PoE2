@@ -569,8 +569,8 @@ skills["SupportBlindsidePlayer"] = {
 	}
 }
 skills["SupportBountyPlayer"] = {
-	name = "Bounty I",
-	description = "Supports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.",
+	name = "Bounty",
+	description = "Supports any Skill that Hits Enemies. Killing an enemy with Supported Skills grants 5 Charges each to your Life Flasks, Mana Flasks and Charms, and 4 seconds after the kill grants a further 10 Charges to each.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -582,15 +582,12 @@ skills["SupportBountyPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Bounty I",
+			label = "Bounty",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_mana_flask_charges_gained_+%_final_from_killing_blow", 50 },
-				{ "support_life_flask_charges_gained_+%_final_from_killing_blow", 50 },
-				{ "support_charm_charges_gained_+%_final_from_killing_blow", 50 },
 			},
 			stats = {
 			},
