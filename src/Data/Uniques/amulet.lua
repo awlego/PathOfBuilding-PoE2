@@ -89,7 +89,7 @@ Variant: Current
 Variant: 1.0 (Preview)
 Implicits: 2
 {tags:mana}(20-30)% increased Mana Regeneration Rate
-{variant:3}Grants Skill: Level (1-20) Blessing of Lunaris
+{variant:3}Grants Skill: Level 19 Blessing of Lunaris
 {variant:1}{tags:mana}+50 to maximum Mana
 {variant:2,3}{tags:mana}+(40-60) to maximum Mana
 {tags:mana}(40-60)% increased Mana Regeneration Rate

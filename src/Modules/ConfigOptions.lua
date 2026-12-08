@@ -1819,6 +1819,19 @@ Huge sets the radius to 11.
 	{ var = "multiplierFragileRegrowth", type = "count", label = "# of Fragile Regrowth Stacks:", ifMult = "FragileRegrowthCount", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:FragileRegrowthCount", "BASE", m_min(val,10), "Config", { type = "Condition", var = "Combat" })
 	end },
+	-- 1.0 uniques (package p13/uniqgap)
+	{ var = "multiplierArcticTombStages", type = "count", label = "# of Arctic Tomb stages:", ifSkill = "Arctic Tomb", tooltip = "Arctic Tomb (Icetomb, 1.0): each stage of the frozen barrier grants 10% more Armour, up to 10 stages.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:ArcticTombStage", "BASE", m_min(val, 10), "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "ownArmourBrokenPercent", type = "count", label = "% of your ^xE05030Armour^7 Broken:", ifFlag = "CanBreakOwnArmour", tooltip = "Aerisvane's Wings (1.0) Breaks your own Armour. Broken Armour is missing Armour:\nit is removed from your Armour and counts for 'Deflection Rating equal to % of missing Armour'.\nAt 100% your Armour is Fully Broken.", apply = function(val, modList, enemyModList)
+		modList:NewMod("OwnArmourBrokenPercent", "BASE", m_min(val, 100), "Config", { type = "Condition", var = "Combat" })
+		if val >= 100 then
+			modList:NewMod("Condition:OwnArmourFullyBroken", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+		end
+	end },
+	{ var = "overkillPercentOfHit", type = "count", label = "Overkill (% of the killing Hit):", ifMod = "OverkillSplashPercent", tooltip = "Overkill is the part of a killing Hit's damage in excess of the enemy's remaining Life.\nTrampletoe (1.0) deals a share of it to enemies near the one killed (shown as Overkill Splash in the Calcs tab).", apply = function(val, modList, enemyModList)
+		modList:NewMod("OverkillPercentOfHit", "BASE", m_min(val, 100), "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionHaveArborix", type = "check", label = "Do you have Iron Reflexes?", ifFlag = "Condition:HaveArborix", tooltip = "This option is specific to Arborix.",apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:HaveIronReflexes", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 		modList:NewMod("Keystone", "LIST", "Iron Reflexes", "Config")

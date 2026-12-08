@@ -6866,6 +6866,21 @@ function calcs.offence(env, actor, activeSkill)
 		t_insert(breakdown.ImpaleDPS, s_format("= %.1f", output.ImpaleDPS))
 		end
 	end
+	-- 1.0 Trampletoe: a share of the Overkill damage is dealt to enemies near the one killed. Overkill is the killing Hit's
+	-- damage in excess of the enemy's remaining Life (config, as % of the Hit); the splash is not scaled again
+	local overkillSplashPercent = skillModList:Sum("BASE", skillCfg, "OverkillSplashPercent")
+	local overkillPercent = skillModList:Sum("BASE", nil, "OverkillPercentOfHit")
+	if overkillSplashPercent > 0 and overkillPercent > 0 and (output.AverageHit or 0) > 0 then
+		output.OverkillSplashDamage = output.AverageHit * overkillPercent / 100 * overkillSplashPercent / 100
+		if breakdown then
+			breakdown.OverkillSplashDamage = {
+				s_format("%.1f ^8(average hit)", output.AverageHit),
+				s_format("x %.2f ^8(Overkill, share of the killing Hit)", overkillPercent / 100),
+				s_format("x %.2f ^8(share of Overkill dealt to enemies within 2 metres)", overkillSplashPercent / 100),
+				s_format("= %.1f ^8(per kill)", output.OverkillSplashDamage),
+			}
+		end
+	end
 
 	local bestCull = 1
 	if activeSkill.mirage and activeSkill.mirage.output and activeSkill.mirage.output.TotalDPS then
