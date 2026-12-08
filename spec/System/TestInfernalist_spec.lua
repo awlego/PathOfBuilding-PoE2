@@ -109,7 +109,6 @@ describe("TestInfernalist", function()
 
 	it("parses every line except the mechanics PoB has no model for", function()
 		local textOnly = {
-			["Summon 2 additional Infernal Hounds"] = true,
 		}
 		-- second line of a two-line stat, parsed with the first
 		local continuation = { ["contributes to Flammability and Ignite Magnitudes"] = true }

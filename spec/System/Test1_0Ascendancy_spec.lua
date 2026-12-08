@@ -95,7 +95,6 @@ describe("Test1_0Ascendancy", function()
 			["Banners gain 5 Glory per second"] = true,
 			["Hit damage is taken from Mana before Life if your current Mana is higher than your current Life"] = true,
 			["Skills can store up to double their maximum Glory"] = true,
-			["35% Surpassing chance for Slam Skills you use yourself to cause an additional Aftershock"] = true,
 			["Grants Skill: Ruzhan's Gambit"] = true, -- a command of the Ruzhan minion, not a skill PoB grants
 		}
 		local tree = main:LoadTree("1_0")
