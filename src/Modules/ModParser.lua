@@ -2707,7 +2707,7 @@ local specialModList = {
 	["recover (%d+)%% of maximum life and (%d+)%% of maximum mana when you place a banner"] = { },
 	["remove all damaging ailments from you when you place a banner"] = { },
 	["life flasks used on you grant guard equal to (%d+)%% of the flask's life recovery for (%d+) seconds"] = { },
-	["(%d+)%% of mana recovery from flasks also applies to life"] = { },
+	["(%d+)%% of mana recovery from flasks also applies to life"] = function(num) return { mod("ManaFlaskRecoveryAppliesToLife", "BASE", num) } end,
 	["impales inflicted on targets pinned by you have (%d+)%% increased magnitude"] = function(num) return {
 		mod("ImpaleEffect", "INC", num, { type = "ActorCondition", actor = "enemy", var = "Pinned" }),
 	} end,

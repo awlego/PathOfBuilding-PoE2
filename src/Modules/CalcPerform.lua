@@ -1817,6 +1817,10 @@ function calcs.perform(env, skipEHP)
 		if wardRecoveryPercent > 0 then
 			t_insert(out, modLib.createMod("WardRecovery", "BASE", flaskTotal / flaskDur * wardRecoveryPercent / 100, name))
 		end
+		local lifeRecoveryPercent = type == "Mana" and modDB:Sum("BASE", nil, "ManaFlaskRecoveryAppliesToLife") or 0
+		if lifeRecoveryPercent > 0 then
+			t_insert(out, modLib.createMod("LifeRecovery", "BASE", flaskTotal / flaskDur * lifeRecoveryPercent / 100, name))
+		end
 
 		return out
 	end
