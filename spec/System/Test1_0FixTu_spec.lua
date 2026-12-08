@@ -67,7 +67,7 @@ describe("1.0 fixes (fixtu)", function()
 		return modLib.parseMod(line)
 	end
 
-	it("knows the tree's additional Aftershock chance lines (display only)", function()
+	it("parses the tree's additional Aftershock chance lines into AftershockChance", function()
 		for _, line in ipairs({
 			"20% chance for Mace Slam Skills you use yourself to cause an additional Aftershock",
 			"15% chance for Shapeshift Slam Skills you use yourself to cause an additional Aftershock",
@@ -76,7 +76,8 @@ describe("1.0 fixes (fixtu)", function()
 			"Slams have 20% chance to cause an additional Aftershock",
 		}) do
 			local mods, extra = parse(line)
-			assert.are.same({}, mods, line)
+			-- 1.0 (round 2): Aftershock chance is calculated, no longer display-only
+			assert.are.equals("AftershockChance", mods[1].name, line)
 			assert.is_nil(extra, line)
 		end
 	end)

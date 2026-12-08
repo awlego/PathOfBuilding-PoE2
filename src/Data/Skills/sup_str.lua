@@ -3270,7 +3270,7 @@ skills["SupportElementalArmamentPlayerThree"] = {
 }
 skills["SupportHeavyStunEndurancePlayerOne"] = {
 	name = "Enduring Impact I",
-	description = "Supports any skill that Hits enemies. When Supported Skills Heavy Stun an enemy, you have +10% chance per Power of that enemy to gain an Endurance Charge. This chance can Surpass 100%. (Not modelled: PoB has no enemy Power input.)",
+	description = "Supports any skill that Hits enemies. When Supported Skills Heavy Stun an enemy, you have +10% chance per Power of that enemy to gain an Endurance Charge. This chance can Surpass 100%. (Endurance Charge generation is not modelled. Set Enemy Power in the Configuration tab for stats that scale per enemy Power.)",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -3299,7 +3299,7 @@ skills["SupportHeavyStunEndurancePlayerOne"] = {
 }
 skills["SupportHeavyStunEndurancePlayerTwo"] = {
 	name = "Enduring Impact II",
-	description = "Supports any skill that Hits enemies. When Supported Skills Heavy Stun an enemy, you have +15% chance per Power of that enemy to gain an Endurance Charge. This chance can Surpass 100%. (Not modelled: PoB has no enemy Power input.)",
+	description = "Supports any skill that Hits enemies. When Supported Skills Heavy Stun an enemy, you have +15% chance per Power of that enemy to gain an Endurance Charge. This chance can Surpass 100%. (Endurance Charge generation is not modelled. Set Enemy Power in the Configuration tab for stats that scale per enemy Power.)",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -6805,6 +6805,12 @@ skills["SupportRipPlayer"] = {
 			label = "Rip",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				-- 1.0: each collected Blood Remnant gives 10% increased Life Regeneration rate for 8 seconds, up to 100%
+				["rip_support_life_regeneration_rate_+%"] = {
+					mod("LifeRegen", "INC", nil, 0, 0, { type = "Multiplier", var = "RipBloodRemnantBuff", limit = 10 }, { type = "GlobalEffect", effectType = "Buff", effectName = "Rip", unscalable = true }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -8396,7 +8402,7 @@ skills["SupportUulNetolsEmbracePlayer"] = {
 }
 skills["SupportVanguardPlayer"] = {
 	name = "Vanguard I",
-	description = "Supports Shield Skills, causing you to gain Guard on Stunning Enemies with the Supported Skill. Guard gained scales with the level of the main Gem.",
+	description = "Supports Shield Skills, causing you to gain Guard on Stunning Enemies with the Supported Skill. Guard gained scales with the level of the main Gem. (1.0: 10-66 Guard on Stun and 10-200 on Heavy Stun at gem levels 1-20; enter your Guard in the Configuration tab.)",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.RequiresShield, SkillType.AND, },
@@ -8426,7 +8432,7 @@ skills["SupportVanguardPlayer"] = {
 }
 skills["SupportVanguardPlayerTwo"] = {
 	name = "Vanguard II",
-	description = "Supports Shield Skills, causing you to gain Guard on Stunning Enemies with the Supported Skill. Guard gained scales with the level of the main Gem.",
+	description = "Supports Shield Skills, causing you to gain Guard on Stunning Enemies with the Supported Skill. Guard gained scales with the level of the main Gem. (1.0: 10-66 Guard on Stun and 15-300 on Heavy Stun at gem levels 1-20; enter your Guard in the Configuration tab.)",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.RequiresShield, SkillType.AND, },

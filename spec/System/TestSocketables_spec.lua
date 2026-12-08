@@ -11,7 +11,10 @@ describe("TestSocketables", function()
 		local names = { }
 		local baseType, specificType = item:GetSocketedAugmentTypes()
 		for name, rune in pairs(modRunes) do
-			if rune[baseType] or rune[specificType] then
+			-- 1.0: Vision Runes and Legacy of Kingsguard are unobtainable and not offered for new sockets
+			if (rune[baseType] or rune[specificType]) and (rune[baseType] or rune[specificType]).unobtainable then
+				-- skipped
+			elseif rune[baseType] or rune[specificType] then
 				names[name] = true
 			else
 				for soulCoreType in pairs(item.socketedSoulCoreTypes) do

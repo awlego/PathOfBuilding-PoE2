@@ -732,6 +732,12 @@ local function doActorMisc(env, actor)
 				enemyDB:NewMod("ChaosDamageTaken", "INC", effect, "Withering Disintegration", ModFlag.Hit, { type = "Multiplier", var = "WitheredStack", limit = 10 } )
 			end
 		end
+		-- 1.0 Easy Target (Punch Through, Sitting Duck): the next Projectile Attack Hit the enemy takes deals increased
+		-- Damage equal to the strongest Easy Target's magnitude, while the enemy is set as an Easy Target in Configuration
+		local easyTarget = modDB:Max(nil, "EasyTargetMagnitude")
+		if easyTarget and easyTarget > 0 and enemyDB:Flag(nil, "Condition:EasyTarget") then
+			enemyDB:NewMod("DamageTaken", "INC", easyTarget, "Easy Target", bit.bor(ModFlag.Attack, ModFlag.Projectile, ModFlag.Hit))
+		end
 		if modDB:Flag(nil, "Condition:CanInflictIncision") then
 			local effect = 10 * (1 + modDB:Sum("INC", nil, "IncisionEffect") / 100)
 			enemyDB:NewMod("SelfBleedChance", "BASE", effect, "Incision", { type = "Multiplier", var = "IncisionStack", limit = 10 } )
@@ -1053,6 +1059,14 @@ function calcs.actionSpeedMod(actor)
     else
         actionSpeedSum = modDB:Sum("INC", nil, "ActionSpeed")
         tempChainsSum =  modDB:Sum("INC", nil, "TemporalChainsActionSpeed")
+        -- 1.0 Legacy of Wanderlust: "reduced Slowing Potency of Debuffs on You" scales the slowing part
+        local slowPotency = m_max(calcLib.mod(modDB, nil, "SelfSlowPotency"), 0)
+        if slowPotency ~= 1 then
+            local positive = modDB:SumPositiveValues("INC", nil, "ActionSpeed")
+            local tempPositive = modDB:SumPositiveValues("INC", nil, "TemporalChainsActionSpeed")
+            actionSpeedSum = positive + (actionSpeedSum - positive) * slowPotency
+            tempChainsSum = tempPositive + (tempChainsSum - tempPositive) * slowPotency
+        end
     end
 
     local actionSpeedMod = 1 + (m_max(-data.misc.TemporalChainsEffectCap, tempChainsSum) + actionSpeedSum) / 100
@@ -3724,6 +3738,11 @@ function calcs.perform(env, skipEHP)
 	-- Heightened Charges' ConsumedPowerChargeEffect and Quarterstaff's
 	-- ExtraConsumablePowerCharges are picked up live and update on gem toggles.
 	local hollowFormCharges = env.build.configTab.input["hollowFormPowerChargesConsumed"] or 0
+	-- 1.0: "You cannot gain Power Charges while using this Skill", so a channel can only consume the charges you had
+	-- when it started: at most your maximum Power Charges
+	if output.PowerChargesMax then
+		hollowFormCharges = m_min(hollowFormCharges, output.PowerChargesMax)
+	end
 	if hollowFormCharges > 0 then
 		local hollowFormSkill
 		for _, activeSkill in ipairs(env.player.activeSkillList) do
