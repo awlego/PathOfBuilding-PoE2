@@ -486,18 +486,17 @@ describe("TestAttacks", function()
 		return 2 / (1/a + 1/b)
 	end
 	
-	it("correctly calculates dual wield DPS for double hits", function()
+	it("correctly calculates dual wield DPS for the alternating dual mace attack", function()
 		setupDualWieldTestConditions()
 		build.skillsTab:PasteSocketGroup("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
 		runCallback("OnFrame")
 		build.calcsTab:BuildOutput()
 		runCallback("OnFrame")
 
-		-- Attack Speed
+		-- 1.0: the dual mace default attack alternates weapons (it no longer hits with both at once)
 		local mainHandSpeed = build.calcsTab.mainOutput.MainHand.Speed
 		local offHandSpeed = build.calcsTab.mainOutput.OffHand.Speed
-		-- 1.0: attacks that hit with both weapons at once use the average Attack Speed of both weapons
-		local combinedSpeed = (mainHandSpeed + offHandSpeed) / 2
+		local combinedSpeed = harmonicMean(mainHandSpeed, offHandSpeed)
 		assert.are.equals(round(combinedSpeed, 4), round(build.calcsTab.mainOutput.Speed, 4))
 
 		-- Average Hit
@@ -506,19 +505,19 @@ describe("TestAttacks", function()
 		local combinedAvgDmg = build.calcsTab.mainOutput.AverageDamage
 		assert.are.equals(round((mainHandAvgDmg + offHandAvgDmg) / 2, 4), round(combinedAvgDmg, 4))
 
-		-- DPS (hits twice per attack)
+		-- DPS (hits once per attack)
 		local combinedDPS = build.calcsTab.mainOutput.TotalDPS
-		assert.are.equals(round(combinedAvgDmg * combinedSpeed * 2,4), round(combinedDPS,4))
+		assert.are.equals(round(combinedAvgDmg * combinedSpeed, 4), round(combinedDPS, 4))
 	end)
 
-	it("correctly calculates dual wield crit chance for double hits", function()
+	it("correctly calculates dual wield crit chance for the dual mace attack", function()
 		setupDualWieldTestConditions()
 		build.skillsTab:PasteSocketGroup("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
 		runCallback("OnFrame")
 		build.calcsTab:BuildOutput()
 		runCallback("OnFrame")
 
-		-- Double hits roll crit individually per weapon, so should be average
+		-- Each weapon rolls crit individually, so the combined chance is the average
 		local mainHandCritChance = build.calcsTab.mainOutput.MainHand.CritChance
 		local offHandCritChance = build.calcsTab.mainOutput.OffHand.CritChance
 		local combinedCritChance = (mainHandCritChance + offHandCritChance) / 2
