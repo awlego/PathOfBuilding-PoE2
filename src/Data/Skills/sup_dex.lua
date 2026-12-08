@@ -7,7 +7,7 @@
 ---@cast mod SkillModFunction
 skills["SupportAdhesiveGrenadesPlayer"] = {
 	name = "Adhesive Grenades I",
-	description = "Supports Grenade Skills. Grenades from Supported Skills do not bounce, instead halting movement where they intially land, but doing lower damage when they detonate.",
+	description = "Supports Grenade Skills. Grenades from Supported Skills do not bounce, instead halting movement where they intially land.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Grenade, },
@@ -29,9 +29,6 @@ skills["SupportAdhesiveGrenadesPlayer"] = {
 			},
 			baseFlags = {
 			},
-			constantStats = {
-				{ "support_sticky_grenade_damage_+%_final", -10 },
-			},
 			stats = {
 				"grenade_skill_does_not_bounce_off_ground",
 			},
@@ -43,7 +40,7 @@ skills["SupportAdhesiveGrenadesPlayer"] = {
 }
 skills["SupportAdhesiveGrenadesPlayerTwo"] = {
 	name = "Adhesive Grenades II",
-	description = "Supports Grenade Skills. Grenades from Supported Skills do not bounce, instead halting movement where they intially land.",
+	description = "Supports Grenade Skills. Grenades from Supported Skills do not bounce, instead halting movement where they intially land, and dealing more damage the longer they have been stationary.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Grenade, },
@@ -62,8 +59,14 @@ skills["SupportAdhesiveGrenadesPlayerTwo"] = {
 				["support_sticky_grenade_damage_+%_final"] = {
 					mod("Damage", "MORE", nil),
 				},
+				["support_sticky_grenade_damage_+%_final_per_second_stationary"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "GrenadeStationarySeconds", limit = 4 }),
+				},
 			},
 			baseFlags = {
+			},
+			constantStats = {
+				{ "support_sticky_grenade_damage_+%_final_per_second_stationary", 10 },
 			},
 			stats = {
 				"grenade_skill_does_not_bounce_off_ground",
@@ -116,7 +119,7 @@ skills["SupportAdmixturePlayer"] = {
 }
 skills["SupportAilithLineagePlayer"] = {
 	name = "Ailith's Chimes",
-	description = "Supports Skills which can expend Combo. On expending Combo with Supported Skills, you have a chance to gain Power Charges based on the amount of Combo expended.",
+	description = "Supports Skills which can expend Combo. On expending Combo with Supported Skills, you gain a Power Charge.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.ComboStacking, },
@@ -136,10 +139,8 @@ skills["SupportAilithLineagePlayer"] = {
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
 			},
-			constantStats = {
-				{ "chance_%_to_gain_power_charges_per_combo_spent", 25 },
-			},
 			stats = {
+				"gain_power_charge_on_expending_combo",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -159,6 +160,7 @@ skills["SupportAlignmentPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Alignment I",
@@ -192,6 +194,7 @@ skills["SupportAlignmentPlayerTwo"] = {
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Alignment II",
@@ -225,6 +228,7 @@ skills["SupportAlignmentPlayerThree"] = {
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Alignment III",
@@ -317,7 +321,7 @@ skills["SupportAmmoConservationPlayerTwo"] = {
 	}
 }
 skills["SupportAmmoConservationPlayerThree"] = {
-	name = "Ammo Conservation III",
+	name = "Measured Ammo Conservation",
 	description = "Supports Crossbow Ammunition Skills, granting a chance to not consume a Bolt when firing, at the cost of Reload speed.",
 	color = 2,
 	support = true,
@@ -330,7 +334,7 @@ skills["SupportAmmoConservationPlayerThree"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Ammo Conservation III",
+			label = "Measured Ammo Conservation",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -344,7 +348,7 @@ skills["SupportAmmoConservationPlayerThree"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "crossbow_attack_%_chance_to_not_consume_ammo", 30 },
+				{ "crossbow_attack_%_chance_to_not_consume_ammo", 35 },
 				{ "support_ammo_conservation_crossbow_reload_speed_+%_final", -20 },
 			},
 			stats = {
@@ -463,7 +467,7 @@ skills["SupportAtzirisImpatiencePlayer"] = {
 	}
 }
 skills["SupportBlindPlayer"] = {
-	name = "Ambush",
+	name = "Surprise Attack",
 	description = "Supports any skill that Hits enemies, causing them to Blind enemies on Full Life on Hit.",
 	color = 2,
 	support = true,
@@ -476,7 +480,7 @@ skills["SupportBlindPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Ambush",
+			label = "Surprise Attack",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -498,7 +502,7 @@ skills["SupportBlindPlayer"] = {
 	}
 }
 skills["SupportBlindPlayerTwo"] = {
-	name = "Blind Efficacy",
+	name = "Blinding Potency",
 	description = "Supports any skill that Hits enemies, causing Blind it inflicts to have increased effect.",
 	color = 2,
 	support = true,
@@ -511,7 +515,7 @@ skills["SupportBlindPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Blind Efficacy",
+			label = "Blinding Potency",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -905,7 +909,7 @@ skills["SupportChainPlayer"] = {
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
 				["support_chain_hit_damage_+%_final"] = {
-					mod("Damage", "MORE", nil, ModFlag.Hit),
+					mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "MultiplierThreshold", var = "SkillChainedTimes", threshold = 1 }),
 				},
 			},
 			baseFlags = {
@@ -941,7 +945,7 @@ skills["SupportChainPlayerTwo"] = {
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
 				["support_chain_hit_damage_+%_final"] = {
-					mod("Damage", "MORE", nil, ModFlag.Hit),
+					mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "MultiplierThreshold", var = "SkillChainedTimes", threshold = 1 }),
 				},
 			},
 			baseFlags = {
@@ -977,7 +981,7 @@ skills["SupportChainPlayerThree"] = {
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
 				["support_chain_hit_damage_+%_final"] = {
-					mod("Damage", "MORE", nil, ModFlag.Hit),
+					mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "MultiplierThreshold", var = "SkillChainedTimes", threshold = 1 }),
 				},
 			},
 			baseFlags = {
@@ -1401,7 +1405,7 @@ skills["SupportComboFinisherPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_combo_finisher_required_number_of_combo_stacks", 5 },
+				{ "support_combo_finisher_required_number_of_combo_stacks", 6 },
 				{ "support_combo_finisher_damage_+%_final", 40 },
 				{ "base_combo_stacks_decay_delay_ms", 6000 },
 			},
@@ -1439,9 +1443,9 @@ skills["SupportComboFinisherPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_combo_finisher_required_number_of_combo_stacks", 5 },
+				{ "support_combo_finisher_required_number_of_combo_stacks", 8 },
 				{ "support_combo_finisher_damage_+%_final", 50 },
-				{ "base_combo_stacks_decay_delay_ms", 8000 },
+				{ "base_combo_stacks_decay_delay_ms", 6000 },
 			},
 			stats = {
 			},

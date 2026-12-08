@@ -1491,7 +1491,7 @@ skills["ArbitersReachWardPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_mothers_ward_base_duration_ms", 4000 },
+				{ "support_mothers_ward_base_duration_ms", 6000 },
 			},
 			stats = {
 			},

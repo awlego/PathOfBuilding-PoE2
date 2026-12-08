@@ -43,7 +43,7 @@ describe("Test1_0SupportsAI", function()
 		assert.is_falsy(skillModList:Flag(hitAttackCfg, "DealNoFire"))
 	end)
 
-	it("Combo Finisher I grants 40% more damage and requires 5 Combo", function()
+	it("Combo Finisher I grants 40% more damage and requires 6 Combo", function()
 		paste("Quarterstaff Strike 20/0  1")
 		local base = mainSkill().skillModList:More(hitAttackCfg, "Damage")
 		newBuild()
@@ -56,7 +56,7 @@ describe("Test1_0SupportsAI", function()
 				combo = stat[2]
 			end
 		end
-		assert.are.equals(5, combo)
+		assert.are.equals(6, combo)
 	end)
 
 	it("Ignite I-III have the new Flammability and faster Ignite values", function()
@@ -103,8 +103,8 @@ describe("Test1_0SupportsAI", function()
 	end)
 
 	it("renames gems and hides gems that can no longer be obtained", function()
-		assert.are.equals("Ambush", data.gems["Metadata/Items/Gems/SkillGemBlindSupport"].name)
-		assert.are.equals("Brute Force", data.gems["Metadata/Items/Gems/SkillGemBrutalitySupportThree"].name)
+		assert.are.equals("Surprise Attack", data.gems["Metadata/Items/Gems/SkillGemBlindSupport"].name)
+		assert.are.equals("Pure Brutality", data.gems["Metadata/Items/Gems/SkillGemBrutalitySupportThree"].name)
 		assert.are.equals("Malignant Growth", data.gems["Metadata/Items/Gems/SkillGemExplosiveGrowthSupportTwo"].name)
 		assert.is_true(data.skills.SupportColdPenetrationPlayer.legacy)
 		assert.is_true(data.skills.SupportBleedPlayer.legacy)
