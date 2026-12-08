@@ -122,4 +122,20 @@ describe("Test1_0Items", function()
 			end
 		end
 	end)
+
+	it("Ancient Potent Liquid Sorrow's radius mod upgrades to Large", function()
+		local mod = data.itemMods.Jewel.CraftedJewelRadiusExtraLargeSize
+		assert.are.equals("Upgrades Radius to Large", mod[1])
+		local mods, extra = modLib.parseMod(mod[1])
+		assert.is_nil(extra)
+		assert.are.equals(3, mods[1].value.value)
+	end)
+
+	it("no longer rolls minion Critical Hit Chance on jewels", function()
+		for _, id in ipairs({ "JewelMinionCriticalChance", "JewelRadiusMinionCriticalChance" }) do
+			for _, weight in ipairs(data.itemMods.Jewel[id].weightVal) do
+				assert.are.equals(0, weight)
+			end
+		end
+	end)
 end)
