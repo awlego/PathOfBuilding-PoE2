@@ -5075,6 +5075,7 @@ skills["CorpseCloudPlayer"] = {
 			},
 			baseMods = {
 				mod("PoisonChance", "BASE", 100),
+				skill("gasCloudPoison", true), -- 1.0: Gas Clouds inflict a single Necrotic Poison
 				skill("explodeCorpse", true),
 				skill("corpseExplosionDamageType", "Chaos"),
 			},

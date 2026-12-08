@@ -93,7 +93,6 @@ describe("Test1_0Ascendancy", function()
 	it("parses every changed ascendancy line except the mechanics PoB has no model for", function()
 		local textOnly = {
 			["Banners gain 5 Glory per second"] = true,
-			["Summon 2 additional Infernal Hounds"] = true,
 			["Hit damage is taken from Mana before Life if your current Mana is higher than your current Life"] = true,
 			["Skills can store up to double their maximum Glory"] = true,
 			["35% Surpassing chance for Slam Skills you use yourself to cause an additional Aftershock"] = true,
@@ -106,6 +105,12 @@ describe("Test1_0Ascendancy", function()
 			if node.ascendancyName and node.predictionNote and node.predictionNote:match("1%.0 patch notes") and not node.predictionNote:match("^[^:]+: renamed from") then
 				for i, line in ipairs(node.sd) do
 					local mods = node.mods[i]
+					-- lines that gained parsing after the last ModCache regeneration (Loyal Pack, round-2 asctree)
+					if line == "Summon 2 additional Infernal Hounds" then
+						modLib.parseModCache[line] = nil
+						local list, extra = modLib.parseMod(line)
+						mods = { list = list, extra = extra }
+					end
 					local parsed = mods and not mods.extra and #(mods.list or { }) > 0
 					if line:match("^Grants Skill: ") then
 						parsed = parsed and mods.list[1].name == "ExtraSkill"

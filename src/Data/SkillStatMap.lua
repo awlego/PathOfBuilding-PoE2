@@ -2753,6 +2753,19 @@ return function(mod, flag, skill)
 ["slam_aftershock_chance_%"] = {
 	mod("AftershockChance", "BASE", nil)
 },
+-- 1.0 Aftershocks (CalcOffence: expected extra hits of Slams you use yourself)
+["number_of_dual_cascade_aftershocks"] = {
+	mod("AftershockCount", "BASE", nil)
+},
+["aftershock_damage_+%_final_from_support_dual_cascade_aftershocks"] = {
+	mod("AftershockDamage", "MORE", nil)
+},
+["support_dual_cascade_aftershocks_attack_speed_+%_final"] = {
+	mod("Speed", "MORE", nil, ModFlag.Attack)
+},
+["chance_to_aftershock_+%_per_250_ms_attack_time"] = {
+	mod("AftershockChanceIncPer250msAttackTime", "BASE", nil)
+},
 -- Final Strike
 ["final_strike_is_ancestrally_boosted"] = {
 	flag("Condition:AncestrallyBoosted", { type = "Condition", var = "FinalStrike" }),

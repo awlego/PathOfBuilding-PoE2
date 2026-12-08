@@ -2994,6 +2994,10 @@ skills["GasArrowPlayer"] = {
 				duration = true,
 				projectile = true,
 			},
+			baseMods = {
+				-- 1.0: the Gas Cloud inflicts a single Necrotic Poison while the target is in it
+				skill("gasCloudPoison", true),
+			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
 				{ "movement_speed_+%_final_while_performing_action", -70 },

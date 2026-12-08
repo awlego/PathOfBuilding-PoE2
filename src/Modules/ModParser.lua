@@ -823,6 +823,7 @@ local modNameList = {
 	["chill effect"] = "EnemyChillMagnitude",
 	["effect of cold ailments"] = "EnemyChillMagnitude",
 	["effect of chill on you"] = "SelfChillEffect",
+	["slowing potency of debuffs on you"] = "SelfSlowPotency", -- 1.0 Legacy of Wanderlust
 	["effect of freeze on you"] = "SelfFreezeEffect",
 	["effect of shock on you"] = "SelfShockEffect",
 	["effect of non-damaging ailments on you"] = { "SelfChillEffect", "SelfFreezeEffect", "SelfShockEffect" },
@@ -2321,6 +2322,18 @@ local explodeFunc = function(chance, amount, type, ...)
 	}
 end
 
+-- 1.0 Aftershocks: chance for Slam Skills to cause an additional Aftershock (all sources are Surpassing).
+-- CalcOffence turns AftershockChance into expected extra hits for Slams you use yourself.
+local function aftershockChanceMods(num, kind, ...)
+	local tags = { { type = "SkillType", skillType = SkillType.Slam }, ... }
+	if kind == "mace" then
+		t_insert(tags, { type = "Condition", var = "UsingMace" })
+	elseif kind == "shapeshift" then
+		t_insert(tags, { type = "SkillType", skillType = SkillType.Shapeshift })
+	end
+	return { mod("AftershockChance", "BASE", num, nil, 0, unpack(tags)) }
+end
+
 -- forward declarations
 local dmgTypes
 -- List of special modifiers
@@ -3651,7 +3664,12 @@ local specialModList = {
 	-- 1.0 ascendancy changes (predicted tree): Forced Outcome's roll-down penalty, and lines PoB has nothing to model with
 	["inevitable critical hits have (%d+)%% less critical damage bonus for each time you failed to critically hit"] = function(num) return { mod("InevitableCritBonusLessPerFail", "MAX", num) } end,
 	["skills can store up to %a+ their maximum glory"] = { }, -- twice / double (official 1.0 wording)
-	["summon (%d+) additional infernal hounds"] = { },
+	-- Loyal Pack (1.0): raises the Infernal Hound limit of Summon Infernal Hound (Data/Minions.lua SummonedHellhound)
+	["summon (%d+) additional infernal hounds"] = function(num) return { mod("ActiveInfernalHoundLimit", "BASE", num) } end,
+	-- The Mhacha's Gift: each additional Owl Feather expended (config) gives Primal Bounty more Empowerment effect
+	["dodging can expend up to (%d+) owl feathers, granting primal bounty (%d+)%% more empowerment effect per additional feather expended"] = function(num, _, more) return {
+		mod("BuffEffect", "MORE", tonumber(more), { type = "SkillName", skillName = "Primal Bounty" }, { type = "Multiplier", var = "AdditionalOwlFeathersExpended", limit = tonumber(num) }),
+	} end,
 	["gain the benefits of bonded modifiers on runes and idols"] = {
 		flag("CanUseBonded"),
 	},
@@ -3818,14 +3836,20 @@ local specialModList = {
 	-- Extra skill/support
 	["grants skill: spear throw"] = { }, -- Display-only; granted by CharacterMeleeSkills.
 	["grants skill: shrapnel trap"] = { }, -- Display-only; predicted 1.0 trap bases grant it through CharacterMeleeSkills (Modules/Data.lua).
-	-- Display-only 1.0 mace base implicits (no calc support for Aftershock chance, flat armour break or Sundered Armour).
-	["empowered slams have (%d+)%% chance to cause an aftershock"] = { },
+	-- 1.0 Aftershocks (mace base implicits, tree, runes, uniques); flat armour break and Sundered Armour stay display-only
+	["empowered slams have (%d+)%% chance to cause an aftershock"] = function(num) return aftershockChanceMods(num, nil, { type = "Condition", var = "Empowered" }) end,
 	["only one instance of this flask's effect can be active at a time"] = { }, -- 1.0 Melting Maelstrom (display only)
-	["(%d+)%% chance for .- skills you use yourself to cause an additional aftershock"] = { },
-	["(%d+)%% surpassing chance for .- skills you use yourself to cause an additional aftershock"] = { },
-	["(%d+)%% surpassing chance for .- skills to cause an additional aftershock"] = { },
-	["(%d+)%% chance for .- skills to cause an additional aftershock"] = { },
-	["slams have (%d+)%% chance to cause an additional aftershock"] = { },
+	["(%d+)%% %a*%s?chance for (%a*)%s?slam skills you use yourself to cause an additional aftershock"] = function(num, _, kind) return aftershockChanceMods(num, kind) end,
+	["(%d+)%% %a*%s?chance for (%a*)%s?slam skills to cause an additional aftershock"] = function(num, _, kind) return aftershockChanceMods(num, kind) end,
+	["slams have (%d+)%% chance to cause an additional aftershock"] = function(num) return aftershockChanceMods(num) end,
+	["slam skills you use yourself cause an additional aftershock"] = aftershockChanceMods(100), -- Hrimnor's Hymn (stacks with chance since 1.0)
+	["every third slam skill that doesn't create fissures which you use yourself causes (%d+) additional aftershocks? ahead and to each side of the initial area"] = function(num) return {
+		-- num Aftershocks go ahead and to each side (as Tectonic Slams' "1 additional Aftershocks ahead and to each side");
+		-- the target is assumed to stand in one of those areas, so it takes num Aftershocks every third Slam
+		mod("AftershockCount", "BASE", num / 3, nil, 0, { type = "SkillType", skillType = SkillType.Slam }, { type = "SkillType", skillType = SkillType.CreatesFissure, neg = true }),
+	} end,
+	["slam skills you use yourself have (%d+)%% increased aftershock area of effect"] = { }, -- Display-only; Aftershock area is not modelled
+	["your molten fissures aftershock every (%d+) seconds"] = { }, -- Display-only; Molten Fissure aftershocks are not modelled
 	["hits break (%d+) armour"] = { },
 	["(%d+)%% chance to sunder fully broken armour on hit"] = { }, -- Display-only 1.0 Morning Star implicit (official notes wording)
 	["slam skills have (%d+)%% chance to create jagged ground"] = { }, -- Display-only 1.0 Construct/Fortified Hammer implicit

@@ -6789,6 +6789,10 @@ skills["ToxicGrenadePlayer"] = {
 				projectile = true,
 				duration = true,
 			},
+			baseMods = {
+				-- 1.0: the Gas Cloud inflicts a single Necrotic Poison while the target is in it
+				skill("gasCloudPoison", true),
+			},
 			constantStats = {
 				{ "action_allowed_queue_time_override_ms", 1000 },
 				{ "action_required_target_facing_angle_tolerance_degrees", 90 },

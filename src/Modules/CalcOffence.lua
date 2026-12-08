@@ -1738,11 +1738,9 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 	if skillModList:Flag(skillCfg, "CanCreateHazards") then
-		output.HazardRearmChance = m_min(skillModList:Sum("BASE", skillCfg, "HazardRearmChance"), 100)
+		-- 1.0: Rearm chance is Surpassing, so it is not capped at 100% (every 100% is one sure rearm)
+		output.HazardRearmChance = skillModList:Sum("BASE", skillCfg, "HazardRearmChance")
 		skillModList:NewMod("DPS", "MORE", output.HazardRearmChance, "Chance To Rearm")
-		if breakdown then
-			output.HazardRearmChance = skillModList:Sum("BASE", skillCfg, "HazardRearmChance")
-		end
 	end
 	if activeSkill.skillTypes[SkillType.Link] then
 		output.LinkEffectMod = calcLib.mod(skillModList, skillCfg, "LinkEffect", "BuffEffect")
@@ -2414,7 +2412,21 @@ function calcs.offence(env, actor, activeSkill)
 				end
 			elseif val.type == "ES" then
 				local manaType = resource:gsub("ES", "Mana")
-				if additionalESCost > 0 then
+				if skillModList:Flag(skillCfg, "ManaCostsConvertedToEnergyShield") then
+					-- 1.0 Mysticism: Mana costs are Converted to Energy Shield costs
+					val.baseCost = val.baseCost + costs[manaType].baseCost
+					val.baseCostNoMult = val.baseCostNoMult + costs[manaType].baseCostNoMult
+					val.finalBaseCost = val.finalBaseCost + costs[manaType].finalBaseCost
+					if val.upfront then
+						local manaTotalCost = skillModList:Sum("BASE", skillCfg, manaType.."Cost")
+						val.totalCost = val.totalCost + m_max(0, manaTotalCost)
+						costs[manaType].totalCost = costs[manaType].totalCost - manaTotalCost
+					end
+					costs[manaType].baseCost = 0
+					costs[manaType].baseCostRaw = costs[manaType].baseCostRaw and 0
+					costs[manaType].finalBaseCost = 0
+					costs[manaType].baseCostNoMult = 0
+				elseif additionalESCost > 0 then
 					val.baseCost = costs[manaType].baseCost
 					val.finalBaseCost = round(finalBaseCostRaw + round(costs[manaType].finalBaseCost * additionalESCost))
 				end
@@ -2572,6 +2584,31 @@ function calcs.offence(env, actor, activeSkill)
 			local base = (percentage or 0) * monsterLife / 100
 			skillData[damageType.."Min"] = base
 			skillData[damageType.."Max"] = base
+		end
+	end
+	-- Blood Boil (1.0): each Blood Boil applied makes the target take a percentage of its Corrupted Blood as Physical
+	-- Damage over 1 second, per Blood Boil on it. Averaged over the application interval; the enemy's Corrupted Blood
+	-- comes from the "Enemy Corrupted Blood" config, and its maximum Life from the base Life for the enemy level.
+	if skillData.bloodBoilCorruptedBloodPermyriad and skillData.bloodBoilInterval and skillData.bloodBoilInterval > 0 then
+		local corruptedBloodPercent = m_min(enemyDB:Sum("BASE", nil, "Multiplier:CorruptedBloodPercent"), 50)
+		local enemyLife = (env.enemyLevel and data.monsterLifeTable[env.enemyLevel] or 100) * (env.data.mapLevelLifeMult[env.enemyLevel] or 1)
+		local boils = skillModList:Sum("BASE", skillCfg, "Multiplier:BloodBoilsOnEnemy")
+		if boils <= 0 then
+			boils = m_max(m_floor((output.Duration or 0) / skillData.bloodBoilInterval), 1)
+		end
+		local corruptedBlood = enemyLife * corruptedBloodPercent / 100
+		local perApplication = corruptedBlood * skillData.bloodBoilCorruptedBloodPermyriad / 10000 * boils
+		skillData.PhysicalDot = perApplication / m_max(skillData.bloodBoilInterval, 1)
+		output.BloodBoilsOnEnemy = boils
+		if breakdown then
+			breakdown.BloodBoilsOnEnemy = {
+				s_format("%d ^8(enemy base maximum Life at level %d)", enemyLife, env.enemyLevel or 0),
+				s_format("x %d%% ^8(enemy Corrupted Blood, from config)", corruptedBloodPercent),
+				s_format("x %.4f%% ^8(Physical Damage per Blood Boil)", skillData.bloodBoilCorruptedBloodPermyriad / 100),
+				s_format("x %d ^8(Blood Boils on the enemy)", boils),
+				s_format("= %.1f ^8(Physical Damage over 1 second per application)", perApplication),
+				s_format("/ %.2fs ^8(application interval, at least 1 second)", m_max(skillData.bloodBoilInterval, 1)),
+			}
 		end
 	end
 
@@ -4283,6 +4320,47 @@ function calcs.offence(env, actor, activeSkill)
 
 		output.DpsMultiplier = ( skillData.dpsMultiplier or 1 ) * calcLib.mod(skillModList, skillCfg, "DPS")
 
+		-- 1.0 Aftershocks: an Aftershock repeats the Hit of a Slam you use yourself. All Aftershock chance is Surpassing,
+		-- so every 100% is one sure Aftershock and the rest is the chance of one more: expected Aftershocks = chance / 100.
+		local aftershockSrc = activeSkill.activeEffect.srcInstance
+		if activeSkill.skillTypes[SkillType.Slam] and not activeSkill.skillTypes[SkillType.Triggered] and not activeSkill.skillTypes[SkillType.UsedByProxy] and not skillFlags.totem
+			and not skillData.triggered and not (aftershockSrc and aftershockSrc.triggered) and skillFlags.area then
+			-- (only the Slam's area Hit repeats: parts such as Falling Thunder's Projectiles are not Aftershocks)
+			local aftershockBase = skillModList:Sum("BASE", cfg, "AftershockChance")
+			local aftershockInc = skillModList:Sum("INC", cfg, "AftershockChance")
+			local incPer250ms = skillModList:Sum("BASE", cfg, "AftershockChanceIncPer250msAttackTime")
+			if incPer250ms ~= 0 and skillFlags.attack and (output.Speed or 0) > 0 then
+				-- Reverberate: increased chance per 250 ms of attack time
+				aftershockInc = aftershockInc + incPer250ms * m_floor(1000 / output.Speed / 250)
+			end
+			local aftershockChance = aftershockBase * (1 + aftershockInc / 100) * skillModList:More(cfg, "AftershockChance")
+			local aftershocks = m_max(aftershockChance / 100 + skillModList:Sum("BASE", cfg, "AftershockCount"), 0)
+			if aftershocks > 0 then
+				local aftershockDamage = calcLib.mod(skillModList, cfg, "AftershockDamage")
+				if activeSkill.skillTypes[SkillType.CreatesFissure] then
+					-- 1.0: all skills which create Molten Fissures deal 70% less damage with Aftershocks
+					aftershockDamage = aftershockDamage * (1 - data.misc.MoltenFissureAftershockDamageLess / 100)
+				end
+				output.AftershockChance = aftershockChance
+				output.AftershocksPerUse = aftershocks
+				output.AftershockDamageMod = aftershockDamage
+				output.AftershockDpsMultiplier = 1 + aftershocks * aftershockDamage
+				output.DpsMultiplier = output.DpsMultiplier * output.AftershockDpsMultiplier
+				if breakdown then
+					breakdown.AftershockDpsMultiplier = {
+						s_format("%.2f%% ^8(Surpassing Aftershock chance)", aftershockChance),
+					}
+					if aftershocks ~= aftershockChance / 100 then
+						t_insert(breakdown.AftershockDpsMultiplier, s_format("+ %g ^8(additional Aftershocks)", aftershocks - aftershockChance / 100))
+					end
+					t_insert(breakdown.AftershockDpsMultiplier, s_format("= %.3f ^8(Aftershocks per use)", aftershocks))
+					t_insert(breakdown.AftershockDpsMultiplier, s_format("x %.3f ^8(Aftershock damage modifier)", aftershockDamage))
+					t_insert(breakdown.AftershockDpsMultiplier, s_format("+ 1 ^8(the Slam itself)"))
+					t_insert(breakdown.AftershockDpsMultiplier, s_format("= %.3f", output.AftershockDpsMultiplier))
+				end
+			end
+		end
+
 		local hitRate = output.HitChance / 100 * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier
 
 		local enemyRarity = (enemyDB:Flag(nil, "Condition:Unique") and "Unique" or (enemyDB:Flag(nil, "Condition:RareOrUnique") and "Rare" or "Normal"))
@@ -4959,6 +5037,9 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("AverageDamage", "DPS")
 		combineStat("PvpAverageDamage", "DPS")
 		combineStat("DpsMultiplier", "DPS")
+		combineStat("AftershockChance", "AVERAGE")
+		combineStat("AftershocksPerUse", "AVERAGE")
+		combineStat("AftershockDpsMultiplier", "AVERAGE")
 		combineStat("TotalDPS", "DPS")
 		combineStat("PvpTotalDPS", "DPS")
 		combineStat("LifeLeech", "DPS")
@@ -5525,6 +5606,13 @@ function calcs.offence(env, actor, activeSkill)
 				if ailmentStacks <= 1 then
 					skillModList:NewMod("Condition:Single" .. ailment, "FLAG", true, ailment:lower())
 				end
+			end
+			if ailment == "Poison" and skillData.gasCloudPoison then
+				-- 1.0: a Gas Cloud inflicts a single Necrotic Poison that stays on the target while it is in the cloud; it does not
+				-- re-apply, a target can have only one Gas Cloud Poison, and Necrotic Poison does not count towards the Poison limit
+				ailmentStacks = 1
+				maxStacks = m_max(maxStacks, 1)
+				globalOutput[ailment .. "StacksMax"] = maxStacks
 			end
 
 			-- Ratio of ailments applied : max effective ailments

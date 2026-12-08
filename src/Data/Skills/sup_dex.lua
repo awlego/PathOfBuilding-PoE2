@@ -4563,6 +4563,12 @@ skills["SupportPunchThroughPlayer"] = {
 			label = "Punch Through",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				-- 1.0: applies Easy Target at a magnitude of 15% (CalcPerform applies it when the enemy is an Easy Target)
+				["apply_attack_projectile_weakness_%_on_knockback"] = {
+					mod("EasyTargetMagnitude", "MAX", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Easy Target", unscalable = true }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -5429,6 +5435,12 @@ skills["SupportSpectralVolleyPlayer"] = {
 			label = "Spectral Volley",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				-- 1.0: 20% less Damage when fired from Spectral Projectiles (previously 20% more); set in Configuration
+				["support_spectral_arrows_damage_+%_final_with_spectral_projectiles"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "SpectralProjectiles" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -5841,6 +5853,19 @@ skills["SupportVoltPlayer"] = {
 			label = "Volt",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				-- 1.0: Voltaic Charge (4 per metre, up to 40) is expended on use; Configuration can lower it from the maximum
+				["support_static_charge_maximum_charge"] = {
+					mod("Multiplier:VoltaicCharge", "BASE", nil),
+				},
+				["support_static_charge_%_damage_gained_as_lightning_per_10_charge"] = {
+					mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "Multiplier", var = "VoltaicCharge", div = 10 }),
+				},
+			},
+			baseMods = {
+				-- 1.0: 1 Chain per 40 Voltaic Charge
+				mod("ChainCountMax", "BASE", 1, 0, 0, { type = "Multiplier", var = "VoltaicCharge", div = 40 }),
+			},
 			baseFlags = {
 			},
 			constantStats = {
