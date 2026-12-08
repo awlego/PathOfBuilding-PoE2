@@ -48,14 +48,14 @@ describe("Test1_0Items", function()
 		assert.are.equals("+140 to Stun and Ailment Threshold", data.itemMods.Runes["Perfect Stone Rune"].armour[1])
 	end)
 
-	it("grants a Charm Slot from a Liberation Rune in a weapon", function()
+	it("grants a Charm Slot from a Rune of Liberation in a weapon", function()
 		assert.is_nil(data.itemMods.Runes["Rune of Acrobatics"])
 		addItem([[
 			Rarity: MAGIC
 			Rune Test Wand
 			Withered Wand
 			Sockets: S
-			Rune: Liberation Rune
+			Rune: Rune of Liberation
 			Implicits: 0
 		]])
 		assert.are.equals(1, build.calcsTab.mainEnv.modDB:Sum("BASE", nil, "CharmLimit"))
