@@ -5556,6 +5556,13 @@ function calcs.offence(env, actor, activeSkill)
 					skillModList:NewMod("Condition:Single" .. ailment, "FLAG", true, ailment:lower())
 				end
 			end
+			if ailment == "Poison" and skillData.gasCloudPoison then
+				-- 1.0: a Gas Cloud inflicts a single Necrotic Poison that stays on the target while it is in the cloud; it does not
+				-- re-apply, a target can have only one Gas Cloud Poison, and Necrotic Poison does not count towards the Poison limit
+				ailmentStacks = 1
+				maxStacks = m_max(maxStacks, 1)
+				globalOutput[ailment .. "StacksMax"] = maxStacks
+			end
 
 			-- Ratio of ailments applied : max effective ailments
 			globalOutput[ailment .. "StackPotential"] = ailmentStacks / maxStacks

@@ -744,7 +744,7 @@ trapSkill({
 		statSet("Gas Cloud", { attack = true, area = true, trap = true, duration = true }, nil, {
 			{ "active_skill_base_area_of_effect_radius", 16 },
 			{ "base_skill_effect_duration", 8000 },
-		}, { "is_area_damage" }, { mod("PoisonChance", "BASE", 100) }),
+		}, { "is_area_damage" }, { mod("PoisonChance", "BASE", 100), skill("gasCloudPoison", true) }),
 		unknownStatSet("Explosion", { attack = true, area = true, trap = true }),
 	},
 })
