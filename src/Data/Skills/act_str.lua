@@ -8249,6 +8249,7 @@ skills["LeapSlamPlayer"] = {
 				{ "active_skill_base_area_of_effect_radius", 25 },
 				{ "active_skill_damage_+%_final_while_dual_wielding", -30 },
 				{ "additional_weapon_base_attack_time_ms", 650 },
+				{ "skill_minimum_use_time_ms", 650 },
 			},
 			stats = {
 				"active_skill_hit_damage_stun_multiplier_+%_final",
@@ -15318,6 +15319,7 @@ skills["WolfPouncePlayer"] = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
 				{ "wolf_pounce_mark_shockwave_delay_ms", 150 },
 				{ "additional_weapon_base_attack_time_ms", 350 },
+				{ "skill_minimum_use_time_ms", 500 },
 			},
 			stats = {
 				"is_area_damage",

@@ -9073,6 +9073,7 @@ skills["ThunderousLeapPlayer"] = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 70 },
 				{ "active_skill_shock_chance_+%_final", 100 },
 				{ "additional_weapon_base_attack_time_ms", 1100 },
+				{ "skill_minimum_use_time_ms", 700 },
 			},
 			stats = {
 				"is_area_damage",
