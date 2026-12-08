@@ -550,12 +550,12 @@ gems["Metadata/Items/Gems/SkillGemFrostflame"] = {
 }
 
 -- Skills granted by the reworked uniques of the 1.0 patch notes (see "Unique item rework skills" in act_preview.lua)
-gems["Metadata/Items/Gems/SkillGemFirewalker"] = {
-	name = "Firewalker",
-	baseTypeName = "Firewalker",
-	gameId = "Metadata/Items/Gems/SkillGemFirewalker",
-	variantId = "Firewalker",
-	grantedEffectId = "FirewalkerPlayer",
+gems["Metadata/Items/Gems/SkillGemFlamewalker"] = {
+	name = "Flamewalker",
+	baseTypeName = "Flamewalker",
+	gameId = "Metadata/Items/Gems/SkillGemFlamewalker",
+	variantId = "Flamewalker",
+	grantedEffectId = "FlamewalkerPlayer",
 	tags = { grants_active_skill = true, fire = true },
 	gemType = "",
 	tagString = "Fire",

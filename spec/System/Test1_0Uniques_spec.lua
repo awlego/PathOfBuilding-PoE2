@@ -75,7 +75,7 @@ local newLines = {
 }
 
 local grants = {
-	["Birth of Fury"] = "FirewalkerPlayer", ["Candlemaker"] = "CandlemakersIncineratePlayer", ["Gloomform"] = "ShadowIllusionPlayer",
+	["Birth of Fury"] = "FlamewalkerPlayer", ["Candlemaker"] = "CandlemakersIncineratePlayer", ["Gloomform"] = "ShadowIllusionPlayer",
 	["The Infinite Pursuit"] = "BoneSpearThicketPlayer", ["Obern's Bastion"] = "BastionOfLightPlayer", ["Quatl's Molt"] = "VenomousSerpentPlayer",
 	["Thunderstep"] = "ThunderousImpactPlayer", ["Tidebreaker"] = "PlummetingAnchorPlayer", ["Myris Uxor"] = "ExecutionerPlayer",
 	["Alpha's Howl"] = "WerewolfPackPlayer", ["Idle Hands"] = "IdleHandsPlayer",

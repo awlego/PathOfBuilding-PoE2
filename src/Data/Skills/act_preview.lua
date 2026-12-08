@@ -2317,7 +2317,7 @@ local function uniqueReworkSkill(id, name, color, types, item, description)
 		statSets = { unknownStatSet(name, { }) },
 	})
 end
-uniqueReworkSkill("FirewalkerPlayer", "Firewalker", 3, { "Fire" }, "Birth of Fury", "Stride forward in the glory of Ngamahu, leaving Ignited Ground with every step. Ignites inflicted by this Skill can spread.")
+uniqueReworkSkill("FlamewalkerPlayer", "Flamewalker", 3, { "Fire" }, "Birth of Fury", "While active, stride forth with the glorious aid of Ngamahu, leaving a trail of Ignited Ground with every step. Ignites inflicted by this Skill are able to Spread.")
 uniqueReworkSkill("CandlemakersIncineratePlayer", "Candlemaker's Incinerate", 3, { "Spell", "Fire", "Channel", "Area" }, "The Candlemaker", "Conjures a torrent of Fire from your hand, Igniting enemies in front of you. The flames grow stronger the longer you Channel. Consumes a Fire Infusion if possible to gain massively increased Range and apply Exposure.")
 uniqueReworkSkill("ShadowIllusionPlayer", "Shadow Illusion", 3, { "Buff", "Persistent" }, "Gloomform", "While the Skill is active, each Dodge Roll creates a short-lived Shade. Shades created this way have 1 Life and explode if destroyed by an enemy Hit. Being Hit while Sprinting also triggers the same explosion.")
 uniqueReworkSkill("BoneSpearThicketPlayer", "Bone Spear Thicket", 3, { "Area", "Physical", "Duration" }, "The Infinite Pursuit", "Stomp the ground to cause a field of Bone Spears to burst from the ground in front of you. The Bone Spears last for a duration and explode when touched by an enemy, dealing damage and inflicting Maim and Impale.")

@@ -20,7 +20,7 @@ Variant: Pre 0.1.1
 Variant: Current
 Variant: 1.0 (Preview)
 Implicits: 1
-{variant:3}Grants Skill: Level (1-20) Firewalker
+{variant:3}Grants Skill: Level (1-20) Flamewalker
 {variant:1}15% increased Movement Speed
 {variant:2,3}20% increased Movement Speed
 +(40-60) to maximum Life
