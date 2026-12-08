@@ -154085,14 +154085,14 @@ return {
 			group=2482,
 			icon="Art/2DArt/SkillIcons/passives/ColdDamagenode.dds",
 			isNotable=true,
-			name="Unknown Notable (Shattered Crystal?)",
+			name="Unknown Notable",
 			orbit=0,
 			orbitIndex=0,
-			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats are a guess copied from Shattered Crystal, whose art it looks like",
+			predictionNote="New notable seen in Act 5 demo G 0:00:13-0:00:37 (widest zoom). Stats set by hand: 200% increased Ice Crystal Life",
 			predictionStatus="new",
 			skill=61683,
 			stats={
-				[1]="60% reduced Ice Crystal Life"
+				[1]="200% increased Ice Crystal Life"
 			},
 			stringId="predicted_notable_4038"
 		},

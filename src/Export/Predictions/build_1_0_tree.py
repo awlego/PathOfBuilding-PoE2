@@ -400,6 +400,13 @@ for n in F["nodes"]:
     key_to_id[n["key"]] = k
     new_counts[t] += 1
 
+# Stats the user set by hand on new nodes (spec.NODE_STAT_OVERRIDES)
+for fkey, stats in getattr(spec, "NODE_STAT_OVERRIDES", {}).items():
+    v = nodes[key_to_id[fkey]]
+    v["stats"] = list(stats)
+    v["name"] = "Unknown Notable" if v.get("isNotable") else v.get("name")
+    v["predictionNote"] = re.sub(r"\. Stats are a guess copied from .*$", "", v.get("predictionNote", "")) + ". Stats set by hand: " + " / ".join(stats)
+
 # Connections inside the seen areas come from the footage
 governed = set(key_to_id.values())
 for k in governed:

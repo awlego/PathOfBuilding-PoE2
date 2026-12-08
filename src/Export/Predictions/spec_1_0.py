@@ -214,6 +214,13 @@ KEYSTONE_RELOCATE = [
      " shows no keystone"),
 ]
 
+# Stats set by the user on new footage nodes whose stats are otherwise a guess copied from look-alike art.
+# footage key (footage_1_0.json) -> stats. The art guess gave two new notables (g14#211, g14#217) the stats of
+# Shattered Crystal (60% reduced Ice Crystal Life); one of the pair is the opposite option instead.
+NODE_STAT_OVERRIDES = {
+    "g14#211": ["200% increased Ice Crystal Life"],
+}
+
 # Tooltips hovered on the tree in Gingerhair's Act 5 demo video (poe2extractor extractions/act5_demo_gingerhair/;
 # "G" times are video time). The node each one sits on comes from the footage (footage_1_0.json), so nothing here is
 # placed by guesswork. kind: keystone / notable / small / attribute.
