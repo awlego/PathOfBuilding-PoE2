@@ -218,32 +218,46 @@ All Mage's Legacies have (25-50)% increased effect per duplicate Mage's Legacy y
 ]],[[
 Meginord's Girdle
 Rawhide Belt
+Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 2
 (20-30)% increased Life Recovery from Flasks
 Has (1-2) Charm Slot
 +(40-50) to Strength
-+(10-15)% to Cold Resistance
+{variant:1}+(10-15)% to Cold Resistance
+{variant:2}+(30-45)% to Cold Resistance
 50% increased Flask Charges used
 100% increased Flask Charges gained
+{variant:2}Gain 10 Glory per second during Life Flask Effect
+{variant:2}Gain (5-30) Rage when a Life Flask ends if you have at least 200 Strength
 ]],[[
 Midnight Braid
-Rawhide Belt
-Implicits: 2
-(20-30)% increased Life Recovery from Flasks
+{variant:1}Rawhide Belt
+{variant:2}Linen Belt
+Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 3
+{variant:1}(20-30)% increased Life Recovery from Flasks
+{variant:2}(20-30)% increased Mana Recovery from Flasks
 Has (1-2) Charm Slot
 +(30-50) to maximum Mana
-+(5-10)% to all Elemental Resistances
+{variant:1}+(5-10)% to all Elemental Resistances
+{variant:2}+(10-15)% to all Elemental Resistances
 50% of Damage taken Recouped as Mana
+{variant:2}Gain Arcane Surge when you use a Mana Flask
 ]],[[
 Ryslatha's Coil
 Ornate Belt
+Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 2
 Has (1-2) Charm Slot
 (10-15)% reduced Charm Charges used
 +(80-100) to maximum Life
 (30-50)% increased Flask Life Recovery rate
 (30-40)% more maximum Physical Attack Damage
-(30-40)% less minimum Physical Attack Damage
+{variant:1}(30-40)% less minimum Physical Attack Damage
+{variant:2}30% less minimum Physical Attack Damage
 ]],[[
 Shavronne's Satchel
 Fine Belt

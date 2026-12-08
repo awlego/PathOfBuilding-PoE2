@@ -46,7 +46,7 @@ local newLines = {
 	["Nightscale"] = { "(30-40)% increased Critical Hit Chance" },
 	["Blood Price"] = { "Attacks gain Added Physical Damage equal to (25-33)% of their Life Cost", "You have Blood Magic", "+(180-220) to maximum Life" },
 	["Corona of the Red Sun"] = { "(5-15)% of Physical Attack Damage against Ignited Enemies Leeched as Life", "Life Leech recovers based on your Fire damage as well as Physical damage" },
-	["Keeper of the Arc"] = { "Runic Surge:", "Take 40% less Damage from Hits, gradually decreasing to 10% over a duration before increasing back to 40%", "Take 10% less Damage over Time, gradually increasing to 40% over 10 seconds before decreasing again" },
+	["Keeper of the Arc"] = { "Runic Influx:", "Take 40% less Damage from Hits, gradually decreasing to 10% over 10 seconds before increasing back to 40%", "Take 10% less Damage over Time, gradually increasing to 40% over 10 seconds before decreasing again" },
 	["Foxshade"] = { "+(80-120) to Evasion Rating", "20% increased Movement Speed when on Full Life" },
 	["Quatl's Molt"] = { "+(17-31)% to Chaos Resistance" },
 	["Gloomform"] = { "(100-150)% increased Evasion and Energy Shield", "Evasion Rating is doubled while Sprinting" },
@@ -134,7 +134,7 @@ describe("1.0 unique changes (preview)", function()
 		assert.is_nil(activeLines(item)["You cannot be inflicted with Flammability"])
 		item = newItem("Keeper of the Arc", 3)
 		assert.is_not_nil(activeLines(item)["Take 40% less Damage over time"])
-		assert.is_nil(activeLines(item)["Runic Surge:"])
+		assert.is_nil(activeLines(item)["Runic Influx:"])
 	end)
 
 	it("drops the lines the notes removed from the 1.0 variant", function()
@@ -148,10 +148,10 @@ describe("1.0 unique changes (preview)", function()
 		assert.is_nil(activeLines(newItem("Ezomyte Peak"))["(10-20)% increased Area of Effect"])
 	end)
 
-	it("models the new Biting Gale deflection, Runic Surge and total cast time lines", function()
+	it("models the new Biting Gale deflection, Runic Influx and total cast time lines", function()
 		local mods = modLib.parseMod("While you have an Endurance Charge, all Hits against you are Deflected")
 		assert.are.equals("AllHitsDeflected", mods[1].name)
-		mods = modLib.parseMod("Take 40% less Damage from Hits, gradually decreasing to 10% over a duration before increasing back to 40%")
+		mods = modLib.parseMod("Take 40% less Damage from Hits, gradually decreasing to 10% over 10 seconds before increasing back to 40%")
 		assert.are.equals("DamageTakenWhenHit", mods[1].name)
 		assert.are.equals(-25, mods[1].value)
 		mods = modLib.parseMod("Take 10% less Damage over Time, gradually increasing to 40% over 10 seconds before decreasing again")

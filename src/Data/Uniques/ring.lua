@@ -198,12 +198,14 @@ Glowswarm
 Lazuli Ring
 Variant: Pre 0.5.0
 Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 1
 {tags:mana}+(20-30) to maximum Mana
 {tags:mana}+(40-60) to maximum Mana
 {tags:mana}(20-30)% increased Flask Mana Recovery rate
-Mana Flasks gain (0.17-0.25) charges per Second
-{variant:2}Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds
+{variant:1,2}Mana Flasks gain (0.17-0.25) charges per Second
+{variant:3}Mana Flasks gain (0.3-0.5) charges per Second
+{variant:2,3}Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds
 ]],[[
 Heartbound Loop
 Pearl Ring
@@ -347,7 +349,7 @@ Implicits: 1
 {tags:fire,cold,lightning}+(7-10)% to all Elemental Resistances
 {tags:fire,cold,lightning}+(10-20)% to all Elemental Resistances
 {tags:fire,cold,lightning}(10-20)% increased Damage for each type of Elemental Ailment on Enemy
-{variant:1}Wind Skills which can be boosted by Elemental Ground Surfaces can be boosted by multiple Elemental Ground Surfaces
+Wind Skills which can be boosted by Elemental Ground Surfaces can be boosted by multiple Elemental Ground Surfaces
 {variant:1}Wind Skills which can be boosted by Elemental Ground Surfaces count
 {variant:1}as being boosted by Ignited, Shocked, and Chilled Ground
 {variant:2}Wind Skills have (25-50)% chance to count as being Empowered by Ignited Ground

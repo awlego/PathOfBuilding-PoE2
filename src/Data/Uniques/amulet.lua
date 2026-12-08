@@ -178,13 +178,16 @@ Every 4 seconds, Recover 1 Life for every 0.2 Life Recovery per second from Rege
 Immaculate Adherence
 Solar Amulet
 League: Runes of Aldur
+Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 1
 +(10-15) to Spirit
 {unscalable}{tags:life,mana}100% of Damage is taken from Mana before Life
 {tags:defences}Cannot have Energy Shield
 {tags:defences}Convert 100% of maximum Energy Shield to maximum Divinity
 (0-100)% increased maximum Divinity
-20% reduced maximum Divinity per Corrupted Item Equipped
+{variant:1}20% reduced maximum Divinity per Corrupted Item Equipped
+{variant:2}50% reduced maximum Divinity per Corrupted Item Equipped
 {tags:life,mana}Skills Cost Divinity instead of Mana or Life
 ]],[[
 Ligurium Talisman
@@ -212,11 +215,14 @@ Blind Chilled enemies on Hit
 ]],[[
 Revered Resin
 Amber Amulet
+Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 1
 {tags:attribute}+(10-15) to Strength
 {tags:life}+(40-60) to maximum Life
 {tags:life}(20-30)% increased Flask Life Recovery rate
-Life Flasks gain (0.17-0.25) charges per Second
+{variant:1}Life Flasks gain (0.17-0.25) charges per Second
+{variant:2}Life Flasks gain (0.3-0.5) charges per Second
 ]],[[
 Rondel of Fragility
 Lunar Amulet
