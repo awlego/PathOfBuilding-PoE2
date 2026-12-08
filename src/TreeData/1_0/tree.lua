@@ -125223,16 +125223,11 @@ return {
 				[1]=-1843.4,
 				[2]=5213.9
 			},
-			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 287 units from its 0.5 position",
+			predictionNote="Seen in Day1 2:57:06-2:57:25 (pan, stitched), 287 units from its 0.5 position. 1.0 patch notes: Sources of Armour Break were removed from the tree; what replaced it is not given, so '30% increased Damage against Enemies with Fully Broken Armour' stands in (a guess) (was: Break 50% of Armour on Pinning an Enemy)",
 			predictionStatus="moved",
-			recipe={
-				[1]="Guilt",
-				[2]="Fear",
-				[3]="Guilt"
-			},
 			skill=52684,
 			stats={
-				[1]="Break 50% of Armour on Pinning an Enemy"
+				[1]="30% increased Damage against Enemies with Fully Broken Armour"
 			},
 			stringId="armour_break38"
 		},
@@ -126456,16 +126451,11 @@ return {
 			name="Shattering Blow",
 			orbit=7,
 			orbitIndex=0,
-			predictionNote="Seen in Day1 2:55:50 (centre of the tree)",
-			predictionStatus="same",
-			recipe={
-				[1]="Fear",
-				[2]="Guilt",
-				[3]="Guilt"
-			},
+			predictionNote="Seen in Day1 2:55:50 (centre of the tree). 1.0 patch notes: Sources of Armour Break were removed from the tree; what replaced it is not given, so '30% increased Damage against Enemies with Fully Broken Armour' stands in (a guess) (was: Break 50% of Armour on Heavy Stunning an Enemy)",
+			predictionStatus="rule",
 			skill=53527,
 			stats={
-				[1]="Break 50% of Armour on Heavy Stunning an Enemy"
+				[1]="30% increased Damage against Enemies with Fully Broken Armour"
 			},
 			stringId="stun17"
 		},
