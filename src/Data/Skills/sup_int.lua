@@ -2457,6 +2457,11 @@ skills["SupportCrazedMinionsPlayer"] = {
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
 			},
+			statMap = {
+				["support_crazed_minions_minion_damage_+%_final_if_revived_recently"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "RevivedRecently" }) }),
+				},
+			},
 			constantStats = {
 				{ "support_crazed_minions_minion_damage_+%_final_if_revived_recently", 40 },
 			},

@@ -110,4 +110,83 @@ describe("Test1_0SupportsAI", function()
 		assert.is_true(data.skills.SupportBleedPlayer.legacy)
 		assert.is_nil(data.skills.SupportInfernalLegionPlayerThree.legacy)
 	end)
+
+	local function findSkill(id)
+		for _, skill in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
+			if skill.activeEffect.grantedEffect.id == id then
+				return skill
+			end
+		end
+	end
+
+	it("support-triggered skills deal Attack damage when triggered by an Attack", function()
+		paste("Quarterstaff Strike 20/0  1\nStatic Shocks 1/0  1")
+		local skill = findSkill("TriggeredStaticShocksPlayer")
+		assert.is_truthy(skill)
+		assert.is_true(skill.skillTypes[SkillType.Attack])
+		assert.is_nil(skill.skillTypes[SkillType.Spell])
+		assert.is_true(skill.activeEffect.statSet.skillFlags.nonWeaponAttack)
+		assert.are.equals(ModFlag.Attack, bit.band(skill.skillCfg.flags, ModFlag.Attack))
+		assert.are.equals(0, bit.band(skill.skillCfg.flags, ModFlag.Spell))
+		assert.are.equals(KeywordFlag.Attack, bit.band(skill.skillCfg.keywordFlags, KeywordFlag.Attack))
+		assert.is_true((skill.skillData.LightningMax or 0) > 0)
+		-- the source data is untouched
+		assert.is_true(data.skills.TriggeredStaticShocksPlayer.skillTypes[SkillType.Spell])
+	end)
+
+	it("support-triggered skills deal Spell damage when triggered by a Spell", function()
+		paste("Spark 20/0  1\nStatic Shocks 1/0  1")
+		local skill = findSkill("TriggeredStaticShocksPlayer")
+		assert.is_truthy(skill)
+		assert.is_true(skill.skillTypes[SkillType.Spell])
+		assert.is_nil(skill.skillTypes[SkillType.Attack])
+		assert.is_true(skill.activeEffect.statSet.skillFlags.spell)
+		assert.are.equals(ModFlag.Spell, bit.band(skill.skillCfg.flags, ModFlag.Spell))
+		assert.are.equals(0, bit.band(skill.skillCfg.flags, ModFlag.Attack))
+	end)
+
+	it("Fan the Flames keeps its base Fire damage outside the Attack keyword", function()
+		local statMap = data.skills.TriggeredFanTheFlamesPlayer.statSets[1].statMap
+		assert.is_truthy(statMap["main_hand_weapon_minimum_fire_damage"])
+		assert.is_true(data.skills.TriggeredFanTheFlamesPlayer.matchesSupportedSkillType)
+		assert.is_true(data.skills.TriggeredManaFlarePlayer.matchesSupportedSkillType)
+		assert.is_nil(data.skills.TriggeredLivingLightningPlayer.matchesSupportedSkillType)
+	end)
+
+	it("Crazed Minions grants 40% more minion damage if they Revived Recently", function()
+		paste("Skeletal Warrior 20/0  1\nCrazed Minions 1/0  1")
+		local minion = build.calcsTab.mainEnv.minion
+		assert.is_truthy(minion)
+		assert.are.near(1, minion.modDB:More(nil, "Damage"), 1e-6)
+		build.configTab.input.minionsConditionRevivedRecently = true
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		minion = build.calcsTab.mainEnv.minion
+		assert.are.near(1.40, minion.modDB:More(nil, "Damage"), 1e-6)
+	end)
+
+	it("Innervate applies when you have Electrocuted an enemy Recently", function()
+		paste("Quarterstaff Strike 20/0  1\nInnervate 1/0  1")
+		assert.are.equals(0, mainSkill().skillModList:Sum("BASE", hitAttackCfg, "DamageGainAsLightning"))
+		build.configTab.input.conditionElectrocutedEnemyRecently = true
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(25, mainSkill().skillModList:Sum("BASE", hitAttackCfg, "DamageGainAsLightning"))
+	end)
+
+	it("applies the 1.0 Encroaching Ground, Bounty and Haemocrystals data", function()
+		local stats = { }
+		for _, stat in ipairs(data.skills.SupportEncroachingGroundPlayer.statSets[1].constantStats) do
+			stats[stat[1]] = stat[2]
+		end
+		assert.are.equals(10, stats["support_ground_effect_area_of_effect_+%_final_per_second"])
+		assert.are.equals(50, stats["support_ground_effect_area_of_effect_+%_final_per_second_max"])
+		assert.are.equals("Bounty", data.gems["Metadata/Items/Gems/SkillGemBountySupport"].name)
+		assert.are.equals(data.gemForBaseName["bounty"], data.gemForBaseName["bounty i"])
+		for _, skillType in ipairs(data.skills.SupportHaemocrystalsPlayer.addSkillTypes) do
+			assert.are_not.equals(SkillType.SkillConsumesBleeding, skillType)
+		end
+	end)
 end)
