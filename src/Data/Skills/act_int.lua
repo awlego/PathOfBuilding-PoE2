@@ -2065,7 +2065,7 @@ skills["MetaCastOnCritPlayer"] = {
 		{ "base_reservation_efficiency_+%", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "cast_on_crit_global_critical_hit_chance_granted_+%", 1, {  } },
+		{ "cast_on_crit_global_critical_hit_chance_granted_+%", 0.5, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, spiritReservationFlat = 100, },
@@ -2301,7 +2301,7 @@ skills["MetaCastOnDodgePlayer"] = {
 		{ "base_reservation_efficiency_+%", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "cast_on_dodge_dodge_roll_distance_granted_+", 0.5, {  } },
+		{ "cast_on_dodge_dodge_roll_distance_granted_+", 0.25, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, spiritReservationFlat = 100, },
@@ -3264,7 +3264,7 @@ skills["ChargedStaffPlayer"] = {
 		{ "skill_effect_duration_+%", 1, {  } },
 	},
 	altQualityStats = {
-		{ "charge_skip_consume_chance_%", 1, {  } },
+		{ "charge_skip_consume_chance_%", 0.5, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, cost = { Mana = 15, }, },
@@ -6086,7 +6086,7 @@ skills["EmberFusilladePlayer"] = {
 	},
 	altQualityStats = {
 		{ "active_skill_quality_duration_+%_final", -2, { 0 } },
-		{ "active_skill_damage_+%_final", -1, { 0 } },
+		{ "active_skill_damage_+%_final", -1.25, { 0 } },
 	},
 	levels = {
 		[1] = { critChance = 7, levelRequirement = 0, cost = { Mana = 3, }, },
@@ -6945,7 +6945,7 @@ skills["EyeOfWinterPlayer"] = {
 		{ "base_projectile_speed_+%", 1.5, {  } },
 	},
 	altQualityStats = {
-		{ "projectile_return_%_chance", 2.5, {  } },
+		{ "projectile_return_%_chance", 1, {  } },
 	},
 	levels = {
 		[1] = { cooldown = 10, critChance = 12, levelRequirement = 0, storedUses = 1, cost = { Mana = 19, }, },
@@ -9173,7 +9173,7 @@ skills["FrostDartsPlayer"] = {
 		{ "spell_skills_fire_2_additional_projectiles_final_chance_%", 0.5, { 0 } },
 	},
 	altQualityStats = {
-		{ "number_of_additional_forks_base", 0.1, { 0 } },
+		{ "number_of_additional_forks_base", 0.05, { 0 } },
 	},
 	levels = {
 		[1] = { critChance = 13, levelRequirement = 0, cost = { Mana = 5, }, },
@@ -18307,7 +18307,7 @@ skills["SummonSkeletalClericsPlayer"] = {
 		{ "skeletal_cleric_revived_skeletons_immune_for_X_ms", 150, {  } },
 	},
 	altQualityStats = {
-		{ "minion_damage_taken_+%", -2, {  } },
+		{ "minion_damage_taken_+%", -1, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, spiritReservationFlat = 60, },
@@ -18555,7 +18555,7 @@ skills["SummonSkeletalReaversPlayer"] = {
 		{ "minion_rage_effect_+%", 1, {  } },
 	},
 	altQualityStats = {
-		{ "armour_break_physical_damage_%_dealt_as_armour_break", 1.5, {  } },
+		{ "armour_break_physical_damage_%_dealt_as_armour_break", 0.75, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, spiritReservationFlat = 90, },
@@ -18812,7 +18812,7 @@ skills["SummonSkeletalStormMagesPlayer"] = {
 		{ "minion_maximum_life_%_to_gain_as_maximum_energy_shield", 1, {  } },
 	},
 	altQualityStats = {
-		{ "minion_cast_speed_+%", 1.5, {  } },
+		{ "minion_cast_speed_+%", 1, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, spiritReservationFlat = 120, },
@@ -19059,7 +19059,7 @@ skills["SnapPlayer"] = {
 		{ "chance_%_to_spawn_another_infusion_remnant", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "base_cooldown_speed_+%", 5, {  } },
+		{ "base_cooldown_speed_+%", 2, {  } },
 	},
 	levels = {
 		[1] = { cooldown = 4, critChance = 13, levelRequirement = 0, storedUses = 1, cost = { Mana = 8, }, },
@@ -21123,7 +21123,7 @@ skills["TempestBellPlayer"] = {
 		{ "tempest_bell_damage_+%_final_per_time_hit", 0.15, { 2 } },
 	},
 	altQualityStats = {
-		{ "bell_hit_limit", 0.5, { 0 } },
+		{ "bell_hit_limit", 0.25, { 0 } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = 20, cooldown = 0.5, levelRequirement = 0, storedUses = 1, cost = { Mana = 14, }, },
@@ -22755,7 +22755,7 @@ skills["WaveOfFrostPlayer"] = {
 		{ "base_reduce_enemy_cold_resistance_%", 1, {  } },
 	},
 	altQualityStats = {
-		{ "frozen_monsters_take_increased_damage", 2, {  } },
+		{ "frozen_monsters_take_increased_damage", 1, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -45, baseMultiplier = 0.65, levelRequirement = 0, cost = { Mana = 14, }, },
@@ -23019,7 +23019,7 @@ skills["GaleStrikePlayer"] = {
 		{ "wind_blast_damage_+%_final_from_distance", 1, {  } },
 	},
 	altQualityStats = {
-		{ "armour_break_physical_damage_%_dealt_as_armour_break", 2, {  } },
+		{ "armour_break_physical_damage_%_dealt_as_armour_break", 1, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -25, baseMultiplier = 0.85, levelRequirement = 0, cost = { Mana = 9, }, },

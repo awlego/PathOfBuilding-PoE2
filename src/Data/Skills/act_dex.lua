@@ -157,7 +157,7 @@ skills["BarragePlayer"] = {
 		{ "empower_barrage_damage_-%_final_with_repeated_projectiles", -0.25, {  } },
 	},
 	altQualityStats = {
-		{ "charge_skip_consume_chance_%", 1, {  } },
+		{ "charge_skip_consume_chance_%", 0.5, {  } },
 	},
 	levels = {
 		[1] = { cooldown = 2, levelRequirement = 0, storedUses = 1, cost = { Mana = 11, }, },
@@ -3710,7 +3710,7 @@ skills["IceShotPlayer"] = {
 		{ "active_skill_chill_effect_+%_final", 1.5, {  } },
 	},
 	altQualityStats = {
-		{ "movement_speed_penalty_+%_while_performing_action", -2, {  } },
+		{ "movement_speed_penalty_+%_while_performing_action", -1, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -10, baseMultiplier = 0.95, levelRequirement = 0, cost = { Mana = 6, }, },
@@ -4506,7 +4506,7 @@ skills["LightningSpearPlayer"] = {
 		{ "base_number_of_projectiles", 0.1, { 1 } },
 	},
 	altQualityStats = {
-		{ "chance_%_to_double_effect_of_removing_charges", 1, {  } },
+		{ "chance_%_to_double_effect_of_removing_charges", 0.5, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -40, baseMultiplier = 1.1, levelRequirement = 0, cost = { Mana = 6, }, },
@@ -4920,7 +4920,7 @@ skills["MetaMirageArcherPlayer"] = {
 		{ "dummy_stat_display_nothing", 0, {  } },
 	},
 	altQualityStats = {
-		{ "base_reservation_efficiency_+%", 2, {  } },
+		{ "base_reservation_efficiency_+%", 1, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, spiritReservationFlat = 60, },
@@ -8148,7 +8148,7 @@ skills["SpiralVolleyPlayer"] = {
 		{ "base_number_of_projectiles", 0.2, {  } },
 	},
 	altQualityStats = {
-		{ "chance_%_to_double_effect_of_removing_charges", 1, {  } },
+		{ "chance_%_to_double_effect_of_removing_charges", 0.5, {  } },
 	},
 	levels = {
 		[1] = { baseMultiplier = 0.66, levelRequirement = 0, cost = { Mana = 6, }, },
