@@ -3579,6 +3579,7 @@ skills["SupportFanTheFlamesPlayer"] = {
 	}
 }
 skills["TriggeredFanTheFlamesPlayer"] = {
+	matchesSupportedSkillType = true,
 	name = "Fan the Flames",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
@@ -3637,6 +3638,14 @@ skills["TriggeredFanTheFlamesPlayer"] = {
 			baseEffectiveness = 2.2999999523163,
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
+			statMap = {
+				["main_hand_weapon_minimum_fire_damage"] = {
+					skill("FireMin", nil),
+				},
+				["main_hand_weapon_maximum_fire_damage"] = {
+					skill("FireMax", nil),
+				},
+			},
 			baseFlags = {
 				nonWeaponAttack = true,
 				area = true,
@@ -3728,6 +3737,7 @@ skills["SupportFanTheFlamesPlayerTwo"] = {
 	}
 }
 skills["TriggeredFanTheFlamesPlayerTwo"] = {
+	matchesSupportedSkillType = true,
 	name = "Fan the Flames",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
@@ -3786,6 +3796,14 @@ skills["TriggeredFanTheFlamesPlayerTwo"] = {
 			baseEffectiveness = 2.2999999523163,
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
+			statMap = {
+				["main_hand_weapon_minimum_fire_damage"] = {
+					skill("FireMin", nil),
+				},
+				["main_hand_weapon_maximum_fire_damage"] = {
+					skill("FireMax", nil),
+				},
+			},
 			baseFlags = {
 				nonWeaponAttack = true,
 				area = true,

@@ -66,6 +66,7 @@ skills["SupportExplosiveGrowthPlayerTwo"] = {
 	}
 }
 skills["TriggeredExplosiveGrowthPlayerTwo"] = {
+	matchesSupportedSkillType = true,
 	name = "Malignant Growth",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/ExplosiveGrowth.dds",
@@ -216,6 +217,7 @@ skills["SupportExplosiveGrowthPlayer"] = {
 	}
 }
 skills["TriggeredExplosiveGrowthPlayer"] = {
+	matchesSupportedSkillType = true,
 	name = "Accelerated Growth",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/ExplosiveGrowth.dds",
@@ -1395,6 +1397,7 @@ skills["SupportCatalysingElementsPlayer"] = {
 	}
 }
 skills["TriggeredCatalysingDischargePlayer"] = {
+	matchesSupportedSkillType = true,
 	name = "Catalysing Discharge",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressArcticArmour.dds",
@@ -3466,6 +3469,7 @@ skills["SupportShockingRiftPlayer"] = {
 	}
 }
 skills["TriggeredShockingRiftPlayer"] = {
+	matchesSupportedSkillType = true,
 	name = "Electromagnetism",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
@@ -6821,6 +6825,7 @@ skills["SupportManaFlarePlayer"] = {
 	}
 }
 skills["TriggeredManaFlarePlayer"] = {
+	matchesSupportedSkillType = true,
 	name = "Mana Flare",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
@@ -8122,6 +8127,7 @@ skills["SupportStaticShocksPlayer"] = {
 	}
 }
 skills["TriggeredStaticShocksPlayer"] = {
+	matchesSupportedSkillType = true,
 	name = "Static Shocks",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/GroundingShocksSupport.dds",
