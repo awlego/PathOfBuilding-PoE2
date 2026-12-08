@@ -1,4 +1,37 @@
 -- 1.0 patch notes, second pass (package fixtu)
+local function findRaw(name)
+	for _, list in pairs(data.uniques) do
+		for _, text in ipairs(list) do
+			if text:match("^" .. name:gsub("%p", "%%%0") .. "\n") then
+				return text
+			end
+		end
+	end
+end
+
+local function newItem(name, variant)
+	local raw = findRaw(name)
+	assert.is_not_nil(raw, name)
+	local item = new("Item"):Item("Rarity: UNIQUE\n" .. raw)
+	if variant then
+		item.variant = variant
+		item:BuildAndParseRaw()
+	end
+	return item
+end
+
+local function activeLines(item)
+	local lines = { }
+	for _, list in ipairs({ item.implicitModLines, item.explicitModLines }) do
+		for _, modLine in ipairs(list) do
+			if item:CheckModLineVariant(modLine) then
+				lines[modLine.line] = modLine
+			end
+		end
+	end
+	return lines
+end
+
 describe("1.0 fixes (fixtu)", function()
 	before_each(function()
 		newBuild()
@@ -66,5 +99,38 @@ describe("1.0 fixes (fixtu)", function()
 		-- "against enemies within N metres" keeps its distance check
 		mods = parse("30% increased Stun Buildup against enemies within 2 metres")
 		assert.are.equals("MultiplierThreshold", mods[1][1].type)
+	end)
+
+	it("moves Killjoy to Buckled Wraps (level 45) on the 1.0 variant", function()
+		local item = newItem("Killjoy")
+		assert.are.equals("1.0 (Preview)", item.variantList[item.variant])
+		assert.are.equals("Buckled Wraps", item.baseName)
+		assert.are.equals(45, item.requirements.level)
+		item = newItem("Killjoy", 2)
+		assert.are.equals("Linen Wraps", item.baseName)
+	end)
+
+	it("keeps the Knight-errant's plain Stun Threshold off the 1.0 variant", function()
+		local lines = activeLines(newItem("The Knight-errant"))
+		assert.is_nil(lines["+(30-50) to Stun Threshold"])
+		assert.is_not_nil(lines["+(30-50) to Stun Threshold and Ailment Threshold"])
+		assert.is_not_nil(activeLines(newItem("The Knight-errant", 2))["+(30-50) to Stun Threshold"])
+	end)
+
+	it("drops Dreadfist's Extract Impale line and adds Melting Maelstrom's one-instance line on 1.0", function()
+		assert.is_nil(activeLines(newItem("Dreadfist"))["Critical Hits cannot Extract Impale"])
+		assert.is_not_nil(activeLines(newItem("Dreadfist", 1))["Critical Hits cannot Extract Impale"])
+		local item = newItem("Melting Maelstrom")
+		assert.are.equals("1.0 (Preview)", item.variantList[item.variant])
+		local line = activeLines(item)["Only one instance of this Flask's Effect can be active at a time"]
+		assert.is_not_nil(line)
+		assert.is_nil(line.extra)
+		assert.is_not_nil(activeLines(item)["Every 3 seconds during Effect, deal 100% of Mana spent in those seconds as Chaos Damage to Enemies within 3 metres"])
+	end)
+
+	it("limits Archon of Undeath's Command Skill cooldown recovery to Undead Minions", function()
+		for _, line in ipairs(data.archonOfUndeathStats) do
+			assert.is_truthy(line:match("^Undead Minions") or not line:match("Cooldown Recovery"), line)
+		end
 	end)
 end)

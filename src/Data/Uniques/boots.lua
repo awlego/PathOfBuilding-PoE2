@@ -203,7 +203,7 @@ Variant: Current
 Variant: 1.0 (Preview)
 10% increased Movement Speed
 (30-50)% increased Armour and Evasion
-+(30-50) to Stun Threshold
+{variant:1,2}+(30-50) to Stun Threshold
 {variant:2}+(30-50) to Ailment Threshold
 {variant:1,2}Iron Reflexes
 {variant:3}You gain 1 Valour per metre you move

@@ -3741,6 +3741,7 @@ local specialModList = {
 	["grants skill: shrapnel trap"] = { }, -- Display-only; predicted 1.0 trap bases grant it through CharacterMeleeSkills (Modules/Data.lua).
 	-- Display-only 1.0 mace base implicits (no calc support for Aftershock chance, flat armour break or Sundered Armour).
 	["empowered slams have (%d+)%% chance to cause an aftershock"] = { },
+	["only one instance of this flask's effect can be active at a time"] = { }, -- 1.0 Melting Maelstrom (display only)
 	["(%d+)%% chance for .- skills you use yourself to cause an additional aftershock"] = { },
 	["(%d+)%% chance for .- skills to cause an additional aftershock"] = { },
 	["slams have (%d+)%% chance to cause an additional aftershock"] = { },
