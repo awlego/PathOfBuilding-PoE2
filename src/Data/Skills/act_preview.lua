@@ -1351,12 +1351,12 @@ previewSkill({
 	statSets = {
 		statSet("Strikes", { attack = true, melee = true, area = true }, nil, {
 			{ "melee_range_+", 8 },
-			{ "total_attack_time_+_ms", 500 },
+			{ "additional_weapon_base_attack_time_ms", 500 },
 		}, { "is_area_damage" }, { skill("dpsMultiplier", 2) }),
 		(function()
 			local set = statSetAt(20, "Explosion", { attack = true, area = true }, 2.35, {
 				{ "active_skill_base_area_of_effect_radius", 15 },
-				{ "total_attack_time_+_ms", 500 },
+				{ "additional_weapon_base_attack_time_ms", 500 },
 			}, { "is_area_damage" }, { mod("BleedChance", "BASE", 100) })
 			set.requireCondition = "EnemyParried"
 			set.requireConditionLabel = "A Parried enemy"
@@ -1499,7 +1499,7 @@ previewSkill({
 	statSets = {
 		statSet("Strike", { attack = true, melee = true, area = true }, nil, {
 			{ "melee_range_+", 19 },
-			{ "total_attack_time_+_ms", 250 },
+			{ "additional_weapon_base_attack_time_ms", 250 },
 			{ "global_chance_to_blind_on_hit_%", 100 },
 			{ "active_skill_damage_+%_final_while_dual_wielding", -35 },
 		}, { "is_area_damage", dualWieldBoth }),
@@ -2001,7 +2001,7 @@ daggerSkill({
 	statSets = {
 		statSet("Whirling Blades", { attack = true, projectile = true }, nil, {
 			{ "base_number_of_projectiles", 20 },
-			{ "total_attack_time_+_ms", 600 },
+			{ "additional_weapon_base_attack_time_ms", 600 },
 			{ "active_skill_impale_magnitude_+%_final", 250 },
 		}, { }, {
 			mod("ProjectileCount", "MORE", 35, 0, 0, { type = "Condition", var = "DualWielding" }),
