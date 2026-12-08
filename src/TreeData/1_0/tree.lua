@@ -53176,9 +53176,12 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			predictionFrom="1.0 patch notes",
+			predictionNote="Warbringer: small Block Chance passives are now 8% (was 6%) (1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=10072,
 			stats={
-				[1]="6% increased Block chance"
+				[1]="8% increased Block chance"
 			},
 			stringId="AscendancyWarrior2Small9"
 		},
@@ -53863,12 +53866,12 @@ return {
 			orbit=0,
 			orbitIndex=0,
 			predictionFrom="1.0 patch notes",
-			predictionNote="Tactician: Whoever Pays Best lets Skills store up to twice their maximum Glory; no Banner limit is now a default mechanic (1.0 patch notes)",
+			predictionNote="Tactician: Whoever Pays Best: Skills can store up to double their maximum Glory; no Banner limit is now standard behaviour (1.0 patch notes)",
 			predictionStatus="spoiled",
 			skill=10371,
 			stats={
 				[1]="Banners gain 5 Glory per second",
-				[2]="Skills can store up to twice their maximum Glory"
+				[2]="Skills can store up to double their maximum Glory"
 			},
 			stringId="AscendancyMercenary1Notable3"
 		},
@@ -79147,9 +79150,12 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			predictionFrom="1.0 patch notes",
+			predictionNote="Warbringer: small Block Chance passives are now 8% (was 6%) (1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=25935,
 			stats={
-				[1]="6% increased Block chance"
+				[1]="8% increased Block chance"
 			},
 			stringId="AscendancyWarrior2Small8"
 		},
@@ -104715,9 +104721,12 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			predictionFrom="1.0 patch notes",
+			predictionNote="Warbringer: Wooden Wall: 30% of Damage from Hits taken from your nearest Totem's Life (was 20%) (1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=40915,
 			stats={
-				[1]="20% of Damage from Hits is taken from your nearest Totem's Life before you"
+				[1]="30% of Damage from Hits is taken from your nearest Totem's Life before you"
 			},
 			stringId="AscendancyWarrior2Notable7"
 		},
@@ -107080,9 +107089,12 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			predictionFrom="1.0 patch notes",
+			predictionNote="Titan: Earthbreaker: 35% Surpassing chance for an additional Aftershock (was 25% chance) (1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=42275,
 			stats={
-				[1]="25% chance for Slam Skills you use yourself to cause an additional Aftershock"
+				[1]="35% Surpassing chance for Slam Skills you use yourself to cause an additional Aftershock"
 			},
 			stringId="AscendancyWarrior1Notable1"
 		},
@@ -124089,9 +124101,12 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
+			predictionFrom="1.0 patch notes",
+			predictionNote="Warbringer: Turtle Charm: you take 15% of damage from Blocked Hits (was 20%) (1.0 patch notes)",
+			predictionStatus="spoiled",
 			skill=52068,
 			stats={
-				[1]="You take 20% of damage from Blocked Hits",
+				[1]="You take 15% of damage from Blocked Hits",
 				[2]="Maximum Block chance is 75%"
 			},
 			stringId="AscendancyWarrior2Notable9"

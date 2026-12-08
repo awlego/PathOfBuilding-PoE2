@@ -895,8 +895,20 @@ ASCENDANCY_PATCHES = [
                  "50% chance to Poison non-Poisoned enemies (was 30%), 30% increased Magnitude against them (was 80%); its spot is 0.5's"),
     }},
     {"ascendancy": "Tactician", "source": PATCH_NOTES, "stats": {
-        "10371": (["Banners gain 5 Glory per second", "Skills can store up to twice their maximum Glory"],
-                  "Whoever Pays Best lets Skills store up to twice their maximum Glory; no Banner limit is now a default mechanic"),
+        "10371": (["Banners gain 5 Glory per second", "Skills can store up to double their maximum Glory"],
+                  "Whoever Pays Best: Skills can store up to double their maximum Glory; no Banner limit is now standard behaviour"),
+    }},
+    {"ascendancy": "Warbringer", "source": PATCH_NOTES, "stats": {
+        "52068": (["You take 15% of damage from Blocked Hits", "Maximum Block chance is 75%"],
+                  "Turtle Charm: you take 15% of damage from Blocked Hits (was 20%)"),
+        "40915": (["30% of Damage from Hits is taken from your nearest Totem's Life before you"],
+                  "Wooden Wall: 30% of Damage from Hits taken from your nearest Totem's Life (was 20%)"),
+        "10072": (["8% increased Block chance"], "small Block Chance passives are now 8% (was 6%)"),
+        "25935": (["8% increased Block chance"], "small Block Chance passives are now 8% (was 6%)"),
+    }},
+    {"ascendancy": "Titan", "source": PATCH_NOTES, "stats": {
+        "42275": (["35% Surpassing chance for Slam Skills you use yourself to cause an additional Aftershock"],
+                  "Earthbreaker: 35% Surpassing chance for an additional Aftershock (was 25% chance)"),
     }},
     {"ascendancy": "Blood Mage", "source": PATCH_NOTES,
      "stats": {

@@ -5094,7 +5094,7 @@ skills["MetaFeralInvocationPlayer"] = {
 		{ "energy_generated_+%", 1, {  } },
 	},
 	altQualityStats = {
-		{ "base_reservation_efficiency_+%", 2, {  } },
+		{ "base_reservation_efficiency_+%", 1, {  } },
 	},
 	levels = {
 		[1] = { cooldown = 0.2, levelRequirement = 0, spiritReservationFlat = 60, storedUses = 1, },
@@ -7148,7 +7148,7 @@ skills["HammerOfTheGodsPlayer"] = {
 		{ "active_skill_base_area_of_effect_radius", 0.2, {  } },
 	},
 	altQualityStats = {
-		{ "chance_to_not_consume_glory_%", 1.25, {  } },
+		{ "chance_to_not_consume_glory_%", 1, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -50, baseMultiplier = 5.8, levelRequirement = 0, cost = { Mana = 10, }, },
@@ -16150,7 +16150,7 @@ skills["RollingSlamPlayer"] = {
 		{ "active_skill_stun_threshold_+%_while_performing_action", 5, { 0, 1, 2 } },
 	},
 	altQualityStats = {
-		{ "armour_break_physical_damage_%_dealt_as_armour_break", 2, {  } },
+		{ "active_skill_area_of_effect_+%_final", 1, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, cost = { Mana = 14, }, },
@@ -19751,7 +19751,7 @@ skills["TornadoPlayer"] = {
 		{ "base_skill_effect_duration", 100, {  } },
 	},
 	altQualityStats = {
-		{ "number_of_tornados_allowed", 0.1, {  } },
+		{ "number_of_tornados_allowed", 0.05, {  } },
 	},
 	levels = {
 		[1] = { levelRequirement = 0, cost = { Mana = 10, }, },
@@ -20710,7 +20710,7 @@ skills["WalkingCalamityPlayer"] = {
 		{ "walking_calamity_non_skill_base_all_damage_%_to_gain_as_fire", 0.5, {  } },
 	},
 	altQualityStats = {
-		{ "chance_to_not_consume_glory_%", 1.25, {  } },
+		{ "chance_to_not_consume_glory_%", 1, {  } },
 	},
 	levels = {
 		[1] = { attackSpeedMultiplier = -30, baseMultiplier = 0, levelRequirement = 0, cost = { Mana = 24, }, },
