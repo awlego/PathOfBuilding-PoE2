@@ -598,12 +598,12 @@ gems["Metadata/Items/Gems/SkillGemShadowIllusion"] = {
 	naturalMaxLevel = 20,
 }
 
-gems["Metadata/Items/Gems/SkillGemBoneSpearThicket"] = {
-	name = "Bone Spear Thicket",
-	baseTypeName = "Bone Spear Thicket",
-	gameId = "Metadata/Items/Gems/SkillGemBoneSpearThicket",
-	variantId = "BoneSpearThicket",
-	grantedEffectId = "BoneSpearThicketPlayer",
+gems["Metadata/Items/Gems/SkillGemBonespearField"] = {
+	name = "Bonespear Field",
+	baseTypeName = "Bonespear Field",
+	gameId = "Metadata/Items/Gems/SkillGemBonespearField",
+	variantId = "BonespearField",
+	grantedEffectId = "BonespearFieldPlayer",
 	tags = { grants_active_skill = true, area = true, physical = true, duration = true },
 	gemType = "",
 	tagString = "Area, Physical, Duration",
@@ -630,12 +630,12 @@ gems["Metadata/Items/Gems/SkillGemBastionofLight"] = {
 	naturalMaxLevel = 20,
 }
 
-gems["Metadata/Items/Gems/SkillGemVenomousSerpent"] = {
-	name = "Venomous Serpent",
-	baseTypeName = "Venomous Serpent",
-	gameId = "Metadata/Items/Gems/SkillGemVenomousSerpent",
-	variantId = "VenomousSerpent",
-	grantedEffectId = "VenomousSerpentPlayer",
+gems["Metadata/Items/Gems/SkillGemSerpentBearer"] = {
+	name = "Serpent Bearer",
+	baseTypeName = "Serpent Bearer",
+	gameId = "Metadata/Items/Gems/SkillGemSerpentBearer",
+	variantId = "SerpentBearer",
+	grantedEffectId = "SerpentBearerPlayer",
 	tags = { grants_active_skill = true, chaos = true, area = true, persistent = true },
 	gemType = "",
 	tagString = "Chaos, Area, Persistent",
@@ -662,12 +662,12 @@ gems["Metadata/Items/Gems/SkillGemThunderousImpact"] = {
 	naturalMaxLevel = 20,
 }
 
-gems["Metadata/Items/Gems/SkillGemPlummetingAnchor"] = {
-	name = "Plummeting Anchor",
-	baseTypeName = "Plummeting Anchor",
-	gameId = "Metadata/Items/Gems/SkillGemPlummetingAnchor",
-	variantId = "PlummetingAnchor",
-	grantedEffectId = "PlummetingAnchorPlayer",
+gems["Metadata/Items/Gems/SkillGemAnchorDrop"] = {
+	name = "Anchor Drop",
+	baseTypeName = "Anchor Drop",
+	gameId = "Metadata/Items/Gems/SkillGemAnchorDrop",
+	variantId = "AnchorDrop",
+	grantedEffectId = "AnchorDropPlayer",
 	tags = { grants_active_skill = true, area = true, physical = true, trigger = true },
 	gemType = "",
 	tagString = "Area, Physical, Trigger",
@@ -720,6 +720,119 @@ gems["Metadata/Items/Gems/SkillGemIdleHands"] = {
 	tags = { grants_active_skill = true, buff = true, persistent = true },
 	gemType = "Buff",
 	tagString = "Buff, Persistent",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+-- 1.0 official notes (package p12/uniq-b): skills granted by reworked uniques, see act_preview.lua
+gems["Metadata/Items/Gems/SkillGemGeyser"] = {
+	name = "Geyser",
+	baseTypeName = "Geyser",
+	gameId = "Metadata/Items/Gems/SkillGemGeyser",
+	variantId = "Geyser",
+	grantedEffectId = "GeyserPlayer",
+	tags = { grants_active_skill = true, cold = true, area = true, trigger = true },
+	gemType = "",
+	tagString = "Cold, Area, Trigger",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemSelfSacrifice"] = {
+	name = "Self Sacrifice",
+	baseTypeName = "Self Sacrifice",
+	gameId = "Metadata/Items/Gems/SkillGemSelfSacrifice",
+	variantId = "SelfSacrifice",
+	grantedEffectId = "SelfSacrificePlayer",
+	tags = { grants_active_skill = true, buff = true },
+	gemType = "Buff",
+	tagString = "Buff",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemSirensScales"] = {
+	name = "Siren's Scales",
+	baseTypeName = "Siren's Scales",
+	gameId = "Metadata/Items/Gems/SkillGemSirensScales",
+	variantId = "SirensScales",
+	grantedEffectId = "SirensScalesPlayer",
+	tags = { grants_active_skill = true, buff = true, persistent = true },
+	gemType = "Buff",
+	tagString = "Buff, Persistent",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemPowerLeylines"] = {
+	name = "Power Leylines",
+	baseTypeName = "Power Leylines",
+	gameId = "Metadata/Items/Gems/SkillGemPowerLeylines",
+	variantId = "PowerLeylines",
+	grantedEffectId = "PowerLeylinesPlayer",
+	tags = { grants_active_skill = true, buff = true, persistent = true },
+	gemType = "Buff",
+	tagString = "Buff, Persistent",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemEmpowerMedallion"] = {
+	name = "Empower Medallion",
+	baseTypeName = "Empower Medallion",
+	gameId = "Metadata/Items/Gems/SkillGemEmpowerMedallion",
+	variantId = "EmpowerMedallion",
+	grantedEffectId = "EmpowerMedallionPlayer",
+	tags = { grants_active_skill = true, buff = true },
+	gemType = "Buff",
+	tagString = "Buff",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemDancingMirages"] = {
+	name = "Dancing Mirages",
+	baseTypeName = "Dancing Mirages",
+	gameId = "Metadata/Items/Gems/SkillGemDancingMirages",
+	variantId = "DancingMirages",
+	grantedEffectId = "DancingMiragesPlayer",
+	tags = { grants_active_skill = true, movement = true, travel = true },
+	gemType = "",
+	tagString = "Movement, Travel",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemStoneWard"] = {
+	name = "Stone Ward",
+	baseTypeName = "Stone Ward",
+	gameId = "Metadata/Items/Gems/SkillGemStoneWard",
+	variantId = "StoneWard",
+	grantedEffectId = "StoneWardPlayer",
+	tags = { grants_active_skill = true, buff = true, persistent = true, guard = true },
+	gemType = "Buff",
+	tagString = "Buff, Persistent, Guard",
 	reqStr = 0,
 	reqDex = 0,
 	reqInt = 0,
