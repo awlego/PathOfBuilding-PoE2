@@ -2346,7 +2346,18 @@ function calcs.offence(env, actor, activeSkill)
 		["ESPercentPerMinute"] = { type = "ES", upfront = false, percent = true, text = "ES/s", baseCost = 0, totalCost = 0, baseCostNoMult = 0, finalBaseCost = 0 },
 	}
 
-	if not skillModList:Flag(skillCfg, "HasNoCost") then
+	-- 1.0: "Inherently Triggered Skills and Supports which had 0 Mana Cost now have no Cost. Previously this caused sources of
+	-- added costs (Mana, Life cost, Rage) to apply to these Triggered Skills." A skill whose level has no cost table has no
+	-- Cost, so added costs do not apply to it (unless something gives it a base cost).
+	local inherentNoCost = not activeSkill.activeEffect.grantedEffectLevel.cost and not activeSkill.skillTypes[SkillType.ReservationBecomesCost]
+	if inherentNoCost then
+		for _, resource in ipairs(costs.order) do
+			if skillModList:Override(skillCfg, "Base"..resource.."CostOverride") then
+				inherentNoCost = false
+			end
+		end
+	end
+	if not skillModList:Flag(skillCfg, "HasNoCost") and not inherentNoCost then
 		--Support cost multipliers are calculated first and rounded down after 4 digits
 		local mult = floor(skillModList:More(skillCfg, "SupportManaMultiplier"), 4)
 		-- First pass to calculate base costs. Used for cost conversion (e.g. Petrified Blood)
