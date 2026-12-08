@@ -2191,7 +2191,7 @@ return {
 		reqStr = 0,
 		reqDex = 0,
 		reqInt = 100,
-		Tier = 3,
+		Tier = 5,
 		naturalMaxLevel = 20,
 	},
 	["Metadata/Items/Gems/SkillGemEarthquake"] = {
@@ -3840,9 +3840,10 @@ return {
 			spell = true,
 			area = true,
 			lightning = true,
+			payoff = true,
 		},
 		gemType = "Spell",
-		tagString = "AoE, Lightning",
+		tagString = "AoE, Lightning, Payoff",
 		reqStr = 0,
 		reqDex = 0,
 		reqInt = 100,
@@ -6451,7 +6452,7 @@ return {
 		reqStr = 0,
 		reqDex = 0,
 		reqInt = 100,
-		Tier = 5,
+		Tier = 3,
 		naturalMaxLevel = 20,
 	},
 	["Metadata/Items/Gems/SkillGemPerfectStrike"] = {
@@ -11164,7 +11165,7 @@ return {
 		reqStr = 0,
 		reqDex = 100,
 		reqInt = 0,
-		Tier = 9,
+		Tier = 5,
 		naturalMaxLevel = 20,
 	},
 	["Metadata/Items/Gems/SkillGemWarBanner"] = {
@@ -17945,7 +17946,7 @@ return {
 		reqStr = 0,
 		reqDex = 100,
 		reqInt = 0,
-		Tier = 5,
+		Tier = 9,
 		naturalMaxLevel = 20,
 	},
 	["Metadata/Items/Gems/SkillGemCracklingPalm"] = {

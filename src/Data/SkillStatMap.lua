@@ -605,6 +605,11 @@ return function(mod, flag, skill)
 	mod("Speed", "BASE", nil, ModFlag.Attack),
 	div = 1000,
 },
+["skill_minimum_use_time_ms"] = {
+	-- 1.0: travel skills with a minimum use time
+	skill("minimumUseTime", nil),
+	div = 1000,
+},
 ["warcry_speed_+%"] = {
 	mod("WarcrySpeed", "INC", nil, 0, KeywordFlag.Warcry),
 },

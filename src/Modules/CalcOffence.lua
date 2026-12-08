@@ -1529,7 +1529,15 @@ function calcs.offence(env, actor, activeSkill)
 			skillModList:NewMod("Damage", "MORE", 100, "Far Shot", bor(ModFlag.Attack, ModFlag.Projectile), { type = "DistanceRamp", ramp = {{10, -0.2}, {25, 0}, {70, 0.6}} })
 		end
 		if skillModList:Flag(skillCfg, "NoAdditionalProjectiles") then
-			output.ProjectileCount = 1
+			-- The skill's own base projectile count still applies (e.g. Ice Shot's 7 Shards)
+			local ownBase = 0
+			local ownSource = activeSkill.activeEffect.grantedEffect.modSource
+			for _, value in ipairs(skillModList:Tabulate("BASE", skillCfg, "ProjectileCount")) do
+				if value.mod.source == ownSource then
+					ownBase = ownBase + value.value
+				end
+			end
+			output.ProjectileCount = m_max(ownBase, 1)
 		else
 			local projBase = skillModList:Sum("BASE", skillCfg, "ProjectileCount") + 2 * skillModList:Sum("BASE", skillCfg, "TwoAdditionalProjectilesChance") / 100 + skillModList:Sum("BASE", skillCfg, "SurpassingProjectileChance") / 100
 			local projMore = skillModList:More(skillCfg, "ProjectileCount")
@@ -3168,6 +3176,11 @@ function calcs.offence(env, actor, activeSkill)
 				output.Speed = output.Speed * totemActionSpeed
 				output.CastRate = output.Speed
 			end
+			if skillData.minimumUseTime and skillData.minimumUseTime > 0 then
+				-- 1.0: some travel skills have a minimum use time that attack speed cannot go below
+				output.Speed = m_min(output.Speed, 1 / skillData.minimumUseTime)
+				output.CastRate = output.Speed
+			end
 			if globalOutput.Cooldown then
 				output.Cooldown = globalOutput.Cooldown
 				if not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") then
@@ -3865,6 +3878,10 @@ function calcs.offence(env, actor, activeSkill)
 
 			-- Condition:AncestrallyBoosted * AncestralBoostEffect (e.g. Fist of War III)
 			local ancestrallyBoostedMoreDamageMulti = skillModList:Sum("BASE", cfg, "AncestralBoostMoreDamage") / 100
+			if activeSkill.skillTypes[SkillType.HasUsageCondition] then
+				-- 1.0: Ancestral spirits cannot use skills with a usage condition (such as a Glory requirement)
+				ancestrallyBoostedMoreDamageMulti = 0
+			end
 
 			globalOutput.FistOfWarCooldown = skillModList:Sum("BASE", cfg, "FistOfWarCooldown") or 0
 			if skillModList:Flag(cfg, "AncestralEmpowerment") and activeSkill.skillTypes[SkillType.Slam] and not activeSkill.skillTypes[SkillType.Vaal] and not activeSkill.skillTypes[SkillType.OtherThingUsesSkill] then
