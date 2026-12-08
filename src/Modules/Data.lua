@@ -1258,6 +1258,14 @@ for _, base in pairs(data.itemBases) do
 	end
 end
 
+-- 1.0 base renames: keep pre-1.0 base names loading as hidden aliases (old builds, pasted items)
+for oldName, newName in pairs({ ["Sword Spear"] = "Bladed Spear" }) do
+	if data.itemBases[newName] and not data.itemBases[oldName] then
+		data.itemBases[oldName] = copyTable(data.itemBases[newName])
+		data.itemBases[oldName].hidden = true
+	end
+end
+
 -- Build lists of item bases, separated by type
 data.itemBaseLists = { }
 for name, base in pairs(data.itemBases) do
