@@ -744,7 +744,7 @@ trapSkill({
 		statSet("Gas Cloud", { attack = true, area = true, trap = true, duration = true }, nil, {
 			{ "active_skill_base_area_of_effect_radius", 16 },
 			{ "base_skill_effect_duration", 8000 },
-		}, { "is_area_damage" }, { mod("PoisonChance", "BASE", 100) }),
+		}, { "is_area_damage" }, { mod("PoisonChance", "BASE", 100), skill("gasCloudPoison", true) }),
 		unknownStatSet("Explosion", { attack = true, area = true, trap = true }),
 	},
 })
@@ -1611,7 +1611,7 @@ previewSkill({
 	spec = { manaPerSecond = costAt(9, 18.8) },
 	statSets = {
 		groundDotStatSet(9, "Soul Extraction", "base_chaos_damage_to_deal_per_minute", 18.1, { spell = true, area = true }, { }),
-		groundDotStatSet(9, "Against a target with Decay", "base_chaos_damage_to_deal_per_minute", 18.1 + 334.5, { spell = true, area = true }, { }),
+		groundDotStatSet(9, "Against a target with Decay", "base_chaos_damage_to_deal_per_minute", 18.1 + 334.5, { spell = true, area = true }, { }, "EnemyDecaying", "An enemy affected by Decay"),
 	},
 })
 skills["SoulExtractionPlayer"].skillTypes[SkillType.Attack] = nil

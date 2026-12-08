@@ -1575,6 +1575,8 @@ return {
 	{ label = "Chance to Blind", { format = "{0:mod:1}%", { modName = "BlindChance", modType = "BASE", cfg = "skill" }, }, },
 	{ label = "Chance to Daze", { format = "{0:mod:1}%", { modName = "DazeChance", modType = "BASE", cfg = "skill" }, }, },
 	{ label = "Chance to Rearm", haveOutput = "HazardRearmChance", { format = "{2:mod:1}%", { modName = "HazardRearmChance", modType = "BASE", cfg = "skill"}, }, },
+	{ label = "Aftershock Chance", haveOutput = "AftershocksPerUse", { format = "{2:output:AftershockChance}%", { modName = { "AftershockChance", "AftershockChanceIncPer250msAttackTime" }, cfg = "skill" }, }, },
+	{ label = "Aftershock DPS Mult", haveOutput = "AftershocksPerUse", { format = "x {3:output:AftershockDpsMultiplier}", { breakdown = "AftershockDpsMultiplier" }, { modName = { "AftershockCount", "AftershockDamage" }, cfg = "skill" }, }, },
 	{ label = "Inc. Quiver Effect", { format = "{0:mod:1}%", { modName="EffectOfBonusesFromQuiver", modType= "INC", cfg = "skill" }, }, },
 	{ label = "Inc. Item Quantity", { format = "{0:mod:1}%", { modName = "LootQuantity", modType = "INC", cfg = "skill" }, }, },
 	{ label = "IIQ for Normal Mobs", haveOutput = "LootQuantityNormalEnemies", { format = "{0:output:LootQuantityNormalEnemies}%", { modName = { "LootQuantityNormalEnemies", "LootQuantity" } }, }, },

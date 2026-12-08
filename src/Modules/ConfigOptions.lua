@@ -837,6 +837,30 @@ local configSettings = {
 		modList:NewMod("Condition:WhirlwindBuffLightning", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 		enemyModList:NewMod("Condition:Shocked", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
+	-- 1.0 calc mechanics (official 1.0 notes, package mech)
+	{ label = "Ancestral Jade Hulk:", ifSkill = "Ancestral Spirits" },
+	{ var = "ancestralJadeHulkWarcry", type = "check", label = "Buffed by the Jade Hulk's Warcry?", ifSkill = "Ancestral Spirits", tooltip = "The Ancestral Jade Hulk's Warcry grants allies 25% Surpassing chance for Slams to cause Aftershocks.", apply = function(val, modList, enemyModList)
+		modList:NewMod("AftershockChance", "BASE", 25, "Ancestral Jade Hulk", { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "Combat" })
+	end },
+	{ label = "Volt:", ifSkill = "Volt" },
+	{ var = "voltVoltaicCharge", type = "count", label = "Voltaic Charge expended (if not max):", ifSkill = "Volt", tooltip = "Volt grants 4 Voltaic Charge per metre travelled, up to 40.\nEach 10 Charge expended gives 10% of Damage as extra Lightning Damage, and each 40 gives the skill +1 Chain.\nLeave empty to assume the maximum.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:VoltaicCharge", "OVERRIDE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ label = "Spectral Volley:", ifSkill = "Spectral Volley" },
+	{ var = "spectralVolleySpectralProjectiles", type = "check", label = "Hits from Spectral Projectiles?", ifSkill = "Spectral Volley", tooltip = "Supported Skills deal 20% less Damage when fired from Spectral Projectiles.\nThe Skill's own Projectiles deal full Damage.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:SpectralProjectiles", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ label = "Rip:", ifSkill = "Rip" },
+	{ var = "ripBloodRemnantBuffs", type = "count", label = "# of collected Blood Remnant buffs:", ifSkill = "Rip", tooltip = "Each Blood Remnant collected gives 10% increased Life Regeneration rate for 8 seconds, up to a maximum of 100%.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:RipBloodRemnantBuff", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionEnemyDecaying", type = "check", label = "Is the enemy affected by Decay?", ifSkill = { "Soul Extraction", "Soul Rend", "Contagion", "Essence Drain", "Profane Ritual", "Decaying Hex" }, tooltip = "Decay is a Debuff inflicted by Chaos skills such as Contagion, Essence Drain, Profane Ritual and Decaying Hex.\nSoul Extraction and Soul Rend remove Decay from the enemy to deal massively increased Damage.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:EnemyDecaying", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+		enemyModList:NewMod("Condition:Decaying", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+	end },
+	{ var = "conditionEnemyEasyTarget", type = "check", label = "Is the enemy an Easy Target?", ifSkill = { "Punch Through", "Sitting Duck" }, tooltip = "Easy Target makes the next Projectile Attack Hit the enemy takes deal increased Damage equal to its magnitude.\nPunch Through applies it at 15%. Sitting Duck's magnitude is not known.", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Condition:EasyTarget", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+	end },
 	{ label = "Wind Dancer:", ifSkill = "Wind Dancer" },
 	{ var = "windDancerStacks", type = "countAllowZero", label = "# of Wind Dancer Stacks:", ifSkill = "Wind Dancer", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:WindDancerStacks", "BASE", val, "Config")
@@ -1049,6 +1073,10 @@ Huge sets the radius to 11.
 	end },
 	{ var = "buffArcaneSurge", type = "check", label = "Do you have Arcane Surge?", tooltip = "In addition to allowing any 'while you have Arcane Surge' modifiers to apply,\nthis will enable the Arcane Surge buff itself. (Grants 15% increased Cast Speed and 20% more Mana Regeneration rate, and lasts 8 seconds in 1.0)", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ArcaneSurge", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "buffGuard", type = "count", label = "Guard:", tooltip = "Guard is a temporary buff that takes Damage before your Life and Energy Shield.\nEnter how much Guard you have (for example from Vanguard: 10-66 Guard on Stun, 10-200 or 15-300 on Heavy Stun at gem levels 1-20).", apply = function(val, modList, enemyModList)
+		modList:NewMod("GuardAbsorbRate", "BASE", 100, "Guard", { type = "Condition", var = "Combat" })
+		modList:NewMod("GuardAbsorbLimit", "BASE", val, "Guard", { type = "Condition", var = "Combat" })
 	end },
 	-- 1.0: Spirit buffs that possess the player (stat lines in data.possessionSpiritStats)
 	{ var = "buffPossessedBySpirit", type = "list", label = "Possessed by a Spirit?", tooltip = "Spirit buffs from the Rite of Passage and other sources (1.0 values).\nItems that grant 'Possessed by Spirit of the ...' apply theirs automatically.\nThe periodic spirit summons and the Ox's reduced Slowing Potency are not calculated.", list = {{val=0,label="None"},{val="owl",label="Spirit of the Owl"},{val="serpent",label="Spirit of the Serpent"},{val="primate",label="Spirit of the Primate"},{val="bear",label="Spirit of the Bear"},{val="boar",label="Spirit of the Boar"},{val="ox",label="Spirit of the Ox"},{val="wolf",label="Spirit of the Wolf"},{val="stag",label="Spirit of the Stag"},{val="cat",label="Spirit of the Cat"}}, apply = function(val, modList, enemyModList)
@@ -2202,6 +2230,9 @@ Huge sets the radius to 11.
 	-- Section: Enemy Stats
 	{ section = "Enemy Stats", col = 2 },
 	{ var = "enemyLevel", type = "count", label = "Enemy Level:", tooltip = "This overrides the default enemy level used to estimate your hit, ^x33FF77evade ^7chance, and damage reduction.\n\nThe maximum level for normal enemies and all bosses is 85.\n\nThe default level of normal enemies and bosses scales with player level unless manually set.\n\nThe default and minimum level for pinnacle bosses and uber pinnacle bosses is 82." },
+	{ var = "enemyPower", type = "count", label = "Enemy Power:", tooltip = "Overrides the enemy's Monster Power, used by stats that scale per enemy Power.\nBosses otherwise count as 20 Power.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:EnemyPower", "OVERRIDE", val, "Config")
+	end },
 	{ var = "conditionEnemyRareOrUnique", type = "check", label = "Is the enemy Rare?", ifFlag = {"CanCull","CritCanCull"}, tooltip = "The enemy will automatically be considered to be Unique if they are a Boss.\nUsed to set base Culling Strike Threshold.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:RareOrUnique", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
