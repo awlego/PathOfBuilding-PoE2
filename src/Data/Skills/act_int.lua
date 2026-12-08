@@ -13850,7 +13850,7 @@ skills["KillingPalmPlayer"] = {
 	baseTypeName = "Killing Palm",
 	icon = "Art/2DArt/SkillIcons/MonkKillingPalm.dds",
 	color = 3,
-	description = "Dash to an enemy and Strike them, Culling enemies if their life is low enough and performing additional dashing Strikes to other Cullable targets in range if your target was Culled. Each enemy killed by this strike grants a Power Charge, with higher Rarity monsters granting additional Charges. Enemies around you that can be Culled will be highlighted.",
+	description = "Dash to an enemy and Strike them, Culling enemies if their life is low enough and performing additional dashing Strikes to other Cullable targets in range if your target was Culled. Each enemy killed by this strike grants a Power Charge, with higher Rarity monsters granting additional Charges. Enemies around you that can be Culled will be highlighted. 1.0 patch notes: Dashes and Strikes 2-4 additional valid targets at gem levels 1-20 (the additional dashes hit other enemies, so the single-target DPS is unchanged).",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.GeneratesCharges] = true, [SkillType.Palm] = true, },
 	weaponTypes = {
 		["Staff"] = true,
@@ -17887,7 +17887,7 @@ skills["SiphoningStrikePlayer"] = {
 	baseTypeName = "Siphoning Strike",
 	icon = "Art/2DArt/SkillIcons/MonkSiphoningStrike.dds",
 	color = 3,
-	description = "Dash to a target and Strike them with your Quarterstaff. If the target is Shocked, Consume their Shock to release a Lightning shockwave around the target and grant you a Power Charge. This skill cannot be Ancestrally Boosted.",
+	description = "Dash to a target and Strike them with your Quarterstaff. If the target is Shocked, Consume their Shock to release a Lightning shockwave around the target and grant you a Power Charge. This skill cannot be Ancestrally Boosted. 1.0 patch notes: Shock consumption damage now scales more with gem levels (the new values were not given).",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Lightning] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.SkillConsumesShock] = true, [SkillType.GeneratesCharges] = true, [SkillType.CannotSpiritStrike] = true, },
 	weaponTypes = {
 		["Staff"] = true,

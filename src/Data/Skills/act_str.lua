@@ -3257,7 +3257,7 @@ skills["WolfCrossSlashPlayer"] = {
 	baseTypeName = "Cross Slash",
 	icon = "Art/2DArt/SkillIcons/DruidCrossSlash.dds",
 	color = 1,
-	description = "Shapeshift into a Werewolf and leap backwards as you gouge the ground with both claws. Enemies can be Hit separately by both gouges. Hitting a Marked enemy with both gouges will Activate the Mark and cause an additional shockwave. Ice Fragments will be pulled into the location where the gouges cross and explode. immediately. This skill can be used while using other skills to interrupt them.",
+	description = "Shapeshift into a Werewolf and leap backwards as you gouge the ground with both claws. Enemies can be Hit separately by both gouges. Hitting a Marked enemy with both gouges will Activate the Mark and cause an additional shockwave. Ice Fragments will be pulled into the location where the gouges cross and explode. immediately. This skill can be used while using other skills to interrupt them. 1.0 patch notes: now gains more damage from gem levels than previously (the new values were not given).",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Melee] = true, [SkillType.Shapeshift] = true, [SkillType.Wolf] = true, [SkillType.Cooldown] = true, [SkillType.CanCancelActions] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, },
 	weaponTypes = {
 		["Talisman"] = true,
@@ -14417,7 +14417,7 @@ skills["OilBarragePlayer"] = {
 	baseTypeName = "Oil Barrage",
 	icon = "Art/2DArt/SkillIcons/DruidElectricSpittle.dds",
 	color = 1,
-	description = "Shapeshift into a Wyvern and spit Oil at enemies, creating Oil Ground where the Projectiles land. Consumes Power Charges if possible to instead Channel a sustained barrage of electrified Oil that does not create Oil Ground. Projectiles are fired in sequence, allowing multiple Projectiles to Hit the same target.",
+	description = "Shapeshift into a Wyvern and spit Oil at enemies, creating Oil Ground where the Projectiles land. Consumes Power Charges if possible to instead Channel a sustained barrage of electrified Oil that does not create Oil Ground. Projectiles are fired in sequence, allowing multiple Projectiles to Hit the same target. 1.0 patch notes: you cannot gain Power Charges while using Empowered Oil Barrage.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Projectile] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.Damage] = true, [SkillType.Area] = true, [SkillType.RangedAttack] = true, [SkillType.Channel] = true, [SkillType.Shapeshift] = true, [SkillType.Wyvern] = true, [SkillType.ConsumesCharges] = true, [SkillType.SkillConsumesPowerChargesOnUse] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.Sustained] = true, },
 	weaponTypes = {
 		["Talisman"] = true,
@@ -18401,7 +18401,7 @@ skills["StampedePlayer"] = {
 	baseTypeName = "Stampede",
 	icon = "Art/2DArt/SkillIcons/BruteStampede.dds",
 	color = 1,
-	description = "Charges forward, cracking the earth and leaving a patch of Jagged Ground with every footstep. At the end of your charge, a massive leaping Slam damages enemies and causes all nearby patches of Jagged Ground to explode, damaging enemies standing on them. Once you begin your charge, the use speed of this Skill is affected by movement speed instead of Attack speed.",
+	description = "Charges forward, cracking the earth and leaving a patch of Jagged Ground with every footstep. At the end of your charge, a massive leaping Slam damages enemies and causes all nearby patches of Jagged Ground to explode, damaging enemies standing on them. Once you begin your charge, the use speed of this Skill is affected by movement speed instead of Attack speed. 1.0 patch notes: the windup before running is about 70% shorter and no longer scales with Attack Speed (PoB shows the average Hit, not the use time).",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Slam] = true, [SkillType.Travel] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.Duration] = true, [SkillType.Jumping] = true, [SkillType.Totemable] = true, },
 	weaponTypes = {
 		["One Hand Mace"] = true,
@@ -19114,7 +19114,7 @@ skills["ThrashingVinesPlayer"] = {
 	baseTypeName = "Thrashing Vines",
 	icon = "Art/2DArt/SkillIcons/DruidAwakenedForest.dds",
 	color = 1,
-	description = "Spur the growth of huge vines, which emerge randomly within the target area. The vines crash to the ground then retreat, targeting nearby enemies if possible.",
+	description = "Spur the growth of huge vines, which emerge randomly within the target area. The vines crash to the ground then retreat, targeting nearby enemies if possible. 1.0 patch notes: the interval at which vines lock onto nearby targets now scales with cast speed modifiers.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Damage] = true, [SkillType.Area] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Sustained] = true, [SkillType.GamepadDeflectable] = true, [SkillType.Cascadable] = true, [SkillType.Plant] = true, [SkillType.Physical] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.Trappable] = true, [SkillType.Nature] = true, },
 	castTime = 1,
 	qualityStats = {

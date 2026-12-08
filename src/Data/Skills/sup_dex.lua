@@ -4048,7 +4048,7 @@ skills["SupportPoisonPlayerThree"] = {
 }
 skills["SupportPoisonSpores"] = {
 	name = "Poison Spores",
-	description = "Supports Plant Skills which Hit enemies. Supported Skills Trigger Toxic Pustule on Hitting an enemy.",
+	description = "Supports Plant Skills which Hit enemies. Supported Skills Trigger Toxic Pustule on Hitting an enemy. 1.0 patch notes: Pustules grow as the target takes damage from the Poison, restricted by the maximum number of Poisons, rather than predicting it when applied.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.OR, SkillType.Plant, SkillType.AND, },

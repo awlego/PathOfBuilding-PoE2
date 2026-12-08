@@ -1000,7 +1000,7 @@ skills["CullTheWeakPlayer"] = {
 	baseTypeName = "Cull the Weak",
 	icon = "Art/2DArt/SkillIcons/FrenziedLungeSkillIcon.dds",
 	color = 2,
-	description = "Dash to an enemy and run them through, Culling enemies if their life is low enough. If this Attack kills at least one enemy, it grants you a Frenzy Charge, with higher Rarity monsters granting additional Charges. Enemies around you that can be Culled will be highlighted.",
+	description = "Dash to an enemy and run them through, Culling enemies if their life is low enough. If this Attack kills at least one enemy, it grants you a Frenzy Charge, with higher Rarity monsters granting additional Charges. Enemies around you that can be Culled will be highlighted. 1.0 patch notes: now strikes additional targets on successfully Culling an enemy (no target count was given).",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.MeleeSingleTarget] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.GeneratesCharges] = true, },
 	weaponTypes = {
 		["Spear"] = true,
@@ -3906,7 +3906,7 @@ skills["IceTippedArrowsPlayer"] = {
 	baseTypeName = "Ice-Tipped Arrows",
 	icon = "Art/2DArt/SkillIcons/RangerShearingBolts.dds",
 	color = 2,
-	description = "Ready your active Bow or Spear, Empowering your next Repeatable Bow or Projectile Spear Attacks to Convert Physical Damage to Cold Damage and Trigger Ice Fragments on Hit. This Skill's cooldown can be bypassed by expending a Frenzy Charge. Cannot Empower Sustained Skills.",
+	description = "Ready your active Bow or Spear, Empowering your next Repeatable Bow or Projectile Spear Attacks to Convert Physical Damage to Cold Damage and Trigger Ice Fragments on Hit. This Skill's cooldown can be bypassed by expending a Frenzy Charge. Cannot Empower Sustained Skills. 1.0 patch notes: Ice Fragments can only trigger once per enemy per skill use.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Duration] = true, [SkillType.ModifiesNextSkill] = true, [SkillType.Cooldown] = true, [SkillType.ConsumesCharges] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Buff] = true, [SkillType.EmpowersOtherSkill] = true, [SkillType.SkillConsumesFrenzyChargesOnUse] = true, [SkillType.UsableWhileMounted] = true, [SkillType.Cooldown] = true, [SkillType.CannotChain] = true, [SkillType.CannotTerrainChain] = true, [SkillType.GroundTargetedProjectile] = true, [SkillType.ProjectileNoCollision] = true, },
 	weaponTypes = {
 		["Bow"] = true,
@@ -6217,7 +6217,7 @@ skills["RainOfArrowsPlayer"] = {
 	baseTypeName = "Rain of Arrows",
 	icon = "Art/2DArt/SkillIcons/RangerRainOfArrowsSkill.dds",
 	color = 2,
-	description = "Fire a hail of arrows into the air, causing them to rain from above. Consumes a Frenzy Charge to fire more arrows.",
+	description = "Fire a hail of arrows into the air, causing them to rain from above. Consumes a Frenzy Charge to fire more arrows. 1.0 patch notes: fires Arrows more frequently when consuming a Frenzy Charge (no rate was given).",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.Rain] = true, [SkillType.Area] = true, [SkillType.ProjectileSpeed] = true, [SkillType.ProjectileNumber] = true, [SkillType.ConsumesCharges] = true, [SkillType.UsableWhileMoving] = true, [SkillType.SkillConsumesFrenzyChargesOnUse] = true, [SkillType.ProjectileNoCollision] = true, [SkillType.Sustained] = true, [SkillType.Bow] = true, [SkillType.GroundTargetedProjectile] = true, [SkillType.MirageArcherCanUse] = true, },
 	weaponTypes = {
 		["Bow"] = true,
@@ -9350,7 +9350,7 @@ skills["ToxicDomainPlayer"] = {
 	baseTypeName = "Toxic Domain",
 	icon = "Art/2DArt/SkillIcons/RangerToxicDomain.dds",
 	color = 2,
-	description = "Create an area of Toxic Bloom on the ground around you. While in the Bloom, you have increased Skill costs, Regenerate Life, and your Projectile Attacks attach a Toxic Pustule, which can be Poisoned. Pustules will Detonate after a duration or when enough Poison has been applied, dealing more damage based on the stored Poison damage and applying Poison in an area around it.",
+	description = "Create an area of Toxic Bloom on the ground around you. While in the Bloom, you have increased Skill costs, Regenerate Life, and your Projectile Attacks attach a Toxic Pustule, which can be Poisoned. Pustules will Detonate after a duration or when enough Poison has been applied, dealing more damage based on the stored Poison damage and applying Poison in an area around it. 1.0 patch notes: Pustules no longer predict the Poison damage the target would take; they grow as the target takes damage from that Poison, which is restricted by the maximum number of Poisons, and modifiers to Poison damage taken make them grow faster. Plant skills are Overgrown when performed from within Toxic Bloom (Configuration: \"Is your Plant Skill Overgrown?\").",
 	skillTypes = { [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Chaos] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Buff] = true, [SkillType.Cooldown] = true, [SkillType.Attack] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.Physical] = true, [SkillType.Plant] = true, },
 	weaponTypes = {
 		["Bow"] = true,
@@ -9557,7 +9557,7 @@ skills["ToxicGrowthPlayer"] = {
 	baseTypeName = "Toxic Growth",
 	icon = "Art/2DArt/SkillIcons/RangerPoisonBloomSkill.dds",
 	color = 2,
-	description = "Fire a rain of Toxic Pustules into the air. The Pustules deal damage on impact, then Detonate after a delay. They can also be Poisoned, causing them to Detonate faster and more violently.",
+	description = "Fire a rain of Toxic Pustules into the air. The Pustules deal damage on impact, then Detonate after a delay. They can also be Poisoned, causing them to Detonate faster and more violently. 1.0 patch notes: Pustules grow as the target takes damage from the Poison, restricted by the maximum number of Poisons, rather than predicting it when applied.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.Projectile] = true, [SkillType.Area] = true, [SkillType.Chaos] = true, [SkillType.Bow] = true, [SkillType.Limit] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.Rain] = true, [SkillType.GroundTargetedProjectile] = true, [SkillType.Barrageable] = true, [SkillType.AttackInPlace] = true, [SkillType.Plant] = true, [SkillType.MirageArcherCanUse] = true, },
 	weaponTypes = {
 		["Bow"] = true,
