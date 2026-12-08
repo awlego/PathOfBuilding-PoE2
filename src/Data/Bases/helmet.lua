@@ -1041,7 +1041,7 @@ itemBases["Magus Tiara"] = {
 	tags = { armour = true, default = true, helmet = true, int_armour = true, },
 	implicitModTypes = { },
 	armour = { EnergyShield = 90, },
-	req = { level = 65, int = 91, },
+	req = { level = 61, int = 91, },
 }
 itemBases["Druidic Circlet"] = {
 	type = "Helmet",
@@ -1241,7 +1241,7 @@ itemBases["Runeforged Magus Tiara"] = {
 	tags = { armour = true, default = true, helmet = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
 	armour = { Ward = 282, },
-	req = { level = 65, int = 91, },
+	req = { level = 61, int = 91, },
 }
 itemBases["Runeforged Sandsworn Tiara"] = {
 	type = "Helmet",
@@ -2315,7 +2315,7 @@ itemBases["Death Mask"] = {
 	tags = { armour = true, default = true, dex_int_armour = true, helmet = true, },
 	implicitModTypes = { },
 	armour = { Evasion = 163, EnergyShield = 50, },
-	req = { level = 65, dex = 50, int = 50, },
+	req = { level = 61, dex = 50, int = 50, },
 }
 itemBases["Oak Mask"] = {
 	type = "Helmet",
@@ -2485,7 +2485,7 @@ itemBases["Runeforged Death Mask"] = {
 	tags = { armour = true, default = true, dex_int_armour = true, helmet = true, runeforged = true, },
 	implicitModTypes = { },
 	armour = { Ward = 282, },
-	req = { level = 65, dex = 50, int = 50, },
+	req = { level = 61, dex = 50, int = 50, },
 }
 itemBases["Runeforged Pariah Mask"] = {
 	type = "Helmet",

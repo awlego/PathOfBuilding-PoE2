@@ -142,7 +142,7 @@ itemBases["Conqueror Plate"] = {
 	implicit = "(30-40)% increased Stun Threshold",
 	implicitModTypes = { {  }, },
 	armour = { Armour = 496, MovementPenalty = 0.05, },
-	req = { level = 68, str = 121, },
+	req = { level = 67, str = 121, },
 }
 itemBases["Abyssal Cuirass"] = {
 	type = "Body Armour",
@@ -398,7 +398,7 @@ itemBases["Runeforged Conqueror Plate"] = {
 	implicit = "(30-40)% increased Stun Threshold",
 	implicitModTypes = { {  }, },
 	armour = { Armour = 595, MovementPenalty = 0.05, },
-	req = { level = 68, str = 121, },
+	req = { level = 67, str = 121, },
 }
 itemBases["Runeforged Abyssal Cuirass"] = {
 	type = "Body Armour",
@@ -701,7 +701,7 @@ itemBases["Exquisite Vest"] = {
 	tags = { armour = true, body_armour = true, default = true, dex_armour = true, },
 	implicitModTypes = { },
 	armour = { Evasion = 451, MovementPenalty = 0.03, },
-	req = { level = 65, dex = 121, },
+	req = { level = 61, dex = 121, },
 }
 itemBases["Mail Coat"] = {
 	type = "Body Armour",
@@ -956,7 +956,7 @@ itemBases["Runeforged Exquisite Vest"] = {
 	tags = { armour = true, body_armour = true, default = true, dex_armour = true, runeforged = true, },
 	implicitModTypes = { },
 	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 65, dex = 85, int = 85, },
+	req = { level = 61, dex = 85, int = 85, },
 }
 itemBases["Runeforged Mail Coat"] = {
 	type = "Body Armour",
@@ -1315,7 +1315,7 @@ itemBases["Havoc Raiment"] = {
 	tags = { armour = true, body_armour = true, default = true, int_armour = true, },
 	implicitModTypes = { },
 	armour = { EnergyShield = 138, MovementPenalty = 0.03, },
-	req = { level = 65, int = 121, },
+	req = { level = 61, int = 121, },
 }
 itemBases["Enlightened Robe"] = {
 	type = "Body Armour",
@@ -1570,7 +1570,7 @@ itemBases["Runeforged Havoc Raiment"] = {
 	tags = { armour = true, body_armour = true, default = true, int_armour = true, runeforged = true, },
 	implicitModTypes = { },
 	armour = { Ward = 430, MovementPenalty = 0.03, },
-	req = { level = 65, int = 121, },
+	req = { level = 61, int = 121, },
 }
 itemBases["Runeforged Enlightened Robe"] = {
 	type = "Body Armour",
@@ -1910,7 +1910,7 @@ itemBases["Heroic Armour"] = {
 	implicit = "+(60-80) to maximum Life",
 	implicitModTypes = { { "resource", "life" }, },
 	armour = { Armour = 273, Evasion = 248, MovementPenalty = 0.04, },
-	req = { level = 65, str = 67, dex = 67, },
+	req = { level = 61, str = 67, dex = 67, },
 }
 itemBases["Tournament Mail"] = {
 	type = "Body Armour",
@@ -2189,7 +2189,7 @@ itemBases["Runeforged Heroic Armour"] = {
 	implicit = "+(60-80) to maximum Life",
 	implicitModTypes = { { "resource", "life" }, },
 	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 65, str = 67, dex = 67, },
+	req = { level = 61, str = 67, dex = 67, },
 }
 itemBases["Runeforged Tournament Mail"] = {
 	type = "Body Armour",
@@ -2539,7 +2539,7 @@ itemBases["Revered Vestments"] = {
 	implicit = "+1% to all Maximum Elemental Resistances",
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, },
 	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
-	req = { level = 65, str = 67, int = 67, },
+	req = { level = 61, str = 67, int = 67, },
 }
 itemBases["Corvus Mantle"] = {
 	type = "Body Armour",
@@ -2550,7 +2550,7 @@ itemBases["Corvus Mantle"] = {
 	implicit = "+(20-30) to Spirit",
 	implicitModTypes = { {  }, },
 	armour = { Armour = 273, EnergyShield = 76, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, int = 67, },
+	req = { level = 67, str = 67, int = 67, },
 }
 itemBases["Zenith Vestments"] = {
 	type = "Body Armour",
@@ -2774,7 +2774,7 @@ itemBases["Runeforged Revered Vestments"] = {
 	implicit = "+1% to all Maximum Elemental Resistances",
 	implicitModTypes = { { "cold_resistance", "elemental_resistance", "fire_resistance", "lightning_resistance", "elemental", "fire", "cold", "lightning", "resistance" }, },
 	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 65, str = 67, int = 67, },
+	req = { level = 61, str = 67, int = 67, },
 }
 itemBases["Runeforged Corvus Mantle"] = {
 	type = "Body Armour",
@@ -2785,7 +2785,7 @@ itemBases["Runeforged Corvus Mantle"] = {
 	implicit = "+(20-30) to Spirit",
 	implicitModTypes = { {  }, },
 	armour = { Ward = 430, MovementPenalty = 0.04, },
-	req = { level = 68, str = 67, int = 67, },
+	req = { level = 67, str = 67, int = 67, },
 }
 itemBases["Runeforged Zenith Vestments"] = {
 	type = "Body Armour",

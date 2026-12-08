@@ -608,7 +608,7 @@ itemBases["Runeforged Engraved Bracers"] = {
 	tags = { armour = true, default = true, dex_armour = true, gloves = true, runeforged = true, },
 	implicitModTypes = { },
 	armour = { Evasion = 133, Ward = 35, },
-	req = { level = 65, dex = 80, },
+	req = { level = 61, dex = 80, },
 }
 itemBases["Runeforged Refined Bracers"] = {
 	type = "Gloves",
@@ -1162,7 +1162,7 @@ itemBases["Ornate Gauntlets"] = {
 	tags = { armour = true, default = true, gloves = true, str_dex_armour = true, },
 	implicitModTypes = { },
 	armour = { Armour = 89, Evasion = 81, },
-	req = { level = 65, str = 44, dex = 44, },
+	req = { level = 61, str = 44, dex = 44, },
 }
 itemBases["Ironmail Gauntlets"] = {
 	type = "Gloves",
@@ -1292,7 +1292,7 @@ itemBases["Runeforged Ornate Gauntlets"] = {
 	tags = { armour = true, default = true, gloves = true, runeforged = true, str_dex_armour = true, },
 	implicitModTypes = { },
 	armour = { Ward = 141, },
-	req = { level = 65, str = 44, dex = 44, },
+	req = { level = 61, str = 44, dex = 44, },
 }
 itemBases["Runeforged Zealot Gauntlets"] = {
 	type = "Gloves",
@@ -1895,7 +1895,7 @@ itemBases["Runeforged Utility Wraps"] = {
 	tags = { armour = true, default = true, dex_int_armour = true, gloves = true, runeforged = true, },
 	implicitModTypes = { },
 	armour = { Ward = 141, },
-	req = { level = 65, dex = 44, int = 44, },
+	req = { level = 61, dex = 44, int = 44, },
 }
 itemBases["Runeforged Adorned Wraps"] = {
 	type = "Gloves",

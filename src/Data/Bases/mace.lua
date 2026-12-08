@@ -74,8 +74,8 @@ itemBases["Construct Hammer"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, vaal_basetype = true, weapon = true, },
-	implicit = "40% chance to Daze on Hit",
-	implicitModTypes = { {  }, },
+	implicit = "Slam Skills have 25% chance to create Jagged Ground",
+	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 31, PhysicalMax = 38, CritChanceBase = 5, AttackRateBase = 1.3, Range = 13, },
 	req = { level = 36, str = 65, },
 }
@@ -86,7 +86,7 @@ itemBases["Morning Star"] = {
 	tags = { default = true, karui_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicit = "(15-20)% chance to inflict Sundered Armour when Hitting Enemies with Fully Broken Armour",
 	implicitModTypes = { { "attack" }, },
-	weapon = { PhysicalMin = 33, PhysicalMax = 49, CritChanceBase = 6.5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 33, PhysicalMax = 49, CritChanceBase = 6.5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 45, str = 80, },
 }
 itemBases["Jade Club"] = {
@@ -94,7 +94,7 @@ itemBases["Jade Club"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, karui_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicit = "Always Hits",
+	implicit = "Gain 1 Glory when you kill an Enemy",
 	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 31, PhysicalMax = 51, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 49, str = 87, },
@@ -124,7 +124,7 @@ itemBases["Torment Club"] = {
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
 	weapon = { PhysicalMin = 44, PhysicalMax = 73, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
-	req = { level = 65, str = 114, },
+	req = { level = 61, str = 114, },
 }
 itemBases["Runemastered Torment Club"] = {
 	type = "One Hand Mace",
@@ -245,7 +245,8 @@ itemBases["Runeforged Marching Mace"] = {
 	hidden = true,
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, runeforged = true, weapon = true, },
-	implicitModTypes = { },
+	implicit = "Empowered Slams have (20-25)% chance to cause an Aftershock",
+	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 46, PhysicalMax = 96, CritChanceBase = 7.5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 65, str = 114, },
 }
@@ -255,7 +256,7 @@ itemBases["Bandit Mace"] = {
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 45, PhysicalMax = 61, CritChanceBase = 5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { PhysicalMin = 45, PhysicalMax = 61, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 59, str = 104, },
 }
 itemBases["Structured Hammer"] = {
@@ -364,7 +365,7 @@ itemBases["Runeforged Morning Star"] = {
 	socketLimit = 3,
 	tags = { default = true, karui_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { FireMin = 90, FireMax = 134, CritChanceBase = 6.5, AttackRateBase = 1.45, Range = 13, },
+	weapon = { FireMin = 90, FireMax = 134, CritChanceBase = 6.5, AttackRateBase = 1.35, Range = 13, },
 	req = { level = 65, str = 114, },
 }
 itemBases["Flanged Mace"] = {
@@ -410,8 +411,8 @@ itemBases["Fortified Hammer"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicit = "40% chance to Daze on Hit",
-	implicitModTypes = { {  }, },
+	implicit = "Slam Skills have 25% chance to create Jagged Ground",
+	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 60, PhysicalMax = 73, CritChanceBase = 5, AttackRateBase = 1.3, Range = 13, },
 	req = { level = 79, str = 163, },
 }
@@ -430,7 +431,7 @@ itemBases["Akoyan Club"] = {
 	quality = 20,
 	socketLimit = 3,
 	tags = { default = true, karui_basetype = true, mace = true, one_hand_weapon = true, onehand = true, weapon = true, },
-	implicit = "Always Hits",
+	implicit = "Gain 1 Glory when you kill an Enemy",
 	implicitModTypes = { { "attack" }, },
 	weapon = { PhysicalMin = 46, PhysicalMax = 76, CritChanceBase = 5, AttackRateBase = 1.4, Range = 13, },
 	req = { level = 78, str = 163, },
@@ -555,8 +556,8 @@ itemBases["Giant Maul"] = {
 	socketLimit = 4,
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 89, PhysicalMax = 134, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
-	req = { level = 65, str = 114, },
+	weapon = { PhysicalMin = 89, PhysicalMax = 134, CritChanceBase = 5, AttackRateBase = 1, Range = 15, },
+	req = { level = 61, str = 114, },
 }
 itemBases["Snakewood Greathammer"] = {
 	type = "Two Hand Mace",
@@ -575,7 +576,7 @@ itemBases["Blacksmith Maul"] = {
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Crushes Enemies on Hit",
 	implicitModTypes = { { "physical" }, },
-	weapon = { PhysicalMin = 70, PhysicalMax = 95, CritChanceBase = 5, AttackRateBase = 1.05, Range = 15, },
+	weapon = { PhysicalMin = 70, PhysicalMax = 95, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 48, str = 86, },
 }
 itemBases["Zealot Greathammer"] = {
@@ -788,7 +789,7 @@ itemBases["Massive Greathammer"] = {
 	socketLimit = 4,
 	tags = { default = true, mace = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 111, PhysicalMax = 150, CritChanceBase = 5, AttackRateBase = 1, Range = 15, },
+	weapon = { PhysicalMin = 111, PhysicalMax = 150, CritChanceBase = 5, AttackRateBase = 1.1, Range = 15, },
 	req = { level = 77, str = 163, },
 }
 itemBases["Tawhoan Greatclub"] = {

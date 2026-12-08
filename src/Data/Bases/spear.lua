@@ -99,7 +99,7 @@ itemBases["Seaglass Spear"] = {
 	tags = { default = true, karui_basetype = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw",
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 29, PhysicalMax = 53, CritChanceBase = 7, AttackRateBase = 1.6, Range = 15, },
+	weapon = { PhysicalMin = 29, PhysicalMax = 53, CritChanceBase = 7.5, AttackRateBase = 1.55, Range = 15, },
 	req = { level = 51, str = 29, dex = 71, int = 50, },
 }
 itemBases["Sword Spear"] = {
@@ -129,8 +129,8 @@ itemBases["Helix Spear"] = {
 	tags = { default = true, one_hand_weapon = true, onehand = true, spear = true, weapon = true, },
 	implicit = "Grants Skill: Spear Throw",
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 37, PhysicalMax = 68, CritChanceBase = 5, AttackRateBase = 1.55, Range = 15, },
-	req = { level = 65, str = 36, dex = 89, },
+	weapon = { PhysicalMin = 37, PhysicalMax = 68, CritChanceBase = 5, AttackRateBase = 1.6, Range = 15, },
+	req = { level = 61, str = 36, dex = 89, },
 }
 itemBases["Steelhead Spear"] = {
 	type = "Spear",
