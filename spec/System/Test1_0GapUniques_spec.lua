@@ -147,6 +147,15 @@ describe("Test1_0GapUniques", function()
 		assert.are.near(output.AverageHit * 0.5 * 0.3, output.OverkillSplashDamage, 0.01)
 	end)
 
+	it("grants Olroth's Resolve's Guard from Runic Ward", function()
+		build.configTab.input.customMods = "+1000 to Runic Ward\nLose 50% of Current Runic Ward when Effect ends to gain 200% of that amount as Guard for 10 seconds"
+		recalc()
+		local output = build.calcsTab.mainOutput
+		assert.is_true(output.Ward > 0)
+		assert.are.equals(100, output.sharedGuardAbsorbRate)
+		assert.are.near(output.Ward, output.sharedGuardAbsorb, 1)
+	end)
+
 	it("makes Hinekora's Sight's Attack Critical Hits Inevitable", function()
 		local raw = findRaw("Hinekora's Sight")
 		local item = new("Item"):Item("Rarity: UNIQUE\n" .. raw)

@@ -2764,8 +2764,16 @@ local specialModList = {
 	["poison you inflict is necrotic"] = { flag("PoisonCanStack"), mod("PoisonStacks", "OVERRIDE", math.huge) }, -- Splinter of Lorrata: Necrotic Poisons ignore the Poison limit
 	["ignore strength requirement of main hand weapon"] = { flag("IgnoreMainHandWeaponStrRequirement") }, -- Treefingers
 	["life recovery from flasks can overflow maximum life"] = { },
-	-- Olroth's Resolve: Guard from Runic Ward, as a % of current Runic Ward (no Guard pool for it yet)
-	["lose (%d+)%% of current runic ward when effect ends to gain (%d+)%% of that amount as guard for %d+ seconds"] = function(lose, _, gain) return { mod("GuardFromRunicWardOnFlaskEnd", "BASE", tonumber(lose) * tonumber(gain) / 100) } end,
+	-- Olroth's Resolve: Guard of (lose x gain)% of current Runic Ward (taken as maximum). It lasts 10 seconds after the
+	-- Effect ends; PoB applies flask lines while the flask is active, which stands in for that window
+	["lose (%d+)%% of current runic ward when effect ends to gain (%d+)%% of that amount as guard for %d+ seconds"] = function(lose, _, gain)
+		local percent = tonumber(lose) * tonumber(gain) / 100
+		return {
+			mod("GuardFromRunicWardOnFlaskEnd", "BASE", percent),
+			mod("GuardAbsorbRate", "BASE", 100),
+			mod("GuardAbsorbLimit", "BASE", 1, { type = "PercentStat", stat = "Ward", percent = percent }),
+		}
+	end,
 	["gain (%d+) glory per second during life flask effect"] = function(num) return { mod("GloryPerSecond", "BASE", num, { type = "Condition", var = "UsingLifeFlask" }) } end, -- Meginord's Girdle; Glory is not tracked
 	["gain %d+ rage when a life flask ends if you have at least (%d+) strength"] = function(num) return { flag("Condition:CanGainRage", { type = "StatThreshold", stat = "Str", threshold = num }) } end, -- Meginord's Girdle
 	["(%d+)%% less life flask recovery"] = function(num) return { mod("FlaskLifeRecovery", "MORE", -num) } end, -- Reverie
