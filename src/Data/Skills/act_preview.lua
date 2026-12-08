@@ -2207,10 +2207,13 @@ end
 --   Smoke Cloak = Shroud ("Cloak yourself in shadow"; listed between Shock and Awe and Slicing Winds),
 --   Blind Fury = Blood Rage (the Chinese name links to poe2db's Blood_Rage page).
 -- "Exsanguinate" is poe2db's guess for a Chinese name that is not Exsanguinate's Chinese name; it sorts between
--- Ethereal Knives and Fire Trap. That skill's English name is unknown, so nothing is added for it.
+-- Ethereal Knives and Fire Trap. The official English notes name it Eviscerate (see the p12/classes block at the end).
 -- The rest are new here. Sources: poe2db.tw gem pages and vaal.tools/release-1-0 (Act 5 podcast and Duelist footage).
 -- Lacerate and Cobra Lash are named by the game data (poe2db ActiveSkills pages carry the same Chinese names
--- as the notes). Gladiator's Prowess, Sand Surge and Shock and Awe are translated names with nothing else known.
+-- as the notes). The official English notes have no Lacerate: its Chinese name (破空斩) sorts between Intimidate and
+-- Molten Forge, where the official list has only Jagged Edge, so the gem is shown as Jagged Edge (id kept). Sand Surge
+-- (流沙冲击, between Sand Scour and Scrap Collector) is officially Sandblast. Gladiator's Prowess and Shock and Awe are
+-- official names with nothing else known.
 do
 	-- Rain of Steel (level 13; poe2db.tw and vaal.tools, Munich Duelist footage 0:49): Cost 41 Mana, Attack Speed 50% of
 	-- base, Attack Damage 282%, Requires 40 Glory. Fires 18 Projectiles in a 9 by 3 metre storm, impact radius 0.8 metres.
@@ -2251,12 +2254,12 @@ do
 		description = "Coalesce the shadows around you to protect you from harm. While active, any Darkness that you consume will be converted into Guard." .. P2DB .. "level 14: Reservation 60 Spirit, Requires Level 58. Gain 10 Guard per Darkness consumed; Guard duration is 4 seconds. Darkness is not modelled, so this only reserves Spirit.)",
 	})
 
-	-- Lacerate and Cobra Lash: in the game files (poe2db ActiveSkills pages), with no gem tooltip anywhere
+	-- Jagged Edge (Lacerate in the game files) and Cobra Lash: in the game files (poe2db ActiveSkills pages), with no gem tooltip anywhere
 	previewSkill({
-		id = "LaceratePlayer", name = "Lacerate", color = 1,
+		id = "LaceratePlayer", name = "Jagged Edge", color = 1,
 		weaponTypes = { ["One Hand Sword"] = true, ["Two Hand Sword"] = true, ["One Hand Axe"] = true, ["Two Hand Axe"] = true },
 		types = { SkillType.Area, SkillType.Melee, SkillType.Physical, SkillType.AttackInPlace },
-		description = "Slashes twice, releasing waves of force that damage enemies they hit. Enemies in the middle of the slashes can be hit by both. The slashes will have a chance to inflict Bleeding in Blood Stance, or have a wider angle in Sand Stance. Can be used with Axes and Swords. (Preview: the game files' description (poe2db.tw ActiveSkills); no tooltip with numbers has been shown, so it can't be calculated yet.)",
+		description = "Slashes twice, releasing waves of force that damage enemies they hit. Enemies in the middle of the slashes can be hit by both. The slashes will have a chance to inflict Bleeding in Blood Stance, or have a wider angle in Sand Stance. Can be used with Axes and Swords. (Preview: the game files' description of Lacerate (poe2db.tw ActiveSkills), the skill the Chinese 1.0 notes list where the official English notes list Jagged Edge. The official notes put Jagged Edge under the Shadow, so the name match and the Axe/Sword requirement may be wrong. No tooltip with numbers has been shown, so it can't be calculated yet.)",
 		spec = { mana = 0 },
 		statSets = { unknownStatSet("Slashes", { attack = true, melee = true, area = true }) },
 	})
@@ -2268,15 +2271,15 @@ do
 		statSets = { unknownStatSet("Cobra Lash", { attack = true, projectile = true }) },
 	})
 
-	-- Named only, by a translation in the patch notes. Neither their kind nor their numbers are known.
+	-- Named only in the patch notes. Neither their kind nor their numbers are known.
 	for _, def in ipairs({
-		{ "GladiatorsProwessPlayer", "Gladiator's Prowess", "a Chinese name (it sorts between Freezing Trap and Grim Bargain)" },
-		{ "SandSurgePlayer", "Sand Surge", "a Chinese name that the monster skill Sandblast also has, so it may be called Sandblast (it sorts between Sand Scour and Scrap Collector)" },
-		{ "ShockAndAwePlayer", "Shock and Awe", "a Chinese name (it sorts between Shadow Extraction and Shroud)" },
+		{ "GladiatorsProwessPlayer", "Gladiator's Prowess", "New Class: The Duelist" },
+		{ "SandblastPlayer", "Sandblast", "New Class: The Duelist; the Chinese notes' name is the monster skill Sandblast's" },
+		{ "ShockAndAwePlayer", "Shock and Awe", "New Class: The Duelist" },
 	}) do
 		previewSkill({
 			id = def[1], name = def[2], color = 4, weaponTypes = nil, types = { },
-			description = "(Preview: named only in the 1.0 patch notes, as a translation of " .. def[3] .. ". What it does has not been shown.)",
+			description = "(Preview: named only in the official 1.0 patch notes (" .. def[3] .. "). What it does has not been shown.)",
 			spec = { mana = 0 },
 			statSets = { unknownStatSet(def[2], { }) },
 		})
@@ -2552,7 +2555,7 @@ skills["SupportVampirismPlayer"].description = skills["SupportVampirismPlayer"].
 -- aoeah) for the preview gems above that still have no numbers. Almost none of them has been shown anywhere, so most
 -- stay as they are. What was found is applied here and in sup_dex.lua (Charge Inhibitor, Perfection, Tasalio's Rhythm).
 do
-	-- Lacerate: poe2db.tw's ActiveSkills page now ends its description with the default stance
+	-- Jagged Edge (Lacerate): poe2db.tw's ActiveSkills page now ends its description with the default stance
 	skills["LaceratePlayer"].description = skills["LaceratePlayer"].description:gsub("Can be used with Axes and Swords%.", "Can be used with Axes and Swords. You are in Blood Stance by default.")
 
 	-- Break Endurance and Break Posture: "re-enabled" and "can now be obtained again" (Support Gem Changes). PoB's export
@@ -2862,6 +2865,27 @@ for _, def in ipairs({
 		spec = { mana = 0, cooldown = def[4] },
 		statSets = { statSet(def[2], { }, nil, { }, { }, { def[7] }) },
 	})
+end
+
+------------------------------------------------------------------- p12/classes: official 1.0 notes, name-only new skills
+-- New skills the official English 1.0.0 notes (pathofexile2.com/community/post/683, "New Class" and "Other New Skills")
+-- list that no tooltip, footage or game-file entry has shown. Like Gladiator's Prowess above: a gem with one numberless
+-- stat set, disabled with a "Preview:" reason. Eviscerate is the Chinese notes' 剔骨 (poe2db guessed "Exsanguinate"); the
+-- other four are not in the Chinese notes at all.
+for _, def in ipairs({
+	{ "EvisceratePlayer", "Eviscerate", 4, { }, "New Class: The Duelist" },
+	{ "SkewerPlayer", "Skewer", 4, { }, "New Class: The Duelist" },
+	{ "VipersBitePlayer", "Viper's Bite", 4, { }, "New Class: The Shadow" },
+	{ "WeaversTrapPlayer", "Weaver's Trap", 4, { }, "New Class: The Shadow" },
+	{ "SpiritsOfSoleraiPlayer", "Spirits of Solerai", 3, { SkillType.Persistent }, "Other New Skills: a new Sorceress Persistent Skill" },
+}) do
+	previewSkill({
+		id = def[1], name = def[2], color = def[3], weaponTypes = nil, types = def[4],
+		description = "(Preview: named only in the official 1.0 patch notes (" .. def[5] .. "). What it does has not been shown.)",
+		spec = { mana = 0 },
+		statSets = { unknownStatSet(def[2], { }) },
+	})
+	skills[def[1]].skillTypes[SkillType.Attack] = nil
 end
 
 end

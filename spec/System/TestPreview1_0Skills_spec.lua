@@ -1,28 +1,24 @@
--- The 1.0.0 patch notes' "Added a new Skill" list (Data/Skills/act_preview.lua + Data/GemsPreview.lua, section
--- "1.0 patch notes: new active skills"). Every listed name must be a selectable gem that computes without error.
+-- The official 1.0.0 patch notes' new-skill lists ("New Class: The Duelist", "New Class: The Shadow", "Other New Skills";
+-- Data/Skills/act_preview.lua + Data/GemsPreview.lua). Every listed name must be a selectable gem that computes without error.
 describe("TestPreview1_0Skills", function()
 	before_each(function()
 		newBuild()
 	end)
 
-	-- The notes' names are translations. These are gems under GGG's English name (see act_preview.lua for the reasoning).
-	local translated = {
-		["Blade of Thunder"] = "Blade Conduit",
-		["Blade Blast"] = "Blade Plunge",
-		["Blind Fury"] = "Blood Rage",
-		["Bloodsoaked Blade"] = "Bloodied Blade",
-		["Echoing Strike"] = "Echoing Strikes",
-		["Scavenge"] = "Scrap Collector",
-		["Smoke Cloak"] = "Shroud",
-	}
 	local listed = {
-		"Arcane Parry", "Blade of Thunder", "Blade of Night", "Blade Blast", "Blade Vortex", "Blind Fury", "Bloodsoaked Blade",
-		"Charged Slash", "Cloak of Darkness", "Cluster Trap", "Cobra Lash", "Concussive Trap", "Contingency Plan", "Cyclone",
-		"Detonate", "Duplicity", "Earthrend", "Echoing Strike", "Eclipse", "Electrocution Trap", "Engage", "Ethereal Knives",
-		"Exsanguinate", "Fire Trap", "Freezing Trap", "Gladiator's Prowess", "Grim Bargain", "Haemorrhage", "Intimidate",
-		"Lacerate", "Molten Forge", "Null Trap", "Perforate", "Pestilent Volley", "Poison Trap", "Rain of Steel", "Rending Dash",
-		"Sand Scour", "Sand Surge", "Scavenge", "Seething Metal", "Shadow Assault", "Shadow Extraction", "Shock and Awe",
-		"Smoke Cloak", "Slicing Winds", "Soul Extraction", "Viper Strike", "Whirling Blades", "Whispers of the Damned", "Worldcutter",
+		-- The Duelist
+		"Arcane Parry", "Blade Conduit", "Blade Plunge", "Bloodied Blade", "Charged Slash", "Cyclone", "Earthrend",
+		"Echoing Strikes", "Engage", "Eviscerate", "Gladiator's Prowess", "Haemorrhage", "Intimidate", "Perforate",
+		"Rain of Steel", "Rending Dash", "Sand Scour", "Sandblast", "Seething Metal", "Slicing Winds", "Shock and Awe",
+		"Skewer", "Worldcutter",
+		-- The Shadow
+		"Blade of Night", "Blade Vortex", "Cloak of Darkness", "Cluster Trap", "Cobra Lash", "Concussive Trap",
+		"Contingency Plan", "Detonate", "Duplicity", "Eclipse", "Electrocution Trap", "Ethereal Knives", "Fire Trap",
+		"Freezing Trap", "Grim Bargain", "Jagged Edge", "Nightmare", "Null Trap", "Pestilent Volley", "Poison Trap",
+		"Scrap Collector", "Shadow Assault", "Shadow Extraction", "Shroud", "Viper's Bite", "Viper Strike", "Weaver's Trap",
+		"Whirling Blades", "Whispers of the Damned",
+		-- Other New Skills
+		"Molten Forge", "Blood Rage", "Spirits of Solerai", "Soul Extraction",
 	}
 
 	local function gemByName(name)
@@ -34,9 +30,9 @@ describe("TestPreview1_0Skills", function()
 	end
 
 	it("has a gem for every new skill in the patch notes", function()
-		assert.are.equals(51, #listed)
+		assert.are.equals(56, #listed)
 		for _, name in ipairs(listed) do
-			local gem = gemByName(translated[name] or name)
+			local gem = gemByName(name)
 			assert.is_not_nil(gem, name)
 			assert.is_not_nil(data.skills[gem.grantedEffectId], name)
 		end
@@ -44,7 +40,7 @@ describe("TestPreview1_0Skills", function()
 
 	it("computes every new skill without error", function()
 		for _, name in ipairs(listed) do
-			local gem = gemByName(translated[name] or name)
+			local gem = gemByName(name)
 			newBuild()
 			build.skillsTab:PasteSocketGroup(gem.name .. " 13/0  1")
 			runCallback("OnFrame")
@@ -90,9 +86,10 @@ describe("TestPreview1_0Skills", function()
 	end)
 
 	it("disables the parts with no numbers, with a Preview reason", function()
-		for _, name in ipairs({ "Lacerate", "Cobra Lash", "Gladiator's Prowess", "Sand Surge", "Shock and Awe" }) do
+		for _, name in ipairs({ "Jagged Edge", "Cobra Lash", "Gladiator's Prowess", "Sandblast", "Shock and Awe", "Eviscerate", "Skewer",
+			"Viper's Bite", "Weaver's Trap", "Spirits of Solerai" }) do
 			newBuild()
-			-- Lacerate needs a Sword or Axe
+			-- Jagged Edge needs a Sword or Axe
 			build.itemsTab:CreateDisplayItemFromRaw("New Item\nShortsword\nQuality: 0")
 			build.itemsTab:AddDisplayItem()
 			runCallback("OnFrame")
