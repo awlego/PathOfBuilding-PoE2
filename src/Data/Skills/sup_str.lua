@@ -4297,12 +4297,12 @@ skills["SupportFreshClipPlayerTwo"] = {
 }
 skills["SupportHaemocrystalsPlayer"] = {
 	name = "Haemocrystals",
-	description = "Supports Attack Skills you use yourself which can cause Damaging Hits. Supported Skills Consume Bleeding on Hit to create explosive blood-filled crystals, but cannot themselves inflict Bleeding. Cannot Support Skills which already Consume Bleeding.",
+	description = "Supports Attack Skills you use yourself which can cause Damaging Hits. Hitting a Bleeding enemy with Supported Skills Triggers the creation of explosive blood-filled crystals, which follow Shard rules and have a base radius of 1.5 metres. Supported Skills cannot themselves inflict Bleeding.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, },
-	addSkillTypes = { SkillType.SkillConsumesBleeding, SkillType.SupportedByHaemoCrystals, },
-	excludeSkillTypes = { SkillType.SkillConsumesBleeding, SkillType.SupportedByHaemoCrystals, SkillType.NOT, SkillType.AND, SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
+	addSkillTypes = { SkillType.SupportedByHaemoCrystals, },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
 	gemFamily = { "Haemocrystals",},
 	ignoreMinionTypes = true,
 	levels = {
@@ -4333,7 +4333,7 @@ skills["TriggeredHaemocrystalsPlayer"] = {
 	name = "Haemocrystals",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	description = "Deal Physical Damage in an Area based on a percentage of the expected Damage of the Consumed Bleeding.",
+	description = "Shard Skill. Deal Physical Damage in a 1.5 metre radius based on a percentage of the expected Damage of the Bleeding on the enemy Hit.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Damage] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
