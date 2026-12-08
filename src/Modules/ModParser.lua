@@ -3651,7 +3651,12 @@ local specialModList = {
 	-- 1.0 ascendancy changes (predicted tree): Forced Outcome's roll-down penalty, and lines PoB has nothing to model with
 	["inevitable critical hits have (%d+)%% less critical damage bonus for each time you failed to critically hit"] = function(num) return { mod("InevitableCritBonusLessPerFail", "MAX", num) } end,
 	["skills can store up to %a+ their maximum glory"] = { }, -- twice / double (official 1.0 wording)
-	["summon (%d+) additional infernal hounds"] = { },
+	-- Loyal Pack (1.0): raises the Infernal Hound limit of Summon Infernal Hound (Data/Minions.lua SummonedHellhound)
+	["summon (%d+) additional infernal hounds"] = function(num) return { mod("ActiveInfernalHoundLimit", "BASE", num) } end,
+	-- The Mhacha's Gift: each additional Owl Feather expended (config) gives Primal Bounty more Empowerment effect
+	["dodging can expend up to (%d+) owl feathers, granting primal bounty (%d+)%% more empowerment effect per additional feather expended"] = function(num, _, more) return {
+		mod("BuffEffect", "MORE", tonumber(more), { type = "SkillName", skillName = "Primal Bounty" }, { type = "Multiplier", var = "AdditionalOwlFeathersExpended", limit = tonumber(num) }),
+	} end,
 	["gain the benefits of bonded modifiers on runes and idols"] = {
 		flag("CanUseBonded"),
 	},

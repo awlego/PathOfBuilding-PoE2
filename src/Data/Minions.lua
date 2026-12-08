@@ -430,6 +430,7 @@ minions["SummonedHellhound"] = {
 	attackRange = 10,
 	accuracy = 1,
 	critChance = 5,
+	limit = "ActiveInfernalHoundLimit", -- 1.0 preview: Loyal Pack summons 2 additional Infernal Hounds
 	baseMovementSpeed = 37,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -438,6 +439,7 @@ minions["SummonedHellhound"] = {
 	},
 	skillList = {
 		"MinionMelee",
+		"InfernalHoundInstabilityMinion", -- 1.0 preview: Command: Instability (act_preview.lua, asctree block)
 	},
 	modList = {
 		-- MonsterNoDropsOrExperience [monster_no_drops_or_experience = 1]

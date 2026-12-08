@@ -559,6 +559,7 @@ return {
 		{ format = "{1:output:FireDot}", { breakdown = "FireDot" }, },
 		{ format = "{1:output:ChaosDot}", { breakdown = "ChaosDot" }, },
 	},
+	{ label = "Blood Boils", haveOutput = "BloodBoilsOnEnemy", { format = "{0:output:BloodBoilsOnEnemy}", { breakdown = "BloodBoilsOnEnemy" }, }, },
 	{ label = "Skill DoT DPS", { format = "{1:output:TotalDotCalcSection}", { breakdown = "TotalDot" }, }, },
 } }
 } },
