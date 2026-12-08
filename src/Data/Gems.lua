@@ -11979,7 +11979,7 @@ return {
 		reqStr = 0,
 		reqDex = 100,
 		reqInt = 0,
-		Tier = 14,
+		Tier = 4, -- 1.0 preview: Tier 4 (was 14)
 		naturalMaxLevel = 20,
 	},
 	["Metadata/Items/Gems/SkillGemReapersInvocation"] = {

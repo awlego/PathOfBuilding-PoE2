@@ -1330,7 +1330,7 @@ skills["BarkskinPlayer"] = {
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.Duration] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
-		{ "barkskin_armour_to_gain_as_%_of_energy_shield_lost_to_enemy_hits", 0.25, {  } },
+		{ "barkskin_armour_to_gain_as_%_of_energy_shield_lost_to_enemy_hits", 0.75, {  } },
 	},
 	altQualityStats = {
 		{ "active_skill_quality_duration_+%_final", 1, {  } },
