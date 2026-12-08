@@ -6798,7 +6798,7 @@ skills["SupportManaFlarePlayer"] = {
 	support = true,
 	requireSkillTypes = { SkillType.Spell, SkillType.Damage, SkillType.AND, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
 	addSkillTypes = { },
-	excludeSkillTypes = { SkillType.SkillGrantedBySupport, },
+	excludeSkillTypes = { SkillType.SkillGrantedBySupport, SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
 	gemFamily = { "ManaFlare",},
 	ignoreMinionTypes = true,
 	levels = {
@@ -7159,7 +7159,7 @@ skills["SupportMusterPlayer"] = {
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
 				["support_varied_troops_damage_+%_final_per_different_persistent_ominion"] = {
-					mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "SkillType", skillType = SkillType.CreatesUndeadMinion }, { type = "Multiplier", actor = "parent", var = "PersistentMinionTypes" }) }),
+					mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", actor = "parent", var = "PersistentUndeadMinionTypes" }) }, 0, 0, { type = "SkillType", skillType = SkillType.CreatesUndeadMinion }),
 				},
 			},
 			baseFlags = {
@@ -7232,7 +7232,8 @@ skills["SupportMysticismPlayerTwo"] = {
 					mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism II" }),
 				},
 				["mysticism_buff_effect_+%"] = {
-					mod("BuffEffect", "INC", nil),
+					-- Only the Mysticism buff itself (CalcPerform reads <BuffName>Effect per buff)
+					mod("MysticismIIEffect", "INC", nil),
 				},
 			},
 			baseFlags = {
@@ -7462,6 +7463,11 @@ skills["SupportPracticalMagicPlayer"] = {
 			label = "Practical Magic I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_stunning_magic_grant_spell_damage_+%_buff_on_heavy_stunning"] = {
+					mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "Condition", var = "HeavyStunnedEnemyRecently" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Practical Magic" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -8401,6 +8407,15 @@ skills["SupportThrillOfTheKillPlayer"] = {
 			label = "Thrill of the Kill I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				-- 1.0: applies to all damage, not only Attacks
+				["support_thrill_of_the_kill_buff_grant_%_added_lightning_attack_damage"] = {
+					mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "ThrillOfTheKillActive" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Thrill of the Kill" }),
+				},
+				["support_thrill_of_the_kill_buff_shock_chance_+%"] = {
+					mod("EnemyShockChance", "INC", nil, 0, 0, { type = "Condition", var = "ThrillOfTheKillActive" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Thrill of the Kill" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -8433,6 +8448,15 @@ skills["SupportThrillOfTheKillPlayerTwo"] = {
 			label = "Thrill of the Kill II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				-- 1.0: applies to all damage, not only Attacks
+				["support_thrill_of_the_kill_buff_grant_%_added_lightning_attack_damage"] = {
+					mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "ThrillOfTheKillActive" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Thrill of the Kill" }),
+				},
+				["support_thrill_of_the_kill_buff_shock_chance_+%"] = {
+					mod("EnemyShockChance", "INC", nil, 0, 0, { type = "Condition", var = "ThrillOfTheKillActive" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Thrill of the Kill" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {

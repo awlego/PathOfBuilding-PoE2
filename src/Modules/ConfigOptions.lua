@@ -716,14 +716,17 @@ local configSettings = {
 	{ var = "summonReaperConsumeRecently", type = "check", label = "Reaper Consumed recently?", ifSkill = "Summon Reaper", includeTransfigured = true, apply = function(val, modList, enemyModList)
 		modList:NewMod("SkillData", "LIST", { key = "enable", value = true }, "Config", { type = "SkillId", skillId = "ReaperConsumeMinionForBuff" })
 	end },
+	{ label = "Practical Magic I:", ifSkill = "Practical Magic I" },
+	{ var = "practicalMagicHeavyStunRecently", type = "check", label = "Heavy Stunned an enemy in the past 8s?", ifSkill = "Practical Magic I", tooltip = "Heavy Stunning an enemy with the Supported Skill grants 15% more Spell Damage for 8 seconds.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:HeavyStunnedEnemyRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ label = "Thirst for Blood:", ifSkill = "Thirst for Blood" },
 	{ var = "nearbyBleedingEnemies", type = "count", label = "# of Nearby Bleeding Enemies:", ifSkill = "Thirst for Blood", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:NearbyBleedingEnemies", "BASE", val, "Config" )
 	end },
-	{ label = "Thrill of the Kill II:", ifSkill = "Thrill of the Kill II" },
-	{ var = "thrillOfTheKillIIBuffActive", type = "check", label = "Recently Culled a Shocked Enemy?", ifSkill = "Thrill of the Kill II", tooltip = "While the buff is active (8 seconds after Culling a Shocked enemy with a Supported Skill):\n  Attacks Gain 25% of Damage as Lightning Damage\n  +40% increased chance to Shock", apply = function(val, modList, enemyModList)
-		modList:NewMod("DamageGainAsLightning", "BASE", 25, "Config", ModFlag.Attack)
-		modList:NewMod("EnemyShockChance", "INC", 40, "Config")
+	{ label = "Thrill of the Kill:", ifSkill = { "Thrill of the Kill I", "Thrill of the Kill II" } },
+	{ var = "thrillOfTheKillIIBuffActive", type = "check", label = "Recently Culled a Shocked Enemy?", ifSkill = { "Thrill of the Kill I", "Thrill of the Kill II" }, tooltip = "While the buff is active (8 seconds after Culling a Shocked enemy with a Supported Skill):\n  Gain 25% of Damage as Lightning Damage\n  Thrill of the Kill II: +40% increased chance to Shock", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:ThrillOfTheKillActive", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ label = "Tornado Shot:", ifSkill = "Tornado Shot" },
 	{ var = "tornadoShotSecondaryHitChance", type = "count", label = "% chance for second proj to hit:", tooltip = "Override to the percent chance for the secondary projectiles to hit, default of 60% or 80% with helm enchant. (20% per secondary projectile)", ifSkill = "Tornado Shot", apply = function(val, modList, enemyModList)
