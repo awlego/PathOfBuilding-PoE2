@@ -1425,6 +1425,15 @@ Huge sets the radius to 11.
 	{ var = "conditionInfusionConsumedRecently", type = "check", label = "Infusion consumed recently?", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:InfusionConsumedRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "conditionCollectedFireInfusionRecently", type = "check", label = "Collected a Fire Infusion in the last 8s?", ifCond = "CollectedFireInfusionRecently", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:CollectedFireInfusionRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionCollectedColdInfusionRecently", type = "check", label = "Collected a Cold Infusion in the last 8s?", ifCond = "CollectedColdInfusionRecently", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:CollectedColdInfusionRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionCollectedLightningInfusionRecently", type = "check", label = "Collected a Lightning Infusion in the last 8s?", ifCond = "CollectedLightningInfusionRecently", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:CollectedLightningInfusionRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionInDodgeRoll", type = "check", label = "Are you in dodge roll?", ifCond = "InDodgeRoll", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:InDodgeRoll", "FLAG", true, "Config", { type = "Condition", var = "Combat" }, { type = "Condition", var ="CannotDodgeRoll", neg = true })
 	end },
