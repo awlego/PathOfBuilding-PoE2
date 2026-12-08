@@ -85,8 +85,6 @@ describe("TestInfiltrator", function()
 
 	it("parses every line except the mechanics PoB has no model for", function()
 		local textOnly = {
-			["Impales inflicted are Spectral"] = true,
-			["Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"] = true,
 			["Trigger Dart Traps when one of your Hazards detonate"] = true,
 			["20% of Damage from Hits is taken from your nearest Shade's Life before you"] = true,
 		}
@@ -187,6 +185,88 @@ describe("TestInfiltrator", function()
 		runCallback("OnFrame")
 		-- (the Bladed Trap's own Shrapnel Trap stays in it)
 		assert.is_true((build.calcsTab.mainOutput.ImpaleRotationSourceDPS or 0) < output.ImpaleRotationSourceDPS)
+	end)
+
+	-- Cluster Trap + Maligaro's Extraction with Target: Maligaro's Workshop (allocated first, so the path to The Grand
+	-- Heist runs through it)
+	local function workshopRotation()
+		build.characterLevel = 90
+		build.characterLevelAutoMode = false
+		local spec = selectInfiltrator()
+		alloc(spec, "Target: Maligaro's Workshop")
+		alloc(spec, "The Grand Heist")
+		alloc(spec, "Maligaro's Perfection")
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nBladed Trap\nQuality: 0")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Cluster Trap 20/0  1")
+		runCallback("OnFrame")
+		for index, group in ipairs(build.skillsTab.socketGroupList) do
+			if group.displayLabel == "Maligaro's Extraction" then
+				build.mainSocketGroup = index
+			end
+		end
+		build.buildFlag = true
+		runCallback("OnFrame")
+		return build.calcsTab.mainOutput
+	end
+
+	local function setConfig(var, value)
+		build.configTab.input[var] = value
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		return build.calcsTab.mainOutput
+	end
+
+	it("makes Impales Spectral with Target: Maligaro's Workshop: Chaos instead of Physical, plus a 60% explosion", function()
+		local output = workshopRotation()
+		assert.is_true(build.calcsTab.mainEnv.player.modDB:Flag(nil, "ImpalesAreSpectral"))
+		local spectral = output.ImpaleRotationImpaleDPS
+		assert.is_true(spectral > 0)
+		-- enemy Armour no longer reduces the Impales; enemy Chaos Resistance does
+		output = setConfig("enemyArmour", 100000)
+		assert.are.near(spectral, output.ImpaleRotationImpaleDPS, 0.001)
+		output = setConfig("enemyChaosResist", 50)
+		-- the added Chaos and the explosion are both halved (the Neurotoxin bonus shrinks with them)
+		assert.are.near(spectral / 2, output.ImpaleRotationImpaleDPS, spectral * 0.001)
+	end)
+
+	it("builds Neurotoxin from Extracting Spectral Impales, and applies it by the config", function()
+		local output = workshopRotation()
+		setConfig("enemyNeurotoxin", "NONE")
+		output = build.calcsTab.mainOutput
+		local none = output.ImpaleRotationImpaleDPS
+		assert.is_true(output.NeurotoxinUptime > 0 and output.NeurotoxinUptime < 100 * 5 / 17)
+		assert.are.near(100 / output.NeurotoxinBuildupPerSec, output.NeurotoxinTimeToFull, 0.001)
+		assert.are.near(5 / (output.NeurotoxinTimeToFull + 17) * 100, output.NeurotoxinUptime, 0.0001)
+		assert.are.equals(0, output.ImpaleRotationNeurotoxinDPS)
+
+		-- Average uptime (the default): a small bonus on the Spectral Impales' Chaos
+		output = setConfig("enemyNeurotoxin", nil)
+		assert.is_true(output.ImpaleRotationNeurotoxinDPS > 0)
+		assert.are.near(none + output.ImpaleRotationNeurotoxinDPS, output.ImpaleRotationImpaleDPS, 0.001)
+
+		-- Always: 20% increased Chaos damage taken and Immobilised, on the added Chaos only (the explosion is unscalable)
+		output = setConfig("enemyNeurotoxin", "ALWAYS")
+		local enemyDB = build.calcsTab.mainEnv.enemyDB
+		assert.is_true(enemyDB:Flag(nil, "Condition:Immobilised"))
+		assert.are.equals(20, enemyDB:Sum("INC", nil, "ChaosDamageTaken"))
+		assert.is_true(output.ImpaleRotationImpaleDPS > none * 1.05 and output.ImpaleRotationImpaleDPS < none * 1.2)
+		-- the added Chaos is 1 / 1.6 of an Impale's damage without the bonus, so 20% of it is 12.5% overall
+		assert.are.near(none * (1 + 0.2 / 1.6), output.ImpaleRotationImpaleDPS, none * 0.001)
+	end)
+
+	it("calculates Neurotoxin uptime from the Ailment Threshold", function()
+		local calcs = require("Modules.CalcBase")
+		local env = { enemyLevel = 1, enemyDB = new("ModDB") }
+		local output = { EnemyAilmentThreshold = 1000 }
+		-- 50 Chaos damage per second = 5% of the Threshold = 1% Neurotoxin per second: 100s to Immobilise
+		calcs.neurotoxin(env, output, nil, 50)
+		assert.are.near(1, output.NeurotoxinBuildupPerSec, 1e-9)
+		assert.are.near(100, output.NeurotoxinTimeToFull, 1e-9)
+		assert.are.near(5 / 117 * 100, output.NeurotoxinUptime, 1e-9)
+		calcs.neurotoxin(env, output, nil, 0)
+		assert.are.equals(0, output.NeurotoxinUptime)
 	end)
 
 	it("applies Stolen Sight only against a Blinded enemy", function()

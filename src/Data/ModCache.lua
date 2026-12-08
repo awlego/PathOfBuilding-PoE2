@@ -7229,7 +7229,7 @@ c["Chaos Inoculation"]={{[1]={flags=0,keywordFlags=0,name="Keystone",type="LIST"
 c["Chaos Resistance is doubled"]={{[1]={[1]={globalLimit=100,globalLimitKey="ChaosResistDoubledLimit",type="Multiplier",var="ChaosResistDoubled"},flags=0,keywordFlags=0,name="ChaosResist",type="MORE",value=100},[2]={flags=0,keywordFlags=0,name="Multiplier:ChaosResistDoubled",type="OVERRIDE",value=1}},nil}
 c["Chaos Resistance is zero"]={{[1]={flags=0,keywordFlags=0,name="ChaosResist",type="OVERRIDE",value=0}},nil}
 c["Chaos Skills have 40% increased Skill Effect Duration"]={{[1]={flags=0,keywordFlags=256,name="Duration",type="INC",value=40}},nil}
-c["Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"]={nil,"Chaos area damage dealt when Extracting Impales inflicts Neurotoxin "}
+c["Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"]={{[1]={flags=0,keywordFlags=0,name="ImpaleExtractionInflictsNeurotoxin",type="FLAG",value=true}},nil}
 c["Charms applied to you have 1% increased Effect per 10 Tribute"]={nil,"Charms applied to you have 1% increased Effect per 10 Tribute "}
 c["Charms applied to you have 10% increased Effect"]={{[1]={[1]={actor="player",type="ActorCondition"},flags=0,keywordFlags=0,name="CharmEffect",type="INC",value=10}},nil}
 c["Charms applied to you have 100% increased Effect per empty Charm slot"]={nil,"Charms applied to you have 100% increased Effect per empty Charm slot "}
@@ -8843,7 +8843,7 @@ c["Immunity to Freeze, Chill, Curses and Stuns during Effect"]={{[1]={[1]={type=
 c["Immunity to Ignite during Effect Removes Burning on use"]={{},"Ignite  Removes Burning on use "}
 c["Immunity to Poison during Effect"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=0,keywordFlags=0,name="PoisonImmune",type="FLAG",value=true}},nil}
 c["Immunity to Shock during Effect"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=0,keywordFlags=0,name="ShockImmune",type="FLAG",value=true}},nil}
-c["Impales inflicted are Spectral"]={nil,"Impales inflicted are Spectral "}
+c["Impales inflicted are Spectral"]={{[1]={flags=0,keywordFlags=0,name="ImpalesAreSpectral",type="FLAG",value=true}},nil}
 c["Impales inflicted are Spectral Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"]={nil,"Impales inflicted are Spectral Chaos area damage dealt when Extracting Impales inflicts Neurotoxin "}
 c["Impales inflicted on targets Pinned by you have 50% increased Magnitude"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Pinned"},flags=0,keywordFlags=0,name="ImpaleEffect",type="INC",value=50}},nil}
 c["Implicit Modifier magnitudes are doubled"]={{},nil}

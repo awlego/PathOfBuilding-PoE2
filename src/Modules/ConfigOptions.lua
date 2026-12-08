@@ -2060,6 +2060,13 @@ Huge sets the radius to 11.
 	{ var = "conditionEnemyImmobilised", type = "check", label = "Is the enemy Immobilised?", ifEnemyCond = "Immobilised", tooltip = "A target is immobilised if it cannot move, for example due to being Frozen, Pinned, Heavy Stunned, or Electrocuted.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Immobilised", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
+	{ var = "enemyNeurotoxin", type = "list", label = "Neurotoxin on the enemy:", ifFlag = "ImpaleExtractionInflictsNeurotoxin", defaultIndex = 1, list = {{val="AVERAGE",label="Average uptime"},{val="ALWAYS",label="Always"},{val="NONE",label="None"}}, tooltip = "Neurotoxin (Target: Maligaro's Workshop): Chaos area damage dealt when Extracting Impales builds\n1% Neurotoxin per 5% of the target's Ailment Threshold dealt. At 100% the target is Immobilised for\n5 seconds and takes 20% increased Chaos damage, then is immune to Neurotoxin for 12 seconds.\n\tAverage uptime: the 20% increased Chaos damage taken is weighted by the calculated uptime\n\t(in the Maligaro's Extraction Impale rotation, on the Spectral Impale damage it Extracts)\n\tAlways: the enemy is Immobilised and takes 20% increased Chaos damage\n\tNone: Neurotoxin is never applied", apply = function(val, modList, enemyModList)
+		if val == "ALWAYS" then
+			enemyModList:NewMod("Condition:Neurotoxin", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+			enemyModList:NewMod("Condition:Immobilised", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+			enemyModList:NewMod("ChaosDamageTaken", "INC", data.misc.NeurotoxinChaosDamageTakenInc, "Neurotoxin", { type = "Condition", var = "Effective" })
+		end
+	end },
 	{ var = "conditionEnemyPacified", type = "check", label = "Is the enemy Pacified?", ifSkill = "Pacify", tooltip = "Enemies are Pacified after 60% of Pacify's duration has expired", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Pacified", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },

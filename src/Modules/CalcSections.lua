@@ -744,6 +744,8 @@ return {
 	}, },
 	{ label = "Rotation Channelling", haveOutput = "ImpaleRotationDPS", { format = "{1:output:ImpaleRotationChannelPercent}%", { breakdown = "ImpaleRotationDPS" }, }, },
 	{ label = "Rotation Extracted", haveOutput = "ImpaleRotationDPS", { format = "{1:output:ImpaleRotationExtractedPercent}%", { breakdown = "ImpaleRotationDPS" }, }, },
+	{ label = "Neurotoxin Uptime", haveOutput = "NeurotoxinUptime", { format = "{1:output:NeurotoxinUptime}%", { breakdown = "NeurotoxinUptime" }, }, },
+	{ label = "Neurotoxin to 100%", haveOutput = "NeurotoxinUptime", { format = "{2:output:NeurotoxinTimeToFull}s", { breakdown = "NeurotoxinUptime" }, }, },
 	{ label = "Repeat Interval", haveOutput = "RepeatInterval", { format = "{3:output:RepeatInterval}s",
 		{ breakdown = "RepeatInterval" },
 		{ modName = "CooldownRecovery", cfg = "skill" },

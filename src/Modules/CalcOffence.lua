@@ -593,6 +593,34 @@ end
 ---@param env Env
 ---@param actor Actor
 ---@param activeSkill ActiveSkill
+-- Neurotoxin (predicted 1.0, from Infiltrator's Target: Maligaro's Workshop): Chaos damage from certain Hits builds 1%
+-- Neurotoxin per 5% of the target's Ailment Threshold dealt. At 100% the target is Immobilised for 5 seconds and takes
+-- 20% increased Chaos damage, then is immune for 12 seconds, so the uptime is 5 / (time to build + 5 + 12). Accumulated
+-- Neurotoxin is lost after 8 seconds without gaining any, which a steady rate of gain never reaches. Writes the
+-- Neurotoxin outputs; the "Neurotoxin on the enemy" config decides how the effect itself is applied
+function calcs.neurotoxin(env, output, breakdown, chaosDamagePerSec)
+	local threshold = output.EnemyAilmentThreshold or data.monsterAilmentThresholdTable[env.enemyLevel] * calcLib.mod(env.enemyDB, nil, "EnemyAilmentThreshold")
+	local buildupPerSec = threshold > 0 and chaosDamagePerSec / threshold * 100 * data.misc.NeurotoxinPerThresholdPercent or 0
+	local duration = data.misc.NeurotoxinImmobiliseDuration
+	local immune = data.misc.NeurotoxinImmuneDuration
+	local timeToFull = buildupPerSec > 0 and 100 / buildupPerSec or m_huge
+	output.NeurotoxinDamagePerSec = chaosDamagePerSec
+	output.NeurotoxinBuildupPerSec = buildupPerSec
+	output.NeurotoxinTimeToFull = timeToFull
+	output.NeurotoxinUptime = timeToFull < m_huge and duration / (timeToFull + duration + immune) * 100 or 0
+	if breakdown then
+		breakdown.NeurotoxinUptime = {
+			s_format("%.1f ^8(Chaos damage per second dealt when Extracting Impales)", chaosDamagePerSec),
+			s_format("/ %.1f ^8(enemy Ailment Threshold)", threshold),
+			s_format("x %d%% ^8(1%% Neurotoxin per 5%% of Ailment Threshold)", 100 * data.misc.NeurotoxinPerThresholdPercent),
+			s_format("= %.2f%% ^8(Neurotoxin per second)", buildupPerSec),
+			s_format("%.2fs ^8(time to reach 100%%)", timeToFull),
+			s_format("%ds Immobilised / (%.2fs + %ds + %ds immune)", duration, timeToFull, duration, immune),
+			s_format("= %.1f%% ^8(Neurotoxin uptime)", output.NeurotoxinUptime),
+		}
+	end
+end
+
 function calcs.offence(env, actor, activeSkill)
 	local modDB = actor.modDB
 	local enemyDB = actor.enemy.modDB
@@ -6294,15 +6322,25 @@ function calcs.offence(env, actor, activeSkill)
 			local impaleStoredDamage = baseStoredDamage * storedExpectedDamageModifier
 			local impaleHitDamageMod = impaleStoredDamage * impaleStacks  -- Source: https://www.reddit.com/r/pathofexile/comments/chgqqt/impale_and_armor_interaction/
 
+			-- Spectral Impales (Infiltrator's Target: Maligaro's Workshop, predicted 1.0) add Chaos damage instead of Physical
+			-- when Extracted, so enemy Chaos Resistance applies in place of Armour and Physical Damage Reduction, and they
+			-- also explode for unscalable Chaos damage equal to 60% of the stored damage
+			local spectral = skillModList:Flag(cfg, "ImpalesAreSpectral")
+			local impaleDamageType = spectral and "Chaos" or "Physical"
 			local enemyArmour = m_max(calcLib.val(enemyDB, "Armour"), 0)
-			local impaleArmourReduction = calcs.armourReductionF(enemyArmour, impaleHitDamageMod * output.PhysicalStoredCombinedAvg)
-			local impaleResist = m_min(m_max(0, enemyDB:Sum("BASE", nil, "PhysicalDamageReduction") + skillModList:Sum("BASE", cfg, "EnemyImpalePhysicalDamageReduction") + impaleArmourReduction), data.misc.EnemyPhysicalDamageReductionCap)
-			if skillModList:Flag(cfg, "IgnoreEnemyImpalePhysicalDamageReduction") then
-				impaleResist = 0
+			local impaleResist
+			if spectral then
+				impaleResist = calcResistForType("Chaos", cfg)
+			else
+				local impaleArmourReduction = calcs.armourReductionF(enemyArmour, impaleHitDamageMod * output.PhysicalStoredCombinedAvg)
+				impaleResist = m_min(m_max(0, enemyDB:Sum("BASE", nil, "PhysicalDamageReduction") + skillModList:Sum("BASE", cfg, "EnemyImpalePhysicalDamageReduction") + impaleArmourReduction), data.misc.EnemyPhysicalDamageReductionCap)
+				if skillModList:Flag(cfg, "IgnoreEnemyImpalePhysicalDamageReduction") then
+					impaleResist = 0
+				end
 			end
 			local impaleTakenCfg = { flags = ModFlag.Hit }
-			local impaleTaken = (1 + enemyDB:Sum("INC", impaleTakenCfg, "DamageTaken", "PhysicalDamageTaken", "ReflectedDamageTaken") / 100)
-								* enemyDB:More(impaleTakenCfg, "DamageTaken", "PhysicalDamageTaken", "ReflectedDamageTaken")
+			local impaleTaken = (1 + enemyDB:Sum("INC", impaleTakenCfg, "DamageTaken", impaleDamageType.."DamageTaken", "ReflectedDamageTaken") / 100)
+								* enemyDB:More(impaleTakenCfg, "DamageTaken", impaleDamageType.."DamageTaken", "ReflectedDamageTaken")
 			-- 1.0: Hits that can inflict Impale can never remove Impale, so only this skill's Hits with no chance to Impale
 			-- release the stored damage, unless the Impales are configured as removed by your other Hits
 			local impaleRemoveFraction = 1
@@ -6312,8 +6350,10 @@ function calcs.offence(env, actor, activeSkill)
 			local impaleDMGModifier = impaleHitDamageMod * (1 - impaleResist / 100) * impaleChance * impaleTaken * impaleRemoveFraction
 			-- 1.0: removing Impale from a Poisoned target explodes for the stored damage again, not affected by damage modifiers
 			local impaleExplosionModifier = 0
-			if enemyDB:Flag(nil, "Condition:Poisoned") then
-				impaleExplosionModifier = impaleHitDamageMod * (1 - impaleResist / 100) * impaleChance * impaleRemoveFraction
+			local poisonExplosion = enemyDB:Flag(nil, "Condition:Poisoned") and 1 or 0
+			local spectralExplosion = spectral and data.misc.SpectralImpaleExplosionPercent / 100 or 0
+			if poisonExplosion + spectralExplosion > 0 then
+				impaleExplosionModifier = impaleHitDamageMod * (1 - impaleResist / 100) * impaleChance * impaleRemoveFraction * (poisonExplosion + spectralExplosion)
 				impaleDMGModifier = impaleDMGModifier + impaleExplosionModifier
 				-- the explosion also hits other targets within 1.5 metres: read from the "# of nearby Enemies" config
 				-- (this mod only exists so that config is shown)
@@ -6331,12 +6371,20 @@ function calcs.offence(env, actor, activeSkill)
 			output.ImpaleModifier = 1 + impaleDMGModifier
 			-- Damage multiplier for one Impale removed on its own, whether or not this skill's own Hits can remove it: what
 			-- another skill Extracting the Impale releases (used by the Maligaro's Extraction rotation, calcMaligaroRotation)
-			local singleArmourReduction = calcs.armourReductionF(enemyArmour, impaleStoredDamage * output.PhysicalStoredCombinedAvg)
-			local singleResist = m_min(m_max(0, enemyDB:Sum("BASE", nil, "PhysicalDamageReduction") + skillModList:Sum("BASE", cfg, "EnemyImpalePhysicalDamageReduction") + singleArmourReduction), data.misc.EnemyPhysicalDamageReductionCap)
-			if skillModList:Flag(cfg, "IgnoreEnemyImpalePhysicalDamageReduction") then
-				singleResist = 0
+			local singleResist = impaleResist
+			if not spectral then
+				local singleArmourReduction = calcs.armourReductionF(enemyArmour, impaleStoredDamage * output.PhysicalStoredCombinedAvg)
+				singleResist = m_min(m_max(0, enemyDB:Sum("BASE", nil, "PhysicalDamageReduction") + skillModList:Sum("BASE", cfg, "EnemyImpalePhysicalDamageReduction") + singleArmourReduction), data.misc.EnemyPhysicalDamageReductionCap)
+				if skillModList:Flag(cfg, "IgnoreEnemyImpalePhysicalDamageReduction") then
+					singleResist = 0
+				end
 			end
-			output.ImpalePerStackModifier = impaleStoredDamage * (1 - singleResist / 100) * impaleChance * (impaleTaken + (enemyDB:Flag(nil, "Condition:Poisoned") and 1 or 0))
+			local singleBase = impaleStoredDamage * (1 - singleResist / 100) * impaleChance
+			output.ImpalePerStackModifier = singleBase * (impaleTaken + poisonExplosion + spectralExplosion)
+			-- Chaos released by one Spectral Impale: the Chaos added to the Extracting Hit, and the explosion. Both are
+			-- Chaos damage dealt when Extracting, so they build Neurotoxin (the added Chaos only for an Area Extraction)
+			output.ImpaleSpectralChaosPerStackModifier = spectral and singleBase * impaleTaken or 0
+			output.ImpaleSpectralExplosionPerStackModifier = singleBase * spectralExplosion
 
 			if breakdown then
 				breakdown.ImpaleStoredDamage = {}
@@ -6348,7 +6396,11 @@ function calcs.offence(env, actor, activeSkill)
 				t_insert(breakdown.ImpaleModifier, s_format("%d ^8(number of stacks, can be overridden in the Configuration tab)", impaleStacks))
 				t_insert(breakdown.ImpaleModifier, s_format("x %.3f ^8(stored damage)", impaleStoredDamage))
 				t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale chance)", impaleChance))
-				t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale enemy physical damage reduction)", (1 - impaleResist / 100)))
+				if spectral then
+					t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(Spectral Impale: enemy chaos resistance)", (1 - impaleResist / 100)))
+				else
+					t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale enemy physical damage reduction)", (1 - impaleResist / 100)))
+				end
 				if impaleTaken ~= 1 then
 					t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(impale enemy damage taken)", impaleTaken))
 				end
@@ -6356,7 +6408,10 @@ function calcs.offence(env, actor, activeSkill)
 					t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(portion of Hits that can remove Impale; Hits that can Impale cannot)", impaleRemoveFraction))
 				end
 				if impaleExplosionModifier ~= 0 then
-					t_insert(breakdown.ImpaleModifier, s_format("+ %.3f ^8(explosion on removing Impale from a Poisoned target)", impaleExplosionModifier))
+					local explosionLabel = poisonExplosion > 0 and spectralExplosion > 0 and "explosions: Spectral Impale (60%%) and Impale removed from a Poisoned target"
+						or spectralExplosion > 0 and "Spectral Impale explosion, unscalable, 60%% of stored damage"
+						or "explosion on removing Impale from a Poisoned target"
+					t_insert(breakdown.ImpaleModifier, s_format("+ %.3f ^8(" .. explosionLabel .. ")", impaleExplosionModifier))
 				end
 				t_insert(breakdown.ImpaleModifier, s_format("= %.3f ^8(impale damage multiplier)", impaleDMGModifier))
 			end
@@ -6386,6 +6441,8 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("ImpaleStoredDamage", "AVERAGE")
 		combineStat("ImpaleModifier", "CHANCE", "ImpaleChance")
 		combineStat("ImpalePerStackModifier", "AVERAGE")
+		combineStat("ImpaleSpectralChaosPerStackModifier", "AVERAGE")
+		combineStat("ImpaleSpectralExplosionPerStackModifier", "AVERAGE")
 	end
 
 	if skillData.decay and canDeal.Chaos then
@@ -6850,15 +6907,20 @@ function calcs.offence(env, actor, activeSkill)
 			output.ImpaleDPS = output.PhysicalStoredCombinedAvg * ((output.ImpaleModifier or 1) - 1) * output.HitChance / 100 * output.DpsMultiplier
 		end
 		-- Damage released by Extracting one of the Impales a single use of this skill inflicts on the target
-		if skillData.combinesHitsWhenDualWielding and skillFlags.bothWeaponAttack then
-			output.ImpalePerStackDamage = (output.MainHand.impaleStoredHitAvg * (output.MainHand.ImpalePerStackModifier or 0) * output.MainHand.HitChance / 100
-				+ output.OffHand.impaleStoredHitAvg * (output.OffHand.ImpalePerStackModifier or 0) * output.OffHand.HitChance / 100) * output.DpsMultiplier
-		else
-			output.ImpalePerStackDamage = output.PhysicalStoredCombinedAvg * (output.ImpalePerStackModifier or 0) * output.HitChance / 100 * output.DpsMultiplier
+		local function perStackDamage(stat)
+			local damage
+			if skillData.combinesHitsWhenDualWielding and skillFlags.bothWeaponAttack then
+				damage = (output.MainHand.impaleStoredHitAvg * (output.MainHand[stat] or 0) * output.MainHand.HitChance / 100
+					+ output.OffHand.impaleStoredHitAvg * (output.OffHand[stat] or 0) * output.OffHand.HitChance / 100) * output.DpsMultiplier
+			else
+				damage = output.PhysicalStoredCombinedAvg * (output[stat] or 0) * output.HitChance / 100 * output.DpsMultiplier
+			end
+			return damage * m_max(quantityMultiplier, 1)
 		end
-		if quantityMultiplier > 1 then
-			output.ImpalePerStackDamage = output.ImpalePerStackDamage * quantityMultiplier
-		end
+		output.ImpalePerStackDamage = perStackDamage("ImpalePerStackModifier")
+		-- the Chaos parts of that damage when the Impales are Spectral (they build Neurotoxin)
+		output.ImpaleSpectralChaosPerStack = perStackDamage("ImpaleSpectralChaosPerStackModifier")
+		output.ImpaleSpectralExplosionPerStack = perStackDamage("ImpaleSpectralExplosionPerStackModifier")
 		if skillData.showAverage then
 			output.WithImpaleDPS = output.AverageDamage + output.ImpaleDPS
 			output.CombinedAvg = output.CombinedAvg + output.ImpaleDPS
@@ -6880,11 +6942,17 @@ function calcs.offence(env, actor, activeSkill)
 			if breakdown then
 				breakdown.ImpaleExplosionSplashDPS = {
 					s_format("%.1f ^8(Impale DPS)", output.ImpaleDPS),
-					s_format("x %.3f ^8(share from the Poisoned-target explosion)", explosionShare),
+					s_format("x %.3f ^8(share from the Impale explosion: Spectral or Poisoned target)", explosionShare),
 					s_format("x %d ^8(other enemies within 1.5 metres: nearby enemies - the target)", otherTargets),
 					s_format("= %.1f ^8(total to other enemies)", output.ImpaleExplosionSplashDPS),
 				}
 			end
+		end
+		-- Neurotoxin from this skill's own Impales, when its Hits (or the configured other Hits) Extract them: the explosion,
+		-- plus the added Chaos if this skill is an Area skill. A rotation with Maligaro's Extraction recalculates it there
+		if modDB:Flag(nil, "ImpaleExtractionInflictsNeurotoxin") and output.ImpalePerStackDamage > 0 and output.ImpaleSpectralExplosionPerStack > 0 then
+			local neurotoxinPerStack = output.ImpaleSpectralExplosionPerStack + (skillFlags.area and output.ImpaleSpectralChaosPerStack or 0)
+			calcs.neurotoxin(env, output, breakdown, output.ImpaleDPS * neurotoxinPerStack / output.ImpalePerStackDamage)
 		end
 		if breakdown then
 			breakdown.ImpaleDPS = {}
