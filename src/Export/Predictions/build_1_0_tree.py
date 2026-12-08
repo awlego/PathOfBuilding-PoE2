@@ -1203,6 +1203,13 @@ def patch_ascendancy(P):
         n.update(predictionStatus="spoiled", predictionNote="%s: %s (%s)" % (an, evidence, source))
         if n.get("ascendancyName"):  # on the main tree predictionFrom is a node's 0.5 position
             n["predictionFrom"] = source
+    for k, (name, evidence) in P.get("names", {}).items():
+        n = nodes[k]
+        log.append("%-8s renamed %s -> %s  [%s]" % (an.lower()[:8], n["name"], name, source))
+        note = "%s: %s (%s)" % (an, evidence, source)
+        if n.get("predictionStatus") == "spoiled" and n.get("predictionNote") and k in P.get("stats", {}):
+            note = n["predictionNote"] + "; " + note
+        n.update(name=name, predictionStatus="spoiled", predictionNote=note, predictionFrom=source)
     for k, reason in P.get("removed", {}).items():
         n = nodes.pop(k)
         groups[n["group"] - 1]["nodes"] = [m for m in groups[n["group"] - 1]["nodes"] if str(m) != k]
