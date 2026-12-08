@@ -13728,7 +13728,7 @@ skills["MetaRemnantsOfKalguurPlayer"] = {
 	baseTypeName = "Remnants of Kalguur",
 	icon = "Art/2DArt/SkillIcons/ExpeditionRemnantsofKalguur.dds",
 	color = 4,
-	description = "While active, enemies you Stun or kill have a chance to generate a Runic Ward Remnant. These Remnants can Overflow your Runic Ward.",
+	description = "While active, enemies you Immobilise or kill have a chance to generate a Runic Ward Remnant. These Remnants can Overflow your Runic Ward.",
 	skillTypes = { [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.AttackInPlace] = true, [SkillType.GeneratesRemnants] = true, },
 	castTime = 1,
 	qualityStats = {

@@ -6646,7 +6646,7 @@ skills["ToxicGrenadePlayer"] = {
 	baseTypeName = "Gas Grenade",
 	icon = "Art/2DArt/SkillIcons/ToxicGrenade.dds",
 	color = 1,
-	description = "Fire a bouncing Grenade that causes a burst of Poison gas when its fuse expires, damaging enemies and leaving behind a growing Poison cloud. Burning effects or Detonator skills will cause the cloud to explode in a fiery blast.",
+	description = "Fire a bouncing Grenade that causes a burst of Poison gas when its fuse expires, damaging enemies and leaving behind a growing Poison cloud. Detonator skills will cause the cloud to explode in a fiery blast.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.RangedAttack] = true, [SkillType.Area] = true, [SkillType.ProjectileNumber] = true, [SkillType.ProjectileSpeed] = true, [SkillType.Cooldown] = true, [SkillType.Duration] = true, [SkillType.Grenade] = true, [SkillType.Chaos] = true, [SkillType.Fire] = true, [SkillType.UsableWhileMoving] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.Limit] = true, [SkillType.Projectile] = true, [SkillType.DetonatesAfterTime] = true, [SkillType.MirageArcherCanUse] = true, },
 	weaponTypes = {
 		["Crossbow"] = true,
@@ -14127,7 +14127,7 @@ skills["MetaMortarCannonPlayer"] = {
 	baseTypeName = "Mortar Cannon",
 	icon = "Art/2DArt/SkillIcons/GrenadeBallistaSkillIcon.dds",
 	color = 1,
-	description = "Raise a cannon Ballista Totem which uses socketed Grenade Skills, with significantly improved Cooldown Recovery Rate.",
+	description = "Raise a cannon Ballista Totem which uses socketed Grenade Skills.",
 	skillTypes = { [SkillType.SummonsTotem] = true, [SkillType.SummonsAttackTotem] = true, [SkillType.Duration] = true, [SkillType.Trappable] = true, [SkillType.Mineable] = true, [SkillType.Meta] = true, [SkillType.Limit] = true, [SkillType.Grenade] = true, [SkillType.TotemsAreBallistae] = true, [SkillType.SummonsAttackTotem] = true, [SkillType.UsableWhileMoving] = true, },
 	weaponTypes = {
 		["Crossbow"] = true,
