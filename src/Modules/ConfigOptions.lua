@@ -377,6 +377,10 @@ local configSettings = {
 	{ var = "curseOverlaps", type = "count", label = "Curse overlaps:", ifSkill = "Doom Blast", ifFlag = "UsesCurseOverlaps", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:CurseOverlaps", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
+	{ label = "Hexblast:", ifSkill = "Hexblast" },
+	{ var = "hexblastCurseLessThanHalfExpired", type = "check", label = "Curse less than half expired?", ifSkill = "Hexblast", tooltip = "1.0: Hexblast can detonate a Curse before half of its duration has expired, but deals 65% less damage and has 50% less Area of Effect.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:HexblastCurseLessThanHalfExpired", "FLAG", true, "Config")
+	end },
 	{ label = "Embrace Madness:", ifSkill = "Embrace Madness" },
 	{ var = "embraceMadnessActive", type = "check", label = "Is Embrace Madness active?", ifSkill = "Embrace Madness", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:AffectedByGloriousMadness", "FLAG", true, "Config")

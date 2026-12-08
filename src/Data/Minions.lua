@@ -159,6 +159,7 @@ minions["RaisedSkeletonBrute"] = {
 		-- is_skeleton_minion [is_skeleton_minion = 1]
 		-- melee_conditional_step_distance [melee_conditional_step_distance = 14]
 		mod("EnemyHeavyStunBuildup", "MORE", 50, 0, 0), -- active_skill_hit_damage_stun_multiplier_+%_final [active_skill_hit_damage_stun_multiplier_+%_final = 50]
+		mod("Damage", "MORE", 20, 0, 0), -- 1.0 preview: Skeletal Brute deals 20% more damage
 	},
 }
 
@@ -764,6 +765,7 @@ minions["RavenousSwarm"] = {
 		"RavenousSwarmAttack",
 	},
 	modList = {
+		mod("Speed", "MORE", 40, 1, 0), -- 1.0 preview: swarms attack 40% faster
 		-- set_item_drop_slots [set_item_drop_slots = 0]
 		-- set_action_attack_or_cast_time_uses_animation_length [set_action_attack_or_cast_time_uses_animation_length = 0]
 	},
