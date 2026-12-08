@@ -203,7 +203,7 @@ skills["SupportAncestralCallPlayerTwo"] = {
 }
 skills["SupportArmourBreakPlayer"] = {
 	name = "Armour Break I",
-	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have a chance to gain an Endurance Charge.",
+	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have 10% chance per Power of that enemy to gain an Endurance Charge. This chance can Surpass 100%. (1.0: same effect as Break Endurance. Not modelled: PoB has no enemy Power input.)",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -233,7 +233,7 @@ skills["SupportArmourBreakPlayer"] = {
 }
 skills["SupportArmourBreakPlayerTwo"] = {
 	name = "Armour Break II",
-	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have a chance to gain an Endurance Charge.",
+	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have 10% chance per Power of that enemy to gain an Endurance Charge. This chance can Surpass 100%. (1.0: same effect as Break Endurance. Not modelled: PoB has no enemy Power input.)",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -252,7 +252,6 @@ skills["SupportArmourBreakPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "chance_to_gain_endurance_charge_on_armour_break_%", 15 },
 			},
 			stats = {
 			},
@@ -264,7 +263,7 @@ skills["SupportArmourBreakPlayerTwo"] = {
 }
 skills["SupportArmourBreakPlayerThree"] = {
 	name = "Armour Break III",
-	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have a chance to gain an Endurance Charge.",
+	description = "Supports Skills that Hit Enemies. When Supported Skills Fully Break an enemy's Armour, you have 10% chance per Power of that enemy to gain an Endurance Charge. This chance can Surpass 100%. (1.0: same effect as Break Endurance. Not modelled: PoB has no enemy Power input.)",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -283,7 +282,6 @@ skills["SupportArmourBreakPlayerThree"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "chance_to_gain_endurance_charge_on_armour_break_%", 20 },
 			},
 			stats = {
 			},
@@ -2844,7 +2842,7 @@ skills["SupportDoubleBarrelPlayer"] = {
 }
 skills["SupportDoubleBarrelPlayerTwo"] = {
 	name = "Double Barrel II",
-	description = "Supports Crossbow Ammunition Skills, causing them to load an extra bolt at the cost of reload speed.",
+	description = "Supports Crossbow Ammunition Skills, causing them to load an extra bolt.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.CrossbowAmmoSkill, SkillType.CrossbowSkill, },
@@ -3167,7 +3165,7 @@ skills["SupportElementalArmamentPlayerThree"] = {
 }
 skills["SupportHeavyStunEndurancePlayerOne"] = {
 	name = "Enduring Impact I",
-	description = "Supports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun. ",
+	description = "Supports any skill that Hits enemies. When Supported Skills Heavy Stun an enemy, you have +10% chance per Power of that enemy to gain an Endurance Charge. This chance can Surpass 100%. (Not modelled: PoB has no enemy Power input.)",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -3185,8 +3183,6 @@ skills["SupportHeavyStunEndurancePlayerOne"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "chance_to_gain_endurance_charge_on_heavy_stunning_non_unique_enemy_%", 30 },
-				{ "gain_x_endurance_charges_on_heavy_stunning_unique_enemy", 1 },
 			},
 			stats = {
 			},
@@ -3198,7 +3194,7 @@ skills["SupportHeavyStunEndurancePlayerOne"] = {
 }
 skills["SupportHeavyStunEndurancePlayerTwo"] = {
 	name = "Enduring Impact II",
-	description = "Supports any skill that Hits enemies, giving it a chance to gain an Endurance Charge when causing a Heavy Stun. ",
+	description = "Supports any skill that Hits enemies. When Supported Skills Heavy Stun an enemy, you have +15% chance per Power of that enemy to gain an Endurance Charge. This chance can Surpass 100%. (Not modelled: PoB has no enemy Power input.)",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -3216,8 +3212,6 @@ skills["SupportHeavyStunEndurancePlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "chance_to_gain_endurance_charge_on_heavy_stunning_non_unique_enemy_%", 30 },
-				{ "gain_x_endurance_charges_on_heavy_stunning_unique_enemy", 3 },
 			},
 			stats = {
 			},
@@ -3586,6 +3580,7 @@ skills["SupportFanTheFlamesPlayer"] = {
 	}
 }
 skills["TriggeredFanTheFlamesPlayer"] = {
+	matchesSupportedSkillType = true,
 	name = "Fan the Flames",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
@@ -3644,6 +3639,14 @@ skills["TriggeredFanTheFlamesPlayer"] = {
 			baseEffectiveness = 2.2999999523163,
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
+			statMap = {
+				["main_hand_weapon_minimum_fire_damage"] = {
+					skill("FireMin", nil),
+				},
+				["main_hand_weapon_maximum_fire_damage"] = {
+					skill("FireMax", nil),
+				},
+			},
 			baseFlags = {
 				nonWeaponAttack = true,
 				area = true,
@@ -3735,6 +3738,7 @@ skills["SupportFanTheFlamesPlayerTwo"] = {
 	}
 }
 skills["TriggeredFanTheFlamesPlayerTwo"] = {
+	matchesSupportedSkillType = true,
 	name = "Fan the Flames",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
@@ -3793,6 +3797,14 @@ skills["TriggeredFanTheFlamesPlayerTwo"] = {
 			baseEffectiveness = 2.2999999523163,
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
+			statMap = {
+				["main_hand_weapon_minimum_fire_damage"] = {
+					skill("FireMin", nil),
+				},
+				["main_hand_weapon_maximum_fire_damage"] = {
+					skill("FireMax", nil),
+				},
+			},
 			baseFlags = {
 				nonWeaponAttack = true,
 				area = true,
@@ -4298,12 +4310,12 @@ skills["SupportFreshClipPlayerTwo"] = {
 }
 skills["SupportHaemocrystalsPlayer"] = {
 	name = "Haemocrystals",
-	description = "Supports Attack Skills you use yourself which can cause Damaging Hits. Supported Skills Consume Bleeding on Hit to create explosive blood-filled crystals, but cannot themselves inflict Bleeding. Cannot Support Skills which already Consume Bleeding.",
+	description = "Supports Attack Skills you use yourself which can cause Damaging Hits. Hitting a Bleeding enemy with Supported Skills Triggers the creation of explosive blood-filled crystals, which follow Shard rules and have a base radius of 1.5 metres. Supported Skills cannot themselves inflict Bleeding.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, },
-	addSkillTypes = { SkillType.SkillConsumesBleeding, SkillType.SupportedByHaemoCrystals, },
-	excludeSkillTypes = { SkillType.SkillConsumesBleeding, SkillType.SupportedByHaemoCrystals, SkillType.NOT, SkillType.AND, SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
+	addSkillTypes = { SkillType.SupportedByHaemoCrystals, },
+	excludeSkillTypes = { SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
 	gemFamily = { "Haemocrystals",},
 	ignoreMinionTypes = true,
 	levels = {
@@ -4334,7 +4346,7 @@ skills["TriggeredHaemocrystalsPlayer"] = {
 	name = "Haemocrystals",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	description = "Deal Physical Damage in an Area based on a percentage of the expected Damage of the Consumed Bleeding.",
+	description = "Shard Skill. Deal Physical Damage in a 1.5 metre radius based on a percentage of the expected Damage of the Bleeding on the enemy Hit.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Damage] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {

@@ -1200,6 +1200,7 @@ end
 for oldName, newName in pairs({ ["mirage archer"] = "projected mirage", ["galvanic shards"] = "shockburst shards", ["load galvanic shards"] = "load shockburst shards", ["shockburst rounds"] = "galvanic rounds", ["load shockburst rounds"] = "load galvanic rounds" }) do
 	data.gemForBaseName[oldName] = data.gemForBaseName[oldName] or data.gemForBaseName[newName]
 end
+data.gemForBaseName["bounty i"] = data.gemForBaseName["bounty i"] or data.gemForBaseName["bounty"]
 
 -- Resolve exported default-attack gem IDs once. Keep missing entries as false so
 -- later entries are still processed when a skill is not implemented yet.

@@ -438,7 +438,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		skillFlags = activeEffect.statSet.skillFlags
 	end
 	-- Active skills granted by support gems inherit the level of the skill that support applied to.
-	local supportGrantedInheritedLevel
+	local supportGrantedInheritedLevel, supportedSkill
 	if activeEffect.gemData and activeEffect.gemData.grantedEffect.support then
 		for _, skill in ipairs(env.player.activeSkillList) do
 			local effect = skill.activeEffect
@@ -449,6 +449,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 				for _, supportEffect in ipairs(skill.effectList) do
 					if supportEffect.grantedEffect.support and supportEffect.srcInstance == activeEffect.srcInstance then
 						supportGrantedInheritedLevel = effect.level
+						supportedSkill = skill
 						activeEffect.level = effect.level
 						activeSkill.skillData.inheritsGemLevel = true
 						break
@@ -458,6 +459,28 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 					break
 				end
 			end
+		end
+	end
+	-- 1.0: some support-triggered skills deal Attack or Spell damage matching the type of the skill
+	-- they were triggered from. Attack form is a non-weapon Attack, so it keeps its own base damage.
+	-- Supports linked to the triggered skill were chosen in createActiveSkill against its original type.
+	if activeGrantedEffect.matchesSupportedSkillType and supportedSkill then
+		local parentTypes = supportedSkill.skillTypes
+		local toAttack = parentTypes[SkillType.Attack] and not parentTypes[SkillType.Spell]
+		local toSpell = parentTypes[SkillType.Spell] and not parentTypes[SkillType.Attack]
+		if toAttack then
+			skillTypes[SkillType.Spell] = nil
+			skillTypes[SkillType.Attack] = true
+			skillTypes[SkillType.NonWeaponAttack] = true
+			skillFlags.spell = nil
+			skillFlags.nonWeaponAttack = true
+		elseif toSpell then
+			skillTypes[SkillType.Attack] = nil
+			skillTypes[SkillType.NonWeaponAttack] = nil
+			skillTypes[SkillType.Spell] = true
+			skillFlags.attack = nil
+			skillFlags.nonWeaponAttack = nil
+			skillFlags.spell = true
 		end
 	end
 	local effectiveRange = 0

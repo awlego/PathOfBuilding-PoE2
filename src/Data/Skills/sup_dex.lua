@@ -569,8 +569,8 @@ skills["SupportBlindsidePlayer"] = {
 	}
 }
 skills["SupportBountyPlayer"] = {
-	name = "Bounty I",
-	description = "Supports any Skill that Hits Enemies, causing Enemies it kills to grant more Flask and Charm charges.",
+	name = "Bounty",
+	description = "Supports any Skill that Hits Enemies. Killing an enemy with Supported Skills grants 5 Charges each to your Life Flasks, Mana Flasks and Charms, and 4 seconds after the kill grants a further 10 Charges to each.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -582,15 +582,12 @@ skills["SupportBountyPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Bounty I",
+			label = "Bounty",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_mana_flask_charges_gained_+%_final_from_killing_blow", 50 },
-				{ "support_life_flask_charges_gained_+%_final_from_killing_blow", 50 },
-				{ "support_charm_charges_gained_+%_final_from_killing_blow", 50 },
 			},
 			stats = {
 			},
@@ -1927,7 +1924,7 @@ skills["SupportDelayedGratificationPlayer"] = {
 }
 skills["SupportDelayedReactionPlayer"] = {
 	name = "Delayed Reaction",
-	description = "Supports Skills which create Hazards, causing those Hazards to only be able to trigger immediately after creation or at the end of their duration. Created Hazards have significantly lowered duration, and deal more damage.",
+	description = "Supports Skills which create Hazards, causing those Hazards to only be able to trigger immediately after creation or at the end of their duration. Created Hazards have significantly lowered duration, and deal more damage. Hazards that have no Duration are given a Base Duration of 2 seconds.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Hazard, },
@@ -2099,7 +2096,7 @@ skills["SupportElectrocutePlayer"] = {
 }
 skills["SupportEonyrsThunderPlayer"] = {
 	name = "Eonyr's Thunder",
-	description = "Supports any Skill which can deal damage. Lightning damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock. Enemies slain while Electrocuted by Supported Skills explode, dealing a percentage of their maximum Life as Lightning damage.",
+	description = "Supports any Skill which can deal damage. Lightning damage from Supported Skills can inflict Electrocute, but Supported Skills cannot inflict Shock. Enemies slain while Electrocuted by Supported Skills explode, dealing 15% of their maximum Life as Lightning damage in a 2 metre radius. The explosion cannot apply Electrocute buildup.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -2375,7 +2372,7 @@ skills["SupportForkPlayer"] = {
 }
 skills["SupportFrenziedRipostePlayer"] = {
 	name = "Frenzied Riposte",
-	description = "Supports Attacks you use or Trigger yourself, causing them to Consume the Parried Debuff on Hit to grant you a Frenzy Charge. Cannot support Skills which already Consume the Parried Debuff.",
+	description = "Supports Attacks you use or Trigger yourself, causing them to Consume the Parried Debuff on Hit to grant you a Frenzy Charge. Supported Skills cannot inflict the Parried Debuff. Cannot support Skills which already Consume the Parried Debuff.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, },

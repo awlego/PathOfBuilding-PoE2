@@ -66,6 +66,7 @@ skills["SupportExplosiveGrowthPlayerTwo"] = {
 	}
 }
 skills["TriggeredExplosiveGrowthPlayerTwo"] = {
+	matchesSupportedSkillType = true,
 	name = "Malignant Growth",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/ExplosiveGrowth.dds",
@@ -216,6 +217,7 @@ skills["SupportExplosiveGrowthPlayer"] = {
 	}
 }
 skills["TriggeredExplosiveGrowthPlayer"] = {
+	matchesSupportedSkillType = true,
 	name = "Accelerated Growth",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/ExplosiveGrowth.dds",
@@ -1105,7 +1107,7 @@ skills["SupportBoundlessEnergyPlayerTwo"] = {
 }
 skills["SupportBrittleArmourPlayer"] = {
 	name = "Brittle Armour",
-	description = "Supports Skills which can Hit enemies. Hits with Supported Skills which Freeze enemies cause Physical damage against them to Break their Armour while they remain Frozen.",
+	description = "Supports Skills which can Hit enemies. Hits with Supported Skills which Freeze enemies cause Physical damage against them to Break their Armour while they remain Frozen. Fully Broken Armour inflicted by Supported Skills also causes the target to take increased Cold Hit Damage.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.Damage, SkillType.CrossbowAmmoSkill, },
@@ -1395,6 +1397,7 @@ skills["SupportCatalysingElementsPlayer"] = {
 	}
 }
 skills["TriggeredCatalysingDischargePlayer"] = {
+	matchesSupportedSkillType = true,
 	name = "Catalysing Discharge",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SorceressArcticArmour.dds",
@@ -2454,6 +2457,11 @@ skills["SupportCrazedMinionsPlayer"] = {
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
 			},
+			statMap = {
+				["support_crazed_minions_minion_damage_+%_final_if_revived_recently"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "RevivedRecently" }) }),
+				},
+			},
 			constantStats = {
 				{ "support_crazed_minions_minion_damage_+%_final_if_revived_recently", 40 },
 			},
@@ -2843,7 +2851,7 @@ skills["SupportDeathmarchPlayer"] = {
 }
 skills["SupportDecayingHexPlayer"] = {
 	name = "Decaying Hex",
-	description = "Supports Curse skills. Supported skill Trigger Profane Decay on each target they curse to inflict a damaging Debuff.",
+	description = "Supports Curse skills. Supported skill Trigger Profane Decay on each target they curse to apply a non-damaging Debuff that continuously inflicts Decay.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.AppliesCurse, },
@@ -2882,7 +2890,7 @@ skills["TriggeredDecayingHexPlayer"] = {
 	name = "Profane Decay",
 	hidden = true,
 	icon = "",
-	description = "Inflicts Decay on the target, dealing Chaos Damage over time.",
+	description = "Applies a non-damaging Debuff to the target that continuously inflicts Decay.",
 	skillTypes = { [SkillType.Duration] = true, [SkillType.Spell] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.AttackInPlace] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Chaos] = true, [SkillType.Damage] = true, [SkillType.DamageOverTime] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -3466,6 +3474,7 @@ skills["SupportShockingRiftPlayer"] = {
 	}
 }
 skills["TriggeredShockingRiftPlayer"] = {
+	matchesSupportedSkillType = true,
 	name = "Electromagnetism",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
@@ -4213,7 +4222,7 @@ skills["TriggeredEmpoweredSparkPlayer"] = {
 }
 skills["SupportEncroachingGroundPlayer"] = {
 	name = "Encroaching Ground",
-	description = "Supports Skills that create Ground Surfaces, causing those Surfaces to grow over time, up to a limit.",
+	description = "Supports Skills that create Ground Surfaces, causing those Surfaces to grow over time, gaining 10% more Radius per second up to a maximum of 50% more.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.CreatesGroundEffect, },
@@ -4231,8 +4240,8 @@ skills["SupportEncroachingGroundPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "support_ground_effect_area_of_effect_+%_final_per_second", 20 },
-				{ "support_ground_effect_area_of_effect_+%_final_per_second_max", 100 },
+				{ "support_ground_effect_area_of_effect_+%_final_per_second", 10 },
+				{ "support_ground_effect_area_of_effect_+%_final_per_second_max", 50 },
 			},
 			stats = {
 			},
@@ -5703,7 +5712,7 @@ skills["SupportHulkingMinionsPlayer"] = {
 }
 skills["SupportIceBitePlayer"] = {
 	name = "Ice Bite I",
-	description = "Supports damaging skills and Warcries you use or Trigger yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.",
+	description = "Supports damaging skills and Warcries you use or Trigger yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time. Freezing a Unique enemy grants 50% more Buff Duration.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, SkillType.Warcry, SkillType.Damage, },
@@ -5744,7 +5753,7 @@ skills["SupportIceBitePlayer"] = {
 }
 skills["SupportIceBitePlayerTwo"] = {
 	name = "Ice Bite II",
-	description = "Supports damaging skills and Warcries you use or Trigger yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time.",
+	description = "Supports damaging skills and Warcries you use or Trigger yourself. Freezing an enemy with supported skills infuses your damage with Cold damage for a short time. Freezing a Unique enemy grants 50% more Buff Duration.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, SkillType.Warcry, SkillType.Damage, },
@@ -6793,7 +6802,7 @@ skills["SupportMagnifiedAreaPlayerTwo"] = {
 }
 skills["SupportManaFlarePlayer"] = {
 	name = "Mana Flare",
-	description = "Supports any Spell that Hits enemies that you use yourself, causing it to trigger a Mana Flare on Critical Hit. The Mana Flare consumes your Mana to deal Fire damage. Cannot support the skills of Minions.",
+	description = "Supports any Skill that Hits enemies that you use yourself, causing it to trigger a Mana Flare on Critical Hit. The Mana Flare consumes your Mana to deal Fire damage, as an Attack or a Spell matching the type of the Supported Skill. Cannot support the skills of Minions.",
 	color = 3,
 	support = true,
 	requireSkillTypes = { SkillType.Spell, SkillType.Damage, SkillType.AND, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
@@ -6821,6 +6830,7 @@ skills["SupportManaFlarePlayer"] = {
 	}
 }
 skills["TriggeredManaFlarePlayer"] = {
+	matchesSupportedSkillType = true,
 	name = "Mana Flare",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
@@ -8128,6 +8138,7 @@ skills["SupportStaticShocksPlayer"] = {
 	}
 }
 skills["TriggeredStaticShocksPlayer"] = {
+	matchesSupportedSkillType = true,
 	name = "Static Shocks",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/GroundingShocksSupport.dds",
