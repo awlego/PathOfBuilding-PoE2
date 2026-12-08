@@ -2316,7 +2316,8 @@ function ItemsTabClass:GetValidRunesForItem(item)
 	for _, rune in ipairs(runeModLines) do
 		if rune.slot == "None" then
 			t_insert(runes, rune)
-		elseif (rune.slot == baseType or rune.slot == specificType or (rune.type == "SoulCore" and soulCoreTypes[rune.slot])) and (not socketedItemType or rune.type == socketedItemType) and (not uniqueItem or rune.canSocketInUniqueItems) and (not jewellery or rune.canSocketInJewellery) then
+		elseif (rune.slot == baseType or rune.slot == specificType or (rune.type == "SoulCore" and soulCoreTypes[rune.slot])) and (not socketedItemType or rune.type == socketedItemType) and (not uniqueItem or rune.canSocketInUniqueItems) and (not jewellery or rune.canSocketInJewellery)
+			and not (uniqueItem and item.title and rune.name == "Legacy of " .. item.title) then -- 1.0: Aldur's Legacy runes cannot go back into their own unique
 			local addedRune = addedRunes[rune.name]
 			if not addedRune then
 				addedRune = copyTable(rune, true)
@@ -3774,7 +3775,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 		else
 			local listMod = modList[controls.modSelect.selIndex]
 			for _, line in ipairs(listMod.mod) do
-				t_insert(item.explicitModLines, { line = line, modTags = listMod.mod.modTags, [listMod.type] = true })
+				t_insert(item.explicitModLines, { line = line, modTags = listMod.mod.modTags, [listMod.type] = true, fractured = listMod.essence and listMod.essence.fractured or nil })
 			end
 		end
 		item:BuildAndParseRaw()

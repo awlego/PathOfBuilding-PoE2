@@ -1136,12 +1136,13 @@ Ruby]])
 		end)
 
 		it("groups runes that share a named augment limit", function()
-			selectRune("Helmet Rune #1", "Legacy of Elevore")
-			selectRune("Body Armour Rune #1", "Legacy of Bramblejack")
+			-- 1.0: Aldur's Legacy runes are Socket-Bound and cannot be tattooed, so use two Emergent runes
+			selectRune("Helmet Rune #1", "Emergent Vigour")
+			selectRune("Body Armour Rune #1", "Emergent Possibility")
 
 			local warnings = build.controls.warnings.lines
 			assert.is_not_nil(warnings)
-			assert.equal("You are exceeding augment limit with: Legacy of Bramblejack, Legacy of Elevore", warnings[1])
+			assert.equal("You are exceeding augment limit with: Emergent Possibility, Emergent Vigour", warnings[1])
 		end)
 
 		it("does not group unrelated individually limited runes", function()
