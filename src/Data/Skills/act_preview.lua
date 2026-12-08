@@ -2075,7 +2075,7 @@ previewSupport({
 
 -- Text only
 for _, def in ipairs({
-	{ "SupportGalvanisingBladesPlayer", "Galvanising Blades", 2, 30, { SkillType.CreatesFissure }, "Supports Skills which create Buried Blades, causing you and Allies to gain more damage the more Buried Blades are nearby. (poe2db.tw: Cost Multiplier 130%. Buried Blades from Supported Skills grant 3% more damage with Melee weapons to you or Allies if within 2 metres; a maximum of 5 Blades can affect each target. Not modelled: it needs a Blade count.)" },
+	{ "SupportGalvanisingBladesPlayer", "Galvanising Blades I", 2, 30, { SkillType.CreatesFissure }, "Supports Skills which create Buried Blades, causing you and Allies to gain more damage the more Buried Blades are nearby. (poe2db.tw: Cost Multiplier 130%. Buried Blades from Supported Skills grant 3% more damage with Melee weapons to you or Allies if within 2 metres; a maximum of 5 Blades can affect each target. Not modelled: it needs a Blade count.)", "Galvanising Blades" },
 	{ "SupportErodingSandsPlayer", "Eroding Sands", 1, nil, { SkillType.Attack }, "Supports Skills which create Sand Disks, causing those Sand Disks to Break Armour on Hit. (poe2db.tw: at level 13, copying the level of the Sword Slash gem it is socketed into: Hits from Sand Disks created by Supported Skills Break 88 Armour. Not modelled.)" },
 	{ "SupportShatteringParryPlayer", "Shattering Parry", 2, nil, { SkillType.Attack }, "Supports Skills which apply Parried, causing you to Break Armour on applying the Parried Debuff. (poe2db.tw: at level 1, copying the level of the gem it is socketed into: Break 50 Armour on applying the Parried Debuff. Not modelled.)" },
 	{ "SupportRendingBladePlayer", "Rending Blade", 2, nil, { SkillType.MeleeSingleTarget }, "Supports Strikes you use yourself, causing a gigantic sword to periodically erupt from the earth on Hitting a target in front of you. (poe2db.tw: at level 2, copying the level of the Sword Slash gem: Cooldown 5.00s, Attack Damage 143%, blade length 4.5 metres. The triggered blade is not modelled.)" },
@@ -2396,8 +2396,9 @@ ascendancySkill({
 
 ------------------------------------------------------------------------------- 1.0 patch notes: new support gems
 -- Every "Added a new (Lineage) Support Gem" line of the 1.0.0 patch notes (poe2db.tw/us/Version_1.0.0, translated from
--- the Tencent notes) is a selectable support. The poe2db sweep above already has 14 of them, and the export has Excise,
--- Impending Doom, Bloodlust and Pin I (renamed Pin in 1.0). The rest are here.
+-- the Tencent notes) is a selectable support. The poe2db sweep above already has 14 of them. The rest are here, except
+-- the six the official English notes showed were not existing gems (Bloodthirst, Excision, Imminent Doom, Pinned) or
+-- were missing from the translation (Beguiling Shades, Skitterbots): see "p12/sup-a" at the end of this file.
 -- Names: a gem shown in English footage keeps that name (vaal.tools links its own translation of the notes to the gem
 -- page: "Open Wounds" is Open Wound, "Windblade" is Wind Blades, "Amplify" is Amplification). Every other gem keeps the
 -- poe2db translation, and its description gives vaal.tools' translation as well.
@@ -2455,8 +2456,8 @@ newSupport({
 	requireSkillTypes = { SkillType.ObjectDurability },
 })
 newSupport({
-	id = "SupportFontOfRagePreviewPlayer", name = "Font of Rage", color = 1,
-	description = "Supports Skills which create Totems. Totems created by supported Skills generate a Font of Rage which will Leech Rage to Allies within it." .. NEW_1_0 .. "; disabled since 0.4. poe2db.tw: font radius 4 metres; \"You are regenerating Rage while nearby a Font of Rage\". The amount is hidden, so it is not modelled.)",
+	id = "SupportFontOfAngerPreviewPlayer", name = "Font of Anger", color = 1,
+	description = "Supports Skills which create Totems. Totems created by supported Skills generate a Font of Anger which will Leech Rage to Allies within it." .. NEW_1_0 .. "; \"Font of Rage\" in the poe2db translation and in the 0.4 export, where it was disabled. poe2db.tw (0.4 gem): font radius 4 metres; \"You are regenerating Rage while nearby a Font of Rage\". The amount is hidden, so it is not modelled.)",
 	requireSkillTypes = { SkillType.SummonsTotem },
 	excludeSkillTypes = { SkillType.Minion, SkillType.Persistent, SkillType.AND },
 })
@@ -2477,69 +2478,71 @@ newSupport({
 })
 newSupport({
 	id = "SupportGalvanisingBladesPreviewPlayerTwo", name = "Galvanising Blades II", color = 2, manaMultiplier = 30, family = "Galvanising Blades",
-	description = "Supports Skills which create Buried Blades, causing you and Allies to gain more damage the more Buried Blades are nearby." .. NEW_1_0 .. "; \"Galvanic Blades II\" in the poe2db translation. Only Galvanising Blades (I) has been seen: 3% more damage with Melee weapons per Buried Blade within 2 metres, up to 5. Its own numbers are unknown, and Buried Blades are not modelled.)",
+	description = "Supports Skills which create Buried Blades, causing you and Allies to gain more damage the more Buried Blades are nearby." .. NEW_1_0 .. "; \"Galvanic Blades II\" in the poe2db translation. Only Galvanising Blades I has been seen: 3% more damage with Melee weapons per Buried Blade within 2 metres, up to 5. Its own numbers are unknown, and Buried Blades are not modelled.)",
 	requireSkillTypes = { SkillType.CreatesFissure },
 })
 
--- Text only, name only: { id, name, color, requireSkillTypes, vaal.tools translation, family, lineage }
+-- Text only, name only: { id, name, color, requireSkillTypes, poe2db translation if the official name differs, family, lineage }
+-- Names are the official English 1.0.0 patch notes' (pathofexile2.com/community/post/683); the branch first had them
+-- under poe2db's translations of the Tencent notes, which the descriptions keep.
 for _, def in ipairs({
 	{ "SupportAbundantRemnantsPreviewPlayerTwo", "Abundant Remnants II", 3, { SkillType.GeneratesRemnants }, nil, "Abundant Remnants" },
 	{ "SupportAncestralInfernoPreviewPlayer", "Ancestral Inferno", 1, { SkillType.Melee }, nil },
 	{ "SupportArmourImplosionPreviewPlayer", "Armour Implosion", 1, HITS, nil },
 	{ "SupportAtmosphericManaPreviewPlayer", "Atmospheric Mana", 3, ANY_SKILL, nil },
-	{ "SupportBladeBurstPreviewPlayer", "Blade Burst", 2, { SkillType.Attack }, nil },
-	{ "SupportBloodHarvestPreviewPlayer", "Blood Harvest", 1, { SkillType.Attack }, nil },
-	{ "SupportBreakingPinPreviewPlayer", "Breaking Pin", 2, HITS, "Disruptive Pin" },
+	{ "SupportBladeEruptionPreviewPlayer", "Blade Eruption", 2, { SkillType.Attack }, "Blade Burst" },
+	{ "SupportBloodReavePreviewPlayer", "Blood Reave", 1, { SkillType.Attack }, "Blood Harvest" },
+	{ "SupportBreakingPinPreviewPlayer", "Breaking Pin", 2, HITS, nil },
 	{ "SupportCleavingStancePreviewPlayer", "Cleaving Stance", 1, { SkillType.Melee }, nil },
-	{ "SupportColdInhibitorPreviewPlayer", "Cold Inhibitor", 2, ANY_SKILL, "Frost Inhibitor" },
-	{ "SupportCombustPreviewPlayer", "Combust", 1, HITS, "Burning" },
-	{ "SupportCorrodePreviewPlayer", "Corrode", 3, HITS, "Decay" },
+	{ "SupportColdInhibitorPreviewPlayer", "Cold Inhibitor", 2, ANY_SKILL, nil },
+	{ "SupportCombustionPreviewPlayer", "Combustion", 1, HITS, "Combust" },
+	{ "SupportDecayPreviewPlayer", "Decay", 3, HITS, "Corrode" },
 	{ "SupportDefensiveStancePreviewPlayer", "Defensive Stance", 1, { SkillType.Melee }, nil },
 	{ "SupportDismemberPreviewPlayer", "Dismember I", 1, { SkillType.Attack }, nil, "Dismember" },
 	{ "SupportDismemberPreviewPlayerTwo", "Dismember II", 1, { SkillType.Attack }, nil, "Dismember" },
-	{ "SupportEnhancedTotemsPreviewPlayer", "Enhanced Totems", 1, { SkillType.SummonsTotem }, "Empowered Totems" },
+	{ "SupportEscalatingTotemsPreviewPlayer", "Escalating Totems", 1, { SkillType.SummonsTotem }, "Enhanced Totems" },
 	{ "SupportExplosiveRetreatPreviewPlayer", "Explosive Retreat", 2, ANY_SKILL, nil },
 	{ "SupportFireInhibitorPreviewPlayer", "Fire Inhibitor", 2, ANY_SKILL, nil },
-	{ "SupportLightningRodPillarPreviewPlayer", "Lightning Rod Pillar", 2, HITS, nil },
-	{ "SupportSwellingStormPreviewPlayer", "Swelling Storm", 3, ANY_SKILL, nil },
+	{ "SupportGroundingRodPreviewPlayer", "Grounding Rod", 2, HITS, "Lightning Rod Pillar" },
+	{ "SupportGrowingStormPreviewPlayer", "Growing Storm", 3, ANY_SKILL, "Swelling Storm" },
 	{ "SupportInfusionInhibitorPreviewPlayer", "Infusion Inhibitor", 2, ANY_SKILL, nil },
 	{ "SupportLightningInhibitorPreviewPlayer", "Lightning Inhibitor", 2, ANY_SKILL, nil },
-	{ "SupportLunarBarragePreviewPlayer", "Lunar Barrage", 2, { SkillType.Projectile }, "Lunar Bombardment" },
-	{ "SupportMultitrapPreviewPlayer", "Multitrap", 2, { SkillType.Trapped }, "Multiple Traps" },
-	{ "SupportParamountFuryPreviewPlayer", "Paramount Fury", 1, ANY_SKILL, "Supreme Fury" },
-	{ "SupportPresetFusePreviewPlayer", "Preset Fuse", 1, { SkillType.Grenade, SkillType.DetonatesAfterTime }, nil },
-	{ "SupportProlongedElectrocutionPreviewPlayer", "Prolonged Electrocution", 2, HITS, "Lasting Electrocution" },
+	{ "SupportLunarBombardmentPreviewPlayer", "Lunar Bombardment", 2, { SkillType.Projectile }, "Lunar Barrage" },
+	{ "SupportMultitrapPreviewPlayer", "Multitrap", 2, { SkillType.Trapped }, nil },
+	{ "SupportOverpoweringFuryPreviewPlayer", "Overpowering Fury", 1, ANY_SKILL, "Paramount Fury" },
+	{ "SupportPlannedFusePreviewPlayer", "Planned Fuse", 1, { SkillType.Grenade, SkillType.DetonatesAfterTime }, "Preset Fuse" },
+	{ "SupportProlongedElectrocutionPreviewPlayer", "Prolonged Electrocution", 2, HITS, nil },
 	{ "SupportPuppetMasterPreviewPlayer", "Puppet Master I", 3, { SkillType.CommandableMinion, SkillType.CommandsMinions }, nil, "Puppet Master" },
 	{ "SupportPuppetMasterPreviewPlayerTwo", "Puppet Master II", 3, { SkillType.CommandableMinion, SkillType.CommandsMinions }, nil, "Puppet Master" },
 	{ "SupportQuenchPreviewPlayer", "Quench", 3, ANY_SKILL, nil },
-	{ "SupportRescuePreviewPlayer", "Rescue", 1, ANY_SKILL, nil },
+	{ "SupportReprievePreviewPlayer", "Reprieve", 1, ANY_SKILL, "Rescue" },
 	{ "SupportResilientShadesPreviewPlayer", "Resilient Shades I", 3, { SkillType.Attack }, nil, "Resilient Shades" },
 	{ "SupportResilientShadesPreviewPlayerTwo", "Resilient Shades II", 3, { SkillType.Attack }, nil, "Resilient Shades" },
 	{ "SupportSearingFlamePreviewPlayerThree", "Searing Flame III", 1, HITS, nil, "SearingFlame" },
-	{ "SupportSharpenedBladePreviewPlayer", "Sharpened Blade", 2, { SkillType.Attack }, nil },
-	{ "SupportEasyTargetPreviewPlayer", "Easy Target", 2, HITS, "Living Target" },
-	{ "SupportSpectralFusilladePreviewPlayer", "Spectral Fusillade", 2, { SkillType.Projectile }, "Spectral Barrage" },
-	{ "SupportSpectralTwinshotPreviewPlayer", "Spectral Twinshot", 2, { SkillType.Projectile }, "Spectral Doubleshot" },
-	{ "SupportSplinteringIcePreviewPlayer", "Splintering Ice", 3, HITS, "Shattering Ice" },
-	{ "SupportStaggeringGroundPreviewPlayer", "Staggering Ground", 1, { SkillType.Slam, SkillType.Attack }, "Shaking Ground" },
+	{ "SupportSharpenedBladesPreviewPlayer", "Sharpened Blades", 2, { SkillType.Attack }, "Sharpened Blade" },
+	{ "SupportSittingDuckPreviewPlayer", "Sitting Duck", 2, HITS, "Easy Target" },
+	{ "SupportSpectralStaggershotPreviewPlayer", "Spectral Staggershot", 2, { SkillType.Projectile }, "Spectral Fusillade" },
+	{ "SupportSpectralTwinshotPreviewPlayer", "Spectral Twinshot", 2, { SkillType.Projectile }, nil },
+	{ "SupportSplinteringIcePreviewPlayer", "Splintering Ice", 3, HITS, nil },
+	{ "SupportUnstableGroundPreviewPlayer", "Unstable Ground", 1, { SkillType.Slam, SkillType.Attack }, "Staggering Ground" },
 	-- Lineage Supports
-	{ "SupportBlacktonguesLessonPreviewPlayer", "Blacktongue's Lesson", 3, ANY_SKILL, "Blacktongue's Teachings", nil, true },
-	{ "SupportWolfbanePreviewPlayer", "Wolfbane", 1, ANY_SKILL, nil, nil, true },
-	{ "SupportSirisLurePreviewPlayer", "Siri's Lure", 2, ANY_SKILL, "Siri's Guidance", nil, true },
-	{ "SupportInnocencesAmbitionPreviewPlayer", "Innocence's Ambition", 3, ANY_SKILL, "Innocent Ambition", nil, true },
-	{ "SupportLanrasHurricanePreviewPlayer", "Lanra's Hurricane", 2, ANY_SKILL, "Ranla's Hurricane", nil, true },
-	{ "SupportMeginordsHubrisPreviewPlayer", "Meginord's Hubris", 1, ANY_SKILL, "Meginord's Arrogance", nil, true },
-	{ "SupportNgamahusFlamePreviewPlayer", "Ngamahu's Flame", 1, ANY_SKILL, nil, nil, true },
+	{ "SupportDarktonguesReproachPreviewPlayer", "Darktongue's Reproach", 3, ANY_SKILL, "Blacktongue's Lesson", nil, true },
+	{ "SupportGreatwolfsBanePreviewPlayer", "Greatwolf's Bane", 1, ANY_SKILL, "Wolfbane", nil, true },
+	{ "SupportHyrrisDrawPreviewPlayer", "Hyrri's Draw", 2, ANY_SKILL, "Siri's Lure", nil, true },
+	{ "SupportInnocencesAmbitionPreviewPlayer", "Innocence's Ambition", 3, ANY_SKILL, nil, nil, true },
+	{ "SupportLundarasGalePreviewPlayer", "Lundara's Gale", 2, ANY_SKILL, "Lanra's Hurricane", nil, true },
+	{ "SupportMeginordsPridePreviewPlayer", "Meginord's Pride", 1, ANY_SKILL, "Meginord's Hubris", nil, true },
+	{ "SupportNgamahusFirePreviewPlayer", "Ngamahu's Fire", 1, ANY_SKILL, "Ngamahu's Flame", nil, true },
 	{ "SupportSevirasDevotionPreviewPlayer", "Sevira's Devotion", 3, ANY_SKILL, nil, nil, true },
 	{ "SupportSevirasMalicePreviewPlayer", "Sevira's Malice", 3, ANY_SKILL, nil, nil, true },
-	{ "SupportShirasThirstPreviewPlayer", "Shiras' Thirst", 1, ANY_SKILL, "Siras' Hunger", nil, true },
-	{ "SupportSoreisWrathPreviewPlayer", "Sorei's Wrath", 2, ANY_SKILL, "Soli's Wrath", nil, true },
-	{ "SupportVerdantLurePreviewPlayer", "Verdant Lure", 2, ANY_SKILL, "Verdant Guidance", nil, true },
+	{ "SupportSilasHungerPreviewPlayer", "Silas' Hunger", 1, ANY_SKILL, "Shiras' Thirst", nil, true },
+	{ "SupportSoleraisSpitePreviewPlayer", "Solerai's Spite", 2, ANY_SKILL, "Sorei's Wrath", nil, true },
+	{ "SupportViridisLeadPreviewPlayer", "Viridi's Lead", 2, ANY_SKILL, "Verdant Lure", nil, true },
 }) do
 	local kind = def[7] and "lineage support gem" or "support gem"
 	newSupport({
 		id = def[1], name = def[2], color = def[3], requireSkillTypes = def[4], family = def[6], lineage = def[7],
-		description = "(1.0 patch notes: new " .. kind .. (def[5] and ("; vaal.tools translates the name as \"" .. def[5] .. "\"") or "") .. NO_TOOLTIP,
+		description = "(1.0 patch notes: new " .. kind .. (def[5] and ("; \"" .. def[5] .. "\" in the poe2db translation") or "") .. NO_TOOLTIP,
 	})
 end
 
@@ -2861,6 +2864,25 @@ for _, def in ipairs({
 		description = def[5] .. INFERNALIST .. "granted by an Infernal Covenant option. Level 13: " .. def[6] .. ")",
 		spec = { mana = 0, cooldown = def[4] },
 		statSets = { statSet(def[2], { }, nil, { }, { }, { def[7] }) },
+	})
+end
+
+------------------------------------------------------------------- p12/sup-a: official 1.0.0 notes, new support gems
+-- New supports of the official English notes (pathofexile2.com/community/post/683) that the branch lacked. The poe2db
+-- translation had mapped Bloodthirst ("Bloodvigour"), Excision ("Excise"), Imminent Doom ("Impending Doom") and Pinned
+-- ("Pin") onto existing gems with similar names; the official notes list them as new gems beside those. Beguiling
+-- Shades and Skitterbots were not in the translation. Name only: { id, name, color, requireSkillTypes, note }
+for _, def in ipairs({
+	{ "SupportBeguilingShadesPreviewPlayer", "Beguiling Shades", 3, { SkillType.Attack }, nil },
+	{ "SupportBloodthirstPreviewPlayer", "Bloodthirst", 1, ANY_SKILL, "\"Bloodvigour\" in the poe2db translation, once taken for Bloodlust" },
+	{ "SupportExcisionPreviewPlayer", "Excision", 3, ANY_SKILL, "\"Excise\" in the poe2db translation, an existing gem that the notes retire" },
+	{ "SupportImminentDoomPreviewPlayer", "Imminent Doom", 3, ANY_SKILL, "\"Impending Doom\" in the poe2db translation, an existing gem that the notes change" },
+	{ "SupportPinnedPreviewPlayer", "Pinned", 2, HITS, "\"Pin\" in the poe2db translation, the name the notes give Pin I" },
+	{ "SupportSkitterbotsPreviewPlayer", "Skitterbots", 3, ANY_SKILL, nil },
+}) do
+	newSupport({
+		id = def[1], name = def[2], color = def[3], requireSkillTypes = def[4],
+		description = "(1.0 patch notes: new support gem" .. (def[5] and ("; " .. def[5]) or "") .. NO_TOOLTIP,
 	})
 end
 
