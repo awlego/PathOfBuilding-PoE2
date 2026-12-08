@@ -14,7 +14,7 @@ itemBases["Rawhide Belt"] = {
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
-	implicit = "(20-30)% increased Life Recovery from Flasks\nHas (1-2) Charm Slot",
+	implicit = "(30-40)% increased Life Recovery from Flasks\nHas (1-2) Charm Slot",
 	implicitModTypes = { { "flask", "resource", "life" }, { "charm" }, },
 	req = { },
 }
@@ -22,7 +22,7 @@ itemBases["Linen Belt"] = {
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
-	implicit = "(20-30)% increased Mana Recovery from Flasks\nHas (1-2) Charm Slot",
+	implicit = "(30-40)% increased Mana Recovery from Flasks\nHas (1-2) Charm Slot",
 	implicitModTypes = { { "flask", "resource", "mana" }, { "charm" }, },
 	req = { },
 }
@@ -130,7 +130,7 @@ itemBases["Fine Belt"] = {
 	type = "Belt",
 	charmLimit = 0,
 	tags = { belt = true, default = true, genesis_tree_caster = true, genesis_tree_minion = true, },
-	implicit = "Has (1-2) Charm Slot\nFlasks gain 0.17 charges per Second",
+	implicit = "Has (1-2) Charm Slot\nFlasks gain (0.25-0.33) charges per Second",
 	implicitModTypes = { { "charm" }, {  }, },
 	req = { level = 62, },
 }
