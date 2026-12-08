@@ -914,14 +914,17 @@ describe("TestSkills", function()
 		assert.are.equals(0, minion.mainSkill.skillModList:Sum("MORE", minion.mainSkill.skillCfg, "Damage"))
 	end)
 
-	it("does not apply minion offensive multiplier to spectre or companion added damage", function()
+	-- 1.0: "High-power Minions are intended to gain more benefit from flat added Attack Damage than weaker ones. Due to an
+	-- unrelated bug, this was not applying to Spectres and Tamed Beasts. This has now been fixed"
+	it("applies minion offensive multiplier to spectre and companion added damage", function()
 		for _, skill in ipairs({ "Spectre: Lightless Abomination 20/0  1", "Companion: Lightless Abomination 20/0  1" }) do
 			newBuild()
 			build.skillsTab:PasteSocketGroup(skill)
 			runCallback("OnFrame")
 
 			local minion = build.calcsTab.mainEnv.minion
-			assert.are.equals(0, minion.mainSkill.skillModList:Sum("MORE", minion.mainSkill.skillCfg, "AddedDamage"))
+			local expected = (minion.minionData.damage - 1) * 100
+			assert.are.near(expected, minion.mainSkill.skillModList:Sum("MORE", minion.mainSkill.skillCfg, "AddedDamage"), 0.0001)
 		end
 	end)
 

@@ -2959,8 +2959,8 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemSoulrend"] = {
-		name = "Soulrend",
-		baseTypeName = "Soulrend",
+		name = "Soul Rend",
+		baseTypeName = "Soul Rend",
 		gameId = "Metadata/Items/Gems/SkillGemSoulrend",
 		variantId = "Soulrend",
 		grantedEffectId = "SoulrendPlayer",

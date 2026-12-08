@@ -519,7 +519,7 @@ end
 
 function calcSkillDuration(skillModList, skillCfg, skillData, env, enemyDB)
 	local durationMod = calcLib.mod(skillModList, skillCfg, "Duration", "PrimaryDuration", "DamagingAilmentDuration", skillData.mineDurationAppliesToSkill and "MineDuration" or nil)
-	durationMod = m_max(durationMod, 0)
+	durationMod = skillData.durationUnscalable and 1 or m_max(durationMod, 0)
 	local durationBase = (skillData.duration or 0) + skillModList:Sum("BASE", skillCfg, "Duration", "PrimaryDuration")
 	local duration = durationBase * durationMod
 	local debuffDurationMult = 1
@@ -2128,7 +2128,10 @@ function calcs.offence(env, actor, activeSkill)
 	do
 		output.DurationMod = calcLib.mod(skillModList, skillCfg, "Duration", "PrimaryDuration", "DamagingAilmentDuration", skillData.mineDurationAppliesToSkill and "MineDuration" or nil)
 		output.DurationMod = m_max(output.DurationMod, 0)
-		if breakdown then
+		if skillData.durationUnscalable then -- e.g. Hammer of the Gods' Hammerfall (1.0)
+			output.DurationMod = 1
+		end
+		if breakdown and not skillData.durationUnscalable then
 			breakdown.DurationMod = breakdown.mod(skillModList, skillCfg, "Duration", "PrimaryDuration", "DamagingAilmentDuration", skillData.mineDurationAppliesToSkill and "MineDuration" or nil)
 			if breakdown.DurationMod and skillData.durationSecondary then
 				t_insert(breakdown.DurationMod, 1, "Primary duration:")
@@ -2341,7 +2344,18 @@ function calcs.offence(env, actor, activeSkill)
 		["ESPercentPerMinute"] = { type = "ES", upfront = false, percent = true, text = "ES/s", baseCost = 0, totalCost = 0, baseCostNoMult = 0, finalBaseCost = 0 },
 	}
 
-	if not skillModList:Flag(skillCfg, "HasNoCost") then
+	-- 1.0: "Inherently Triggered Skills and Supports which had 0 Mana Cost now have no Cost. Previously this caused sources of
+	-- added costs (Mana, Life cost, Rage) to apply to these Triggered Skills." A skill whose level has no cost table has no
+	-- Cost, so added costs do not apply to it (unless something gives it a base cost).
+	local inherentNoCost = not activeSkill.activeEffect.grantedEffectLevel.cost and not activeSkill.skillTypes[SkillType.ReservationBecomesCost]
+	if inherentNoCost then
+		for _, resource in ipairs(costs.order) do
+			if skillModList:Override(skillCfg, "Base"..resource.."CostOverride") then
+				inherentNoCost = false
+			end
+		end
+	end
+	if not skillModList:Flag(skillCfg, "HasNoCost") and not inherentNoCost then
 		--Support cost multipliers are calculated first and rounded down after 4 digits
 		local mult = floor(skillModList:More(skillCfg, "SupportManaMultiplier"), 4)
 		-- First pass to calculate base costs. Used for cost conversion (e.g. Petrified Blood)
@@ -5737,6 +5751,20 @@ function calcs.offence(env, actor, activeSkill)
 				output[ailment .. "DPS"] = ailmentDPSCapped
 
 				if ailment == "Ignite" then
+					-- Molten Blast (1.0): "Ignite inflicted also Breaks Armour equal to 50% of Ignite Damage"
+					local igniteArmourBreak = skillModList:Sum("BASE", cfg, "IgniteDamageAsArmourBreak")
+					if igniteArmourBreak > 0 then
+						globalOutput.IgniteArmourBreakPerSecond = ailmentDPSCapped * igniteArmourBreak / 100
+						globalOutput.IgniteArmourBreakTotal = globalOutput.IgniteArmourBreakPerSecond * (globalOutput.IgniteDuration or 0)
+						if globalBreakdown then
+							globalBreakdown.IgniteArmourBreakPerSecond = {
+								s_format("%.1f ^8(ignite damage per second)", ailmentDPSCapped),
+								s_format("x %d%% ^8(of ignite damage dealt as armour break)", igniteArmourBreak),
+								s_format("= %.1f ^8armour broken per second", globalOutput.IgniteArmourBreakPerSecond),
+								s_format("%.1f ^8over the %.2fs ignite duration", globalOutput.IgniteArmourBreakTotal, globalOutput.IgniteDuration or 0),
+							}
+						end
+					end
 					local groundMult = m_max(skillModList:Max(nil, "IgniteDpsAsBurningGround") or 0, enemyDB:Max(nil, "IgniteDpsAsBurningGround") or 0)
 					if groundMult > 0 then
 						local groundDPSUncapped = baseVal * effectMod * rateMod * effMult * groundMult / 100

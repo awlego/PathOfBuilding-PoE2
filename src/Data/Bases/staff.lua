@@ -61,7 +61,7 @@ itemBases["Rending Staff"] = {
 	quality = 20,
 	socketLimit = 4,
 	tags = { chaos_implicit_skill = true, default = true, no_cold_spell_mods = true, no_fire_spell_mods = true, no_lightning_spell_mods = true, no_physical_spell_mods = true, staff = true, twohand = true, },
-	implicit = "Grants Skill: Level (1-20) Soulrend",
+	implicit = "Grants Skill: Level (1-20) Soul Rend",
 	implicitModTypes = { },
 	req = { level = 33, int = 60, },
 }
