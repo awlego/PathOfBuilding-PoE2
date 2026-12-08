@@ -33,16 +33,16 @@ Rallies for 11% of Weapon Damage
 Adds 144 to 295 Chaos Damage
 212% increased Magnitude of Ignite inflicted with this Weapon
 ]],
--- Bluetongue: poe2db tooltip (Shortsword, Ezomyte). Sibling of Redbeak.
+-- Blue Tongue (patch notes translation: 'Bluetongue'): poe2db tooltip (Shortsword, Ezomyte). Sibling of Redbeak.
 [[
-Bluetongue
+Blue Tongue
 Shortsword
 Adds (4-6) to (7-10) Physical Damage
 10% increased Attack Speed
 Lose 3 Mana per enemy killed
 100% increased Attack Damage while not on Low Mana
 ]],
--- Redbeak: vaal.tools tooltip (Shortsword, Ezomyte). Sibling of Bluetongue.
+-- Redbeak: vaal.tools tooltip (Shortsword, Ezomyte). Sibling of Blue Tongue.
 [[
 Redbeak
 Shortsword
