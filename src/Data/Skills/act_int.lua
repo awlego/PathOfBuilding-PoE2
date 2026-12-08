@@ -347,8 +347,19 @@ skills["ArcticArmourPlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0082000000402331,
 			statDescriptionScope = "new_new_arctic_armour",
+			statMap = {
+				-- 1.0 notes: "No longer deals Cold Damage per Stage. Now deals 164 to 246 Cold Damage at gem level 20". The burst of ice
+				-- is the skill's Hit: one burst per Melee Hit taken while the barrier has stages.
+				["arctic_armour_minimum_added_cold_damage_per_stack"] = {
+					skill("ColdMin", nil),
+				},
+				["arctic_armour_maximum_added_cold_damage_per_stack"] = {
+					skill("ColdMax", nil),
+				},
+			},
 			baseFlags = {
 				spell = true,
+				hit = true,
 			},
 			constantStats = {
 				{ "active_skill_hit_damage_freeze_multiplier_+%_final", 200 },
