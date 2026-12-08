@@ -323,8 +323,8 @@ data.misc = { -- magic numbers
 	PvpNonElemental1 = 0.57,
 	PvpNonElemental2 = 90,
 	SpectreBeastDamageFixup = 1.25, -- 25% more damage server side mod added in 0.3
-	-- 1.0: Sundered Armour (Sunder) makes Fully Broken targets take this much more Physical Damage
-	SunderedArmourPhysicalDamageTakenMore = 25,
+	-- 1.0: Sundered Armour (Sunder) makes Fully Broken targets take an additional this much increased Physical Damage
+	SunderedArmourPhysicalDamageTakenInc = 25,
 	-- Archon Buffs: base duration and the recovery period after losing one (seconds)
 	ArchonBuffBaseDuration = 10,
 	ArchonBuffBaseRecoveryPeriod = 20,
@@ -356,6 +356,19 @@ data.puppetMasterStackStats = {
 	"Minions have 3% increased Skill Speed",
 	"Minions have 2% increased Movement Speed",
 	"10% increased Skill Speed with Command Skills",
+}
+-- 1.0 (player package): Spirit buffs that possess the player (Rite of Passage, "Possessed by Spirit of the X" items).
+-- The periodic spirit summons and "50% reduced Slowing Potency of Debuffs on You" (Ox) have no calculation.
+data.possessionSpiritStats = {
+	owl = { "25% increased Energy Shield Recharge Rate", "30% increased Damage", "Gain 20% of Damage as Extra Cold Damage" },
+	serpent = { "Gain 20% of Damage as Extra Chaos Damage", "50% increased Magnitude of Poison you inflict", "30% increased Damage" },
+	primate = { "Minions deal 30% increased Damage", "+23% to Chaos Resistance", "+3% to Maximum Chaos Resistance" },
+	bear = { "30% increased Life Regeneration rate", "60% increased Stun Threshold", "60% increased Stun Buildup", "8% reduced Damage taken" },
+	boar = { "Gain 20% of Damage as Extra Physical Damage", "50% increased Magnitude of Bleeding you inflict", "8% reduced Damage taken" },
+	ox = { "60% increased Elemental Ailment Threshold", "60% increased Armour", "8% reduced Damage taken" },
+	wolf = { "10% increased Skill Speed", "5% increased Movement Speed", "Break Armour equal to 10% of Hit Damage dealt" },
+	stag = { "+3% to all Maximum Elemental Resistances", "10% increased Skill Speed", "5% increased Movement Speed", "Gain 20% of Damage as Extra Lightning Damage" },
+	cat = { "60% increased Evasion Rating", "30% increased Critical Hit Chance", "10% increased Skill Speed", "5% increased Movement Speed" },
 }
 
 data.skillColorMap = { colorCodes.STRENGTH, colorCodes.DEXTERITY, colorCodes.INTELLIGENCE, colorCodes.NORMAL }

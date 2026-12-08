@@ -757,9 +757,9 @@ local function doActorMisc(env, actor)
 					enemyDB:NewMod("LightningDamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
 				end
 			end
-			-- Sundered Armour (Sunder): 25% more Physical Damage taken while Fully Broken (1.0, was 20%)
+			-- Sundered Armour (Sunder): an additional 25% increased Physical Damage taken while Fully Broken (1.0, was 20%)
 			if enemyDB:Flag(nil, "Condition:SunderedArmour") then
-				enemyDB:NewMod("PhysicalDamageTaken", "MORE", data.misc.SunderedArmourPhysicalDamageTakenMore, "Sundered Armour", ModFlag.Hit)
+				enemyDB:NewMod("PhysicalDamageTaken", "INC", data.misc.SunderedArmourPhysicalDamageTakenInc, "Sundered Armour", ModFlag.Hit)
 			end
 		end
 		if modDB:Flag(nil, "Blind") and not modDB:Flag(nil, "CannotBeBlinded") then
@@ -1238,6 +1238,16 @@ function calcs.perform(env, skipEHP)
 	-- Merge keystone modifiers
 	env.keystonesAdded = { }
 	mergeKeystones(env)
+
+	-- 1.0: Spirit buffs possessing you ("Possessed by Spirit of the Boar", Spirit config), once per Spirit
+	local spiritsAdded = { }
+	for _, row in ipairs(modDB:Tabulate("LIST", nil, "PossessedBySpirit")) do
+		local lines = data.possessionSpiritStats[row.value]
+		if lines and not spiritsAdded[row.value] then
+			spiritsAdded[row.value] = true
+			addScaledBuffLines(modDB, lines, 1, "Spirit of the " .. row.value:gsub("^%l", string.upper))
+		end
+	end
 
 	-- Build minion skills
 	for _, activeSkill in ipairs(env.player.activeSkillList) do
