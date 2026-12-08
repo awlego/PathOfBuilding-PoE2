@@ -1848,7 +1848,7 @@ Huge sets the radius to 11.
 		enemyModList:NewMod("Multiplier:ArmourBreakStack", "BASE", val, "ArmourBreak", { type = "Condition", var = "ArmourBroken" })
 		enemyModList:NewMod("Armour", "BASE", -1, "ArmourBreak", { type = "Multiplier", var = "ArmourBreakStack" }, { type = "GlobalEffect", effectType= "Debuff", effectName = "ArmourBreak" })
 	end },
-	{ var = "conditionEnemySunderedArmour", type = "check", label = "Is enemy Armour Sundered?", ifSkill = "Sunder", tooltip = "Sunder inflicts Sundered Armour on hitting targets with Fully Broken Armour.\nSundered Armour causes the target to take 25% more Physical Damage from Hits.\nIt only applies while the enemy's Armour is also Fully Broken (see above).", apply = function(val, modList, enemyModList)
+	{ var = "conditionEnemySunderedArmour", type = "check", label = "Is enemy Armour Sundered?", ifSkill = "Sunder", tooltip = "Sunder inflicts Sundered Armour on hitting targets with Fully Broken Armour.\nSundered Armour causes the target to take an additional 25% increased Physical Damage from Hits.\nIt only applies while the enemy's Armour is also Fully Broken (see above).", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:SunderedArmour", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
 	{ var = "conditionEnemyCursed", type = "check", label = "Is the enemy Cursed?", ifEnemyCond = "Cursed", tooltip = "The enemy will automatically be considered to be Cursed if you have at least one curse enabled,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)

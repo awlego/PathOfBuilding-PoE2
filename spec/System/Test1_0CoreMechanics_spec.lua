@@ -54,7 +54,7 @@ describe("1.0 core mechanics", function()
 		assert.are.equals(0, enemyDB:Sum("INC", { flags = ModFlag.Hit }, "ChaosDamageTaken"))
 	end)
 
-	it("gives Fully Broken Armour 25% increased and Sundered Armour 25% more Physical Damage taken", function()
+	it("gives Fully Broken Armour 25% increased and Sundered Armour an additional 25% increased Physical Damage taken", function()
 		slamWithMods("Break Armour equal to 10% of Hit damage dealt")
 		build.configTab.input.conditionEnemyArmourBroken = true
 		local _, env = rebuild()
@@ -63,7 +63,8 @@ describe("1.0 core mechanics", function()
 		assert.are.equals(1, env.enemyDB:More(hitCfg, "PhysicalDamageTaken"))
 		build.configTab.input.conditionEnemySunderedArmour = true
 		_, env = rebuild()
-		assert.are.near(1.25, env.enemyDB:More(hitCfg, "PhysicalDamageTaken"), 0.0001)
+		assert.are.equals(50, env.enemyDB:Sum("INC", hitCfg, "PhysicalDamageTaken"))
+		assert.are.equals(1, env.enemyDB:More(hitCfg, "PhysicalDamageTaken"))
 	end)
 
 	it("lets only Hits that cannot Impale remove Impale", function()

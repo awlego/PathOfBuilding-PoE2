@@ -757,9 +757,9 @@ local function doActorMisc(env, actor)
 					enemyDB:NewMod("LightningDamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
 				end
 			end
-			-- Sundered Armour (Sunder): 25% more Physical Damage taken while Fully Broken (1.0, was 20%)
+			-- Sundered Armour (Sunder): an additional 25% increased Physical Damage taken while Fully Broken (1.0, was 20%)
 			if enemyDB:Flag(nil, "Condition:SunderedArmour") then
-				enemyDB:NewMod("PhysicalDamageTaken", "MORE", data.misc.SunderedArmourPhysicalDamageTakenMore, "Sundered Armour", ModFlag.Hit)
+				enemyDB:NewMod("PhysicalDamageTaken", "INC", data.misc.SunderedArmourPhysicalDamageTakenInc, "Sundered Armour", ModFlag.Hit)
 			end
 		end
 		if modDB:Flag(nil, "Blind") and not modDB:Flag(nil, "CannotBeBlinded") then
