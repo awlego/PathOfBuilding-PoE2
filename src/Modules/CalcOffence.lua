@@ -6385,6 +6385,12 @@ function calcs.offence(env, actor, activeSkill)
 			-- Chaos damage dealt when Extracting, so they build Neurotoxin (the added Chaos only for an Area Extraction)
 			output.ImpaleSpectralChaosPerStackModifier = spectral and singleBase * impaleTaken or 0
 			output.ImpaleSpectralExplosionPerStackModifier = singleBase * spectralExplosion
+			-- Extra Lightning damage released by one Impale if it is Electrified (Electrocution Trap) before being Extracted: a
+			-- share of the stored damage, against enemy Lightning resistance (used by calcMaligaroRotation)
+			local lightningTaken = (1 + enemyDB:Sum("INC", impaleTakenCfg, "DamageTaken", "LightningDamageTaken") / 100)
+				* enemyDB:More(impaleTakenCfg, "DamageTaken", "LightningDamageTaken")
+			output.ImpaleElectrifiedPerStackModifier = impaleStoredDamage * impaleChance * data.misc.ElectrifiedImpaleLightningPercent / 100
+				* (1 - calcResistForType("Lightning", cfg) / 100) * lightningTaken
 
 			if breakdown then
 				breakdown.ImpaleStoredDamage = {}
@@ -6443,6 +6449,7 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("ImpalePerStackModifier", "AVERAGE")
 		combineStat("ImpaleSpectralChaosPerStackModifier", "AVERAGE")
 		combineStat("ImpaleSpectralExplosionPerStackModifier", "AVERAGE")
+		combineStat("ImpaleElectrifiedPerStackModifier", "AVERAGE")
 	end
 
 	if skillData.decay and canDeal.Chaos then
@@ -6921,6 +6928,8 @@ function calcs.offence(env, actor, activeSkill)
 		-- the Chaos parts of that damage when the Impales are Spectral (they build Neurotoxin)
 		output.ImpaleSpectralChaosPerStack = perStackDamage("ImpaleSpectralChaosPerStackModifier")
 		output.ImpaleSpectralExplosionPerStack = perStackDamage("ImpaleSpectralExplosionPerStackModifier")
+		-- the extra Lightning of one Impale if it is Electrified before being Extracted
+		output.ImpaleElectrifiedPerStack = perStackDamage("ImpaleElectrifiedPerStackModifier")
 		if skillData.showAverage then
 			output.WithImpaleDPS = output.AverageDamage + output.ImpaleDPS
 			output.CombinedAvg = output.CombinedAvg + output.ImpaleDPS

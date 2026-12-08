@@ -289,6 +289,9 @@ data.misc = { -- magic numbers
 	NeurotoxinImmuneDuration = 12,
 	NeurotoxinDecayTime = 8, -- all Neurotoxin is lost after this long without gaining any
 	NeurotoxinChaosDamageTakenInc = 20,
+	-- Electrified Impale (Electrocution Trap): "deal extra Lightning damage" when Extracted. Its size has not been shown;
+	-- this is an estimate from poe2db's Blade Plunge, whose blades from Electrified Impales Gain 50% of damage as Lightning
+	ElectrifiedImpaleLightningPercent = 50,
 	TrapTriggerRadiusBase = 10,
 	MineDetonationRadiusBase = 60,
 	MineAuraRadiusBase = 35,

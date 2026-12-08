@@ -714,7 +714,7 @@ trapSkill({
 			{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 100 },
 			{ "active_skill_electrocutes_as_though_dealt_damage_+%_final", 100 },
 			{ "active_skill_base_area_of_effect_radius", 24 },
-		}, { "is_area_damage", "base_lightning_damage_can_electrocute", "never_shock" }),
+		}, { "is_area_damage", "base_lightning_damage_can_electrocute", "never_shock" }, { skill("electrifiesImpales", true) }),
 	},
 })
 

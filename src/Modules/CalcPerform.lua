@@ -44,6 +44,9 @@ end
 -- skill inflicts only release their stored damage when Extracted here. Works per second rather than per cycle, so sources
 -- with different cooldowns combine. Writes output.ImpaleRotationDPS and its parts; the Blades fired on release are not
 -- included (their damage is unknown).
+-- Skills that Electrify Impales (Electrocution Trap) are used in the rotation too: each use Electrifies the Impales from one
+-- use of the Impaling skills, so min(1, Electrifying uses / Impaling uses) of the Impales deal extra Lightning when
+-- Extracted. The Electrocute they also inflict is not modelled.
 local function calcMaligaroRotation(env)
 	local mainSkill = env.player.mainSkill
 	local output = env.player.output
@@ -56,20 +59,35 @@ local function calcMaligaroRotation(env)
 	local impaleDamagePerSec = 0
 	local spectralChaosPerSec = 0
 	local spectralExplosionPerSec = 0
+	local electrifiedPerSec = 0
+	local impaleUsesPerSec = 0
+	local electrifyUsesPerSec = 0
+	local electrifiers = { }
 	local sourceDPS = 0
 	for _, activeSkill in ipairs(env.player.activeSkillList) do
 		if activeSkill ~= mainSkill and activeSkill.socketGroup and activeSkill.socketGroup.enabled ~= false
 			and activeSkill.activeEffect.grantedEffect.id ~= mainSkill.activeEffect.grantedEffect.id
 			and not activeSkill.skillTypes[SkillType.Triggered]
-			and activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ImpaleChance") > 0 then
+			and (activeSkill.skillData.electrifiesImpales or activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ImpaleChance") > 0) then
 			local uuid = cacheSkillUUID(activeSkill, env)
 			calcs.buildActiveSkill(env, env.mode, activeSkill, uuid, { [uuid] = true })
 			local cached = GlobalCache.cachedData[env.mode][uuid]
 			local out = cached and cached.Env.player.output
-			if out and (out.ImpalePerStackDamage or 0) > 0 and (out.Speed or 0) > 0 then
-				-- time spent using the skill once: its use time before the cooldown limits Speed
-				local castRate = out.TrapThrowingSpeed or (out.MainHand and out.MainHand.CastRate) or out.CastRate
-				local useTime = (castRate or 0) > 0 and 1 / castRate or 1 / out.Speed
+			-- time spent using the skill once: its use time before the cooldown limits Speed
+			local castRate = out and (out.TrapThrowingSpeed or (out.MainHand and out.MainHand.CastRate) or out.CastRate)
+			local useTime = (castRate or 0) > 0 and 1 / castRate or out and (out.Speed or 0) > 0 and 1 / out.Speed or 0
+			if out and activeSkill.skillData.electrifiesImpales and (out.Speed or 0) > 0 then
+				local electrifier = {
+					name = calcs.getActiveSkillDisplayName(activeSkill),
+					rate = out.Speed,
+					useTime = useTime,
+					dps = out.TotalDPS or 0,
+				}
+				t_insert(electrifiers, electrifier)
+				busy = busy + electrifier.rate * useTime
+				electrifyUsesPerSec = electrifyUsesPerSec + electrifier.rate
+				sourceDPS = sourceDPS + electrifier.dps
+			elseif out and (out.ImpalePerStackDamage or 0) > 0 and (out.Speed or 0) > 0 then
 				local impalesPerHit = cached.ActiveSkill.skillData.impalesPerHit or 1
 				local impalesPerUse = m_min(hitsPerUse * impalesPerHit, maxStacks > 0 and maxStacks or m_huge)
 				local source = {
@@ -81,6 +99,7 @@ local function calcMaligaroRotation(env)
 					perImpale = out.ImpalePerStackDamage,
 					spectralChaos = out.ImpaleSpectralChaosPerStack or 0,
 					spectralExplosion = out.ImpaleSpectralExplosionPerStack or 0,
+					electrified = out.ImpaleElectrifiedPerStack or 0,
 				}
 				t_insert(sources, source)
 				busy = busy + source.rate * useTime
@@ -88,6 +107,8 @@ local function calcMaligaroRotation(env)
 				impaleDamagePerSec = impaleDamagePerSec + source.rate * impalesPerUse * source.perImpale
 				spectralChaosPerSec = spectralChaosPerSec + source.rate * impalesPerUse * source.spectralChaos
 				spectralExplosionPerSec = spectralExplosionPerSec + source.rate * impalesPerUse * source.spectralExplosion
+				electrifiedPerSec = electrifiedPerSec + source.rate * impalesPerUse * source.electrified
+				impaleUsesPerSec = impaleUsesPerSec + source.rate
 				sourceDPS = sourceDPS + source.dps
 			end
 		end
@@ -97,6 +118,10 @@ local function calcMaligaroRotation(env)
 	end
 	local channelFraction = m_max(1 - busy, 0)
 	local extractPerHit = mainSkill.skillData.impalesExtractedPerHit or 1
+	-- "Extract all Impales on each Hit?" config: a Hit Extracts every Impale on the target, up to the maximum stacks
+	if env.configInput.maligaroExtractAllImpales then
+		extractPerHit = m_max(maxStacks, extractPerHit)
+	end
 	local extractCapacity = channelFraction * (output.Speed or 0) * (output.HitChance or 100) / 100 * extractPerHit
 	local extractedFraction = impalesPerSec > 0 and m_min(1, extractCapacity / impalesPerSec) or 0
 	-- Target: Maligaro's Workshop: the Chaos area damage of Extracting Spectral Impales (the explosion, and the Chaos added to
@@ -111,9 +136,14 @@ local function calcMaligaroRotation(env)
 			neurotoxinBonus = spectralChaosPerSec * extractedFraction * data.misc.NeurotoxinChaosDamageTakenInc * output.NeurotoxinUptime / 100 / m_max(100 + takenInc, 1)
 		end
 	end
+	-- Electrified Impales: extra Lightning on the share of Impales an Electrifying skill reaches before they are Extracted
+	local electrifiedFraction = impaleUsesPerSec > 0 and m_min(1, electrifyUsesPerSec / impaleUsesPerSec) or 0
+	local electrifiedBonus = electrifiedPerSec * electrifiedFraction * extractedFraction
+	output.ImpaleRotationElectrifiedDPS = electrifiedBonus
+	output.ImpaleRotationElectrifiedPercent = electrifiedFraction * 100
 	output.ImpaleRotationSourceDPS = sourceDPS
 	output.ImpaleRotationNeurotoxinDPS = neurotoxinBonus
-	output.ImpaleRotationImpaleDPS = impaleDamagePerSec * extractedFraction + neurotoxinBonus
+	output.ImpaleRotationImpaleDPS = impaleDamagePerSec * extractedFraction + neurotoxinBonus + electrifiedBonus
 	output.ImpaleRotationChannelDPS = (output.TotalDPS or 0) * channelFraction
 	output.ImpaleRotationChannelPercent = channelFraction * 100
 	output.ImpaleRotationExtractedPercent = extractedFraction * 100
@@ -124,11 +154,17 @@ local function calcMaligaroRotation(env)
 			t_insert(lines, s_format("%s: %.2f uses/s, %.2fs per use, %.1f DPS", source.name, source.rate, source.useTime, source.dps))
 			t_insert(lines, s_format("    %d Impale(s) per use x %.1f damage each = %.1f per use", source.impalesPerUse, source.perImpale, source.impalesPerUse * source.perImpale))
 		end
-		t_insert(lines, s_format("%.1f ^8(DPS of the skills that Impale)", sourceDPS))
+		for _, electrifier in ipairs(electrifiers) do
+			t_insert(lines, s_format("%s: %.2f uses/s, %.2fs per use, %.1f DPS, Electrifies Impales", electrifier.name, electrifier.rate, electrifier.useTime, electrifier.dps))
+		end
+		t_insert(lines, s_format("%.1f ^8(DPS of the skills that Impale or Electrify)", sourceDPS))
 		t_insert(lines, s_format("+ %.1f ^8(Impale damage per second inflicted)", impaleDamagePerSec))
 		t_insert(lines, s_format("    x %.1f%% ^8(Extracted: %.2f Impales/s inflicted, %.2f/s Extraction capacity)", extractedFraction * 100, impalesPerSec, extractCapacity))
 		if neurotoxinBonus > 0 then
 			t_insert(lines, s_format("    + %.1f ^8(Neurotoxin: 20%% increased Chaos damage taken x %.1f%% uptime, on the Spectral Impales' Chaos)", neurotoxinBonus, output.NeurotoxinUptime))
+		end
+		if electrifiedBonus > 0 then
+			t_insert(lines, s_format("    + %.1f ^8(Electrified: %d%% of stored damage as Lightning on %.1f%% of Impales, estimate)", electrifiedBonus, data.misc.ElectrifiedImpaleLightningPercent, electrifiedFraction * 100))
 		end
 		t_insert(lines, s_format("+ %.1f ^8(Maligaro's Extraction DPS)", output.TotalDPS or 0))
 		t_insert(lines, s_format("    x %.1f%% ^8(time spent Channelling)", channelFraction * 100))
