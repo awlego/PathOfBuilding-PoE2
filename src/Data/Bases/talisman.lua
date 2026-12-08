@@ -86,7 +86,7 @@ itemBases["Voltfang Talisman"] = {
 	implicit = "(20-30)% increased Magnitude of Shock you inflict",
 	implicitModTypes = { { "elemental", "lightning", "ailment" }, },
 	weapon = { PhysicalMin = 16, PhysicalMax = 91, LightningMin = 6, LightningMax = 39, CritChanceBase = 8, AttackRateBase = 1.3, Range = 12, },
-	req = { level = 46, str = 53, int = 38, },
+	req = { level = 45, str = 53, int = 38, },
 }
 itemBases["Lumbering Talisman"] = {
 	type = "Talisman",

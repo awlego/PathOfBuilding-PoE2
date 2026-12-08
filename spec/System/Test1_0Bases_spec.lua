@@ -11,7 +11,9 @@ describe("1.0 weapon base changes", function()
 		assert.are.equals(7.5, data.itemBases["Akoyan Spear"].weapon.CritChanceBase)
 		assert.are.equals(1.55, data.itemBases["Akoyan Spear"].weapon.AttackRateBase)
 		assert.are.equals(1.2, data.itemBases["Felled Greatclub"].weapon.AttackRateBase)
-		assert.are.equals(1.0, data.itemBases["Massive Greathammer"].weapon.AttackRateBase)
+		-- the note's "Massive Greathammer" is Giant Maul (CN 伟岸巨锤); Massive Greathammer keeps 1.1
+		assert.are.equals(1.0, data.itemBases["Giant Maul"].weapon.AttackRateBase)
+		assert.are.equals(1.1, data.itemBases["Massive Greathammer"].weapon.AttackRateBase)
 		assert.are.equals(13, data.itemBases["Gothic Quarterstaff"].weapon.CritChanceBase)
 		assert.are.equals(1.3, data.itemBases["Gothic Quarterstaff"].weapon.AttackRateBase)
 		assert.are.equals(8.5, data.itemBases["Piercing Crossbow"].weapon.CritChanceBase)
@@ -22,6 +24,33 @@ describe("1.0 weapon base changes", function()
 		assert.are.equals(10, data.itemBases["Runemastered Dyad Crossbow"].weapon.CritChanceBase)
 		assert.are.equals(61, data.itemBases["Wyrm Quarterstaff"].req.level)
 		assert.are.equals(58, data.itemBases["Sanctified Staff"].req.level)
+	end)
+
+	it("applies the changes whose translated names map to other 0.5 bases", function()
+		local function base(name) return data.itemBases[name] end
+		-- "Helix Spears" is Seaglass Spear (CN 海琉长矛); Helix Spear keeps 1.6 / 5%
+		assert.are.equals(1.55, base("Seaglass Spear").weapon.AttackRateBase)
+		assert.are.equals(7.5, base("Seaglass Spear").weapon.CritChanceBase)
+		assert.are.equals(1.6, base("Helix Spear").weapon.AttackRateBase)
+		-- "Meteor Hammers" are Morning Stars (CN 流星锤)
+		assert.are.equals(1.35, base("Morning Star").weapon.AttackRateBase)
+		assert.are.equals(1.35, base("Runeforged Morning Star").weapon.AttackRateBase)
+		assert.are.equals(1.4, base("Bandit Mace").weapon.AttackRateBase)
+		assert.are.equals(1.1, base("Blacksmith Maul").weapon.AttackRateBase)
+		assert.are.equals(1.35, base("Crackling Quarterstaff").weapon.AttackRateBase)
+		assert.are.equals(1.4, base("Smooth Quarterstaff").weapon.AttackRateBase)
+		assert.are.equals(1.55, base("Cannonade Crossbow").weapon.AttackRateBase)
+		assert.are.equals(1.45, base("Robust Crossbow").weapon.AttackRateBase)
+		assert.are.equals(0.65, base("Runeforged Bombard Crossbow").weapon.ReloadTimeBase)
+		assert.are.equals(5, base("Tense Crossbow").req.level)
+		assert.are.equals(67, base("Conqueror Plate").req.level)
+		assert.are.equals(67, base("Runeforged Corvus Mantle").req.level)
+		assert.are.equals(61, base("Giant Maul").req.level)
+		assert.are.equals(61, base("Revered Vestments").req.level)
+		assert.are.equals(61, base("Runeforged Blacksteel Tower Shield").req.level)
+		assert.are.equals(45, base("Stratified Targe").req.level)
+		assert.are.equals(45, base("Voltfang Talisman").req.level)
+		assert.are.equals("40% chance to Daze on Hit", base("Structured Hammer").implicit)
 	end)
 
 	it("scales two-handed base damage to 1.3x one-handed", function()
@@ -63,7 +92,8 @@ describe("1.0 weapon base changes", function()
 
 	it("every changed implicit parses completely", function()
 		for _, name in ipairs({ "Spiked Club", "Plated Mace", "Brigand Mace", "Marauding Mace", "Morning Star",
-			"Dyad Crossbow", "Construct Crossbow", "Piercing Crossbow", "Blackfire Crossbow", "Trarthan Cannon" }) do
+			"Dyad Crossbow", "Construct Crossbow", "Piercing Crossbow", "Blackfire Crossbow", "Trarthan Cannon",
+			"Construct Hammer", "Fortified Hammer", "Jade Club", "Akoyan Club", "Runeforged Marching Mace" }) do
 			local base = data.itemBases[name]
 			for line in base.implicit:gmatch("[^\n]+") do
 				if not line:match("^Grants Skill") then

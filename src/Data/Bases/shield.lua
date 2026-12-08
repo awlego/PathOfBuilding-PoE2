@@ -397,7 +397,7 @@ itemBases["Runeforged Blacksteel Tower Shield"] = {
 	implicit = "Grants Skill: Raise Shield",
 	implicitModTypes = { },
 	armour = { BlockChance = 26, Ward = 176, MovementPenalty = 0.03, },
-	req = { level = 65, str = 91, },
+	req = { level = 61, str = 91, },
 }
 itemBases["Runeforged Bulwark Tower Shield"] = {
 	type = "Shield",
@@ -1302,7 +1302,7 @@ itemBases["Stratified Targe"] = {
 	implicit = "Grants Skill: Parry",
 	implicitModTypes = { },
 	armour = { BlockChance = 25, Armour = 82, Evasion = 74, MovementPenalty = 0.015, },
-	req = { level = 46, str = 37, dex = 37, },
+	req = { level = 45, str = 37, dex = 37, },
 }
 itemBases["Carved Targe"] = {
 	type = "Shield",
@@ -1533,7 +1533,7 @@ itemBases["Runeforged Stratified Targe"] = {
 	implicit = "Grants Skill: Parry",
 	implicitModTypes = { },
 	armour = { BlockChance = 25, Armour = 82, Evasion = 74, Ward = 38, MovementPenalty = 0.015, },
-	req = { level = 46, str = 37, dex = 37, },
+	req = { level = 45, str = 37, dex = 37, },
 }
 itemBases["Runeforged Carved Targe"] = {
 	type = "Shield",

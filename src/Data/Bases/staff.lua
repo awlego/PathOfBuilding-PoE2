@@ -197,7 +197,7 @@ itemBases["Crackling Quarterstaff"] = {
 	socketLimit = 4,
 	tags = { default = true, maraketh_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 5, PhysicalMax = 20, LightningMin = 1, LightningMax = 33, CritChanceBase = 10, AttackRateBase = 1.4, Range = 14, },
+	weapon = { PhysicalMin = 5, PhysicalMax = 20, LightningMin = 1, LightningMax = 33, CritChanceBase = 10, AttackRateBase = 1.35, Range = 14, },
 	req = { level = 16, dex = 25, int = 12, },
 }
 itemBases["Crescent Quarterstaff"] = {
@@ -259,7 +259,7 @@ itemBases["Smooth Quarterstaff"] = {
 	socketLimit = 4,
 	tags = { default = true, karui_basetype = true, two_hand_weapon = true, twohand = true, warstaff = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 55, PhysicalMax = 73, CritChanceBase = 0, AttackRateBase = 1.5, Range = 14, },
+	weapon = { PhysicalMin = 55, PhysicalMax = 73, CritChanceBase = 0, AttackRateBase = 1.4, Range = 14, },
 	req = { level = 49, dex = 68, int = 28, },
 }
 itemBases["Anima Quarterstaff"] = {

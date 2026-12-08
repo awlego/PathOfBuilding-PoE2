@@ -19,7 +19,7 @@ itemBases["Tense Crossbow"] = {
 	implicit = "(20-30)% increased Bolt Speed",
 	implicitModTypes = { {  }, },
 	weapon = { PhysicalMin = 7, PhysicalMax = 14, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.85, },
-	req = { str = 8, dex = 8, },
+	req = { level = 5, str = 8, dex = 8, },
 }
 itemBases["Sturdy Crossbow"] = {
 	type = "Crossbow",
@@ -142,7 +142,7 @@ itemBases["Robust Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 20, PhysicalMax = 83, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.75, },
+	weapon = { PhysicalMin = 20, PhysicalMax = 83, CritChanceBase = 5, AttackRateBase = 1.45, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 48, str = 48, dex = 48, },
 }
 itemBases["Painted Crossbow"] = {
@@ -171,7 +171,7 @@ itemBases["Cannonade Crossbow"] = {
 	tags = { crossbow = true, default = true, ranged = true, two_hand_weapon = true, twohand = true, weapon = true, },
 	implicit = "Grenade Skills Fire an additional Projectile",
 	implicitModTypes = { {  }, },
-	weapon = { PhysicalMin = 21, PhysicalMax = 84, CritChanceBase = 5, AttackRateBase = 1.65, Range = 120, ReloadTimeBase = 0.75, },
+	weapon = { PhysicalMin = 21, PhysicalMax = 84, CritChanceBase = 5, AttackRateBase = 1.55, Range = 120, ReloadTimeBase = 0.75, },
 	req = { level = 59, str = 58, dex = 58, },
 }
 itemBases["Bleak Crossbow"] = {
@@ -248,7 +248,7 @@ itemBases["Runeforged Bombard Crossbow"] = {
 	socketLimit = 4,
 	tags = { crossbow = true, default = true, ranged = true, runeforged = true, two_hand_weapon = true, twohand = true, vaal_basetype = true, weapon = true, },
 	implicitModTypes = { },
-	weapon = { PhysicalMin = 20, PhysicalMax = 79, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.75, },
+	weapon = { PhysicalMin = 20, PhysicalMax = 79, CritChanceBase = 5, AttackRateBase = 1.6, Range = 120, ReloadTimeBase = 0.65, },
 	req = { level = 55, str = 54, dex = 54, },
 }
 itemBases["Stout Crossbow"] = {
