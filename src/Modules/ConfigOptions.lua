@@ -134,6 +134,9 @@ local configSettings = {
 			modList:NewMod("Condition:Stationary", "FLAG", true, "Config")
 		end
 	end },
+	{ var = "conditionOvergrown", type = "check", label = "Is your Plant Skill Overgrown?", ifCond = "Overgrown", tooltip = "Plant Skills are Overgrown when they are Wet, or (1.0) when performed from within Toxic Domain's Toxic Bloom.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:Overgrown", "FLAG", true, "Config")
+	end },
 	{ var = "conditionMoving", type = "check", label = "Are you always moving?", ifCond = "Moving", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Moving", "FLAG", true, "Config")
 	end },

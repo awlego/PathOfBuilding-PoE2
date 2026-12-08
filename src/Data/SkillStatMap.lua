@@ -605,6 +605,17 @@ return function(mod, flag, skill)
 	mod("Speed", "BASE", nil, ModFlag.Attack),
 	div = 1000,
 },
+-- Overgrown Plant skills ("when wet" in the game data). 1.0: "Toxic Domain: Plant skills are now overgrown when performed
+-- from within Toxic Bloom." Set with the "Is your Plant Skill Overgrown?" Configuration option.
+["plant_skill_damage_+%_final_when_wet"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "Overgrown" }),
+},
+["vine_arrow_area_of_effect_+%_final_when_wet"] = {
+	mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Condition", var = "Overgrown" }),
+},
+["awakened_forest_area_of_effect_+%_final_when_wet"] = {
+	mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Condition", var = "Overgrown" }),
+},
 ["skill_added_attack_time_by_distance_ms"] = {
 	-- 1.0 Leap Slam: "+0.65 seconds to Added Attack Time, plus up to 0.5 seconds based on distance travelled".
 	-- The distance share is a Configuration option (default 50%, the average); the value here is per 1% of it.

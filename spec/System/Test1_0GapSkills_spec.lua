@@ -72,6 +72,49 @@ describe("Official 1.0 notes, round 2: skill and support gaps", function()
 		assert.are.near(2.5, out.Duration, 0.04)
 	end)
 
+	it("gives inherently triggered 0-cost skills no Cost, so added costs skip them", function()
+		for _, id in ipairs({ "TriggeredManaFlarePlayer", "TriggeredBattershoutExplosionPlayer", "TriggeredElementalDischargePlayer", "IronWardNovaPlayer", "TriggeredPoisonSporesPustule" }) do
+			assert.is_nil(data.skills[id].levels[1].cost, id)
+		end
+		-- "The Soaring Midnight skill now has a base cost of 0, meaning it can scale with base costs from other sources"
+		assert.are.equals(0, data.skills.NightfallSoaringMidnightPlayer.levels[1].cost.Mana)
+		build.configTab.input.customMods = "+10 to Total Mana Cost of Skills"
+		build.skillsTab:PasteSocketGroup("Incinerate 20/0  1") -- fuel-only, no Cost
+		local out = rebuild()
+		assert.is_falsy(out.ManaHasCost)
+		build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+		build.mainSocketGroup = 2
+		out = rebuild()
+		assert.is_true(out.ManaHasCost)
+	end)
+
+	it("reads Shattering Roar's stat set row from the Skeletal Brute gem's level", function()
+		build.skillsTab:PasteSocketGroup("Skeletal Brute 13/0  1")
+		local _, skill = rebuild()
+		local roar
+		for _, minionSkill in ipairs(skill.minion.activeSkillList) do
+			if minionSkill.activeEffect.grantedEffect.id == "ShatteringRoarSkeletalBruteMinion" then
+				roar = minionSkill
+			end
+		end
+		assert.is_truthy(roar)
+		assert.are.equals(13, roar.activeEffect.statSetLevel)
+		local stats = calcLib.buildSkillInstanceStats(roar.activeEffect, roar.activeEffect.grantedEffect, roar.activeEffect.grantedEffect.statSets[1])
+		-- the row of gem level 13, not level 1
+		assert.are.equals(data.skills.ShatteringRoarSkeletalBruteMinion.statSets[1].levels[13][1], stats.secondary_minimum_base_cold_damage)
+	end)
+
+	it("gives Overgrown Plant skills their 'when wet' bonuses from a config option", function()
+		build.skillsTab:PasteSocketGroup("Thrashing Vines 20/0  1")
+		local _, skill = rebuild()
+		local damageMore = skill.skillModList:More(skill.skillCfg, "Damage")
+		local areaMore = skill.skillModList:More(skill.skillCfg, "AreaOfEffect")
+		build.configTab.input.conditionOvergrown = true
+		_, skill = rebuild()
+		assert.are.near(damageMore * 1.5, skill.skillModList:More(skill.skillCfg, "Damage"), 0.0001)
+		assert.are.near(areaMore * 1.5, skill.skillModList:More(skill.skillCfg, "AreaOfEffect"), 0.0001)
+	end)
+
 	it("adds up to 0.5 s to Leap Slam's attack time by distance, 50% by default", function()
 		build.itemsTab:CreateDisplayItemFromRaw("New Item\nPlated Mace")
 		build.itemsTab:AddDisplayItem()
