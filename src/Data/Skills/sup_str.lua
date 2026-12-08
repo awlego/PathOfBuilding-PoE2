@@ -5391,7 +5391,10 @@ skills["SupportMarkForDeathPlayer"] = {
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
 				["marked_target_armour_break_taken_+%"] = {
+					-- The increased Armour Break applies to hits against the marked enemy; PoB only shows it on the Mark.
+					-- The flag keeps the "Is enemy Armour Broken?" config reachable.
 					mod("ArmourBreakPerHit", "INC", nil),
+					flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
 				},
 			},
 			baseFlags = {
@@ -5426,7 +5429,10 @@ skills["SupportMarkForDeathPlayerTwo"] = {
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
 				["marked_target_armour_break_taken_+%"] = {
+					-- The increased Armour Break applies to hits against the marked enemy; PoB only shows it on the Mark.
+					-- The flag keeps the "Is enemy Armour Broken?" config reachable.
 					mod("ArmourBreakPerHit", "INC", nil),
+					flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
 				},
 			},
 			baseFlags = {
@@ -7784,7 +7790,7 @@ skills["SupportTirelessPlayer"] = {
 	support = true,
 	requireSkillTypes = { SkillType.Warcry, SkillType.EmpowersOtherSkill, SkillType.OR, },
 	addSkillTypes = { },
-	excludeSkillTypes = { },
+	excludeSkillTypes = { SkillType.IndeterminateEmpowermentAmount, },
 	gemFamily = { "Tireless",},
 	ignoreMinionTypes = true,
 	levels = {
@@ -8210,8 +8216,6 @@ skills["SupportVanguardPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "gain_X_guard_on_heavy_stun_per_10_strength", 4 },
-				{ "gain_X_guard_on_stun_per_10_strength", 2 },
 				{ "guard_on_stun_guard_duration_ms", 4000 },
 			},
 			stats = {
@@ -8242,8 +8246,6 @@ skills["SupportVanguardPlayerTwo"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "gain_X_guard_on_heavy_stun_per_10_strength", 6 },
-				{ "gain_X_guard_on_stun_per_10_strength", 2 },
 				{ "guard_on_stun_guard_duration_ms", 4000 },
 			},
 			stats = {
@@ -8370,6 +8372,45 @@ skills["TriggeredVolcanicEruptionPlayer"] = {
 	},
 	levels = {
 		[1] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[2] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[3] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[4] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[5] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[6] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[7] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[8] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[9] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[10] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[11] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[12] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[13] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[14] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[15] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[16] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[17] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[18] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[19] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[20] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[21] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[22] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[23] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[24] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[25] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[26] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[27] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[28] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[29] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[30] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[31] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[32] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[33] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[34] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[35] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[36] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[37] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[38] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[39] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
+		[40] = { cooldown = 0.4, levelRequirement = 0, storedUses = 1, cost = { Mana = 0, }, },
 	},
 	statSets = {
 		[1] = {
@@ -8388,14 +8429,52 @@ skills["TriggeredVolcanicEruptionPlayer"] = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_fire", 80 },
 				{ "skill_mortar_minimum_projectile_distance", 5 },
 				{ "skill_mortar_maximum_projectile_distance", 15 },
-				{ "active_skill_has_%_standard_scaling_attack_damage", 20 },
 			},
 			stats = {
 				"base_is_projectile",
 				"is_area_damage",
 			},
 			levels = {
-				[1] = { actorLevel = 1, },
+				[1] = { baseMultiplier = 0.20, actorLevel = 1, },
+				[2] = { baseMultiplier = 0.22, actorLevel = 3.4519999027252, },
+				[3] = { baseMultiplier = 0.24, actorLevel = 6.7670001983643, },
+				[4] = { baseMultiplier = 0.26, actorLevel = 10.307999610901, },
+				[5] = { baseMultiplier = 0.28, actorLevel = 14.074999809265, },
+				[6] = { baseMultiplier = 0.31, actorLevel = 18.068000793457, },
+				[7] = { baseMultiplier = 0.32, actorLevel = 22.287000656128, },
+				[8] = { baseMultiplier = 0.35, actorLevel = 26.732000350952, },
+				[9] = { baseMultiplier = 0.36, actorLevel = 31.40299987793, },
+				[10] = { baseMultiplier = 0.38, actorLevel = 36.299999237061, },
+				[11] = { baseMultiplier = 0.40, actorLevel = 41.423000335693, },
+				[12] = { baseMultiplier = 0.42, actorLevel = 46.771999359131, },
+				[13] = { baseMultiplier = 0.44, actorLevel = 52.34700012207, },
+				[14] = { baseMultiplier = 0.46, actorLevel = 58.147998809814, },
+				[15] = { baseMultiplier = 0.49, actorLevel = 64.175003051758, },
+				[16] = { baseMultiplier = 0.51, actorLevel = 70.428001403809, },
+				[17] = { baseMultiplier = 0.53, actorLevel = 76.906997680664, },
+				[18] = { baseMultiplier = 0.56, actorLevel = 83.611999511719, },
+				[19] = { baseMultiplier = 0.59, actorLevel = 90.542999267578, },
+				[20] = { baseMultiplier = 0.62, actorLevel = 97.699996948242, },
+				[21] = { baseMultiplier = 0.64, actorLevel = 105.08300018311, },
+				[22] = { baseMultiplier = 0.68, actorLevel = 112.69200134277, },
+				[23] = { baseMultiplier = 0.71, actorLevel = 120.52700042725, },
+				[24] = { baseMultiplier = 0.75, actorLevel = 128.58799743652, },
+				[25] = { baseMultiplier = 0.78, actorLevel = 136.875, },
+				[26] = { baseMultiplier = 0.83, actorLevel = 145.38800048828, },
+				[27] = { baseMultiplier = 0.87, actorLevel = 154.12699890137, },
+				[28] = { baseMultiplier = 0.91, actorLevel = 163.09199523926, },
+				[29] = { baseMultiplier = 0.96, actorLevel = 172.28300476074, },
+				[30] = { baseMultiplier = 1.00, actorLevel = 181.69999694824, },
+				[31] = { baseMultiplier = 1.06, actorLevel = 191.34300231934, },
+				[32] = { baseMultiplier = 1.11, actorLevel = 201.21200561523, },
+				[33] = { baseMultiplier = 1.16, actorLevel = 211.30700683594, },
+				[34] = { baseMultiplier = 1.22, actorLevel = 221.62800598145, },
+				[35] = { baseMultiplier = 1.28, actorLevel = 232.17500305176, },
+				[36] = { baseMultiplier = 1.34, actorLevel = 242.94799804688, },
+				[37] = { baseMultiplier = 1.41, actorLevel = 253.94700622559, },
+				[38] = { baseMultiplier = 1.48, actorLevel = 265.17199707031, },
+				[39] = { baseMultiplier = 1.55, actorLevel = 276.62298583984, },
+				[40] = { baseMultiplier = 1.63, actorLevel = 288.29998779297, },
 			},
 		},
 	}

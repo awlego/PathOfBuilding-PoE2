@@ -1444,6 +1444,7 @@ function calcs.perform(env, skipEHP)
 	end
 
 	local minionTypeCount, ammoTypeCount, grenadeTypeCount = 0, 0, 0
+	local undeadMinionTypeCount = 0
 	local minionCount, minionType, ammoType, grenadeType = { }, { }, { }, { }
 	local maxPurpleFlameChaosGain = 0
 	for _, activeSkill in ipairs(env.player.activeSkillList) do
@@ -1565,8 +1566,12 @@ function calcs.perform(env, skipEHP)
 		if activeSkill.activeEffect.grantedEffect and activeSkill.skillTypes[SkillType.Minion] and activeSkill.skillTypes[SkillType.Persistent] and not minionType[activeSkill.activeEffect.grantedEffect.id] then
 			minionTypeCount = minionTypeCount + 1
 			minionType[activeSkill.activeEffect.grantedEffect.id] = true
+			if activeSkill.skillTypes[SkillType.CreatesUndeadMinion] then
+				undeadMinionTypeCount = undeadMinionTypeCount + 1
+			end
 		end
 		env.modDB.multipliers["PersistentMinionTypes"] = minionTypeCount
+		env.modDB.multipliers["PersistentUndeadMinionTypes"] = undeadMinionTypeCount
 		if activeSkill.skillTypes[SkillType.CrossbowAmmoSkill] and not ammoType[activeSkill.activeEffect.grantedEffect.id] then
 			ammoTypeCount = ammoTypeCount + 1
 			ammoType[activeSkill.activeEffect.grantedEffect.id] = true

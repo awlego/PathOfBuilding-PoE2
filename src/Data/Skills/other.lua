@@ -19593,7 +19593,7 @@ skills["SupportUhtredsConstellation"] = {
 }
 skills["SupportUhtredsRitePlayer"] = {
 	name = "Uhtred's Rite",
-	description = "Supports skills with Cooldowns, causing them to grant Overflowing Chalice when used. Supported skills deal more damage during the effect of your Life Flask and have increased Mana Cost Efficiency during the effect of your Mana Flask.",
+	description = "Supports skills with Cooldowns, causing them to grant Overflowing Chalice when used. Supported skills deal more damage if you've used a Life Flask in the past 8 seconds and have increased Mana Cost Efficiency if you've used a Mana Flask in the past 8 seconds.",
 	color = 4,
 	support = true,
 	requireSkillTypes = { SkillType.Cooldown, },
