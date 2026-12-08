@@ -80,7 +80,7 @@ skills["SupportAmanamusTithePlayer"] = {
 	isLineage = true,
 	flavourText = {"Those that serve the Liege of the Lightless are his, utterly.", "Blood, flesh, and soul are fodder to bend to his will.", "Under a Lich Lord, not even death is an escape.", },
 	levels = {
-		[1] = { levelRequirement = 0, },
+		[1] = { levelRequirement = 65, }, -- 1.0 notes: "Now requires level 65 (previously 25)"
 	},
 	statSets = {
 		[1] = {
