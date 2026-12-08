@@ -179,10 +179,13 @@ Ashrend
 Pathfinder Coat
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Oaksworn Flame
 +(40-60) to maximum Life
-{variant:2}+(10-20) to Strength
+{variant:2,3}+(10-20) to Strength
 {variant:1}+(20-30)% to Fire Resistance
-{variant:2}+(30-40)% to Fire Resistance
+{variant:2,3}+(30-40)% to Fire Resistance
 Cannot be Ignited
 -10 Physical Damage taken from Attack Hits
 ]],[[
@@ -203,12 +206,17 @@ Rhoahide Coat
 Variant: Pre 0.1.1
 Variant: Pre 0.3.0
 Variant: Current
-{variant:2,3}(60-100)% increased Evasion Rating
-(40-60)% increased Flask Life Recovery rate
-(40-60)% increased Flask Mana Recovery rate
+Variant: 1.0 (Preview)
+{variant:2,3,4}(60-100)% increased Evasion Rating
+{variant:1,2,3}(40-60)% increased Flask Life Recovery rate
+{variant:1,2,3}(40-60)% increased Flask Mana Recovery rate
 +(20-30) to Dexterity
 +(20-30)% to Cold Resistance
-{variant:3}Gain Deflection Rating equal to (20-30)% of Evasion Rating
+{variant:3,4}Gain Deflection Rating equal to (20-30)% of Evasion Rating
+{variant:4}Every 3 seconds, Consume a Corpse in your Presence
+{variant:4}Gain (1-3) Life Flask Charges when you Consume a Corpse
+{variant:4}Gain (1-3) Mana Flask Charges when you Consume a Corpse
+{variant:4}25% chance to gain a Frenzy Charge when you Consume a Corpse
 ]],[[
 Bristleboar
 Leather Vest
@@ -224,12 +232,19 @@ Gain 10 Rage when Critically Hit by an Enemy
 ]],[[
 Dustbloom
 Studded Vest
+Variant: Current
+Variant: 1.0 (Preview)
 (100-150)% increased Evasion Rating
 +(20-30)% to Cold Resistance
+{variant:2}(10-50)% increased Recoup Speed
+{variant:2}(10-50)% increased Life and Mana Regeneration Rate
+{variant:2}(10-50)% increased Flask Recovery rate
+{variant:2}(10-50)% increased Energy Shield Recharge Rate
 Maximum 10 Fragile Regrowth
-0.5% of maximum Life Regenerated per second per Fragile Regrowth
-10% increased Mana Regeneration Rate per Fragile Regrowth
-Lose all Fragile Regrowth when Hit
+{variant:1}0.5% of maximum Life Regenerated per second per Fragile Regrowth
+{variant:1}10% increased Mana Regeneration Rate per Fragile Regrowth
+{variant:1}Lose all Fragile Regrowth when Hit
+{variant:2}Lose all Fragile Regrowth when Hit to Recover 10% of maximum Life and Mana per Fragile Regrowth over 4 seconds
 Gain 1 Fragile Regrowth each second
 ]],[[
 Foxshade
@@ -663,10 +678,17 @@ Implicits: 1
 ]],[[
 Icetomb
 Mail Vestments
+Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:2}Grants Skill: Level (1-20) Arctic Tomb
+{variant:2}(120-160)% increased Armour and Energy Shield
 +(20-30) to Strength
 +(20-30) to Intelligence
-+(30-40)% to Cold Resistance
-Gain Cold Thorns Damage equal to (10-18)% of your maximum Mana
+{variant:2}+(60-100) to maximum Mana
+{variant:1}+(30-40)% to Cold Resistance
+{variant:2}+75% to Cold Resistance
+{variant:1}Gain Cold Thorns Damage equal to (10-18)% of your maximum Mana
 ]],[[
 The Mutable Star
 Cleric Vestments
@@ -744,7 +766,13 @@ Gain (30-50)% of Maximum Mana as Armour
 [[
 Apron of Emiran
 Hermit Garb
-(30-50)% increased Evasion and Energy Shield
+Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 1
+{variant:2}Grants Skill: Level (1-20) Guillotine
+{variant:1}(30-50)% increased Evasion and Energy Shield
+{variant:2}(100-150)% increased Evasion and Energy Shield
+{variant:2}+(50-60) to maximum Life
 +(10-20) to Dexterity
 Bleeding you inflict is Aggravated
 (40-60)% reduced Duration of Bleeding on You
@@ -770,14 +798,19 @@ Variant: Current
 +(10-20)% to Lightning Resistance
 20% less Damage taken if you have not been Hit Recently
 100% increased Evasion Rating if you have been Hit Recently
-]],[[
+]],-- Forgotten Warden (1.0): the notes also let Spirit Vessel Minions trigger Slam and Warcry effects as if they were the
+-- player (Molten Fissures, Earthshatter). That is a change to the skill, not an item line, and is not modelled.
+[[
 Forgotten Warden
 Primal Markings
 League: Runes of Aldur
+Variant: Current
+Variant: 1.0 (Preview)
 Implicits: 1
 Grants Skill: Level (1-20) Spirit Vessel
 +(70-100) to Deflection Rating per 50 missing Energy Shield
-(200-300)% increased Evasion and Energy Shield
+{variant:1}(200-300)% increased Evasion and Energy Shield
+{variant:2}(150-200)% increased Evasion and Energy Shield
 +(20-30) to Dexterity
 Companions have (30-50)% increased maximum Life
 (10-15)% of Damage from Deflected Hits is taken from Damageable Companion's Life before you
@@ -795,7 +828,8 @@ Implicits: 1
 +(10-20) to Dexterity
 {variant:2,3}+(10-20)% to Fire Resistance
 20% reduced Light Radius
-You have a Smoke Cloud around you while stationary
+{variant:1,2}You have a Smoke Cloud around you while stationary
+{variant:3}Enemies in your Presence are Blinded
 ]],[[
 Redflare Conduit
 Anchorite Garb

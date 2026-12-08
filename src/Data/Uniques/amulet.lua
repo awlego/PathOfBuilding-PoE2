@@ -86,13 +86,17 @@ The Everlasting Gaze
 Azure Amulet
 Variant: Pre 0.2.0
 Variant: Current
-Implicits: 1
+Variant: 1.0 (Preview)
+Implicits: 2
 {tags:mana}(20-30)% increased Mana Regeneration Rate
+{variant:3}Grants Skill: Level (1-20) Blessing of Lunaris
 {variant:1}{tags:mana}+50 to maximum Mana
-{variant:2}{tags:mana}+(40-60) to maximum Mana
+{variant:2,3}{tags:mana}+(40-60) to maximum Mana
 {tags:mana}(40-60)% increased Mana Regeneration Rate
 {variant:1}{tags:defences}Gain (20-30)% of maximum Mana as Extra maximum Energy Shield
-{variant:2}{tags:defences}Gain (4-6)% of maximum Mana as Extra maximum Energy Shield
+{variant:2,3}{tags:defences}Gain (4-6)% of maximum Mana as Extra maximum Energy Shield
+{variant:3}{tags:life}(4-6) Life Regeneration per second
+{variant:3}Zealot's Oath
 ]],[[
 Eventide Petals
 Veridical Chain
@@ -144,13 +148,18 @@ Allies in your Presence have (30-50)% increased Critical Damage Bonus
 Hinekora's Sight
 Stellar Amulet
 League: Rise of the Abyssal
+Variant: Current
+Variant: 1.0 (Preview)
 Requires Level 44
 Implicits: 2
-Grants Skill: Level (1-20) Future-Past
+{variant:1}Grants Skill: Level (1-20) Future-Past
 {tags:attribute}+(5-7) to all Attributes
-{tags:attack}+(300-600) to Accuracy Rating
-{tags:defences}+(300-600) to Evasion Rating
+{variant:1}{tags:attack}+(300-600) to Accuracy Rating
+{variant:2}{tags:attack}+(500-1000) to Accuracy Rating
+{variant:1}{tags:defences}+(300-600) to Evasion Rating
+{variant:2}{tags:defences}+(500-1000) to Evasion Rating
 Cannot be Blinded
+{variant:2}Attack Critical Hits are Inevitable
 ]],[[
 Idol of Uldurn
 Crimson Amulet
@@ -167,13 +176,17 @@ Skills have +1 to Limit
 ]],[[
 Igniferis
 Crimson Amulet
-Implicits: 1
+Variant: Current
+Variant: 1.0 (Preview)
+Implicits: 2
 {tags:life}(2-4) Life Regeneration per second
+{variant:2}Grants Skill: Level (1-20) Warmth
 {tags:fire}+(10-20)% to Fire Resistance
 {tags:mana}(20-30)% increased Mana Regeneration Rate
 25% increased Light Radius
 Life Recovery from Regeneration is not applied
-Every 4 seconds, Recover 1 Life for every 0.2 Life Recovery per second from Regeneration
+{variant:1}Every 4 seconds, Recover 1 Life for every 0.2 Life Recovery per second from Regeneration
+{variant:2}Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration
 ]],[[
 Immaculate Adherence
 Solar Amulet

@@ -23,8 +23,9 @@ describe("Blueflame Bracers (1.0 preview)", function()
 		local item = new("Item"):Item("Rarity: UNIQUE\n" .. raw)
 		assert.are.equals("1.0 (Preview)", item.variantList[#item.variantList])
 		assert.are.equals(#item.variantList, item.variant)
-		assert.are.equals(115, item.armourData.Armour)
-		assert.are.equals(35, item.armourData.EnergyShield)
+		-- (120-160)% increased Armour and Energy Shield (official 1.0 notes) at its default mid roll of 140%
+		assert.are.equals(118, item.armourData.Armour)
+		assert.are.equals(36, item.armourData.EnergyShield)
 		local grants, canIgnite, intel
 		for _, mod in ipairs(item.modList) do
 			if mod.name == "ExtraSkill" then

@@ -172,7 +172,7 @@ Variant: Pre 0.1.1
 Variant: Current
 Variant: 1.0 (Preview)
 Implicits: 1
-{variant:3}Grants Skill: Level (1-20) Chandler's Flame
+{variant:3}Grants Skill: Level (1-20) Candlemaker's Incinerate
 (50-80)% increased Energy Shield
 {variant:2}(20-40)% increased Fire Damage
 {variant:3}(30-50)% increased Fire Damage
@@ -257,10 +257,19 @@ Variant: Current
 [[
 Aerisvane's Wings
 Burnished Gauntlets
-(50-70)% increased Armour and Evasion
-(5-10)% increased Attack Speed
-+(20-30) to Intelligence
-Decimating Strike
+Variant: Current
+Variant: 1.0 (Preview)
+{variant:1}(50-70)% increased Armour and Evasion
+{variant:2}(80-120)% increased Armour and Evasion
+{variant:1}(5-10)% increased Attack Speed
+{variant:2}(8-14)% increased Attack Speed
+{variant:1}+(20-30) to Intelligence
+{variant:1}Decimating Strike
+{variant:2}Gain Deflection Rating equal to 100% of missing Armour
+{variant:2}(80-100)% increased Armour Break Duration
+{variant:2}Break your Armour equal to 1% of Physical Damage you deal with Hits
+{variant:2}You have Divine Strikes while your Armour is Fully Broken
+{variant:2}Hits against you Break Armour equal to (40-60)% of Physical Damage
 ]],[[
 Aurseize
 Layered Gauntlets
@@ -282,11 +291,16 @@ Deathblow
 Doubled Gauntlets
 Variant: Pre 0.1.1
 Variant: Current
+Variant: 1.0 (Preview)
 (100-150)% increased Armour and Evasion
-{variant:2}(5-10)% increased Attack Speed
+{variant:2,3}(5-10)% increased Attack Speed
 Gain (20-30) Life per enemy killed
 Gain (20-30) Mana per enemy killed
 Culling Strike
+{variant:3}Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies
+{variant:3}Maximum 100 Reaper's Touch
+{variant:3}Lose 1 Reaper's Touch when you Hit a Normal or Magic target to give that Hit Culling Strike and infinite Culling Strike threshold
+{variant:3}Lose all Reaper's Touch if you have not gained any in the past 10 seconds
 ]],[[
 Jarngreipr
 Ringmail Gauntlets
@@ -317,13 +331,13 @@ Variant: 0.1.1
 Variant: 1.0 (Preview)
 Implicits: 1
 {variant:3}Grants Skill: Level 19 Frostflame
-{variant:3}134% increased Armour and Energy Shield
+{variant:3}(120-160)% increased Armour and Energy Shield
 {variant:2}+20 to maximum Energy Shield
 {variant:1,2}+(10-20) to Intelligence
 {variant:1,2}+(5-15)% to Fire Resistance
-{variant:3}+23% to Fire Resistance
+{variant:3}+(20-30)% to Fire Resistance
 {variant:1,2}+(5-15)% to Cold Resistance
-{variant:3}+21% to Cold Resistance
+{variant:3}+(20-30)% to Cold Resistance
 100% of Fire Damage Converted to Cold Damage
 {variant:3}Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes
 ]],[[

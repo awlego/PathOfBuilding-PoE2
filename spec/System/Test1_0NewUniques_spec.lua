@@ -2,7 +2,7 @@ describe("1.0 new uniques", function()
 	-- Uniques added for the 1.0 patch notes from poe2db "Deferred" pages and vaal.tools tooltips. Each must load
 	-- (its base exists) and every mod line must parse, except the mechanics PoB cannot model, listed here.
 	local names = {
-		sword = { "Elysium", "Benevolence", "Bluetongue", "Redbeak", "Oro's Sacrifice", "Agnar", "Hiltless" },
+		sword = { "Elysium", "Benevolence", "Blue Tongue", "Redbeak", "Oro's Sacrifice", "Agnar", "Hiltless" },
 		bow = { "Windripper" },
 		body = { "The Leviathan", "The Wanderer" },
 		belt = { "Siegebreaker", "Molten Tenet" },
