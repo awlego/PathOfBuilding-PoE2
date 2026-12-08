@@ -2696,12 +2696,12 @@ do
 		},
 	}
 
-	-- Arctic Spark: "Empowered Spark II has been renamed to Arctic Spark and has been reworked. Generating a Power Charge
-	-- with the supported Skill now grants a Buff causing your next 3 Spells cast to Trigger Arctic Spark." The 0.5 gem
-	-- (Empowered Sparks II, poe2db.tw) was never in PoB's export. The reworked Arctic Spark has no published numbers.
+	-- Polar Sparks: "Empowered Sparks II has been renamed to Polar Sparks and has been reworked. Generating a Power Charge
+	-- with the supported Skill now grants a Buff causing your next 3 Spells cast to Trigger Polar Sparks." The 0.5 gem
+	-- (Empowered Sparks II, poe2db.tw) was never in PoB's export. The reworked Polar Sparks has no published numbers.
 	previewSupport({
-		id = "SupportEmpoweredSparksPlayerTwo", name = "Arctic Spark", color = 3, family = "EmpoweredSparks",
-		description = "Supports Skills which generate Charges. When generating a Power Charge with Supported Skills, your next 3 Spells cast Trigger Arctic Spark. (1.0 patch notes: Empowered Spark II renamed and reworked. The triggered Arctic Spark has no published numbers, so it has no effect in PoB.)",
+		id = "SupportEmpoweredSparksPlayerTwo", name = "Polar Sparks", color = 3, family = "EmpoweredSparks",
+		description = "Supports Skills which generate Charges. When generating a Power Charge with Supported Skills, your next 3 Spells cast Trigger Polar Sparks. (1.0 patch notes: Empowered Sparks II renamed and reworked. The triggered Polar Sparks has no published numbers, so it has no effect in PoB.)",
 		requireSkillTypes = { SkillType.GeneratesCharges },
 	})
 end

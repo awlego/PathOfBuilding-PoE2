@@ -3811,7 +3811,7 @@ return {
 		naturalMaxLevel = 20,
 	},
 	["Metadata/Items/Gems/SkillGemOverchargeSupport"] = {
-		name = "Overamplify",
+		name = "Overamplification",
 		gameId = "Metadata/Items/Gems/SupportGemOvercharge",
 		variantId = "OverchargeSupport",
 		grantedEffectId = "SupportOverchargePlayer",
@@ -4280,7 +4280,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemJaggedGroundSupportTwo"] = {
-		name = "Fractured Ground",
+		name = "Tectonic Ground",
 		gameId = "Metadata/Items/Gems/SupportGemJaggedGroundTwo",
 		variantId = "JaggedGroundSupportTwo",
 		grantedEffectId = "SupportJaggedGroundPlayerTwo",
@@ -5219,7 +5219,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemIgniteDurationSupportThree"] = {
-		name = "Conflagration",
+		name = "Inferno",
 		gameId = "Metadata/Items/Gems/SupportGemEternalFlameThree",
 		variantId = "IgniteDurationSupportThree",
 		grantedEffectId = "SupportIgniteDurationPlayerThree",
@@ -5228,7 +5228,7 @@ return {
 			fire = true,
 		},
 		gemType = "Support",
-		gemFamily = "Conflagration",
+		gemFamily = "Inferno",
 		tagString = "Fire",
 		reqStr = 100,
 		reqDex = 0,
@@ -18708,7 +18708,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemEmpoweredSparksSupport"] = {
-		name = "Charged Spark",
+		name = "Charged Sparks",
 		gameId = "Metadata/Items/Gems/SupportGemEmpoweredSparks",
 		variantId = "EmpoweredSparksSupport",
 		grantedEffectId = "SupportEmpoweredSparksPlayer",
@@ -18910,7 +18910,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemNovaProjectilesTwoSupport"] = {
-		name = "Projectile Burst",
+		name = "Burst Nova",
 		gameId = "Metadata/Items/Gems/SupportGemNovaProjectilesTwo",
 		variantId = "NovaProjectilesTwoSupport",
 		grantedEffectId = "SupportNovaProjectilesTwoPlayer",

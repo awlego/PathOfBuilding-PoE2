@@ -3430,7 +3430,7 @@ skills["SupportNovaProjectilesPlayer"] = {
 	}
 }
 skills["SupportNovaProjectilesTwoPlayer"] = {
-	name = "Projectile Burst",
+	name = "Burst Nova",
 	description = "Supports Projectile Skills, making them fire extra Projectiles in a circle, at the cost of Damage and gaining a cooldown. Does not Support Skills which rain down Projectiles from above. Cannot Support Skills which already have a cooldown.",
 	color = 2,
 	support = true,
@@ -3443,7 +3443,7 @@ skills["SupportNovaProjectilesTwoPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Projectile Burst",
+			label = "Burst Nova",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
@@ -3539,7 +3539,7 @@ skills["SupportIncreaseLimitPlayerTwo"] = {
 	}
 }
 skills["SupportOverchargePlayer"] = {
-	name = "Overamplify",
+	name = "Overamplification",
 	description = "Supports any skill that Hits enemies, making its Shocks more effective but reflecting them back to you as well.",
 	color = 2,
 	support = true,
@@ -3552,7 +3552,7 @@ skills["SupportOverchargePlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Overamplify",
+			label = "Overamplification",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {

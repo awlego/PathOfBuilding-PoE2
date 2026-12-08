@@ -3347,20 +3347,20 @@ skills["SupportIgniteDurationPlayerTwo"] = {
 	}
 }
 skills["SupportIgniteDurationPlayerThree"] = {
-	name = "Conflagration",
+	name = "Inferno",
 	description = "Supports any skill that Hits enemies, causing it to refresh Ignites on Critical Hit.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Damage, SkillType.Attack, SkillType.CrossbowAmmoSkill, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
-	gemFamily = { "Conflagration",},
+	gemFamily = { "Inferno",},
 	levels = {
 		[1] = { levelRequirement = 0, manaMultiplier = 20, },
 	},
 	statSets = {
 		[1] = {
-			label = "Conflagration",
+			label = "Inferno",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
@@ -5051,7 +5051,7 @@ skills["SupportJaggedGroundPlayer"] = {
 	}
 }
 skills["SupportJaggedGroundPlayerTwo"] = {
-	name = "Fractured Ground",
+	name = "Tectonic Ground",
 	description = "Supports Slam skills. Aftershocks caused by Supported Slam Skills always create patches of Jagged Ground.",
 	color = 1,
 	support = true,
@@ -5064,7 +5064,7 @@ skills["SupportJaggedGroundPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Fractured Ground",
+			label = "Tectonic Ground",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			baseFlags = {
