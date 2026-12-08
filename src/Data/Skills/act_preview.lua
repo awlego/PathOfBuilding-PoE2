@@ -2874,7 +2874,7 @@ end
 -- Shades and Skitterbots were not in the translation. Name only: { id, name, color, requireSkillTypes, note }
 for _, def in ipairs({
 	{ "SupportBeguilingShadesPreviewPlayer", "Beguiling Shades", 3, { SkillType.Attack }, nil },
-	{ "SupportBloodthirstPreviewPlayer", "Bloodthirst", 1, ANY_SKILL, "\"Bloodvigour\" in the poe2db translation, once taken for Bloodlust" },
+	{ "SupportBloodthirstPreviewPlayer", "Bloodthirst", 1, ANY_SKILL, "\"Bloodvigour\" in the poe2db translation, which vaal.tools linked to the legacy 0.5 Bloodlust (30% more Melee Physical Damage against Bleeding enemies); whether Bloodthirst works the same is unknown" },
 	{ "SupportExcisionPreviewPlayer", "Excision", 3, ANY_SKILL, "\"Excise\" in the poe2db translation, an existing gem that the notes retire" },
 	{ "SupportImminentDoomPreviewPlayer", "Imminent Doom", 3, ANY_SKILL, "\"Impending Doom\" in the poe2db translation, an existing gem that the notes change" },
 	{ "SupportPinnedPreviewPlayer", "Pinned", 2, HITS, "\"Pin\" in the poe2db translation, the name the notes give Pin I" },

@@ -4549,6 +4549,7 @@ skills["SupportExcisePlayer"] = {
 	levels = {
 		[1] = { cooldown = 8, levelRequirement = 0, storedUses = 1, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Excise",

@@ -1077,6 +1077,7 @@ skills["SupportBloodlustPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Bloodlust",
