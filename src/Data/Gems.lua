@@ -11064,7 +11064,7 @@ return {
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemElementalArmamentSupportThree"] = {
-		name = "Elemental Armament III",
+		name = "Elemental Conflux",
 		gameId = "Metadata/Items/Gems/SupportGemPrimalArmamentThree",
 		variantId = "ElementalArmamentSupportThree",
 		grantedEffectId = "SupportElementalArmamentPlayerThree",

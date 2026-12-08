@@ -3133,8 +3133,8 @@ skills["SupportElementalArmamentPlayerTwo"] = {
 	}
 }
 skills["SupportElementalArmamentPlayerThree"] = {
-	name = "Elemental Armament III",
-	description = "Supports Attacks, causing them to deal more Damage for each Elemental Ailment on Enemies they Hit. Supported Skills cannot themselves inflict Elemental Ailments.",
+	name = "Elemental Conflux",
+	description = "Supports Attacks, causing them to deal more Elemental damage, and more Damage for each Elemental Ailment on Enemies they Hit. Supported Skills cannot themselves inflict Elemental Ailments.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Attack, SkillType.CrossbowAmmoSkill, },
@@ -3146,13 +3146,32 @@ skills["SupportElementalArmamentPlayerThree"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Elemental Armament III",
+			label = "Elemental Conflux",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			-- 1.0 (official notes): reworked and renamed from Elemental Armament III. 20% more Elemental Attack damage,
+			-- cannot inflict Elemental Ailments, 5% more Attack Damage for each Elemental Ailment on the enemy Hit
+			-- (Ignite, Chill, Freeze, Shock, Electrocute, from the enemy conditions in the Configuration tab).
+			statMap = {
+				["support_attack_skills_elemental_damage_+%_final"] = {
+					mod("ElementalDamage", "MORE", nil, 0, KeywordFlag.Attack),
+				},
+				["support_elemental_armament_attack_damage_+%_final_per_elemental_ailment_on_target"] = {
+					mod("Damage", "MORE", nil, ModFlag.Attack, 0, { type = "Multiplier", var = "ElementalConfluxEnemyAilment" }),
+				},
+			},
 			baseFlags = {
 			},
+			baseMods = {
+				mod("Multiplier:ElementalConfluxEnemyAilment", "BASE", 1, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+				mod("Multiplier:ElementalConfluxEnemyAilment", "BASE", 1, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Chilled" }),
+				mod("Multiplier:ElementalConfluxEnemyAilment", "BASE", 1, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
+				mod("Multiplier:ElementalConfluxEnemyAilment", "BASE", 1, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked" }),
+				mod("Multiplier:ElementalConfluxEnemyAilment", "BASE", 1, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }),
+			},
 			constantStats = {
-				{ "support_elemental_armament_attack_damage_+%_final_per_elemental_ailment_on_target", 12 },
+				{ "support_attack_skills_elemental_damage_+%_final", 20 },
+				{ "support_elemental_armament_attack_damage_+%_final_per_elemental_ailment_on_target", 5 },
 			},
 			stats = {
 				"cannot_inflict_elemental_ailments",
