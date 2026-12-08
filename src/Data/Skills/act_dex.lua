@@ -938,7 +938,7 @@ skills["SummonBeastPlayer"] = {
 				duration = true,
 			},
 			constantStats = {
-				{ "minion_base_resummon_time_ms", 12000 },
+				{ "minion_base_resummon_time_ms", 15000 },
 				{ "skill_desired_initial_amount", 1 },
 			},
 			stats = {
@@ -6821,7 +6821,7 @@ skills["RhoaMountPlayer"] = {
 				minion = true,
 			},
 			constantStats = {
-				{ "minion_base_resummon_time_ms", 12000 },
+				{ "minion_base_resummon_time_ms", 15000 },
 				{ "minion_accuracy_rating_+%", 100 },
 				{ "rhoa_movement_speed_penalty_+%_final_while_performing_action", -100 },
 			},

@@ -1690,7 +1690,7 @@ function calcs.offence(env, actor, activeSkill)
 	if skillModList:Flag(skillCfg, "RevivingMinion") then
 		local MinionRevivalSpeedMod = calcLib.mod(skillModList, skillCfg, "MinionRevivalSpeed")
 		-- 1.0: Companions have their own Revive timer (15s); other Minions still Revive after 7.5s
-		local isCompanion = activeSkill.activeEffect.grantedEffect.name:match("^Companion") ~= nil
+		local isCompanion = activeSkill.skillTypes[SkillType.Companion]
 		local baseMinionRevivalTime = skillModList:Override(skillCfg, "BaseReviveTime") or (isCompanion and data.misc.CompanionRevivalTimeBase) or data.misc.MinionRevivalTimeBase
 		output.MinionRevivalSpeed = baseMinionRevivalTime * (1 / MinionRevivalSpeedMod)
 		if breakdown then

@@ -1991,7 +1991,7 @@ skills["SummonAzmerianWolfPlayer"] = {
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
-				{ "minion_base_resummon_time_ms", 12000 },
+				{ "minion_base_resummon_time_ms", 15000 },
 				{ "skill_desired_amount_override", 1 },
 			},
 			stats = {
@@ -11724,7 +11724,7 @@ skills["SummonMistRavenPlayer"] = {
 			},
 			constantStats = {
 				{ "display_minion_monster_type", 2 },
-				{ "minion_base_resummon_time_ms", 12000 },
+				{ "minion_base_resummon_time_ms", 15000 },
 				{ "skill_desired_amount_override", 1 },
 			},
 			stats = {
