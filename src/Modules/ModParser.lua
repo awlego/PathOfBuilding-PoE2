@@ -1237,6 +1237,9 @@ local preFlagList = {
 	["^deal "] = { },
 	["^causes "] = { },
 	["^critical hits deal "] = { tag = { type = "Condition", var = "CriticalStrike" } },
+	-- 1.0: Opening Blows (Hits against enemies above a Life threshold, see the enemy config)
+	["^opening blows [hd][ae][va][el] "] = { flags = ModFlag.Hit, tag = { type = "ActorCondition", actor = "enemy", var = "OpeningBlow" } },
+	["^opening blows deal "] = { flags = ModFlag.Hit, tag = { type = "ActorCondition", actor = "enemy", var = "OpeningBlow" } },
 	["^poisons you inflict with critical hits have "] = { keywordFlags = bor(KeywordFlag.Poison, KeywordFlag.MatchAll), tag = { type = "Condition", var = "CriticalStrike" } },
 	-- Add to minion
 	["^minions "] = { addToMinion = true },
@@ -2119,6 +2122,8 @@ local modTagList = {
 	["against enemies on full life"] = { tag = { type = "ActorCondition", actor = "enemy", var = "FullLife" } },
 	["against enemies that are on full life"] = { tag = { type = "ActorCondition", actor = "enemy", var = "FullLife" } },
 	["that are on full life"] = { tag = { type = "ActorCondition", actor = "enemy", var = "FullLife" } },
+	["with opening blows"] = { tag = { type = "ActorCondition", actor = "enemy", var = "OpeningBlow" } },
+	["for opening blows"] = { tag = { type = "ActorCondition", actor = "enemy", var = "OpeningBlow" } },
 	["against enemies on low life"] = { tag = { type = "ActorCondition", actor = "enemy", var = "LowLife" } },
 	["against enemies that are on low life"] = { tag = { type = "ActorCondition", actor = "enemy", var = "LowLife" } },
 	["against targets that are on low life"] = { tag = { type = "ActorCondition", actor = "enemy", var = "LowLife" } },
@@ -4394,6 +4399,14 @@ local specialModList = {
 		flag("PoisonCanStack"),
 		mod("PoisonStacks", "OVERRIDE", math.huge , { type = "Condition", var = "{Hand}Attack" }, { type = "SkillType", skillType = SkillType.NonWeaponAttack, neg = true })
 	},
+	-- 1.0: Necrotic Poison does not count towards the maximum number of Poisons on a target
+	["poisons? you inflict [ai][rs]e? necrotic"] = { flag("PoisonCanStack"), flag("NecroticPoison"), mod("PoisonStacks", "OVERRIDE", math.huge) },
+	["poisons? inflicted with this weapon [ai][rs]e? necrotic"] = {
+		flag("PoisonCanStack"), flag("NecroticPoison", { type = "Condition", var = "{Hand}Attack" }),
+		mod("PoisonStacks", "OVERRIDE", math.huge, { type = "Condition", var = "{Hand}Attack" }, { type = "SkillType", skillType = SkillType.NonWeaponAttack, neg = true })
+	},
+	-- 1.0: Spirit buffs that possess you (stat lines in data.possessionSpiritStats, added in CalcPerform)
+	["possessed by spirit of the (%a+)"] = function(_, spirit) return { mod("PossessedBySpirit", "LIST", spirit) } end,
 	["critical hits poison the enemy"] = { mod("PoisonChance", "OVERRIDE", 100, { type = "Condition", var = "CriticalStrike" })},
 	["always poison on hit with this weapon"] = { mod("PoisonChance", "OVERRIDE", 100 , nil, ModFlag.Weapon, 0, { type = "Condition", var = "{Hand}Attack" }, { type = "SkillType", skillType = SkillType.NonWeaponAttack, neg = true })},
 	-- Suppression / deflection

@@ -1022,8 +1022,14 @@ Huge sets the radius to 11.
 	{ var = "buffOnslaught", type = "check", label = "Do you have Onslaught?", tooltip = "In addition to allowing any 'while you have Onslaught' modifiers to apply,\nthis will enable the Onslaught buff itself. (Grants 20% increased Attack, Cast, and Movement Speed)", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Onslaught", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "buffArcaneSurge", type = "check", label = "Do you have Arcane Surge?", tooltip = "In addition to allowing any 'while you have Arcane Surge' modifiers to apply,\nthis will enable the Arcane Surge buff itself. (Grants 15% increased Cast Speed and 20% more Mana Regeneration rate)", apply = function(val, modList, enemyModList)
+	{ var = "buffArcaneSurge", type = "check", label = "Do you have Arcane Surge?", tooltip = "In addition to allowing any 'while you have Arcane Surge' modifiers to apply,\nthis will enable the Arcane Surge buff itself. (Grants 15% increased Cast Speed and 20% more Mana Regeneration rate, and lasts 8 seconds in 1.0)", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ArcaneSurge", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	-- 1.0: Spirit buffs that possess the player (stat lines in data.possessionSpiritStats)
+	{ var = "buffPossessedBySpirit", type = "list", label = "Possessed by a Spirit?", tooltip = "Spirit buffs from the Rite of Passage and other sources (1.0 values).\nItems that grant 'Possessed by Spirit of the ...' apply theirs automatically.\nThe periodic spirit summons and the Ox's reduced Slowing Potency are not calculated.", list = {{val=0,label="None"},{val="owl",label="Spirit of the Owl"},{val="serpent",label="Spirit of the Serpent"},{val="primate",label="Spirit of the Primate"},{val="bear",label="Spirit of the Bear"},{val="boar",label="Spirit of the Boar"},{val="ox",label="Spirit of the Ox"},{val="wolf",label="Spirit of the Wolf"},{val="stag",label="Spirit of the Stag"},{val="cat",label="Spirit of the Cat"}}, apply = function(val, modList, enemyModList)
+		if data.possessionSpiritStats[val] then
+			modList:NewMod("PossessedBySpirit", "LIST", val, "Config", { type = "Condition", var = "Combat" })
+		end
 	end },
 	{ var = "buffQuicksandHourglass", type = "check", label = "Do you have Quicksand Hourglass?", ifFlag = "Condition:CanGainQuicksandHourglass", tooltip = "this will enable the Quicksand Hourglass buff itself.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:QuicksandHourglass", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
@@ -1832,6 +1838,11 @@ Huge sets the radius to 11.
 	end },
 	{ var = "conditionEnemyFullLife", type = "check", label = "Is the enemy on Full ^xE05030Life?", ifEnemyCond = "FullLife", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:FullLife", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+		-- 1.0: a Hit against an enemy on Full Life is always an Opening Blow
+		enemyModList:NewMod("Condition:OpeningBlow", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+	end },
+	{ var = "conditionEnemyOpeningBlow", type = "check", label = "Are your Hits Opening Blows?", ifEnemyCond = "OpeningBlow", tooltip = "1.0: a Hit is an Opening Blow if the enemy's Life is at or above a threshold before the Hit:\n\tNormal: 65%\n\tMagic: 80%\n\tRare: 90%\n\tUnique: 95%\nAn enemy on Full Life (above) always takes Opening Blows.", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Condition:OpeningBlow", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
 	{ var = "conditionEnemyLowLife", type = "check", label = "Is the enemy on Low ^xE05030Life?", ifEnemyCond = "LowLife", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:LowLife", "FLAG", true, "Config", { type = "Condition", var = "Effective" })

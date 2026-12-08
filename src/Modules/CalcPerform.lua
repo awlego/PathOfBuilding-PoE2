@@ -1239,6 +1239,16 @@ function calcs.perform(env, skipEHP)
 	env.keystonesAdded = { }
 	mergeKeystones(env)
 
+	-- 1.0: Spirit buffs possessing you ("Possessed by Spirit of the Boar", Spirit config), once per Spirit
+	local spiritsAdded = { }
+	for _, row in ipairs(modDB:Tabulate("LIST", nil, "PossessedBySpirit")) do
+		local lines = data.possessionSpiritStats[row.value]
+		if lines and not spiritsAdded[row.value] then
+			spiritsAdded[row.value] = true
+			addScaledBuffLines(modDB, lines, 1, "Spirit of the " .. row.value:gsub("^%l", string.upper))
+		end
+	end
+
 	-- Build minion skills
 	for _, activeSkill in ipairs(env.player.activeSkillList) do
 		activeSkill.skillModList = new("ModList"):ModList(activeSkill.baseSkillModList)
