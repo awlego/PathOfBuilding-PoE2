@@ -823,6 +823,7 @@ local modNameList = {
 	["chill effect"] = "EnemyChillMagnitude",
 	["effect of cold ailments"] = "EnemyChillMagnitude",
 	["effect of chill on you"] = "SelfChillEffect",
+	["slowing potency of debuffs on you"] = "SelfSlowPotency", -- 1.0 Legacy of Wanderlust
 	["effect of freeze on you"] = "SelfFreezeEffect",
 	["effect of shock on you"] = "SelfShockEffect",
 	["effect of non-damaging ailments on you"] = { "SelfChillEffect", "SelfFreezeEffect", "SelfShockEffect" },

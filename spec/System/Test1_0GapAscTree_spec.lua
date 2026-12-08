@@ -184,4 +184,45 @@ describe("Test1_0GapAscTree", function()
 			end
 		end
 	end)
+	it("scales slows on you by Legacy of Wanderlust's Slowing Potency", function()
+		setMods("20% reduced Action Speed")
+		assert.is_true(math.abs(build.calcsTab.mainOutput.ActionSpeedMod - 0.8) < 0.0001)
+		setMods("20% reduced Action Speed\n66% reduced Slowing Potency of Debuffs on You\n10% increased Action Speed")
+		-- only the slowing part is reduced: 1 + 0.10 - 0.20 * 0.34
+		assert.is_true(math.abs(build.calcsTab.mainOutput.ActionSpeedMod - (1 + 0.10 - 0.20 * 0.34)) < 0.0001)
+		local wanderlust = data.itemMods.Runes["Legacy of Wanderlust"].boots
+		assert.are.equals("66% reduced Slowing Potency of Debuffs on You", wanderlust[1])
+	end)
+
+	it("adds the new belt and weapon mods, the rune restrictions and the fractured Liquid Contempt", function()
+		local belt = data.itemMods.Item.FlaskChargesPerSecondBeltPreview1_0
+		assert.are.equals("Flasks gain (0.56-0.62) charges per Second", belt[1])
+		assert.are.equals("Prefix", belt.type)
+		modLib.parseModCache["Flasks gain 0.6 charges per Second"] = nil
+		assert.are.equals("FlaskChargesGenerated", modLib.parseMod("Flasks gain 0.6 charges per Second")[1].name)
+		for _, id in ipairs({ "MaximumRageWeaponPreview1_0_15", "ArmourBreakWeaponPreview1_0", "GloryOnKillWeaponPreview1_0" }) do
+			assert.are.equals("Suffix", data.itemMods.Item[id].type)
+		end
+		-- Thrud's Might: no more Speed / Critical modifier magnitude mods
+		assert.are.same({ 0, 0 }, data.itemMods.Item.DestructionInfluenceSpeedModifierEffect.weightVal)
+		assert.are.same({ 0, 0 }, data.itemMods.Item.DestructionInfluenceCriticalModifierEffect.weightVal)
+		assert.are.same({ 1, 0 }, data.itemMods.Item.DestructionInfluencePhysicalModifierEffect.weightVal)
+		-- Vision Runes and Legacy of Kingsguard are no longer offered for new sockets
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Crude Bow
+			Quality: 0
+			Sockets: S S
+		]])
+		local offered = { }
+		for _, rune in ipairs(build.itemsTab:GetValidRunesForItem(build.itemsTab.displayItem)) do
+			offered[rune.name] = true
+		end
+		assert.is_true(offered["Iron Rune"])
+		assert.is_nil(offered["Vision Rune"])
+		assert.is_true(data.itemMods.Runes["Legacy of Kingsguard"]["body armour"].unobtainable)
+		-- Ancient Potent Liquid Contempt's mods are Fractured
+		assert.is_true(data.emotions["Metadata/Items/Currency/EndgameDistilledEmotionTimeLost3"].fractured)
+		assert.is_nil(data.emotions["Metadata/Items/Currency/EndgameDistilledEmotion3"].fractured)
+	end)
 end)
