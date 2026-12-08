@@ -785,7 +785,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		calcLib.validateGemLevel(activeEffect)
 		local grantedEffectLevel = copyTable(activeGrantedEffect.levels[activeEffect.level])
 		if activeStatSet and activeStatSet.levels then
-			for k, v in pairs(activeStatSet.levels[activeEffect.level] or { }) do
+			for k, v in pairs(activeStatSet.levels[activeEffect.statSetLevel or activeEffect.level] or { }) do
 				grantedEffectLevel[k] = v
 			end
 		end
@@ -866,7 +866,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	calcs.mergeSkillInstanceMods(env, skillModList, activeEffect, activeStatSet, skillModList:List(activeSkill.skillCfg, "ExtraSkillStat"))
 	local grantedEffectLevel = copyTable(activeGrantedEffect.levels[activeEffect.level])
 	if activeStatSet and activeStatSet.levels then
-		for k, v in pairs(activeStatSet.levels[activeEffect.level] or { }) do
+		for k, v in pairs(activeStatSet.levels[activeEffect.statSetLevel or activeEffect.level] or { }) do
 			grantedEffectLevel[k] = v
 		end
 	end
@@ -1299,6 +1299,12 @@ function calcs.createMinionSkills(env, activeSkill)
 					activeEffect.level = level
 				end
 			end
+		end
+		-- Minion skills with one skill level but a stat set table per gem level (Skeletal Brute's Shattering Roar, Skeletal
+		-- Frost Mage's Ice Armour, Skeletal Cleric's heal) read the stat set row of the summoning gem's level
+		local minionStatSet = activeEffect.grantedEffect.statSets and activeEffect.grantedEffect.statSets[1]
+		if #activeEffect.grantedEffect.levels == 1 and minionStatSet and minionStatSet.levels and #minionStatSet.levels >= 20 then
+			activeEffect.statSetLevel = m_max(1, m_min(activeSkill.activeEffect.level or 1, #minionStatSet.levels))
 		end
 		local minionSkill = calcs.createActiveSkill(activeEffect, activeSkill.supportList, env, minion, nil, activeSkill)
 		calcs.buildActiveSkillModList(env, minionSkill)
