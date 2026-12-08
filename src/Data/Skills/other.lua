@@ -13651,6 +13651,7 @@ skills["RefutationPlayer"] = {
 		[39] = { cooldown = 9.05, levelRequirement = 90, storedUses = 1, cost = { Ward = 30, }, },
 		[40] = { cooldown = 9, levelRequirement = 90, storedUses = 1, cost = { Ward = 31, }, },
 	},
+	legacy = true,
 	statSets = {
 		[1] = {
 			label = "Refutation",
@@ -14290,7 +14291,7 @@ skills["RighteousDescentPlayer"] = {
 	fromItem = true,
 	color = 4,
 	description = "Leap into the air carried by divine wings, damaging enemies with your spear where you land. If there is a Fragment of Divinity near you or the targeted location, this attack will Consume it when you leap to become Empowered, dealing more damage and granting life and mana recovery. This skill does not use up its Cooldown when empowered.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Physical] = true, [SkillType.Lightning] = true, [SkillType.Area] = true, [SkillType.Movement] = true, [SkillType.Cooldown] = true, [SkillType.Spear] = true, [SkillType.ManualCooldownConsumption] = true, [SkillType.Slam] = true, [SkillType.Travel] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Physical] = true, [SkillType.Lightning] = true, [SkillType.Area] = true, [SkillType.Movement] = true, [SkillType.Cooldown] = true, [SkillType.Spear] = true, [SkillType.ManualCooldownConsumption] = true, [SkillType.Slam] = true, [SkillType.Travel] = true, [SkillType.Jumping] = true, },
 	castTime = 1,
 	qualityStats = {
 		{ "active_skill_base_area_of_effect_radius", 0.1, {  } },
