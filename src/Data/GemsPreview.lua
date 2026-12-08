@@ -727,4 +727,118 @@ gems["Metadata/Items/Gems/SkillGemIdleHands"] = {
 	naturalMaxLevel = 20,
 }
 
+-- 1.0 official notes (package p12/uniq-a): skills granted by reworked uniques (Apron of Emiran, Ashrend, Beetlebite,
+-- Byrnabas, The Everlasting Gaze, Icetomb, Igniferis), see act_preview.lua
+gems["Metadata/Items/Gems/SkillGemGuillotine"] = {
+	name = "Guillotine",
+	baseTypeName = "Guillotine",
+	gameId = "Metadata/Items/Gems/SkillGemGuillotine",
+	variantId = "Guillotine",
+	grantedEffectId = "GuillotinePlayer",
+	tags = { grants_active_skill = true, area = true, physical = true },
+	gemType = "Area",
+	tagString = "Area, Physical",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemOakswornFlame"] = {
+	name = "Oaksworn Flame",
+	baseTypeName = "Oaksworn Flame",
+	gameId = "Metadata/Items/Gems/SkillGemOakswornFlame",
+	variantId = "OakswornFlame",
+	grantedEffectId = "OakswornFlamePlayer",
+	tags = { grants_active_skill = true, fire = true, area = true },
+	gemType = "Fire",
+	tagString = "Fire, Area",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemBeetleSwarm"] = {
+	name = "Beetle Swarm",
+	baseTypeName = "Beetle Swarm",
+	gameId = "Metadata/Items/Gems/SkillGemBeetleSwarm",
+	variantId = "BeetleSwarm",
+	grantedEffectId = "BeetleSwarmPlayer",
+	tags = { grants_active_skill = true, persistent = true, physical = true, area = true },
+	gemType = "Persistent",
+	tagString = "Persistent, Physical, Area",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemStormCaster"] = {
+	name = "Storm Caster",
+	baseTypeName = "Storm Caster",
+	gameId = "Metadata/Items/Gems/SkillGemStormCaster",
+	variantId = "StormCaster",
+	grantedEffectId = "StormCasterPlayer",
+	tags = { grants_active_skill = true, persistent = true, lightning = true, cold = true, area = true, storm = true },
+	gemType = "Persistent",
+	tagString = "Persistent, Lightning, Cold, Area, Storm",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemBlessingOfLunaris"] = {
+	name = "Blessing of Lunaris",
+	baseTypeName = "Blessing of Lunaris",
+	gameId = "Metadata/Items/Gems/SkillGemBlessingOfLunaris",
+	variantId = "BlessingOfLunaris",
+	grantedEffectId = "BlessingOfLunarisPlayer",
+	tags = { grants_active_skill = true, buff = true, cold = true },
+	gemType = "Buff",
+	tagString = "Buff, Cold",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemArcticTomb"] = {
+	name = "Arctic Tomb",
+	baseTypeName = "Arctic Tomb",
+	gameId = "Metadata/Items/Gems/SkillGemArcticTomb",
+	variantId = "ArcticTomb",
+	grantedEffectId = "ArcticTombPlayer",
+	tags = { grants_active_skill = true, buff = true, cold = true, area = true },
+	gemType = "Buff",
+	tagString = "Buff, Cold, Area",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
+gems["Metadata/Items/Gems/SkillGemWarmth"] = {
+	name = "Warmth",
+	baseTypeName = "Warmth",
+	gameId = "Metadata/Items/Gems/SkillGemWarmth",
+	variantId = "Warmth",
+	grantedEffectId = "WarmthPlayer",
+	tags = { grants_active_skill = true, aura = true, buff = true, persistent = true, area = true },
+	gemType = "Aura",
+	tagString = "Aura, Buff, Persistent, Area",
+	reqStr = 0,
+	reqDex = 0,
+	reqInt = 0,
+	Tier = 0,
+	naturalMaxLevel = 20,
+}
+
 return gems

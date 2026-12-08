@@ -2864,4 +2864,16 @@ for _, def in ipairs({
 	})
 end
 
+
+------------------------------------------------------- 1.0 official notes (package p12/uniq-a): reworked unique skills
+-- Skills granted by reworked uniques in the official English 1.0 notes (Aerisvane's Wings to Infernoclasp) that the
+-- translated notes left out. The notes give only descriptions, so each is a numberless stub like the rework skills above.
+uniqueReworkSkill("GuillotinePlayer", "Guillotine", 1, { "Area", "Physical" }, "Apron of Emiran", "Drop the Executioner's Guillotine from the sky on your unsuspecting foes, inflicting massive Bleeding and Culling enemies. Killing enemies with this Skill grants the Executioner Buff, making your Culling Strikes much more effective.")
+uniqueReworkSkill("OakswornFlamePlayer", "Oaksworn Flame", 1, { "Fire", "Area" }, "Ashrend", "Creates Volcanic Oaksworn roots around you. Standing over them grants a powerful Fire damage boost.")
+uniqueReworkSkill("BeetleSwarmPlayer", "Beetle Swarm", 2, { "Persistent", "Physical", "Area" }, "Beetlebite", "Passively spawns beetles around you, and more from nearby corpses. The beetles run towards your enemies, exploding and Breaking significant amounts of Armour.")
+uniqueReworkSkill("StormCasterPlayer", "Storm Caster", 3, { "Persistent", "Lightning", "Cold", "Area", "Storm" }, "Byrnabas", "Creates a Lightning Tornado or Cold Tornado periodically sweeping through enemies.")
+uniqueReworkSkill("BlessingOfLunarisPlayer", "Blessing of Lunaris", 3, { "Buff", "Cold" }, "The Everlasting Gaze", "Costs Energy Shield to grant you a Cold damage Buff. Hitting enemies with Cold Skills calls down the aid of Lunaris, sending Moonbeams at your foes.")
+uniqueReworkSkill("ArcticTombPlayer", "Arctic Tomb", 3, { "Buff", "Cold", "Area" }, "Icetomb", "Shield yourself with a frozen barrier of up to 10 stages. Each stage grants you 10% more Armour. When you are Hit the barrier is destroyed, dealing an icy blast around you.")
+uniqueReworkSkill("WarmthPlayer", "Warmth", 3, { "Aura", "Buff", "Persistent", "Area" }, "Igniferis", "A free Persistent Aura that grants Life Regeneration, Life Recoup, Mana Recoup and Recoup Speed to you and nearby Allies.")
+
 end
