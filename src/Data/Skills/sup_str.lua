@@ -4365,7 +4365,7 @@ skills["TriggeredHaemocrystalsPlayer"] = {
 	name = "Haemocrystals",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
-	description = "Shard Skill. Deal Physical Damage in a 1.5 metre radius based on a percentage of the expected Damage of the Bleeding on the enemy Hit.",
+	description = "Fragment Skill. Deal Physical Damage in a 1.5 metre radius based on a percentage of the expected Damage of the Bleeding on the enemy Hit.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Damage] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -4385,6 +4385,7 @@ skills["TriggeredHaemocrystalsPlayer"] = {
 				area = true,
 			},
 			constantStats = {
+				{ "active_skill_base_area_of_effect_radius", 15 },
 				{ "consume_bleed_to_create_X_haemocrystals", 4 },
 				{ "support_haemocrystals_maximum_allowed_crystals", 20 },
 				{ "haemocrystals_X_additional_crystals_on_consuming_aggravated_bleed", 2 },

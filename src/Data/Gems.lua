@@ -4521,7 +4521,7 @@ return {
 		reqStr = 0,
 		reqDex = 0,
 		reqInt = 100,
-		Tier = 3,
+		Tier = 2,
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemGlacialCascade"] = {
@@ -7545,7 +7545,7 @@ return {
 		reqStr = 0,
 		reqDex = 0,
 		reqInt = 100,
-		Tier = 1,
+		Tier = 5,
 		naturalMaxLevel = 1,
 	},
 	["Metadata/Items/Gems/SkillGemCorpseConservationSupport"] = {
@@ -12890,7 +12890,7 @@ return {
 			area = true,
 		},
 		gemType = "Support",
-		gemFamily = "Grants Cooldown",
+		gemFamily = "Grants Cooldown, Increased Area of Effect",
 		tagString = "AoE",
 		reqStr = 0,
 		reqDex = 0,

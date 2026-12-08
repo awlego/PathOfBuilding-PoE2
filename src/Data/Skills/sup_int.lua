@@ -3751,6 +3751,9 @@ skills["TriggeredElementalDischargePlayer"] = {
 	statSets = {
 		[1] = {
 			label = "Elemental Discharge",
+			-- 1.0: no longer deals damage based on a percentage of Intelligence; its Spell damage now scales with the
+			-- level of the Supported gem. The new damage numbers were not published, so the 0.5 Int-based damage is off.
+			previewUnknown = true,
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_elemental_discharge",
 			statMap = {
@@ -4584,7 +4587,7 @@ skills["SupportExpansePlayer"] = {
 	requireSkillTypes = { SkillType.Area, SkillType.MinionsCanExplode, },
 	addSkillTypes = { SkillType.SupportedByExpanse, SkillType.Cooldown, },
 	excludeSkillTypes = { SkillType.Cooldown, SkillType.SupportedByExpanse, SkillType.NOT, SkillType.AND, SkillType.UsedByProxy, SkillType.Triggered, SkillType.Persistent, },
-	gemFamily = { "GrantsCooldown",},
+	gemFamily = { "GrantsCooldown","IncreasedAreaOfEffect",},
 	ignoreMinionTypes = true,
 	levels = {
 		[1] = { cooldown = 8, levelRequirement = 0, storedUses = 1, },
@@ -4603,7 +4606,7 @@ skills["SupportExpansePlayer"] = {
 			},
 			constantStats = {
 				{ "support_hourglass_display_cooldown_time_ms", 8000 },
-				{ "base_skill_area_of_effect_+%", 50 },
+				{ "base_skill_area_of_effect_+%", 100 },
 			},
 			stats = {
 			},
