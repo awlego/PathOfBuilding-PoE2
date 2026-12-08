@@ -23735,9 +23735,7 @@ minions["Metadata/Monsters/Bird2/MutantBird2Minion1"] = {
 		"GAMutantBirdVomitSplat2",
 	},
 	modList = {
-		-- TamedMonsterCorruptedBloodOnHit [corrupted_blood_on_hit_num_stacks = 1]
-		-- TamedMonsterCorruptedBloodOnHit [corrupted_blood_on_hit_duration = 4000]
-		-- TamedMonsterCorruptedBloodOnHit [corrupted_blood_on_hit_%_average_damage_to_deal_per_minute_per_stack = 600]
+		-- 1.0 preview (official 1.0 notes): when Tamed, deals more Physical Damage instead of inflicting Corrupted Blood; the amount is not given
 		-- MonsterUniqueT2Boss [monster_slain_experience_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_quantity_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_rarity_+% = 1600]
@@ -23823,9 +23821,7 @@ minions["Metadata/Monsters/Bird2/MutantBird2Minion2"] = {
 		"GAMutantBirdVomitSplat2",
 	},
 	modList = {
-		-- TamedMonsterCorruptedBloodOnHit [corrupted_blood_on_hit_num_stacks = 1]
-		-- TamedMonsterCorruptedBloodOnHit [corrupted_blood_on_hit_duration = 4000]
-		-- TamedMonsterCorruptedBloodOnHit [corrupted_blood_on_hit_%_average_damage_to_deal_per_minute_per_stack = 600]
+		-- 1.0 preview (official 1.0 notes): when Tamed, deals more Physical Damage instead of inflicting Corrupted Blood; the amount is not given
 		-- MonsterUniqueT2Boss [monster_slain_experience_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_quantity_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_rarity_+% = 1600]
@@ -24619,9 +24615,7 @@ minions["Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariMinion1_"] =
 		"EGScorpionBossLeapTelegraph",
 	},
 	modList = {
-		-- TamedMonsterImpale [cannot_consume_impale = 1]
-		mod("ImpaleChance", "BASE", 50, 0, 0), -- TamedMonsterImpale [impale_on_hit_%_chance = 50]
-		-- TamedMonsterImpale [impale_magnitude_+% = 50]
+		-- 1.0 preview (official 1.0 notes): when Tamed, deals added Chaos Damage instead of inflicting Impale; the amount is not given
 		-- MonsterUniqueT2Boss [monster_slain_experience_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_quantity_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_rarity_+% = 1600]
@@ -24675,9 +24669,7 @@ minions["Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariMinion2"] = 
 		"EGScorpionBossLeapTelegraph",
 	},
 	modList = {
-		-- TamedMonsterImpale [cannot_consume_impale = 1]
-		mod("ImpaleChance", "BASE", 50, 0, 0), -- TamedMonsterImpale [impale_on_hit_%_chance = 50]
-		-- TamedMonsterImpale [impale_magnitude_+% = 50]
+		-- 1.0 preview (official 1.0 notes): when Tamed, deals added Chaos Damage instead of inflicting Impale; the amount is not given
 		-- MonsterUniqueT2Boss [monster_slain_experience_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_quantity_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_rarity_+% = 1600]
@@ -24857,9 +24849,7 @@ minions["Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariDuoMinion"] 
 		"EGScorpionBossLeapTelegraph",
 	},
 	modList = {
-		-- TamedMonsterImpale [cannot_consume_impale = 1]
-		mod("ImpaleChance", "BASE", 50, 0, 0), -- TamedMonsterImpale [impale_on_hit_%_chance = 50]
-		-- TamedMonsterImpale [impale_magnitude_+% = 50]
+		-- 1.0 preview (official 1.0 notes): when Tamed, deals added Chaos Damage instead of inflicting Impale; the amount is not given
 		-- MonsterUniqueT2Boss [monster_slain_experience_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_quantity_+% = 0]
 		-- MonsterUniqueT2Boss [monster_dropped_item_rarity_+% = 1600]

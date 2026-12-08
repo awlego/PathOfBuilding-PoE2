@@ -2635,7 +2635,7 @@ skills["BloodBoilPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/PrimalistBloodBoilsSkillIcon.dds",
 	fromTree = true,
 	color = 4,
-	description = "Enemies in your Presence accumulate blood boils periodically. When they die, the boils pop applying Corrupted Blood to enemies near them.",
+	description = "Enemies in your Presence accumulate blood boils periodically. Each Blood Boil causes the target to take a percentage of its Corrupted Blood as Physical Damage over 1 second. When they die, the boils pop, inflicting Corrupted Blood on enemies near them equal to a percentage of the slain target's maximum Life.",
 	skillTypes = { [SkillType.HasReservation] = true, [SkillType.OngoingSkill] = true, [SkillType.Buff] = true, [SkillType.Persistent] = true, [SkillType.Duration] = true, [SkillType.Physical] = true, [SkillType.DamageOverTime] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 0,
 	qualityStats = {
@@ -8811,7 +8811,7 @@ skills["MetaHollowFormPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/MartialArtistMantraofIllusionsSkill.dds",
 	fromTree = true,
 	color = 4,
-	description = "Channel to create fleeting images of your astral self near the target location. The images perform a Socketed Melee Attack once then vanish, targeting the closest enemy if possible. The images cannot perform Channelled Skills or Conditional Skills. Consuming a Power Charge creates additional images.",
+	description = "Channel to create fleeting images of your astral self near the target location. The images perform a Socketed Melee Attack once then vanish, targeting the closest enemy if possible. The images cannot perform Channelled Skills or Conditional Skills. Consuming a Power Charge creates additional images. You cannot gain Power Charges while using this Skill.",
 	skillTypes = { [SkillType.Meta] = true, [SkillType.Attack] = true, [SkillType.ConsumesCharges] = true, [SkillType.SkillConsumesPowerChargesOnUse] = true, [SkillType.AttackInPlace] = true, [SkillType.Channel] = true, [SkillType.Melee] = true, [SkillType.Sustained] = true, [SkillType.UsableWhileMoving] = true, [SkillType.GamepadDoNotChannelSkillAtLocation] = true, [SkillType.UsableWhileShapeshifted] = true, },
 	weaponTypes = {
 		["Claw"] = true,
@@ -12941,6 +12941,7 @@ skills["PrimalBountyPlayer"] = {
 			},
 			stats = {
 				"multishot_empowered_projectile_speed_+%",
+				"multishot_empowered_skill_all_damage_%_to_gain_as_cold",
 				"base_deal_no_damage",
 				"skill_triggered_by_owl_feathers",
 			},
