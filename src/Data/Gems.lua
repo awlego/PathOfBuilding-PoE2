@@ -11747,7 +11747,7 @@ return {
 			projectile = true,
 		},
 		gemType = "Support",
-		gemFamily = "Double Barrel, Rapid Attacks",
+		gemFamily = "Double Barrel",
 		tagString = "Lineage, Ammunition, Projectile",
 		reqStr = 0,
 		reqDex = 100,

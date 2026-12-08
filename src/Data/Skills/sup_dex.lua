@@ -5186,7 +5186,7 @@ skills["SupportSalvoPlayer"] = {
 }
 skills["SupportSecondWindPlayer"] = {
 	name = "Second Wind I",
-	description = "Supports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.",
+	description = "Supports non-Instant Skills used by you which have a cooldown, giving them extra uses of that cooldown.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Cooldown, SkillType.AffectedByCooldownRate, },
@@ -5218,7 +5218,7 @@ skills["SupportSecondWindPlayer"] = {
 }
 skills["SupportSecondWindPlayerTwo"] = {
 	name = "Second Wind II",
-	description = "Supports Skills which have a cooldown, giving them extra uses of that cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.",
+	description = "Supports non-Instant Skills used by you which have a cooldown, giving them extra uses of that cooldown.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Cooldown, SkillType.AffectedByCooldownRate, },
@@ -5250,7 +5250,7 @@ skills["SupportSecondWindPlayerTwo"] = {
 }
 skills["SupportSecondWindPlayerThree"] = {
 	name = "Second Wind III",
-	description = "Supports Skills which have a cooldown, giving them extra uses of that cooldown and causing them to recover your Life when a Skill is used and goes on cooldown. Cannot support Meta, instant, or Triggered Skills, and cannot modify the Skills of Minions.",
+	description = "Supports non-Instant Skills used by you which have a cooldown, giving them extra uses of that cooldown and causing them to recover your Life when a Skill is used and goes on cooldown.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Cooldown, SkillType.AffectedByCooldownRate, },
