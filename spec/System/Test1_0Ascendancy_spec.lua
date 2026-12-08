@@ -100,8 +100,10 @@ describe("Test1_0Ascendancy", function()
 		local tree = main:LoadTree("1_0")
 		local checked = 0
 		for _, node in pairs(tree.nodes) do
-			-- nodes only renamed keep their 0.5 lines
-			if node.ascendancyName and node.predictionNote and node.predictionNote:match("1%.0 patch notes") and not node.predictionNote:match("^[^:]+: renamed from") then
+			-- nodes only renamed keep their 0.5 lines; the Shadow's new ascendancies have their own specs (TestInfiltrator,
+			-- TestAssassin)
+			local shadow = node.ascendancyName == "Infiltrator" or node.ascendancyName == "Assassin"
+			if node.ascendancyName and not shadow and node.predictionNote and node.predictionNote:match("1%.0 patch notes") and not node.predictionNote:match("^[^:]+: renamed from") then
 				for i, line in ipairs(node.sd) do
 					local mods = node.mods[i]
 					-- lines that gained parsing after the last ModCache regeneration (Loyal Pack, round-2 asctree)

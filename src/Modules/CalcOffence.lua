@@ -4130,6 +4130,9 @@ function calcs.offence(env, actor, activeSkill)
 				end
 				-- 1.0: Critical Weakness adds to Critical Hit Chance after the Hit's percentage modifiers
 				local unscaled = (not critOverride and env.mode_effective) and enemyDB:Sum("BASE", nil, "SelfCritChanceUnscaled") or 0
+				-- Increased Critical Weakness Magnitude (Assassin's Mark, predicted 1.0) scales each stack's Critical Hit Chance
+				local weaknessMagnitude = unscaled ~= 0 and skillModList:Max(cfg, "CriticalWeaknessMagnitude") or 0
+				unscaled = unscaled * (1 + weaknessMagnitude / 100)
 				-- The game uses an integer permyriad chance for each critical strike roll.
 				output.CritChance = round(((baseCrit + base) * (1 + inc / 100) * more + unscaled) * 100) / 100
 				local preCapCritChance = output.CritChance
@@ -4200,7 +4203,7 @@ function calcs.offence(env, actor, activeSkill)
 						t_insert(breakdown.CritChance, s_format("x %.2f", more).." ^8(more/less)")
 					end
 					if unscaled ~= 0 then
-						t_insert(breakdown.CritChance, s_format("+ %g ^8(Critical Weakness)", unscaled))
+						t_insert(breakdown.CritChance, s_format("+ %g ^8(Critical Weakness%s)", unscaled, weaknessMagnitude ~= 0 and s_format(", %d%% increased Magnitude", weaknessMagnitude) or ""))
 					end
 					t_insert(breakdown.CritChance, s_format("= %.2f%% ^8(crit chance)", output.PreEffectiveCritChance))
 					if preCapCritChance > 100 then
@@ -5614,6 +5617,18 @@ function calcs.offence(env, actor, activeSkill)
 				maxStacks = m_max(maxStacks, 1)
 				globalOutput[ailment .. "StacksMax"] = maxStacks
 			end
+			-- Lethal Venom (Assassin, predicted 1.0): "Cannot inflict non-Necrotic Poison on targets already inflicted with
+			-- non-Necrotic Poison", so a target has one such Poison, and Hits while it lasts inflict none. Inflicting s Poisons per
+			-- Poison duration at random times (a loss system with one place), the target is Poisoned s / (1 + s) of the time,
+			-- and each Poison is one roll, not the strongest of several.
+			local singlePoison = ailment == "Poison" and skillModList:Flag(cfg, "PoisonSingleInstance") and not skillModList:Flag(cfg, "NecroticPoison") and not skillData.gasCloudPoison
+			local singlePoisonInflicted
+			if singlePoison then
+				singlePoisonInflicted = ailmentStacks
+				ailmentStacks = configStacks > 0 and m_min(configStacks, 1) or ailmentStacks / (1 + ailmentStacks)
+				maxStacks = 1
+				globalOutput[ailment .. "StacksMax"] = maxStacks
+			end
 
 			-- Ratio of ailments applied : max effective ailments
 			globalOutput[ailment .. "StackPotential"] = ailmentStacks / maxStacks
@@ -5641,6 +5656,10 @@ function calcs.offence(env, actor, activeSkill)
 					if sustainedFloorApplied then
 						t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("= 1.00 ^8(raised to a full stack, as the %s is sustained)", ailment))
 					end
+				end
+				if singlePoison and configStacks <= 0 then
+					t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("= %.2f ^8(Poisons inflicted per Poison duration)", singlePoisonInflicted))
+					t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("%.2f / (1 + %.2f) ^8(Lethal Venom: one non-Necrotic Poison at a time)", singlePoisonInflicted, singlePoisonInflicted))
 				end
 				t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("/ %d ^8(max number of stacks)", maxStacks))
 				t_insert(globalBreakdown[ailment .. "StackPotential"], s_format("= %.2f", globalOutput[ailment .. "StackPotential"]))
@@ -5742,6 +5761,18 @@ function calcs.offence(env, actor, activeSkill)
 
 				local effectMod = calcLib.mod(skillModList, dotCfg, "AilmentEffect")
 				local activeAilments = m_min(ailmentStacks, maxStacks)
+				-- Lethal Venom: an expiring non-Necrotic Poison has a chance to come back as a Necrotic Poison with a fixed duration,
+				-- which does not count toward the Poison limit; one Poison expires per Poison duration while the target is Poisoned
+				local necroticPoisons = 0
+				if singlePoison then
+					local reinflictChance = m_min(skillModList:Sum("BASE", cfg, "PoisonReinflictNecroticChance"), 100) / 100
+					local necroticDuration = skillModList:Max(cfg, "PoisonReinflictNecroticDuration") or 0
+					if reinflictChance > 0 and necroticDuration > 0 and globalOutput[ailment .. "Duration"] > 0 then
+						necroticPoisons = activeAilments / globalOutput[ailment .. "Duration"] * reinflictChance * necroticDuration
+						globalOutput.NecroticPoisonStacks = necroticPoisons
+					end
+					activeAilments = activeAilments + necroticPoisons
+				end
 				local ailmentDPSUncapped = baseVal * effectMod * rateMod * activeAilments * effMult
 				local ailmentDPSCapped = m_min(ailmentDPSUncapped, data.misc.DotDpsCap)
 				local minAilmentDPSUncapped = baseMinVal * effectMod * rateMod * activeAilments * effMult
@@ -5820,7 +5851,9 @@ function calcs.offence(env, actor, activeSkill)
 					if rateMod ~= 1 then
 						t_insert(breakdown[ailment .. "DPS"], s_format("x %.2f ^8(rate modifier)", rateMod))
 					end
-					if activeAilments ~= 1 then
+					if necroticPoisons > 0 then
+						t_insert(breakdown[ailment .. "DPS"], s_format("x %.2f ^8(avg ailment stacks: %.2f non-Necrotic + %.2f Necrotic from Lethal Venom)", activeAilments, activeAilments - necroticPoisons, necroticPoisons))
+					elseif activeAilments ~= 1 then
 						t_insert(breakdown[ailment .. "DPS"], s_format("x %.2f ^8(avg ailment stacks)", activeAilments))
 					end
 					if effMult ~= 1 then

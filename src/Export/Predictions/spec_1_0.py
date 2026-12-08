@@ -798,62 +798,73 @@ KNIGHT = {
 }
 
 
+# The official 1.0 patch notes (pathofexile2.com/community/post/683, OFFICIAL_NOTES below) show each Shadow ascendancy
+# tree twice, at 3840x2160 with different cyan callouts. make_ascendancy_art.py merges the two (the second is the first
+# moved by "shift") to drop the callouts, and cuts the "image_px" square centred on the frame at "centre" (first
+# screenshot's px). At 1078 px that square spans 3000 tree units, the scale of the earlier vaal.tools still of the
+# Infiltrator (its node spots fit the official ones to within 2 px after a 0.899 scale).
+SHADOW_NOTES = "official 1.0 patch notes (pathofexile2.com/community/post/683)"
+
 # Infiltrator, a Shadow ascendancy. The Shadow shares the Monk's start (['Shadow', 'Monk'] in 0.5) and gets no class art.
-# Source: vaal.tools/release-1-0/infiltrator ("Preliminary"), from the official Infiltrator reveal video (0:25-2:45).
-# px = node centre in vaal.tools' 1200x1200 still of the tree (tree.webp; its node buttons' left/top are corners).
-# Three revealed notables (Expert Planning, Stolen Sight, Perfect Crime) have no known position: they fill three of the
-# four unrevealed notable slots (Perfect Crime's icon matches Scapegoat's; the other two are a guess). Small passives
-# and the fourth notable were not revealed and have no stats.
+# Source: the official 1.0 patch notes' Infiltrator_Part1/Part2.png; earlier vaal.tools/release-1-0/infiltrator, from
+# the official reveal video. px = node centre in the merged 1078x1078 image (Hough circles on the merged screenshot).
+# The small passives still have no revealed stats.
 INFILTRATOR = {
     "class": {"name": "Shadow", "integerId": 3, "base_str": 7, "base_dex": 11, "base_int": 11},  # integerId: free id, a guess; Monk's attributes
     "ascendancy": {"id": "Infiltrator", "internalId": "Shadow1", "art": "InfiltratorAscendancy.png"},
     # Mirror of the Infernalist's spot, between the Disciple of Varashta and the Martial Artist
     "centre": (9132.2814156951, -12569.507033218),
-    "image_px": 1200,
+    "screenshots": {"files": ("Infiltrator_Part1.png", "Infiltrator_Part2.png"), "shift": (-134, 208), "centre": (2065, 940)},
+    "image_px": 1078,
     "art_px": 1000,
-    "frame": (598, 582, 585),
+    "frame": (539, 539, 526),
     "frame_art": "Pathfinder",
-    "start_px": (1035, 326),
+    "start_px": (932.5, 309.5),
     "first_id": 180,  # a free run in 0.5 and the predicted tree, below the ids the builder hands out
     "nodes": [
         # key, name, kind, px, stats, icon, evidence
-        ("s_top1", "Small Passive (not revealed)", "small", (783, 134), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
-        ("n_top", "Expert Planning", "notable", (600, 88), ["30% increased Cooldown Recovery Rate", "Non-Instant Skills have +1 Cooldown Use"],
-         "Invoker/InvokerGrantsMeditate", "tooltip, reveal 0:25; position a guess"),
-        ("s_top2", "Small Passive (not revealed)", "small", (423, 125), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
-        ("n_left", "Perfect Crime", "notable", (313, 187), [
-            "Grants Skill: Scapegoat",
-            "20% of Damage from Hits is taken from your nearest Shade's Life before you"],
-         "DeadEye/DeadeyeLingeringMirage", "tooltip, reveal 1:04; position from its icon"),
-        ("s_mid", "Small Passive (not revealed)", "small", (703, 186), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
-        ("n_mid", "Stolen Sight", "notable", (521, 187), [
+        ("s_top1", "Small Passive (not revealed)", "small", (705.5, 136.5), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("n_top", "Stolen Sight", "notable", (539.5, 94.5), [
             "Enemies Blinded by you have 30% reduced Critical Hit Chance",
             "You have Stolen Sight while a Blinded enemy is in your Presence"],
-         "DeadEye/DeadeyeMoreAccuracy", "tooltip, reveal 0:43; position a guess"),
-        ("s_right", "Small Passive (not revealed)", "small", (886, 307), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
-        ("n_right", "Unknown Notable", "notable", (885, 401), [], "AcolyteofChayula/AcolyteOfChayulaSpecialNode", "position seen, not revealed"),
-        ("s_maligaro", "Small Passive (not revealed)", "small", (848, 794), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
-        ("maligaro", "Target: Maligaro's Workshop", "notable", (735, 896), [
+         "DeadEye/DeadeyeMoreAccuracy", "seen, " + SHADOW_NOTES),
+        ("s_top2", "Small Passive (not revealed)", "small", (381.5, 127.5), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("n_left", "Perfect Crime", "notable", (282.5, 184.5), [
+            "Grants Skill: Scapegoat",
+            "20% of Damage from Hits is taken from your nearest Shade's Life before you"],
+         "DeadEye/DeadeyeLingeringMirage", "seen, " + SHADOW_NOTES),
+        ("s_mid", "Small Passive (not revealed)", "small", (633.5, 182.5), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("n_mid", "Leave No Trace", "notable", (469.5, 184.5), [
+            "Non-Persistent Area Fire Skills are Detonators",
+            "Skills detonated by Detonators deal 20% more Damage"],
+         "Infernalist/ScorchTheEarth", "seen, " + SHADOW_NOTES + "; new (the reveal video did not show it)"),
+        ("s_right", "Small Passive (not revealed)", "small", (797.5, 290.5), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("n_right", "Expert Planning", "notable", (797.5, 376.5), [
+            "30% increased Cooldown Recovery Rate",
+            "Non-Instant Skills have +1 Cooldown Use"],
+         "Invoker/InvokerGrantsMeditate", "seen, " + SHADOW_NOTES),
+        ("s_maligaro", "Small Passive (not revealed)", "small", (763.5, 729.5), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("maligaro", "Target: Maligaro's Workshop", "notable", (661.5, 823.5), [
             "Impales inflicted are Spectral",
             "Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"],
-         "PathFinder/PathfinderBrewConcoctionPoison", "seen, reveal 1:45"),
-        ("s_maligaro2", "Small Passive (not revealed)", "small", (566, 981), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
-        ("s_labyrinth", "Small Passive (not revealed)", "small", (930, 842), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
-        ("labyrinth", "Target: The Lord's Labyrinth", "notable", (815, 945), [
+         "PathFinder/PathfinderBrewConcoctionPoison", "seen, " + SHADOW_NOTES),
+        ("s_maligaro2", "Small Passive (not revealed)", "small", (510.5, 899.5), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("s_labyrinth", "Small Passive (not revealed)", "small", (837.5, 771.5), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("labyrinth", "Target: The Lord's Labyrinth", "notable", (733.5, 865.5), [
             "Grants Skill: Dart Traps",
             "Trigger Dart Traps when one of your Hazards detonate"],
-         "DeadEye/DeadeyeGrantsTwoAdditionalProjectiles", "seen, reveal 2:21"),
-        ("s_labyrinth2", "Small Passive (not revealed)", "small", (649, 1031), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
-        ("s_cadigan", "Small Passive (not revealed)", "small", (1011, 888), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
-        ("cadigan", "Target: Cadigan's Forge", "choice", (900, 994), [
+         "DeadEye/DeadeyeGrantsTwoAdditionalProjectiles", "seen, " + SHADOW_NOTES),
+        ("s_labyrinth2", "Small Passive (not revealed)", "small", (584.5, 941.5), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("s_cadigan", "Small Passive (not revealed)", "small", (910.5, 813.5), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("cadigan", "Target: Cadigan's Forge", "choice", (809.5, 907.5), [
             "+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
             "+2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour",
             "Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation"],
-         "MartialArtist/MartialArtistExtraRunes", "seen, reveal 2:45"),
-        ("s_cadigan2", "Small Passive (not revealed)", "small", (731, 1079), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
-        ("heist", "The Grand Heist", "choice", (205, 796), [], "PathFinder/PathfinderMultichoicePath", "seen, reveal 1:39"),
+         "MartialArtist/MartialArtistExtraRunes", "seen, " + SHADOW_NOTES),
+        ("s_cadigan2", "Small Passive (not revealed)", "small", (657.5, 984.5), [], "PathFinder/PathfinderNode", "position seen, stats not revealed"),
+        ("heist", "The Grand Heist", "choice", (186.5, 732.5), [], "PathFinder/PathfinderMultichoicePath", "seen, " + SHADOW_NOTES),
     ],
-    # Lines as drawn in the still ("start" = the ascendancy start)
+    # Lines as drawn in the screenshots ("start" = the ascendancy start)
     "links": [
         ("start", "s_top1"), ("s_top1", "n_top"), ("n_top", "s_top2"), ("s_top2", "n_left"),
         ("start", "s_mid"), ("s_mid", "n_mid"),
@@ -875,7 +886,83 @@ INFILTRATOR = {
             ("Fragments of the Past", ["Grants Skill: Fragments of the Past"]),
         ]),
     ],
-    "choice_radius_px": 70,
+    "choice_radius_px": 63,
+}
+
+# Assassin, the Shadow's other ascendancy (added to the Shadow class the Infiltrator creates).
+# Source: the official 1.0 patch notes' Assassin_Tree_Part1/Part2.png: every node's place and link, the notables'
+# tooltips and the three granted skills' level 18 tooltips. The small passives have no revealed stats. Two empty
+# sockets under Prospero's Blade are its Prospero's Coin slots (not modelled: no coin has been shown).
+# Veil of Night and Elusive Shade are the two options of one choice node: its gear-shaped frame shows the chosen
+# option's number, as on the Infiltrator's choice nodes, and Elusive Shade is drawn as option 2 beside the tree. The
+# choice node's own name was not shown.
+ASSASSIN = {
+    "class": "Shadow",  # added by INFILTRATOR
+    "ascendancy": {"id": "Assassin", "internalId": "Shadow2", "art": "AssassinAscendancy.png"},
+    # Mirror of the Deadeye's spot across the x axis, in the free slot between the Acolyte of Chayula (the Monk's last
+    # ascendancy) and the Deadeye: the Shadow's two ascendancies flank the Monk's three
+    "centre": (15451.736075332, -1623.2446432539),
+    "screenshots": {"files": ("Assassin_Tree_Part1.png", "Assassin_Tree_Part2.png"), "shift": (115, -179), "centre": (1803, 1081)},
+    "image_px": 1078,
+    "art_px": 1000,
+    "frame": (539, 539, 526),
+    "frame_art": "Deadeye",
+    "start_px": (933, 310),
+    "first_id": 379,  # a free run (379-418) in 0.5 and the predicted tree; fixed so saved builds keep their nodes
+    "nodes": [
+        # key, name, kind, px, stats, icon, evidence
+        ("s_venom", "Small Passive (not revealed)", "small", (799.5, 164.5), [], "DeadEye/DeadeyeNode", "position seen, stats not revealed"),
+        ("venom", "Lethal Venom", "notable", (680.5, 118.5), [
+            "Poisons you inflict deal Damage 30% faster",
+            "Cannot inflict non-Necrotic Poison on targets already inflicted with non-Necrotic Poison",
+            "Non-Necrotic Poison you inflict has 20% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of 20 seconds"],
+         "PathFinder/PathfinderEnemiesMultiplePoisons", "seen, " + SHADOW_NOTES),
+        ("s_reaper", "Small Passive (not revealed)", "small", (828.5, 242.5), [], "DeadEye/DeadeyeNode", "position seen, stats not revealed"),
+        ("reaper", "Reaper's Touch", "notable", (552.5, 228.5), [
+            "Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies",
+            "15% more Damage against Unique enemies"],
+         "Witchhunter/WitchunterCullingStrike", "seen, " + SHADOW_NOTES),
+        ("s_soul", "Small Passive (not revealed)", "small", (577.5, 84.5), [], "DeadEye/DeadeyeNode", "position seen, stats not revealed"),
+        ("soul", "Soul Collector", "notable", (371.5, 117.5), ["Gain 1 Killstreak per Power of slain enemies"],
+         "Lich/LichCursedEnemiesExplodeChaos", "seen, " + SHADOW_NOTES),
+        ("s_prospero", "Small Passive (not revealed)", "small", (759.5, 347.5), [], "DeadEye/DeadeyeNode", "position seen, stats not revealed"),
+        ("prospero", "Prospero's Blade", "notable", (613.5, 394.5), [
+            "Unlocks: Soul Contracts",
+            "Unique Bosses drop Prospero's Coins when slain",
+            "You can equip up to 2 Prospero's Coins"],
+         "Titan/TitanAdditionalInventory", "seen, " + SHADOW_NOTES),
+        ("s_blood", "Small Passive (not revealed)", "small", (790.5, 439.5), [], "DeadEye/DeadeyeNode", "position seen, stats not revealed"),
+        ("blood", "First Blood", "notable", (688.5, 561.5), ["Grants Skill: Bloodstalker"],
+         "Amazon/AmazonRareUniqueBloodlusted", "seen, " + SHADOW_NOTES),
+        ("s_mark", "Small Passive (not revealed)", "small", (818.5, 505.5), [], "DeadEye/DeadeyeNode", "position seen, stats not revealed"),
+        ("mark", "Marked for Death", "notable", (733.5, 651.5), ["Grants Skill: Assassin's Mark"],
+         "DeadEye/DeadeyeMarkEnemiesSpread", "seen, " + SHADOW_NOTES),
+        ("s_veil", "Small Passive (not revealed)", "small", (888.5, 496.5), [], "DeadEye/DeadeyeNode", "position seen, stats not revealed"),
+        ("veil", "Veil of Night or Elusive Shade", "choice", (832.5, 643.5), [],
+         "AcolyteofChayula/AcolyteOfChayulaDarknessProtectsLonger",
+         "seen, " + SHADOW_NOTES + ": a choice node whose options are Veil of Night (1) and Elusive Shade (2); its own name was not shown"),
+        ("s_fortune1", "Small Passive (not revealed)", "small", (645.5, 720.5), [], "DeadEye/DeadeyeNode", "position seen, stats not revealed"),
+        ("s_fortune2", "Small Passive (not revealed)", "small", (718.5, 763.5), [], "DeadEye/DeadeyeNode", "position seen, stats not revealed"),
+        ("fortune", "Dark Fortune", "notable", (618.5, 850.5), [
+            "Regenerate 3 Darkness per second",
+            "Darkness Remnants you create also grant 5 Shadowcloak"],
+         "AcolyteofChayula/AcolyteOfChayulaReplaceSpiritWithDarkness", "seen, " + SHADOW_NOTES),
+    ],
+    "links": [
+        ("start", "s_venom"), ("s_venom", "venom"),
+        ("start", "s_reaper"), ("s_reaper", "reaper"), ("reaper", "s_soul"), ("s_soul", "soul"),
+        ("start", "s_prospero"), ("s_prospero", "prospero"),
+        ("start", "s_blood"), ("s_blood", "blood"), ("blood", "s_fortune1"), ("s_fortune1", "fortune"),
+        ("start", "s_mark"), ("s_mark", "mark"),
+        ("start", "s_veil"), ("s_veil", "veil"), ("veil", "s_fortune2"), ("s_fortune2", "fortune"),
+    ],
+    "choices": [
+        ("veil", 0, [
+            ("Veil of Night", ["Grants Skill: Into the Shadows", "Deflected Hits do not break Stealth"]),
+            ("Elusive Shade", ["Grants Skill: Into the Shadows", "Deflect all Hits while in Stealth"]),
+        ]),
+    ],
+    "choice_radius_px": 63,
 }
 
 

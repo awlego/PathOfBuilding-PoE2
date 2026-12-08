@@ -2125,7 +2125,7 @@ local modTagList = {
 	["within 2 metres"] = { tag = { type = "Condition", var = "AtCloseRange" } }, -- 1.0 wording for Close Range
 	["against rare [ao][nr]d? unique enemies"] = { tag = { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" } },
 	["by s?l?a?i?n? rare [ao][nr]d? unique enemies"] = { tag = { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" } },
-	["against unique enemies"] = { tag = { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" } },
+	["against unique enemies"] = { tag = { type = "ActorCondition", actor = "enemy", var = "Unique" } },
 	["against enemies on full life"] = { tag = { type = "ActorCondition", actor = "enemy", var = "FullLife" } },
 	["against enemies that are on full life"] = { tag = { type = "ActorCondition", actor = "enemy", var = "FullLife" } },
 	["that are on full life"] = { tag = { type = "ActorCondition", actor = "enemy", var = "FullLife" } },
@@ -3360,6 +3360,50 @@ local specialModList = {
 	["consecrated ground you create applies (%d+)%% increased damage taken to enemies"] = function(num) return { mod("EnemyModifier", "LIST", { mod = mod("DamageTakenConsecratedGround", "INC", num, { type = "Condition", var = "OnConsecratedGround" }) }) } end,
 	-- Infiltrator (predicted 1.0): the Stolen Sight buff, with a Blinded enemy standing in for "a Blinded enemy is in your Presence"
 	["you have stolen sight while a blinded enemy is in your presence"] = { mod("Accuracy", "MORE", 20, { type = "ActorCondition", actor = "enemy", var = "Blinded" }), mod("Evasion", "MORE", 20, { type = "ActorCondition", actor = "enemy", var = "Blinded" }), mod("CritChance", "INC", 30, { type = "ActorCondition", actor = "enemy", var = "Blinded" }) },
+	-- Infiltrator (predicted 1.0): Leave No Trace. Being detonated is the "Detonated by a Detonator?" config
+	["non%-persistent area fire skills are detonators"] = { },
+	["skills detonated by detonators deal (%d+)%% more damage"] = function(num) return { mod("Damage", "MORE", num, { type = "Condition", var = "DetonatedByDetonator" }) } end,
+	-- Assassin (predicted 1.0): Prospero's Blade's coins and contracts are loot, and Stealth is the "Are you in Stealth?" config
+	["unlocks: soul contracts"] = { },
+	["unique bosses drop prospero's coins when slain"] = { },
+	["you can equip up to (%d+) prospero's coins"] = { },
+	["deflected hits do not break stealth"] = { },
+	-- Infiltrator (predicted 1.0): The Grand Heist's first option grants the item Maligaro's Perfection, whose granted skill
+	-- stands in for it ("Grants Skill: Level 1 Maligaro's Extraction"; its "Extract an additional Impale on Hit" is not modelled)
+	["grants item: maligaro's perfection"] = function() return grantedExtraSkill("maligaro's extraction", 1) end,
+	-- Assassin (predicted 1.0): Lethal Venom keeps one non-Necrotic Poison on a target (CalcOffence: its uptime and the
+	-- Necrotic Poisons it leaves behind)
+	["cannot inflict non%-necrotic poison on targets already inflicted with non%-necrotic poison"] = { flag("PoisonSingleInstance") },
+	["non%-necrotic poison you inflict has (%d+)%% chance to be re%-inflicted as necrotic poison after expiring, with an unscalable duration of (%d+) seconds"] = function(num, _, duration) return {
+		mod("PoisonReinflictNecroticChance", "BASE", num),
+		mod("PoisonReinflictNecroticDuration", "MAX", tonumber(duration)),
+	} end,
+	-- Assassin (predicted 1.0): Soul Collector's Killstreak milestones, at the "Killstreak" config. Not modelled: 20 Reaper's
+	-- Touch (60, see "gain 1 reaper's touch" below), Haunted (150) and the 50% increased Opening Blow Threshold (800); the Opening Blow
+	-- config decides which Hits are Opening Blows.
+	["gain 1 killstreak per power of slain enemies"] = function()
+		local function at(threshold)
+			return { type = "MultiplierThreshold", var = "Killstreak", threshold = threshold }
+		end
+		local unique = { type = "ActorCondition", actor = "enemy", var = "Unique" }
+		return {
+			mod("Evasion", "MORE", 15, at(25)),
+			mod("EnergyShield", "MORE", 15, at(25)),
+			mod("LifeOnHit", "BASE", 5, nil, ModFlag.Hit, { type = "ActorCondition", actor = "enemy", var = "OpeningBlow" }, at(100)),
+			mod("Speed", "INC", 8, at(250)),
+			mod("WarcrySpeed", "INC", 8, at(250)),
+			mod("TotemPlacementSpeed", "INC", 8, at(250)),
+			mod("EnemyModifier", "LIST", { mod = flag("Condition:Intimidated") }, at(400)),
+			mod("CritChance", "INC", 5, { type = "Multiplier", var = "KillstreakSecondsWithoutCrit", limit = 40, limitTotal = true }, at(600)),
+			mod("CanCull", "FLAG", true, unique, at(1000)),
+			mod("CullPercent", "INC", 100, unique, at(1000)),
+		}
+	end,
+	-- Assassin (predicted 1.0): Elusive Shade; Stealth is the "Are you in Stealth?" config
+	["deflect all hits while in stealth"] = { flag("AllHitsDeflected", { type = "Condition", var = "Stealth" }) },
+	-- Assassin (predicted 1.0): Dark Fortune. Each Shadowcloak takes 1 off the Physical Damage of a Hit before mitigation (the
+	-- "# of Shadowcloak" config; a Hit uses up as many as it had Damage mitigated). Darkness itself is not modelled.
+	["darkness remnants you create also grant (%d+) shadowcloak"] = { mod("PhysicalDamageTakenWhenHit", "BASE", -1, { type = "Multiplier", var = "Shadowcloak" }) },
 	["you have consecrated ground around you while stationary"] = { flag("Condition:OnConsecratedGround", { type = "Condition", var = "Stationary" }) },
 	["consecrated ground you create grants immun[ei]t?y? to elemental ailments to you and allies"] = { mod("ExtraAura", "LIST", { mod = flag("ElementalAilmentImmune", { type = "Condition", var = "OnConsecratedGround" }) }), },
 	["gain fanaticism for 4 seconds on reaching maximum fanatic charges"] = {
@@ -3864,6 +3908,8 @@ local specialModList = {
 	["inflict corrupted blood equal to (%d+)%% of your maximum life when you block"] = { },
 	["deal physical damage equal to (%d+)%% of target's corrupted blood when inflicting parried"] = { },
 	-- Deathblow: Reaper's Touch gives Hits against Normal and Magic enemies Culling Strike with an infinite threshold
+	-- Reaper's Touch is spent one per Hit on a Normal or Magic target (Culling Strike with an infinite threshold) and gained only
+	-- from Rare and Unique kills, so it is not an always-on cull: an infinite threshold would also make the DPS infinite
 	["gain 1 reaper's touch per power of slain rare or unique enemies"] = { },
 	["maximum (%d+) reaper's touch"] = { },
 	["lose 1 reaper's touch when you hit a normal or magic target to give that hit culling strike and infinite culling strike threshold"] = {

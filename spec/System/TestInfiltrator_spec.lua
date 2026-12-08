@@ -88,19 +88,52 @@ describe("TestInfiltrator", function()
 			["Impales inflicted are Spectral"] = true,
 			["Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"] = true,
 			["Trigger Dart Traps when one of your Hazards detonate"] = true,
-			["Grants Item: Maligaro's Perfection"] = true,
 			["20% of Damage from Hits is taken from your nearest Shade's Life before you"] = true,
+		}
+		-- what a Detonator detonates is the "Detonated by a Detonator?" config
+		local noEffect = {
+			["Non-Persistent Area Fire Skills are Detonators"] = true,
 		}
 		for _, node in pairs(main:LoadTree("1_0").nodes) do
 			if node.ascendancyName == "Infiltrator" then
 				for i, line in ipairs(node.sd) do
 					local mods = node.mods[i]
-					local parsed = mods and not mods.extra and #mods.list > 0
-					if line:match("^Grants Skill: ") then
-						parsed = parsed and mods.list[1].name == "ExtraSkill"
+					local kind = (not mods or mods.extra) and "textOnly" or (#mods.list == 0 and "noEffect") or "modelled"
+					if line:match("^Grants Skill: ") or line:match("^Grants Item: ") then
+						assert.are.equals("ExtraSkill", mods.list[1].name, line)
 					end
-					assert.are.equals(not textOnly[line], parsed and true or false, line)
+					assert.are.equals(textOnly[line] and "textOnly" or noEffect[line] and "noEffect" or "modelled", kind, line)
 				end
+			end
+		end
+	end)
+
+	it("gives Leave No Trace's more Damage to skills detonated by a Detonator", function()
+		local spec = selectInfiltrator()
+		alloc(spec, "Leave No Trace")
+		assert.are.equals(1, build.calcsTab.mainEnv.player.modDB:More(nil, "Damage"))
+		build.configTab.input.conditionDetonatedByDetonator = true
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(1.2, build.calcsTab.mainEnv.player.modDB:More(nil, "Damage"))
+	end)
+
+	it("grants Maligaro's Extraction at level 1 through Maligaro's Perfection", function()
+		build.characterLevel = 90
+		build.characterLevelAutoMode = false
+		local spec = selectInfiltrator()
+		alloc(spec, "The Grand Heist")
+		alloc(spec, "Maligaro's Perfection")
+		assert.is_true(hasActiveSkill("Maligaro's Extraction"))
+		-- the other tree-granted skills follow character level
+		alloc(spec, "Perfect Crime")
+		for _, skill in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
+			local name = skill.activeEffect.grantedEffect.name
+			if name == "Maligaro's Extraction" then
+				assert.are.equals(1, skill.activeEffect.level)
+			elseif name == "Scapegoat" then
+				assert.is_true(skill.activeEffect.level > 1)
 			end
 		end
 	end)

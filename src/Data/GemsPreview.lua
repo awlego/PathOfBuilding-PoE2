@@ -266,8 +266,13 @@ for _, def in ipairs({
 	-- Infiltrator (Shadow ascendancy); see the Infiltrator section of act_preview.lua
 	{ "Scapegoat", "Scapegoat", "Buff", "Buff, Persistent, Trigger, Duration", { "buff", "persistent", "trigger", "duration" } },
 	{ "DartTraps", "Dart Traps", "Attack", "Attack, Trigger, Projectile, Hazard", { "attack", "trigger", "projectile", "hazard" } },
-	{ "IzarosPrototype", "Izaro's Prototype", "Buff", "", { } },
-	{ "CadigansMasterwork", "Cadigan's Masterwork", "Buff", "", { } },
+	{ "MaligarosExtraction", "Maligaro's Extraction", "Attack", "Attack, Projectile, AoE, Physical, Channelling", { "attack", "projectile", "area", "physical", "channelling" } },
+	{ "IzarosPrototype", "Izaro's Prototype", "Totem", "AoE, Duration, Nova", { "area", "duration", "nova" } },
+	{ "CadigansMasterwork", "Cadigan's Masterwork", "Buff", "Buff, Persistent", { "buff", "persistent" } },
+	-- Assassin (Shadow ascendancy); see the Assassin section of act_preview.lua
+	{ "IntoTheShadows", "Into the Shadows", "Spell", "Spell, Trigger, AoE, Duration", { "spell", "trigger", "area", "duration" } },
+	{ "Bloodstalker", "Bloodstalker", "Spell", "Attack, Trigger, Projectile, AoE, Duration", { "attack", "trigger", "projectile", "area", "duration" } },
+	{ "AssassinsMark", "Assassin's Mark", "Mark", "Mark, Duration", { "mark", "duration" } },
 	-- Infernalist (Witch ascendancy, reworked for 1.0); see the Infernalist section of act_preview.lua
 	{ "PyromanticPact", "Pyromantic Pact", "Buff", "Buff, Persistent, Fire", { "buff", "persistent", "fire" } },
 	{ "CovenantOfBeidat", "Covenant of Beidat", "Spell", "Spell, AoE, Physical, Duration", { "spell", "area", "physical", "duration" } },
@@ -294,6 +299,9 @@ for _, def in ipairs({
 		naturalMaxLevel = 20,
 	}
 end
+-- Maligaro's Perfection grants Maligaro's Extraction at level 1 ("Grants Skill: Level 1 Maligaro's Extraction"); other
+-- tree-granted skills follow character level up to naturalMaxLevel
+gems["Metadata/Items/Gems/SkillGemMaligarosExtraction"].naturalMaxLevel = 1
 
 ------------------------------------------------------------------------------ 1.0 patch notes: new active skills
 -- See the matching section of Data/Skills/act_preview.lua for the sources and for the translated names in the notes

@@ -2160,16 +2160,18 @@ for _, def in ipairs({
 end
 
 ----------------------------------------------------------------------------------------- Infiltrator (Shadow ascendancy)
--- Skills granted by the Infiltrator's notables (TreeData/1_0, spec_1_0.INFILTRATOR). Source: vaal.tools/release-1-0/infiltrator,
--- from the official reveal video. Scapegoat and Dart Traps tooltips were shown at level 18; Izaro's Prototype and
--- Cadigan's Masterwork were only named. Cadigan's Forge grants existing skills (Leylines, Remnants of Kalguur...).
+-- Skills granted by the Infiltrator's notables (TreeData/1_0, spec_1_0.INFILTRATOR). Source: the official 1.0 patch notes
+-- (pathofexile2.com/community/post/683, Infiltrator_Part1/Part2.png), which show every granted skill's tooltip; earlier
+-- vaal.tools/release-1-0/infiltrator, from the official reveal video. Ascendancy skills are shown at level 18 (Requires
+-- Level 78) and Maligaro's Extraction at level 1. Values with no level curve keep the shown number at every level.
+-- Cadigan's Forge grants existing skills (Leylines, Remnants of Kalguur, Conductive Runes, Fragments of the Past).
 local INFILTRATOR = " (Preview, Infiltrator ascendancy: "
 
 -- Perfect Crime
 ascendancySkill({
 	id = "ScapegoatPlayer", name = "Scapegoat", color = 2, weaponTypes = nil,
 	types = { SkillType.Buff, SkillType.Persistent, SkillType.Triggers, SkillType.Duration, SkillType.Cooldown },
-	description = "When you're caught in a sticky situation, a decoy is the perfect tool to throw pursuers off the scent. While active, being Hit Triggers the creation of a Shade near you." .. INFILTRATOR .. "granted by Perfect Crime, which also takes 20% of Damage from Hits from your nearest Shade's Life before you. Level 18: Cooldown 3.00s, Shades have 1433 maximum Life. Neither the Shades nor the damage they take are modelled.)",
+	description = "When you're caught in a sticky situation, a decoy is the perfect tool to throw pursuers off the scent. While active, being Hit Triggers the creation of a Shade near you." .. INFILTRATOR .. "granted by Perfect Crime, which also takes 20% of Damage from Hits from your nearest Shade's Life before you. Level 18: Cooldown 3.00s, Shades have 1433 maximum Life; quality gives Shades up to 20% increased maximum Life. Neither the Shades nor the damage they take are modelled.)",
 	spec = { mana = 0, cooldown = 3 },
 	statSets = { silentStatSet("Scapegoat") },
 })
@@ -2178,25 +2180,90 @@ ascendancySkill({
 ascendancySkill({
 	id = "DartTrapsPlayer", name = "Dart Traps", color = 2, weaponTypes = nil, attack = true,
 	types = { SkillType.Projectile, SkillType.Triggered, SkillType.Hazard, SkillType.Cooldown },
-	description = "This skill is Triggered when your Hazards are activated, and fires Maiming and Poisoning darts in a cross pattern." .. INFILTRATOR .. "granted by Target: The Lord's Labyrinth. Level 18: Cooldown 0.40s (5 uses), Attack Damage 120%, Fires 4 Projectiles in a circle. Hits Poison; Maim is not modelled. It is calculated as if used directly, at most once per Cooldown.)",
+	description = "This skill is Triggered when your Hazards are activated, and fires Maiming and Poisoning darts in a cross pattern." .. INFILTRATOR .. "granted by Target: The Lord's Labyrinth. Level 18: Cooldown 0.40s (5 uses), Attack Damage 120%, Hits inflict Poison, Maim on Hit, Fires 4 Projectiles in a circle; quality gives up to 20% increased Effect of Maim. Maim is not modelled. It is calculated as if used directly, at most once per Cooldown.)",
 	spec = { damage = damageAt(18, 1.20), mana = 0, cooldown = 0.4, uses = 5 },
 	statSets = {
 		statSet("Dart Traps", { attack = true, projectile = true }, nil, { { "base_number_of_projectiles", 4 } }, { }, { mod("PoisonChance", "BASE", 100) }),
 	},
 })
 
--- The Grand Heist: two of its three options
-for _, def in ipairs({
-	{ "IzarosPrototypePlayer", "Izaro's Prototype" },
-	{ "CadigansMasterworkPlayer", "Cadigan's Masterwork" },
-}) do
-	ascendancySkill({
-		id = def[1], name = def[2], color = 2, weaponTypes = nil, types = { },
-		description = "An option of The Grand Heist." .. INFILTRATOR .. "named only; its tooltip was not shown.)",
-		spec = { mana = 0 },
-		statSets = { silentStatSet(def[2]) },
-	})
-end
+-- The Grand Heist, option 1: "Grants Item: Maligaro's Perfection", an item with "Grants Skill: Level 1 Maligaro's
+-- Extraction" and the implicit "Extract an additional Impale on Hit". ModParser reads the option's line as that skill.
+-- Level 1: Cost 4.7 Mana per second, Attack Speed 130% of base, Attack Damage 10%, Requires Any Martial Weapon.
+ascendancySkill({
+	id = "MaligarosExtractionPlayer", name = "Maligaro's Extraction", color = 2, weaponTypes = nil, attack = true,
+	types = { SkillType.Projectile, SkillType.Area, SkillType.Physical, SkillType.Channel },
+	description = "Channel Maligaro's Power, extend your arm and rip the Impales from targets in front of you, pulling the shards into your grasp. Releasing the Skill fires the shards." .. INFILTRATOR .. "granted at level 1 by Maligaro's Perfection, the item The Grand Heist's first option grants; the item also has \"Extract an additional Impale on Hit\". Level 1: Cost 4.7 Mana per second, Attack Speed 130% of base, Attack Damage 10%. Extraction Hits up to 4 targets per Attack time, Removes Impales from Corpses instead if no target was Hit, Cannot Impale, Modifiers to Attack speed also affect this Skill's cost, Extraction radius is 6 metres, Can extract up to 50 Impales per use; quality adds up to 2 targets per Attack time. Impale Extraction is not modelled, and the Blades tab shows no numbers.)",
+	spec = { damage = damageAt(1, 0.10), manaPerSecond = costAt(1, 4.7), attackSpeed = 30 },
+	statSets = {
+		statSet("Extraction", { attack = true, area = true }, nil, { { "active_skill_base_area_of_effect_radius", 60 } }, { "is_area_damage" }),
+		unknownStatSet("Blades", { attack = true, projectile = true }),
+	},
+})
+
+-- The Grand Heist, option 2 (level 18: Cost 78 Mana)
+ascendancySkill({
+	id = "IzarosPrototypePlayer", name = "Izaro's Prototype", color = 2, weaponTypes = nil,
+	types = { SkillType.Area, SkillType.Duration, SkillType.Nova },
+	description = "Raise Izaro's Prototype Totem, which holds your Hazards in stasis, preventing them from being Triggered by enemies. It periodically releases a Pulse, detonating and Rearming the Hazards." .. INFILTRATOR .. "an option of The Grand Heist. Level 18: Cost 78 Mana, Totem duration is 10 seconds, Limit 1 Totem, Totem has +55% to all Elemental Resistances and +25% to Chaos Resistance, Pulse radius is 4 metres, Pulses every 2 seconds, Modifiers to Cooldown Recovery Rate also apply to Pulse frequency; quality adds up to 2 seconds to Totem duration. The Totem and its Pulses are not modelled.)",
+	spec = { mana = costAt(18, 78) },
+	statSets = { silentStatSet("Izaro's Prototype") },
+})
+
+-- The Grand Heist, option 3 (level 18, no cost or reservation shown)
+ascendancySkill({
+	id = "CadigansMasterworkPlayer", name = "Cadigan's Masterwork", color = 2, weaponTypes = nil,
+	types = { SkillType.Buff, SkillType.Persistent },
+	description = "You are accompanied by a Masterwork Verisium Sentry that grants you random Runic Modifiers. The Modifiers granted change randomly between areas." .. INFILTRATOR .. "an option of The Grand Heist. Level 18: 52% chance to grant one Runic Modifier, 35% chance to grant two Runic Modifiers, 13% chance to grant three Runic Modifiers. Which Runic Modifiers can be granted has not been shown, so none are applied.)",
+	spec = { mana = 0 },
+	statSets = { silentStatSet("Cadigan's Masterwork") },
+})
+
+----------------------------------------------------------------------------------------- Assassin (Shadow ascendancy)
+-- Skills granted by the Assassin's notables (TreeData/1_0, spec_1_0.ASSASSIN). Source: the official 1.0 patch notes
+-- (pathofexile2.com/community/post/683, Assassin_Tree_Part1/Part2.png), level 18 tooltips (Requires Level 78). Values with
+-- no level curve keep the shown number at every level.
+local ASSASSIN = " (Preview, Assassin ascendancy: "
+
+-- Veil of Night / Elusive Shade (the two options of one choice node); level 18: Cooldown 8.00s, Cast Time Instant
+ascendancySkill({
+	id = "IntoTheShadowsPlayer", name = "Into the Shadows", color = 2, weaponTypes = nil,
+	types = { SkillType.Spell, SkillType.Triggered, SkillType.InbuiltTrigger, SkillType.Area, SkillType.Duration, SkillType.Cooldown },
+	description = "Your supernaturally enhanced reflexes allow you to turn the tables on enemies. This Skill is automatically Triggered when you are Hit, causing you to enter Stealth, create a Shade, and dull the senses of enemies around you, reducing their ability to detect you as if they were Blinded." .. ASSASSIN .. "granted by Veil of Night and by Elusive Shade. Level 18: Cooldown 8.00s, Cast Time Instant. Cannot be detected for 2 seconds after entering Stealth, Shades have 1433 maximum Life, Dulls the senses of enemies within 10 metre radius, Enemy senses are dulled for 4 seconds; quality gives up to 20% increased Cooldown Recovery Rate. Stealth is the \"Are you in Stealth?\" config.)",
+	spec = { mana = 0, cooldown = 8 },
+	statSets = { silentStatSet("Into the Shadows") },
+})
+
+-- First Blood (level 18: Cost 80 Mana, Cooldown 9.00s, Cast Time 0.60s, Requires Any Martial Weapon or Unarmed)
+local bloodstalker = ascendancySkill({
+	id = "BloodstalkerPlayer", name = "Bloodstalker", color = 2, weaponTypes = nil, attack = true,
+	types = { SkillType.Triggers, SkillType.Projectile, SkillType.Area, SkillType.Duration, SkillType.Cooldown, SkillType.Chains, SkillType.Physical },
+	description = "Single out your prey and close in for the kill, entering Stealth and creating a Shade. A random nearby enemy is chosen as your Prey, and all other nearby enemies are Deathtouched, reducing their detection range. Killing your Prey heals you and Triggers a bloodsoaked dagger that Chains between Deathtouched enemies. This Skill can be used while using other Skills to interrupt them." .. ASSASSIN .. "granted by First Blood. Level 18: Cost 80 Mana, Cooldown 9.00s, Cast Time 0.60s. Shades have 1433 maximum Life, Deathtouch radius is 10 metres, 10% increased Movement Speed while in Stealth, Your Prey is singled out for 8 second duration, Recover 15% of maximum Life when your Prey is slain, Killing an enemy resets this Skill's Cooldown if it has no uses available and you are not in Stealth; quality gives up to 20% increased Cooldown Recovery Rate. The Death's Dagger tab shows no numbers.)",
+	spec = { mana = costAt(18, 80), cooldown = 9 },
+	statSets = {
+		silentStatSet("Bloodstalker"),
+		unknownStatSet("Death's Dagger", { attack = true, projectile = true }),
+	},
+})
+bloodstalker.castTime = 0.6
+
+-- Marked for Death (level 18: Cost 59 Mana, Cooldown 1.00s, Use Time 0.50s). Activating the Mark (Immobilising the target)
+-- inflicts 10 Critical Weakness with 42% increased Magnitude: the "Is the enemy Critically Weak" config, whose stacks
+-- each give 1.42% Critical Hit Chance.
+local assassinsMark = ascendancySkill({
+	id = "AssassinsMarkPlayer", name = "Assassin's Mark", color = 2, weaponTypes = nil,
+	types = { SkillType.Mark, SkillType.Duration, SkillType.Cooldown, SkillType.Limit, SkillType.Triggerable, SkillType.UsableWhileMoving },
+	description = "Mark a target, making them more susceptible to being Immobilised. Immobilising the target Activates the Mark, inflicting potent Critical Weakness and Consuming the Mark." .. ASSASSIN .. "granted by Marked for Death. Level 18: Cost 59 Mana, Cooldown 1.00s, Use Time 0.50s. Limit 1 Marked target, Hits against Marked target cause 34% increased Immobilisation buildup, Marked target is Frozen, Electrocuted, Stunned or Pinned when Hit while Primed for the corresponding Debuff, Inflict 10 Critical Weakness with 42% increased Magnitude on the target when Activated, Mark duration is 4 seconds; quality gives up to 20% more increased Immobilisation buildup. The Critical Weakness is the \"Is the enemy Critically Weak\" config; the buildup and Priming are not modelled.)",
+	spec = { mana = costAt(18, 59), cooldown = 1 },
+	statSets = {
+		statSet("Assassin's Mark", { duration = true }, nil, { { "base_skill_effect_duration", 4000 } }, { }, {
+			skill("debuff", true),
+			flag("ApplyCriticalWeakness"),
+			mod("CriticalWeaknessMagnitude", "MAX", 42),
+		}),
+	},
+})
+assassinsMark.castTime = 0.5
 
 ------------------------------------------------------------------------------ 1.0 patch notes: new active skills
 -- The 1.0.0 patch notes list 51 "Added a new Skill" lines (poe2db.tw/us/Version_1.0.0, translated from the Tencent

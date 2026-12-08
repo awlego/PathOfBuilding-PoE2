@@ -825,6 +825,19 @@ return {
 					id="Infiltrator",
 					internalId="Shadow1",
 					name="Infiltrator"
+				},
+				[2]={
+					background={
+						height=1500,
+						image="ClassesAssassin",
+						section="AscendancyBackground",
+						width=1500,
+						x=15451.736075332,
+						y=-1623.2446432539
+					},
+					id="Assassin",
+					internalId="Shadow2",
+					name="Assassin"
 				}
 			},
 			background={
@@ -34831,8 +34844,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=10219.78,
-			y=-13254.51
+			x=10227.36,
+			y=-13208.19
 		},
 		[2679]={
 			nodes={
@@ -34841,8 +34854,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9589.78,
-			y=-13734.51
+			x=9595.64,
+			y=-13689.64
 		},
 		[2680]={
 			nodes={
@@ -34851,8 +34864,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9132.28,
-			y=-13849.51
+			x=9133.67,
+			y=-13806.52
 		},
 		[2681]={
 			nodes={
@@ -34861,8 +34874,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=8689.78,
-			y=-13757.01
+			x=8693.97,
+			y=-13714.68
 		},
 		[2682]={
 			nodes={
@@ -34871,8 +34884,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=8414.78,
-			y=-13602.01
+			x=8418.46,
+			y=-13556.06
 		},
 		[2683]={
 			nodes={
@@ -34881,8 +34894,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9389.78,
-			y=-13604.51
+			x=9395.27,
+			y=-13561.62
 		},
 		[2684]={
 			nodes={
@@ -34891,8 +34904,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=8934.78,
-			y=-13602.01
+			x=8938.87,
+			y=-13556.06
 		},
 		[2685]={
 			nodes={
@@ -34901,8 +34914,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9847.28,
-			y=-13302.01
+			x=9851.67,
+			y=-13261.07
 		},
 		[2686]={
 			nodes={
@@ -34911,8 +34924,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9844.78,
-			y=-13067.01
+			x=9851.67,
+			y=-13021.73
 		},
 		[2687]={
 			nodes={
@@ -34921,8 +34934,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9752.28,
-			y=-12084.51
+			x=9757.05,
+			y=-12039.36
 		},
 		[2688]={
 			nodes={
@@ -34931,8 +34944,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9469.78,
-			y=-11829.51
+			x=9473.19,
+			y=-11777.76
 		},
 		[2689]={
 			nodes={
@@ -34941,8 +34954,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9047.28,
-			y=-11617.01
+			x=9052.97,
+			y=-11566.26
 		},
 		[2690]={
 			nodes={
@@ -34951,8 +34964,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9957.28,
-			y=-11964.51
+			x=9962.99,
+			y=-11922.48
 		},
 		[2691]={
 			nodes={
@@ -34961,8 +34974,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9669.78,
-			y=-11707.01
+			x=9673.56,
+			y=-11660.88
 		},
 		[2692]={
 			nodes={
@@ -34971,8 +34984,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9254.78,
-			y=-11492.01
+			x=9258.9,
+			y=-11449.38
 		},
 		[2693]={
 			nodes={
@@ -34981,8 +34994,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=10159.78,
-			y=-11849.51
+			x=10166.14,
+			y=-11805.59
 		},
 		[2694]={
 			nodes={
@@ -34991,8 +35004,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9882.28,
-			y=-11584.51
+			x=9885.06,
+			y=-11544
 		},
 		[2695]={
 			nodes={
@@ -35001,8 +35014,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9459.78,
-			y=-11372.01
+			x=9462.06,
+			y=-11329.71
 		},
 		[2696]={
 			nodes={
@@ -35011,8 +35024,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=8144.78,
-			y=-12079.51
+			x=8151.3,
+			y=-12031.01
 		},
 		[2697]={
 			nodes={
@@ -35021,8 +35034,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=7993.23,
-			y=-11992.01
+			x=7999.46,
+			y=-11943.35
 		},
 		[2698]={
 			nodes={
@@ -35031,8 +35044,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=7969.78,
-			y=-12079.51
+			x=7975.97,
+			y=-12031.01
 		},
 		[2699]={
 			nodes={
@@ -35041,8 +35054,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=7993.23,
-			y=-12167.01
+			x=7999.46,
+			y=-12118.67
 		},
 		[2700]={
 			nodes={
@@ -35051,8 +35064,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=10051.32,
-			y=-11539.21
+			x=10054.41,
+			y=-11498.62
 		},
 		[2701]={
 			nodes={
@@ -35061,8 +35074,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=10006.03,
-			y=-11460.76
+			x=10009.04,
+			y=-11420.02
 		},
 		[2702]={
 			nodes={
@@ -35071,8 +35084,8 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9927.57,
-			y=-11415.47
+			x=9930.44,
+			y=-11374.65
 		},
 		[2703]={
 			nodes={
@@ -35081,10 +35094,211 @@ return {
 			orbits={
 				[1]=0
 			},
-			x=9836.99,
-			y=-11415.47
+			x=9839.69,
+			y=-11374.65
 		},
 		[2704]={
+			isAscendancyStart=true,
+			nodes={
+				[1]=379
+			},
+			orbits={
+				[1]=0
+			},
+			x=16548.21,
+			y=-2260.54
+		},
+		[2705]={
+			nodes={
+				[1]=380
+			},
+			orbits={
+				[1]=0
+			},
+			x=16176.69,
+			y=-2665.45
+		},
+		[2706]={
+			nodes={
+				[1]=381
+			},
+			orbits={
+				[1]=0
+			},
+			x=15845.52,
+			y=-2793.47
+		},
+		[2707]={
+			nodes={
+				[1]=382
+			},
+			orbits={
+				[1]=0
+			},
+			x=16257.39,
+			y=-2448.38
+		},
+		[2708]={
+			nodes={
+				[1]=383
+			},
+			orbits={
+				[1]=0
+			},
+			x=15489.31,
+			y=-2487.34
+		},
+		[2709]={
+			nodes={
+				[1]=384
+			},
+			orbits={
+				[1]=0
+			},
+			x=15558.88,
+			y=-2888.09
+		},
+		[2710]={
+			nodes={
+				[1]=385
+			},
+			orbits={
+				[1]=0
+			},
+			x=14985.6,
+			y=-2796.25
+		},
+		[2711]={
+			nodes={
+				[1]=386
+			},
+			orbits={
+				[1]=0
+			},
+			x=16065.37,
+			y=-2156.18
+		},
+		[2712]={
+			nodes={
+				[1]=387
+			},
+			orbits={
+				[1]=0
+			},
+			x=15659.06,
+			y=-2025.38
+		},
+		[2713]={
+			nodes={
+				[1]=388
+			},
+			orbits={
+				[1]=0
+			},
+			x=16151.64,
+			y=-1900.15
+		},
+		[2714]={
+			nodes={
+				[1]=389
+			},
+			orbits={
+				[1]=0
+			},
+			x=15867.78,
+			y=-1560.63
+		},
+		[2715]={
+			nodes={
+				[1]=390
+			},
+			orbits={
+				[1]=0
+			},
+			x=16229.57,
+			y=-1716.47
+		},
+		[2716]={
+			nodes={
+				[1]=391
+			},
+			orbits={
+				[1]=0
+			},
+			x=15993.02,
+			y=-1310.16
+		},
+		[2717]={
+			nodes={
+				[1]=392
+			},
+			orbits={
+				[1]=0
+			},
+			x=16424.37,
+			y=-1741.52
+		},
+		[2718]={
+			nodes={
+				[1]=393
+			},
+			orbits={
+				[1]=0
+			},
+			x=16268.53,
+			y=-1332.43
+		},
+		[2719]={
+			nodes={
+				[1]=394
+			},
+			orbits={
+				[1]=0
+			},
+			x=15748.12,
+			y=-1118.14
+		},
+		[2720]={
+			nodes={
+				[1]=395
+			},
+			orbits={
+				[1]=0
+			},
+			x=15951.27,
+			y=-998.48
+		},
+		[2721]={
+			nodes={
+				[1]=396
+			},
+			orbits={
+				[1]=0
+			},
+			x=15672.98,
+			y=-756.36
+		},
+		[2722]={
+			nodes={
+				[1]=397
+			},
+			orbits={
+				[1]=0
+			},
+			x=16437.88,
+			y=-1377.81
+		},
+		[2723]={
+			nodes={
+				[1]=398
+			},
+			orbits={
+				[1]=0
+			},
+			x=16437.88,
+			y=-1287.05
+		},
+		[2724]={
 			nodes={
 				[1]=206
 			},
@@ -35094,7 +35308,7 @@ return {
 			x=-8474.04,
 			y=-13728.34
 		},
-		[2705]={
+		[2725]={
 			nodes={
 				[1]=63484
 			},
@@ -35104,7 +35318,7 @@ return {
 			x=-9246.73,
 			y=-13525.94
 		},
-		[2706]={
+		[2726]={
 			nodes={
 				[1]=23880
 			},
@@ -35114,7 +35328,7 @@ return {
 			x=-9027.43,
 			y=-13522.76
 		},
-		[2707]={
+		[2727]={
 			nodes={
 				[1]=17754
 			},
@@ -35124,7 +35338,7 @@ return {
 			x=-9439.08,
 			y=-13374.95
 		},
-		[2708]={
+		[2728]={
 			nodes={
 				[1]=13174
 			},
@@ -35134,7 +35348,7 @@ return {
 			x=-8595.49,
 			y=-13509.9
 		},
-		[2709]={
+		[2729]={
 			nodes={
 				[1]=207
 			},
@@ -35144,7 +35358,7 @@ return {
 			x=-8845.19,
 			y=-13368.54
 		},
-		[2710]={
+		[2730]={
 			nodes={
 				[1]=208
 			},
@@ -35154,7 +35368,7 @@ return {
 			x=-9439.08,
 			y=-13089.06
 		},
-		[2711]={
+		[2731]={
 			nodes={
 				[1]=212
 			},
@@ -35164,7 +35378,7 @@ return {
 			x=-9614.53,
 			y=-12857.74
 		},
-		[2712]={
+		[2732]={
 			nodes={
 				[1]=209
 			},
@@ -35174,7 +35388,7 @@ return {
 			x=-8474.04,
 			y=-13898.34
 		},
-		[2713]={
+		[2733]={
 			nodes={
 				[1]=210
 			},
@@ -35184,7 +35398,7 @@ return {
 			x=-8389.04,
 			y=-13875.56
 		},
-		[2714]={
+		[2734]={
 			nodes={
 				[1]=211
 			},
@@ -35194,7 +35408,7 @@ return {
 			x=-8326.82,
 			y=-13813.34
 		},
-		[2715]={
+		[2735]={
 			nodes={
 				[1]=47442
 			},
@@ -35204,7 +35418,7 @@ return {
 			x=-6863.17,
 			y=-14651.61
 		},
-		[2716]={
+		[2736]={
 			nodes={
 				[1]=65518
 			},
@@ -35214,7 +35428,7 @@ return {
 			x=-6863.17,
 			y=-14451.61
 		},
-		[2717]={
+		[2737]={
 			nodes={
 				[1]=213
 			},
@@ -35224,7 +35438,7 @@ return {
 			x=-6563.37,
 			y=-13772.79
 		},
-		[2718]={
+		[2738]={
 			nodes={
 				[1]=3781
 			},
@@ -35234,7 +35448,7 @@ return {
 			x=15051.89,
 			y=-4800.33
 		},
-		[2719]={
+		[2739]={
 			nodes={
 				[1]=214
 			},
@@ -35244,7 +35458,7 @@ return {
 			x=15252.1,
 			y=-6004.64
 		},
-		[2720]={
+		[2740]={
 			nodes={
 				[1]=215
 			},
@@ -35254,7 +35468,7 @@ return {
 			x=14347.8,
 			y=-6004.64
 		},
-		[2721]={
+		[2741]={
 			nodes={
 				[1]=216
 			},
@@ -35264,7 +35478,7 @@ return {
 			x=14931.68,
 			y=-4680.12
 		},
-		[2722]={
+		[2742]={
 			nodes={
 				[1]=217
 			},
@@ -35274,7 +35488,7 @@ return {
 			x=14887.68,
 			y=-4756.33
 		},
-		[2723]={
+		[2743]={
 			nodes={
 				[1]=218
 			},
@@ -35284,7 +35498,7 @@ return {
 			x=14887.68,
 			y=-4844.33
 		},
-		[2724]={
+		[2744]={
 			nodes={
 				[1]=219
 			},
@@ -35862,7 +36076,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionNote="Infiltrator ascendancy start",
 			predictionStatus="new",
 			skill=180,
@@ -35888,7 +36102,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionNote="Infiltrator ascendancy: position seen, stats not revealed",
 			predictionStatus="new",
 			skill=181,
@@ -35905,9 +36119,9 @@ return {
 				}
 			},
 			group=2680,
-			icon="Art/2DArt/SkillIcons/passives/Invoker/InvokerGrantsMeditate.dds",
+			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeMoreAccuracy.dds",
 			isNotable=true,
-			name="Expert Planning",
+			name="Stolen Sight",
 			nodeOverlay={
 				alloc="PathfinderFrameLargeAllocated",
 				path="PathfinderFrameLargeCanAllocate",
@@ -35915,13 +36129,13 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: tooltip, reveal 0:25; position a guess",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionStatus="new",
 			skill=182,
 			stats={
-				[1]="30% increased Cooldown Recovery Rate",
-				[2]="Non-Instant Skills have +1 Cooldown Use"
+				[1]="Enemies Blinded by you have 30% reduced Critical Hit Chance",
+				[2]="You have Stolen Sight while a Blinded enemy is in your Presence"
 			},
 			stringId="AscendancyShadow1Notable1"
 		},
@@ -35943,7 +36157,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionNote="Infiltrator ascendancy: position seen, stats not revealed",
 			predictionStatus="new",
 			skill=183,
@@ -35966,8 +36180,8 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: tooltip, reveal 1:04; position from its icon",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionStatus="new",
 			skill=184,
 			stats={
@@ -35994,7 +36208,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionNote="Infiltrator ascendancy: position seen, stats not revealed",
 			predictionStatus="new",
 			skill=185,
@@ -36007,9 +36221,9 @@ return {
 			connections={
 			},
 			group=2684,
-			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeMoreAccuracy.dds",
+			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
 			isNotable=true,
-			name="Stolen Sight",
+			name="Leave No Trace",
 			nodeOverlay={
 				alloc="PathfinderFrameLargeAllocated",
 				path="PathfinderFrameLargeCanAllocate",
@@ -36017,13 +36231,13 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: tooltip, reveal 0:43; position a guess",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683); new (the reveal video did not show it)",
 			predictionStatus="new",
 			skill=186,
 			stats={
-				[1]="Enemies Blinded by you have 30% reduced Critical Hit Chance",
-				[2]="You have Stolen Sight while a Blinded enemy is in your Presence"
+				[1]="Non-Persistent Area Fire Skills are Detonators",
+				[2]="Skills detonated by Detonators deal 20% more Damage"
 			},
 			stringId="AscendancyShadow1Notable5"
 		},
@@ -36045,7 +36259,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionNote="Infiltrator ascendancy: position seen, stats not revealed",
 			predictionStatus="new",
 			skill=187,
@@ -36058,9 +36272,9 @@ return {
 			connections={
 			},
 			group=2686,
-			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaSpecialNode.dds",
+			icon="Art/2DArt/SkillIcons/passives/Invoker/InvokerGrantsMeditate.dds",
 			isNotable=true,
-			name="Unknown Notable",
+			name="Expert Planning",
 			nodeOverlay={
 				alloc="PathfinderFrameLargeAllocated",
 				path="PathfinderFrameLargeCanAllocate",
@@ -36068,11 +36282,13 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: position seen, not revealed",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionStatus="new",
 			skill=188,
 			stats={
+				[1]="30% increased Cooldown Recovery Rate",
+				[2]="Non-Instant Skills have +1 Cooldown Use"
 			},
 			stringId="AscendancyShadow1Notable7"
 		},
@@ -36094,7 +36310,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionNote="Infiltrator ascendancy: position seen, stats not revealed",
 			predictionStatus="new",
 			skill=189,
@@ -36121,8 +36337,8 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: seen, reveal 1:45",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionStatus="new",
 			skill=190,
 			stats={
@@ -36149,7 +36365,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionNote="Infiltrator ascendancy: position seen, stats not revealed",
 			predictionStatus="new",
 			skill=191,
@@ -36175,7 +36391,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionNote="Infiltrator ascendancy: position seen, stats not revealed",
 			predictionStatus="new",
 			skill=192,
@@ -36202,8 +36418,8 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: seen, reveal 2:21",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionStatus="new",
 			skill=193,
 			stats={
@@ -36230,7 +36446,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionNote="Infiltrator ascendancy: position seen, stats not revealed",
 			predictionStatus="new",
 			skill=194,
@@ -36256,7 +36472,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionNote="Infiltrator ascendancy: position seen, stats not revealed",
 			predictionStatus="new",
 			skill=195,
@@ -36300,8 +36516,8 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: seen, reveal 2:45",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionStatus="new",
 			skill=196,
 			stats={
@@ -36329,7 +36545,7 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionNote="Infiltrator ascendancy: position seen, stats not revealed",
 			predictionStatus="new",
 			skill=197,
@@ -36365,8 +36581,8 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: seen, reveal 1:39",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683)",
 			predictionStatus="new",
 			skill=198,
 			stats={
@@ -36388,8 +36604,8 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: option 1 of The Grand Heist; placed beside it (options are not drawn on the screenshot)",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: option 1 of The Grand Heist; placed beside it (options are not drawn on the tree)",
 			predictionStatus="new",
 			skill=199,
 			stats={
@@ -36412,8 +36628,8 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: option 2 of The Grand Heist; placed beside it (options are not drawn on the screenshot)",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: option 2 of The Grand Heist; placed beside it (options are not drawn on the tree)",
 			predictionStatus="new",
 			skill=200,
 			stats={
@@ -36436,8 +36652,8 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: option 3 of The Grand Heist; placed beside it (options are not drawn on the screenshot)",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: option 3 of The Grand Heist; placed beside it (options are not drawn on the tree)",
 			predictionStatus="new",
 			skill=201,
 			stats={
@@ -36460,8 +36676,8 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: option 1 of Target: Cadigan's Forge; placed beside it (options are not drawn on the screenshot)",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: option 1 of Target: Cadigan's Forge; placed beside it (options are not drawn on the tree)",
 			predictionStatus="new",
 			skill=202,
 			stats={
@@ -36484,8 +36700,8 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: option 2 of Target: Cadigan's Forge; placed beside it (options are not drawn on the screenshot)",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: option 2 of Target: Cadigan's Forge; placed beside it (options are not drawn on the tree)",
 			predictionStatus="new",
 			skill=203,
 			stats={
@@ -36508,8 +36724,8 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: option 3 of Target: Cadigan's Forge; placed beside it (options are not drawn on the screenshot)",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: option 3 of Target: Cadigan's Forge; placed beside it (options are not drawn on the tree)",
 			predictionStatus="new",
 			skill=204,
 			stats={
@@ -36532,8 +36748,8 @@ return {
 			},
 			orbit=0,
 			orbitIndex=0,
-			predictionFrom="vaal.tools/release-1-0/infiltrator",
-			predictionNote="Infiltrator ascendancy: option 4 of Target: Cadigan's Forge; placed beside it (options are not drawn on the screenshot)",
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Infiltrator ascendancy: option 4 of Target: Cadigan's Forge; placed beside it (options are not drawn on the tree)",
 			predictionStatus="new",
 			skill=205,
 			stats={
@@ -36557,7 +36773,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2704,
+			group=2724,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
 			isMultipleChoice=true,
 			isNotable=true,
@@ -36581,7 +36797,7 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 			},
-			group=2709,
+			group=2729,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalistInfernalHeat.dds",
 			isNotable=true,
 			name="Vassal of K'Tash",
@@ -36609,7 +36825,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2710,
+			group=2730,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalistNode.dds",
 			name="Small Passive (not revealed)",
 			nodeOverlay={
@@ -36631,7 +36847,7 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 			},
-			group=2712,
+			group=2732,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
 			isMultipleChoiceOption=true,
 			name="Covenant of Beidat",
@@ -36655,7 +36871,7 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 			},
-			group=2713,
+			group=2733,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
 			isMultipleChoiceOption=true,
 			name="Covenant of Ghorr",
@@ -36679,7 +36895,7 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 			},
-			group=2714,
+			group=2734,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
 			isMultipleChoiceOption=true,
 			name="Covenant of K'Tash",
@@ -36703,7 +36919,7 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 			},
-			group=2711,
+			group=2731,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalFamiliar.dds",
 			isNotable=true,
 			name="Loyal Pack",
@@ -36727,7 +36943,7 @@ return {
 			ascendancyName="Blood Mage",
 			connections={
 			},
-			group=2717,
+			group=2737,
 			icon="Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageCurseInfiniteDuration.dds",
 			isNotable=true,
 			name="Dominion of Blood",
@@ -36755,7 +36971,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2719,
+			group=2739,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaSpecialNode.dds",
 			isNotable=true,
 			name="Order of the Keepers",
@@ -36779,7 +36995,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2720,
+			group=2740,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaBreachWalk.dds",
 			isNotable=true,
 			name="Shared Teachings",
@@ -36803,7 +37019,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2721,
+			group=2741,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravelling.dds",
 			isMultipleChoiceOption=true,
 			name="Unravelling",
@@ -36827,7 +37043,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2722,
+			group=2742,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravelling.dds",
 			isMultipleChoiceOption=true,
 			name="Unravelling: Freeze",
@@ -36851,7 +37067,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2723,
+			group=2743,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravelling.dds",
 			isMultipleChoiceOption=true,
 			name="Unravelling: Ignite",
@@ -36875,7 +37091,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2724,
+			group=2744,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravelling.dds",
 			isMultipleChoiceOption=true,
 			name="Unravelling: Shock",
@@ -37276,6 +37492,555 @@ return {
 				[1]="12% increased Critical Hit Chance"
 			},
 			stringId="AscendancyDruid1Small8"
+		},
+		[379]={
+			ascendancyName="Assassin",
+			connections={
+				[1]={
+					id=380,
+					orbit=0
+				},
+				[2]={
+					id=382,
+					orbit=0
+				},
+				[3]={
+					id=386,
+					orbit=0
+				},
+				[4]={
+					id=388,
+					orbit=0
+				},
+				[5]={
+					id=390,
+					orbit=0
+				},
+				[6]={
+					id=392,
+					orbit=0
+				}
+			},
+			group=2704,
+			icon="Art/2DArt/SkillIcons/passives/damage.dds",
+			isAscendancyStart=true,
+			name="Assassin",
+			nodeOverlay={
+				alloc="DeadeyeFrameSmallAllocated",
+				path="DeadeyeFrameSmallCanAllocate",
+				unalloc="DeadeyeFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy start",
+			predictionStatus="new",
+			skill=379,
+			stats={
+			},
+			stringId="AscendancyShadow2Start"
+		},
+		[380]={
+			ascendancyName="Assassin",
+			connections={
+				[1]={
+					id=381,
+					orbit=0
+				}
+			},
+			group=2705,
+			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeNode.dds",
+			name="Small Passive (not revealed)",
+			nodeOverlay={
+				alloc="DeadeyeFrameSmallAllocated",
+				path="DeadeyeFrameSmallCanAllocate",
+				unalloc="DeadeyeFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: position seen, stats not revealed",
+			predictionStatus="new",
+			skill=380,
+			stats={
+			},
+			stringId="AscendancyShadow2Small0"
+		},
+		[381]={
+			ascendancyName="Assassin",
+			connections={
+			},
+			group=2706,
+			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEnemiesMultiplePoisons.dds",
+			isNotable=true,
+			name="Lethal Venom",
+			nodeOverlay={
+				alloc="DeadeyeFrameLargeAllocated",
+				path="DeadeyeFrameLargeCanAllocate",
+				unalloc="DeadeyeFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionStatus="new",
+			skill=381,
+			stats={
+				[1]="Poisons you inflict deal Damage 30% faster",
+				[2]="Cannot inflict non-Necrotic Poison on targets already inflicted with non-Necrotic Poison",
+				[3]="Non-Necrotic Poison you inflict has 20% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of 20 seconds"
+			},
+			stringId="AscendancyShadow2Notable1"
+		},
+		[382]={
+			ascendancyName="Assassin",
+			connections={
+				[1]={
+					id=383,
+					orbit=0
+				}
+			},
+			group=2707,
+			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeNode.dds",
+			name="Small Passive (not revealed)",
+			nodeOverlay={
+				alloc="DeadeyeFrameSmallAllocated",
+				path="DeadeyeFrameSmallCanAllocate",
+				unalloc="DeadeyeFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: position seen, stats not revealed",
+			predictionStatus="new",
+			skill=382,
+			stats={
+			},
+			stringId="AscendancyShadow2Small2"
+		},
+		[383]={
+			ascendancyName="Assassin",
+			connections={
+				[1]={
+					id=384,
+					orbit=0
+				}
+			},
+			group=2708,
+			icon="Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterCullingStrike.dds",
+			isNotable=true,
+			name="Reaper's Touch",
+			nodeOverlay={
+				alloc="DeadeyeFrameLargeAllocated",
+				path="DeadeyeFrameLargeCanAllocate",
+				unalloc="DeadeyeFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionStatus="new",
+			skill=383,
+			stats={
+				[1]="Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies",
+				[2]="15% more Damage against Unique enemies"
+			},
+			stringId="AscendancyShadow2Notable3"
+		},
+		[384]={
+			ascendancyName="Assassin",
+			connections={
+				[1]={
+					id=385,
+					orbit=0
+				}
+			},
+			group=2709,
+			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeNode.dds",
+			name="Small Passive (not revealed)",
+			nodeOverlay={
+				alloc="DeadeyeFrameSmallAllocated",
+				path="DeadeyeFrameSmallCanAllocate",
+				unalloc="DeadeyeFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: position seen, stats not revealed",
+			predictionStatus="new",
+			skill=384,
+			stats={
+			},
+			stringId="AscendancyShadow2Small4"
+		},
+		[385]={
+			ascendancyName="Assassin",
+			connections={
+			},
+			group=2710,
+			icon="Art/2DArt/SkillIcons/passives/Lich/LichCursedEnemiesExplodeChaos.dds",
+			isNotable=true,
+			name="Soul Collector",
+			nodeOverlay={
+				alloc="DeadeyeFrameLargeAllocated",
+				path="DeadeyeFrameLargeCanAllocate",
+				unalloc="DeadeyeFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionStatus="new",
+			skill=385,
+			stats={
+				[1]="Gain 1 Killstreak per Power of slain enemies"
+			},
+			stringId="AscendancyShadow2Notable5"
+		},
+		[386]={
+			ascendancyName="Assassin",
+			connections={
+				[1]={
+					id=387,
+					orbit=0
+				}
+			},
+			group=2711,
+			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeNode.dds",
+			name="Small Passive (not revealed)",
+			nodeOverlay={
+				alloc="DeadeyeFrameSmallAllocated",
+				path="DeadeyeFrameSmallCanAllocate",
+				unalloc="DeadeyeFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: position seen, stats not revealed",
+			predictionStatus="new",
+			skill=386,
+			stats={
+			},
+			stringId="AscendancyShadow2Small6"
+		},
+		[387]={
+			ascendancyName="Assassin",
+			connections={
+			},
+			group=2712,
+			icon="Art/2DArt/SkillIcons/passives/Titan/TitanAdditionalInventory.dds",
+			isNotable=true,
+			name="Prospero's Blade",
+			nodeOverlay={
+				alloc="DeadeyeFrameLargeAllocated",
+				path="DeadeyeFrameLargeCanAllocate",
+				unalloc="DeadeyeFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionStatus="new",
+			skill=387,
+			stats={
+				[1]="Unlocks: Soul Contracts",
+				[2]="Unique Bosses drop Prospero's Coins when slain",
+				[3]="You can equip up to 2 Prospero's Coins"
+			},
+			stringId="AscendancyShadow2Notable7"
+		},
+		[388]={
+			ascendancyName="Assassin",
+			connections={
+				[1]={
+					id=389,
+					orbit=0
+				}
+			},
+			group=2713,
+			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeNode.dds",
+			name="Small Passive (not revealed)",
+			nodeOverlay={
+				alloc="DeadeyeFrameSmallAllocated",
+				path="DeadeyeFrameSmallCanAllocate",
+				unalloc="DeadeyeFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: position seen, stats not revealed",
+			predictionStatus="new",
+			skill=388,
+			stats={
+			},
+			stringId="AscendancyShadow2Small8"
+		},
+		[389]={
+			ascendancyName="Assassin",
+			connections={
+				[1]={
+					id=394,
+					orbit=0
+				}
+			},
+			group=2714,
+			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonRareUniqueBloodlusted.dds",
+			isNotable=true,
+			name="First Blood",
+			nodeOverlay={
+				alloc="DeadeyeFrameLargeAllocated",
+				path="DeadeyeFrameLargeCanAllocate",
+				unalloc="DeadeyeFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionStatus="new",
+			skill=389,
+			stats={
+				[1]="Grants Skill: Bloodstalker"
+			},
+			stringId="AscendancyShadow2Notable9"
+		},
+		[390]={
+			ascendancyName="Assassin",
+			connections={
+				[1]={
+					id=391,
+					orbit=0
+				}
+			},
+			group=2715,
+			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeNode.dds",
+			name="Small Passive (not revealed)",
+			nodeOverlay={
+				alloc="DeadeyeFrameSmallAllocated",
+				path="DeadeyeFrameSmallCanAllocate",
+				unalloc="DeadeyeFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: position seen, stats not revealed",
+			predictionStatus="new",
+			skill=390,
+			stats={
+			},
+			stringId="AscendancyShadow2Small10"
+		},
+		[391]={
+			ascendancyName="Assassin",
+			connections={
+			},
+			group=2716,
+			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeMarkEnemiesSpread.dds",
+			isNotable=true,
+			name="Marked for Death",
+			nodeOverlay={
+				alloc="DeadeyeFrameLargeAllocated",
+				path="DeadeyeFrameLargeCanAllocate",
+				unalloc="DeadeyeFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionStatus="new",
+			skill=391,
+			stats={
+				[1]="Grants Skill: Assassin's Mark"
+			},
+			stringId="AscendancyShadow2Notable11"
+		},
+		[392]={
+			ascendancyName="Assassin",
+			connections={
+				[1]={
+					id=393,
+					orbit=0
+				}
+			},
+			group=2717,
+			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeNode.dds",
+			name="Small Passive (not revealed)",
+			nodeOverlay={
+				alloc="DeadeyeFrameSmallAllocated",
+				path="DeadeyeFrameSmallCanAllocate",
+				unalloc="DeadeyeFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: position seen, stats not revealed",
+			predictionStatus="new",
+			skill=392,
+			stats={
+			},
+			stringId="AscendancyShadow2Small12"
+		},
+		[393]={
+			ascendancyName="Assassin",
+			connections={
+				[1]={
+					id=395,
+					orbit=0
+				},
+				[2]={
+					id=397,
+					orbit=0
+				},
+				[3]={
+					id=398,
+					orbit=0
+				}
+			},
+			group=2718,
+			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaDarknessProtectsLonger.dds",
+			isMultipleChoice=true,
+			isNotable=true,
+			name="Veil of Night or Elusive Shade",
+			nodeOverlay={
+				alloc="DeadeyeFrameLargeAllocated",
+				path="DeadeyeFrameLargeCanAllocate",
+				unalloc="DeadeyeFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683): a choice node whose options are Veil of Night (1) and Elusive Shade (2); its own name was not shown",
+			predictionStatus="new",
+			skill=393,
+			stats={
+			},
+			stringId="AscendancyShadow2Notable13"
+		},
+		[394]={
+			ascendancyName="Assassin",
+			connections={
+				[1]={
+					id=396,
+					orbit=0
+				}
+			},
+			group=2719,
+			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeNode.dds",
+			name="Small Passive (not revealed)",
+			nodeOverlay={
+				alloc="DeadeyeFrameSmallAllocated",
+				path="DeadeyeFrameSmallCanAllocate",
+				unalloc="DeadeyeFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: position seen, stats not revealed",
+			predictionStatus="new",
+			skill=394,
+			stats={
+			},
+			stringId="AscendancyShadow2Small14"
+		},
+		[395]={
+			ascendancyName="Assassin",
+			connections={
+				[1]={
+					id=396,
+					orbit=0
+				}
+			},
+			group=2720,
+			icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeNode.dds",
+			name="Small Passive (not revealed)",
+			nodeOverlay={
+				alloc="DeadeyeFrameSmallAllocated",
+				path="DeadeyeFrameSmallCanAllocate",
+				unalloc="DeadeyeFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: position seen, stats not revealed",
+			predictionStatus="new",
+			skill=395,
+			stats={
+			},
+			stringId="AscendancyShadow2Small15"
+		},
+		[396]={
+			ascendancyName="Assassin",
+			connections={
+			},
+			group=2721,
+			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaReplaceSpiritWithDarkness.dds",
+			isNotable=true,
+			name="Dark Fortune",
+			nodeOverlay={
+				alloc="DeadeyeFrameLargeAllocated",
+				path="DeadeyeFrameLargeCanAllocate",
+				unalloc="DeadeyeFrameLargeNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: seen, official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionStatus="new",
+			skill=396,
+			stats={
+				[1]="Regenerate 3 Darkness per second",
+				[2]="Darkness Remnants you create also grant 5 Shadowcloak"
+			},
+			stringId="AscendancyShadow2Notable16"
+		},
+		[397]={
+			ascendancyName="Assassin",
+			connections={
+			},
+			group=2722,
+			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaDarknessProtectsLonger.dds",
+			isMultipleChoiceOption=true,
+			name="Veil of Night",
+			nodeOverlay={
+				alloc="DeadeyeFrameSmallAllocated",
+				path="DeadeyeFrameSmallCanAllocate",
+				unalloc="DeadeyeFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: option 1 of Veil of Night or Elusive Shade; placed beside it (options are not drawn on the tree)",
+			predictionStatus="new",
+			skill=397,
+			stats={
+				[1]="Grants Skill: Into the Shadows",
+				[2]="Deflected Hits do not break Stealth"
+			},
+			stringId="AscendancyShadow2VeilOption1"
+		},
+		[398]={
+			ascendancyName="Assassin",
+			connections={
+			},
+			group=2723,
+			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaDarknessProtectsLonger.dds",
+			isMultipleChoiceOption=true,
+			name="Elusive Shade",
+			nodeOverlay={
+				alloc="DeadeyeFrameSmallAllocated",
+				path="DeadeyeFrameSmallCanAllocate",
+				unalloc="DeadeyeFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			predictionFrom="official 1.0 patch notes (pathofexile2.com/community/post/683)",
+			predictionNote="Assassin ascendancy: option 2 of Veil of Night or Elusive Shade; placed beside it (options are not drawn on the tree)",
+			predictionStatus="new",
+			skill=398,
+			stats={
+				[1]="Grants Skill: Into the Shadows",
+				[2]="Deflect all Hits while in Stealth"
+			},
+			stringId="AscendancyShadow2VeilOption2"
 		},
 		[419]={
 			connections={
@@ -42744,7 +43509,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2718,
+			group=2738,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravelling.dds",
 			isMultipleChoice=true,
 			isNotable=true,
@@ -58380,7 +59145,7 @@ return {
 			ascendancyName="Infernalist",
 			connections={
 			},
-			group=2708,
+			group=2728,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/Fireblood.dds",
 			isNotable=true,
 			name="Pyromantic Pact",
@@ -66224,7 +66989,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2707,
+			group=2727,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalFamiliar.dds",
 			isNotable=true,
 			name="Loyal Hellhound",
@@ -75792,7 +76557,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2706,
+			group=2726,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalistNode.dds",
 			name="Mana",
 			nodeOverlay={
@@ -116447,7 +117212,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2715,
+			group=2735,
 			icon="Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageNode.dds",
 			name="Life Flasks",
 			nodeOverlay={
@@ -159156,7 +159921,7 @@ return {
 			orbit=0,
 			orbitIndex=0,
 			predictionFrom="vaal.tools/release-1-0/knight",
-			predictionNote="Knight ascendancy: option 1 of Bannerlord; placed beside it (options are not drawn on the screenshot)",
+			predictionNote="Knight ascendancy: option 1 of Bannerlord; placed beside it (options are not drawn on the tree)",
 			predictionStatus="new",
 			skill=62067,
 			stats={
@@ -159180,7 +159945,7 @@ return {
 			orbit=0,
 			orbitIndex=0,
 			predictionFrom="vaal.tools/release-1-0/knight",
-			predictionNote="Knight ascendancy: option 2 of Bannerlord; placed beside it (options are not drawn on the screenshot)",
+			predictionNote="Knight ascendancy: option 2 of Bannerlord; placed beside it (options are not drawn on the tree)",
 			predictionStatus="new",
 			skill=62068,
 			stats={
@@ -159204,7 +159969,7 @@ return {
 			orbit=0,
 			orbitIndex=0,
 			predictionFrom="vaal.tools/release-1-0/knight",
-			predictionNote="Knight ascendancy: option 3 of Bannerlord; placed beside it (options are not drawn on the screenshot)",
+			predictionNote="Knight ascendancy: option 3 of Bannerlord; placed beside it (options are not drawn on the tree)",
 			predictionStatus="new",
 			skill=62069,
 			stats={
@@ -159228,7 +159993,7 @@ return {
 			orbit=0,
 			orbitIndex=0,
 			predictionFrom="vaal.tools/release-1-0/knight",
-			predictionNote="Knight ascendancy: option 4 of Bannerlord; placed beside it (options are not drawn on the screenshot)",
+			predictionNote="Knight ascendancy: option 4 of Bannerlord; placed beside it (options are not drawn on the tree)",
 			predictionStatus="new",
 			skill=62070,
 			stats={
@@ -159252,7 +160017,7 @@ return {
 			orbit=0,
 			orbitIndex=0,
 			predictionFrom="vaal.tools/release-1-0/knight",
-			predictionNote="Knight ascendancy: option 5 of Bannerlord; placed beside it (options are not drawn on the screenshot)",
+			predictionNote="Knight ascendancy: option 5 of Bannerlord; placed beside it (options are not drawn on the tree)",
 			predictionStatus="new",
 			skill=62071,
 			stats={
@@ -159276,7 +160041,7 @@ return {
 			orbit=0,
 			orbitIndex=0,
 			predictionFrom="vaal.tools/release-1-0/knight",
-			predictionNote="Knight ascendancy: option 1 of Commanding Crusade; placed beside it (options are not drawn on the screenshot)",
+			predictionNote="Knight ascendancy: option 1 of Commanding Crusade; placed beside it (options are not drawn on the tree)",
 			predictionStatus="new",
 			skill=62072,
 			stats={
@@ -159301,7 +160066,7 @@ return {
 			orbit=0,
 			orbitIndex=0,
 			predictionFrom="vaal.tools/release-1-0/knight",
-			predictionNote="Knight ascendancy: option 2 of Commanding Crusade; placed beside it (options are not drawn on the screenshot)",
+			predictionNote="Knight ascendancy: option 2 of Commanding Crusade; placed beside it (options are not drawn on the tree)",
 			predictionStatus="new",
 			skill=62073,
 			stats={
@@ -161559,7 +162324,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2705,
+			group=2725,
 			icon="Art/2DArt/SkillIcons/passives/Infernalist/InfernalistNode.dds",
 			name="Flammability Magnitude",
 			nodeOverlay={
@@ -164897,7 +165662,7 @@ return {
 			ascendancyName="Blood Mage",
 			connections={
 			},
-			group=2716,
+			group=2736,
 			icon="Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageSaguineTides.dds",
 			isNotable=true,
 			name="Sanguine Tides",
@@ -172706,6 +173471,14 @@ return {
 		}
 	},
 	spriteCoords={
+		["AssassinAscendancy.png"]={
+			ClassesAssassin={
+				h=1000,
+				w=1000,
+				x=0,
+				y=0
+			}
+		},
 		["InfiltratorAscendancy.png"]={
 			ClassesInfiltrator={
 				h=1000,

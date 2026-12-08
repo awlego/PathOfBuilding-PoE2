@@ -1804,6 +1804,22 @@ Huge sets the radius to 11.
 	{ var = "shadesAttackingWithYou", type = "count", label = "# of Shades Ambushing with you:", ifCond = "UsingDagger", tooltip = "Predicted 1.0: when you Ambush (attack from Stealth) with a Melee Attack, each Shade in range\nperforms the same Attack for 50% less damage. Default Shade Limit: 3 (the count is not capped here: add any +Shade Limit you have).\nStealth and Darkness themselves are not modelled.", apply = function(val, modList, enemyModList)
 		modList:NewMod("DPS", "MORE", 50 * val, "Shades", ModFlag.Melee, { type = "Condition", var = "UsingDagger" })
 	end },
+	-- Predicted 1.0 Assassin and Infiltrator (official 1.0 patch notes). Stealth: Elusive Shade's "Deflect all Hits while in Stealth".
+	{ var = "conditionStealth", type = "check", label = "Are you in Stealth?", ifCond = "Stealth", tooltip = "Predicted 1.0: you enter Stealth with Into the Shadows (when Hit), Bloodstalker and other Shadow skills.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:Stealth", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "multiplierKillstreak", type = "count", label = "Killstreak:", ifMult = "Killstreak", tooltip = "Predicted 1.0 (Assassin's Soul Collector: Gain 1 Killstreak per Power of slain enemies).\nKillstreak milestones are permanent within each area:\n\t25: 15% more Evasion and Energy Shield\n\t60: Gain 20 Reaper's Touch (once per area) (not modelled)\n\t100: Gain 5 Life on Opening Blow\n\t150: Enemies in your Presence are Haunted (not modelled)\n\t250: 8% increased Skill Speed\n\t400: Intimidate enemies in your Presence on kill\n\t600: Gain 5% increased Critical Hit Chance per second up to 40%, resetting when you Critically Hit\n\t800: 50% increased Opening Blow Threshold (not modelled)\n\t1000: Culling Strike against Unique Enemies, with 100% increased Culling Strike Threshold", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:Killstreak", "BASE", val, "Config")
+	end },
+	{ var = "multiplierKillstreakSecondsWithoutCrit", type = "count", label = "Seconds since your last Critical Hit:", ifMult = "KillstreakSecondsWithoutCrit", tooltip = "Predicted 1.0, Killstreak 600: Gain 5% increased Critical Hit Chance per second, up to 40%,\nresetting when you Critically Hit.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:KillstreakSecondsWithoutCrit", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "multiplierShadowcloak", type = "count", label = "# of Shadowcloak:", ifMult = "Shadowcloak", tooltip = "Predicted 1.0: Shadowcloak is a stacking Buff with infinite duration. Each stack causes you to take -1 pre-mitigation\nPhysical Damage from Hits; you lose stacks equal to the amount of damage that was Mitigated.\nDark Fortune: Darkness Remnants you create also grant 5 Shadowcloak.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:Shadowcloak", "BASE", val, "Config")
+	end },
+	{ var = "conditionDetonatedByDetonator", type = "check", label = "Detonated by a Detonator?", ifCond = "DetonatedByDetonator", tooltip = "Predicted 1.0 (Infiltrator's Leave No Trace): your Hazards, Grenades and other detonated skills are detonated by a\nDetonator (with Leave No Trace, any non-Persistent Area Fire Skill).", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:DetonatedByDetonator", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionExtractedImpaleInPast8Sec", type = "check", ifCond = "ExtractedImpaleInPast8Sec", label = "Extracted Impale in the past 8s?", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ExtractedImpaleInPast8Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },

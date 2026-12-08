@@ -1118,24 +1118,38 @@ log.extend(guessed_links)
 
 # ======================================================================= revealed ascendancies
 # A new class on a shared start (Duelist with the Mercenary, Shadow with the Monk), with one ascendancy laid out over
-# its own vaal.tools screenshot, which becomes the ascendancy background (make_ascendancy_art.py).
+# its own screenshot, which becomes the ascendancy background (make_ascendancy_art.py). An ascendancy whose "class" is a
+# name joins that class, added by an earlier call (the Assassin joins the Infiltrator's Shadow).
+added_classes = set()
+
+
 def add_ascendancy(A, share_with, source):
-    ac = A["class"]
-    assert not any(c["name"] == ac["name"] for c in tree["classes"]), "%s already in the source tree" % ac["name"]
-    other = next(c for c in tree["classes"] if c["name"] == share_with)
-    start = next(k for k, v in nodes.items() if ac["name"] in (v.get("classesStart") or []))
     aa = A["ascendancy"]
     ax, ay = A["centre"]
+    for c in tree["classes"]:
+        for other_asc in c["ascendancies"]:
+            bg = other_asc["background"]
+            assert math.dist((ax, ay), (bg["x"], bg["y"])) > 3000, "%s overlaps %s" % (aa["id"], other_asc["id"])
+    asc = {"id": aa["id"], "internalId": aa["internalId"], "name": aa["id"],
+           "background": {"image": "Classes" + aa["id"], "section": "AscendancyBackground", "width": 1500, "height": 1500, "x": ax, "y": ay}}
+    if isinstance(A["class"], str):
+        assert A["class"] in added_classes, "%s is not a class added here" % A["class"]
+        ac = next(c for c in tree["classes"] if c["name"] == A["class"])
+        ac["ascendancies"].append(asc)
+    else:
+        ac = A["class"]
+        assert not any(c["name"] == ac["name"] for c in tree["classes"]), "%s already in the source tree" % ac["name"]
+        other = next(c for c in tree["classes"] if c["name"] == share_with)
+        tree["classes"].append({
+            "name": ac["name"], "integerId": ac["integerId"], "base_str": ac["base_str"], "base_dex": ac["base_dex"], "base_int": ac["base_int"],
+            "background": copy.deepcopy(other["background"]),  # no class art of its own; the start is shared
+            "ascendancies": [asc],
+        })
+        added_classes.add(ac["name"])
+    start = next(k for k, v in nodes.items() if ac["name"] in (v.get("classesStart") or []))
     a_scale = 3000 / A["image_px"]  # tree units per screenshot pixel
     a_half = A["image_px"] / 2
     prefix = "Ascendancy" + aa["internalId"]
-    tree["classes"].append({
-        "name": ac["name"], "integerId": ac["integerId"], "base_str": ac["base_str"], "base_dex": ac["base_dex"], "base_int": ac["base_int"],
-        "background": copy.deepcopy(other["background"]),  # no class art of its own; the start is shared
-        "ascendancies": [{"id": aa["id"], "internalId": aa["internalId"], "name": aa["id"],
-                          "background": {"image": "Classes" + aa["id"], "section": "AscendancyBackground", "width": 1500, "height": 1500,
-                                         "x": ax, "y": ay}}],
-    })
     # The screenshot (TreeData/1_0/<art>, resized with a circular mask) is a sprite drawn 1500 wide like other ascendancy art
     tree.setdefault("spriteCoords", {})[aa["art"]] = {"Classes" + aa["id"]: {"x": 0, "y": 0, "w": A["art_px"], "h": A["art_px"]}}
     frames = {size: {"alloc": "%sFrame%sAllocated" % (A["frame_art"], size), "path": "%sFrame%sCanAllocate" % (A["frame_art"], size),
@@ -1176,7 +1190,7 @@ def add_ascendancy(A, share_with, source):
             angle = math.radians(direction - spread / 2 + 30 * j)
             opx = (ppx[0] + math.cos(angle) * A["choice_radius_px"], ppx[1] + math.sin(angle) * A["choice_radius_px"])
             o = a_node(name, opx, stats, p["icon"], True, "%s%sOption%d" % (prefix, parent.capitalize(), j + 1),
-                       "%s ascendancy: option %d of %s; placed beside it (options are not drawn on the screenshot)" % (aa["id"], j + 1, p["name"]),
+                       "%s ascendancy: option %d of %s; placed beside it (options are not drawn on the tree)" % (aa["id"], j + 1, p["name"]),
                        isMultipleChoiceOption=True)
             connect(key[parent], o)
     log.append("%-8s %s class on the %s start; %s ascendancy: %d nodes (%d choice options), %d links  [seen, %s]"
@@ -1185,7 +1199,8 @@ def add_ascendancy(A, share_with, source):
 
 
 add_ascendancy(spec.KNIGHT, "Mercenary", "vaal.tools/release-1-0/knight")
-add_ascendancy(spec.INFILTRATOR, "Monk", "vaal.tools/release-1-0/infiltrator")
+add_ascendancy(spec.INFILTRATOR, "Monk", spec.SHADOW_NOTES)
+add_ascendancy(spec.ASSASSIN, None, spec.SHADOW_NOTES)
 
 
 # A 0.5 ascendancy changed in place: nodes keep their ids where they are the same passive, move to the revealed layout,

@@ -2813,6 +2813,11 @@ function calcs.perform(env, skipEHP)
 		end
 		if activeSkill.skillModList:Flag(nil, "ApplyCriticalWeakness") then
 			modDB:NewMod("ApplyCriticalWeakness", "FLAG", true)
+			-- Assassin's Mark (predicted 1.0): "Inflict 10 Critical Weakness with 42% increased Magnitude"
+			local magnitude = activeSkill.skillModList:Max(nil, "CriticalWeaknessMagnitude")
+			if magnitude then
+				modDB:NewMod("CriticalWeaknessMagnitude", "MAX", magnitude, activeSkill.activeEffect.grantedEffect.name)
+			end
 		end
 		if activeSkill.skillModList:Flag(nil, "CanParry") then
 			modDB:NewMod("CanParry", "FLAG", true)
