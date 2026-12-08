@@ -759,7 +759,7 @@ trapSkill({
 		statSet("Shrapnel Trap", trapFlags, nil, {
 			{ "active_skill_impale_magnitude_+%_final", 200 },
 			{ "active_skill_base_area_of_effect_radius", 18 },
-		}, { "is_area_damage" }, { mod("ImpaleChance", "BASE", 100) }),
+		}, { "is_area_damage" }, { mod("ImpaleChance", "BASE", 100), skill("impalesPerHit", 3) }),
 	},
 })
 skills["ShrapnelTrapPlayer"].fromItem = true
@@ -1654,10 +1654,10 @@ trapSkill({
 		statSet("Cluster Trap", trapFlags, nil, {
 			{ "active_skill_impale_magnitude_+%_final", 250 },
 			{ "active_skill_base_area_of_effect_radius", 24 },
-		}, { "is_area_damage" }, { mod("ImpaleChance", "BASE", 100) }),
+		}, { "is_area_damage" }, { mod("ImpaleChance", "BASE", 100), skill("impalesPerHit", 3) }),
 		estimateStatSet("Projectiles", { attack = true, area = true, projectile = true, trap = true }, {
 			{ "active_skill_impale_magnitude_+%_final", 250 },
-		}, { "is_area_damage" }, { mod("ImpaleChance", "BASE", 100) }),
+		}, { "is_area_damage" }, { mod("ImpaleChance", "BASE", 100), skill("impalesPerHit", 3) }),
 	},
 })
 
@@ -2196,7 +2196,9 @@ ascendancySkill({
 	description = "Channel Maligaro's Power, extend your arm and rip the Impales from targets in front of you, pulling the shards into your grasp. Releasing the Skill fires the shards." .. INFILTRATOR .. "granted at level 1 by Maligaro's Perfection, the item The Grand Heist's first option grants; the item also has \"Extract an additional Impale on Hit\". Level 1: Cost 4.7 Mana per second, Attack Speed 130% of base, Attack Damage 10%. Extraction Hits up to 4 targets per Attack time, Removes Impales from Corpses instead if no target was Hit, Cannot Impale, Modifiers to Attack speed also affect this Skill's cost, Extraction radius is 6 metres, Can extract up to 50 Impales per use; quality adds up to 2 targets per Attack time. Impale Extraction is not modelled, and the Blades tab shows no numbers.)",
 	spec = { damage = damageAt(1, 0.10), manaPerSecond = costAt(1, 4.7), attackSpeed = 30 },
 	statSets = {
-		statSet("Extraction", { attack = true, area = true }, nil, { { "active_skill_base_area_of_effect_radius", 60 } }, { "is_area_damage" }),
+		-- one Impale Extracted per Hit, plus Maligaro's Perfection's "Extract an additional Impale on Hit" (the only source of
+		-- this skill, so it is part of the skill here). Used by the Impale rotation calc (CalcPerform, calcMaligaroRotation)
+		statSet("Extraction", { attack = true, area = true }, nil, { { "active_skill_base_area_of_effect_radius", 60 } }, { "is_area_damage" }, { skill("impalesExtractedPerHit", 2) }),
 		unknownStatSet("Blades", { attack = true, projectile = true }),
 	},
 })

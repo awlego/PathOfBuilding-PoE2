@@ -38,6 +38,83 @@ local function getCachedOutputValue(env, activeSkill, ...)
 	return unpack(tempValues)
 end
 
+-- Two-button Impale rotation for Maligaro's Extraction (Infiltrator, predicted 1.0). Every other enabled skill that can
+-- Impale is used whenever it is ready (its own rate, normally its cooldown), and Maligaro's Extraction is Channelled for
+-- the rest of the time, Extracting those Impales. Hits that can Impale cannot remove Impale (1.0), so the Impales a source
+-- skill inflicts only release their stored damage when Extracted here. Works per second rather than per cycle, so sources
+-- with different cooldowns combine. Writes output.ImpaleRotationDPS and its parts; the Blades fired on release are not
+-- included (their damage is unknown).
+local function calcMaligaroRotation(env)
+	local mainSkill = env.player.mainSkill
+	local output = env.player.output
+	local breakdown = env.player.breakdown
+	local hitsPerUse = m_max(env.configInput.maligaroSourceHitsPerUse or 1, 0)
+	local maxStacks = env.player.mainSkill.skillModList:Sum("BASE", nil, "ImpaleStacksMax")
+	local sources = { }
+	local busy = 0
+	local impalesPerSec = 0
+	local impaleDamagePerSec = 0
+	local sourceDPS = 0
+	for _, activeSkill in ipairs(env.player.activeSkillList) do
+		if activeSkill ~= mainSkill and activeSkill.socketGroup and activeSkill.socketGroup.enabled ~= false
+			and activeSkill.activeEffect.grantedEffect.id ~= mainSkill.activeEffect.grantedEffect.id
+			and not activeSkill.skillTypes[SkillType.Triggered]
+			and activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ImpaleChance") > 0 then
+			local uuid = cacheSkillUUID(activeSkill, env)
+			calcs.buildActiveSkill(env, env.mode, activeSkill, uuid, { [uuid] = true })
+			local cached = GlobalCache.cachedData[env.mode][uuid]
+			local out = cached and cached.Env.player.output
+			if out and (out.ImpalePerStackDamage or 0) > 0 and (out.Speed or 0) > 0 then
+				-- time spent using the skill once: its use time before the cooldown limits Speed
+				local castRate = out.TrapThrowingSpeed or (out.MainHand and out.MainHand.CastRate) or out.CastRate
+				local useTime = (castRate or 0) > 0 and 1 / castRate or 1 / out.Speed
+				local impalesPerHit = cached.ActiveSkill.skillData.impalesPerHit or 1
+				local impalesPerUse = m_min(hitsPerUse * impalesPerHit, maxStacks > 0 and maxStacks or m_huge)
+				local source = {
+					name = calcs.getActiveSkillDisplayName and calcs.getActiveSkillDisplayName(activeSkill) or activeSkill.activeEffect.grantedEffect.name,
+					rate = out.Speed,
+					useTime = useTime,
+					dps = out.TotalDPS or 0,
+					impalesPerUse = impalesPerUse,
+					perImpale = out.ImpalePerStackDamage,
+				}
+				t_insert(sources, source)
+				busy = busy + source.rate * useTime
+				impalesPerSec = impalesPerSec + source.rate * impalesPerUse
+				impaleDamagePerSec = impaleDamagePerSec + source.rate * impalesPerUse * source.perImpale
+				sourceDPS = sourceDPS + source.dps
+			end
+		end
+	end
+	if #sources == 0 then
+		return
+	end
+	local channelFraction = m_max(1 - busy, 0)
+	local extractPerHit = mainSkill.skillData.impalesExtractedPerHit or 1
+	local extractCapacity = channelFraction * (output.Speed or 0) * (output.HitChance or 100) / 100 * extractPerHit
+	local extractedFraction = impalesPerSec > 0 and m_min(1, extractCapacity / impalesPerSec) or 0
+	output.ImpaleRotationSourceDPS = sourceDPS
+	output.ImpaleRotationImpaleDPS = impaleDamagePerSec * extractedFraction
+	output.ImpaleRotationChannelDPS = (output.TotalDPS or 0) * channelFraction
+	output.ImpaleRotationChannelPercent = channelFraction * 100
+	output.ImpaleRotationExtractedPercent = extractedFraction * 100
+	output.ImpaleRotationDPS = output.ImpaleRotationSourceDPS + output.ImpaleRotationImpaleDPS + output.ImpaleRotationChannelDPS
+	if breakdown then
+		local lines = { }
+		for _, source in ipairs(sources) do
+			t_insert(lines, s_format("%s: %.2f uses/s, %.2fs per use, %.1f DPS", source.name, source.rate, source.useTime, source.dps))
+			t_insert(lines, s_format("    %d Impale(s) per use x %.1f damage each = %.1f per use", source.impalesPerUse, source.perImpale, source.impalesPerUse * source.perImpale))
+		end
+		t_insert(lines, s_format("%.1f ^8(DPS of the skills that Impale)", sourceDPS))
+		t_insert(lines, s_format("+ %.1f ^8(Impale damage per second inflicted)", impaleDamagePerSec))
+		t_insert(lines, s_format("    x %.1f%% ^8(Extracted: %.2f Impales/s inflicted, %.2f/s Extraction capacity)", extractedFraction * 100, impalesPerSec, extractCapacity))
+		t_insert(lines, s_format("+ %.1f ^8(Maligaro's Extraction DPS)", output.TotalDPS or 0))
+		t_insert(lines, s_format("    x %.1f%% ^8(time spent Channelling)", channelFraction * 100))
+		t_insert(lines, s_format("= %.1f ^8(rotation DPS)", output.ImpaleRotationDPS))
+		breakdown.ImpaleRotationDPS = lines
+	end
+end
+
 -- Merge an instance of a buff, taking the highest value of each modifier
 local function mergeBuff(src, destTable, destKey)
 	if not destTable[destKey] then
@@ -3790,6 +3867,9 @@ function calcs.perform(env, skipEHP)
 	--if not calcs.mirages(env) then
 		calcs.offence(env, env.player, env.player.mainSkill)
 	--end
+	if env.player.mainSkill.activeEffect.grantedEffect.id == "MaligarosExtractionPlayer" then
+		calcMaligaroRotation(env)
+	end
 
 	if env.minion then
 		calcs.defence(env, env.minion)

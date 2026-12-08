@@ -6329,6 +6329,14 @@ function calcs.offence(env, actor, activeSkill)
 			--Using the variable name ImpaleEffect breaks the calculations sidebar (?!)
 			output.ImpaleStoredDamage = impaleStoredDamage * 100
 			output.ImpaleModifier = 1 + impaleDMGModifier
+			-- Damage multiplier for one Impale removed on its own, whether or not this skill's own Hits can remove it: what
+			-- another skill Extracting the Impale releases (used by the Maligaro's Extraction rotation, calcMaligaroRotation)
+			local singleArmourReduction = calcs.armourReductionF(enemyArmour, impaleStoredDamage * output.PhysicalStoredCombinedAvg)
+			local singleResist = m_min(m_max(0, enemyDB:Sum("BASE", nil, "PhysicalDamageReduction") + skillModList:Sum("BASE", cfg, "EnemyImpalePhysicalDamageReduction") + singleArmourReduction), data.misc.EnemyPhysicalDamageReductionCap)
+			if skillModList:Flag(cfg, "IgnoreEnemyImpalePhysicalDamageReduction") then
+				singleResist = 0
+			end
+			output.ImpalePerStackModifier = impaleStoredDamage * (1 - singleResist / 100) * impaleChance * (impaleTaken + (enemyDB:Flag(nil, "Condition:Poisoned") and 1 or 0))
 
 			if breakdown then
 				breakdown.ImpaleStoredDamage = {}
@@ -6377,6 +6385,7 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("ImpaleChance", "AVERAGE")
 		combineStat("ImpaleStoredDamage", "AVERAGE")
 		combineStat("ImpaleModifier", "CHANCE", "ImpaleChance")
+		combineStat("ImpalePerStackModifier", "AVERAGE")
 	end
 
 	if skillData.decay and canDeal.Chaos then
@@ -6839,6 +6848,16 @@ function calcs.offence(env, actor, activeSkill)
 			output.ImpaleDPS = mainHandImpaleDPS + offHandImpaleDPS
 		else
 			output.ImpaleDPS = output.PhysicalStoredCombinedAvg * ((output.ImpaleModifier or 1) - 1) * output.HitChance / 100 * output.DpsMultiplier
+		end
+		-- Damage released by Extracting one of the Impales a single use of this skill inflicts on the target
+		if skillData.combinesHitsWhenDualWielding and skillFlags.bothWeaponAttack then
+			output.ImpalePerStackDamage = (output.MainHand.impaleStoredHitAvg * (output.MainHand.ImpalePerStackModifier or 0) * output.MainHand.HitChance / 100
+				+ output.OffHand.impaleStoredHitAvg * (output.OffHand.ImpalePerStackModifier or 0) * output.OffHand.HitChance / 100) * output.DpsMultiplier
+		else
+			output.ImpalePerStackDamage = output.PhysicalStoredCombinedAvg * (output.ImpalePerStackModifier or 0) * output.HitChance / 100 * output.DpsMultiplier
+		end
+		if quantityMultiplier > 1 then
+			output.ImpalePerStackDamage = output.ImpalePerStackDamage * quantityMultiplier
 		end
 		if skillData.showAverage then
 			output.WithImpaleDPS = output.AverageDamage + output.ImpaleDPS

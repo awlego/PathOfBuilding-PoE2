@@ -531,6 +531,8 @@ local configSettings = {
 	{ var = "linkedSourceRate", type = "float", label = "Source rate for Intuitive Link", ifSkill = "Intuitive Link", apply = function(val, modList, enemyModList)
 		modList:NewMod("IntuitiveLinkSourceRate", "BASE", val, "Config")
 	end },
+	{ label = "Maligaro's Extraction:", ifSkill = "Maligaro's Extraction" },
+	{ var = "maligaroSourceHitsPerUse", type = "count", label = "Impaling Hits per use on the target:", ifSkill = "Maligaro's Extraction", defaultPlaceholderState = 1, tooltip = "For the Impale rotation DPS: every other enabled skill that can Impale is used whenever it is ready,\nand Maligaro's Extraction is Channelled for the rest of the time to Extract those Impales.\nThis is how many Hits from one use of each of those skills land on the target\n(e.g. Cluster Trap's main explosion plus the bombs that hit the same enemy).\nEach Hit inflicts the skill's Impales per Hit (3 for Cluster Trap and Shrapnel Trap, otherwise 1).\nDisable a skill group to leave it out of the rotation." },
 	{ label = "Manabond:", ifSkill = "Manabond" },
 	{ var = "manabondMissingUnreservedManaPercentage", type = "count", label = "Missing Unreserved ^x7070FFMana^7 %:", tooltip = "Ignores values outside the 0-100 range, defaults to 100% if not specified. \nA more realistic value would be to match your Arcane Cloak spend %.", ifSkill = "Manabond", apply = function(val, modList, enemyModList)
 		modList:NewMod("SkillData", "LIST", { key = "ManabondMissingUnreservedManaPercentage", value = m_max(m_min(val,100), 0) }, "Config", { type = "SkillName", skillName = "Manabond" })
