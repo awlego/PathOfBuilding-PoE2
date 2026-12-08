@@ -36,8 +36,7 @@ end
 -- name = { variant label, lines that must parse, lines that stay display-only (unsupported), lines that must be gone }
 local items = {
 	["Aerisvane's Wings"] = {
-		parsed = { "(80-120)% increased Armour and Evasion", "(8-14)% increased Attack Speed", "(80-100)% increased Armour Break Duration" },
-		unsupported = { "Gain Deflection Rating equal to 100% of missing Armour", "Break your Armour equal to 1% of Physical Damage you deal with Hits",
+		parsed = { "(80-120)% increased Armour and Evasion", "(8-14)% increased Attack Speed", "(80-100)% increased Armour Break Duration", "Gain Deflection Rating equal to 100% of missing Armour", "Break your Armour equal to 1% of Physical Damage you deal with Hits",
 			"You have Divine Strikes while your Armour is Fully Broken", "Hits against you Break Armour equal to (40-60)% of Physical Damage" },
 		gone = { "+(20-30) to Intelligence", "Decimating Strike", "(50-70)% increased Armour and Evasion" },
 	},
@@ -47,13 +46,12 @@ local items = {
 	},
 	["Ashrend"] = { parsed = { "+(30-40)% to Fire Resistance", "+(10-20) to Strength" }, skill = "OakswornFlamePlayer" },
 	["Beetlebite"] = {
-		parsed = { "(15-20)% increased Movement Speed", "Adds (5-7) to (10-14) Physical Damage to Attacks" },
-		unsupported = { "50% chance to Knock Back Bleeding Enemies with Hits" },
+		parsed = { "(15-20)% increased Movement Speed", "Adds (5-7) to (10-14) Physical Damage to Attacks", "50% chance to Knock Back Bleeding Enemies with Hits" },
 		gone = { "100% increased Thorns damage", "(20-30)% increased Movement Speed" },
 		skill = "BeetleSwarmPlayer",
 	},
 	["Bloodbarrier"] = {
-		unsupported = { "Inflict Corrupted Blood equal to 200% of your maximum Life when you Block",
+		parsed = { "Inflict Corrupted Blood equal to 200% of your maximum Life when you Block",
 			"Deal Physical Damage equal to 5% of target's Corrupted Blood when inflicting Parried" },
 		gone = { "Inflict Corrupted Blood for 5 seconds on Block, dealing 50% of" },
 	},
@@ -63,20 +61,17 @@ local items = {
 		skill = "FrostflamePlayer",
 	},
 	["Briskwrap"] = {
-		parsed = { "(60-100)% increased Evasion Rating", "Gain Deflection Rating equal to (20-30)% of Evasion Rating" },
-		unsupported = { "Every 3 seconds, Consume a Corpse in your Presence", "Gain (1-3) Life Flask Charges when you Consume a Corpse",
+		parsed = { "(60-100)% increased Evasion Rating", "Gain Deflection Rating equal to (20-30)% of Evasion Rating", "Every 3 seconds, Consume a Corpse in your Presence", "Gain (1-3) Life Flask Charges when you Consume a Corpse",
 			"Gain (1-3) Mana Flask Charges when you Consume a Corpse", "25% chance to gain a Frenzy Charge when you Consume a Corpse" },
 		gone = { "(40-60)% increased Flask Life Recovery rate" },
 	},
 	["Candlemaker"] = { parsed = { "(30-50)% increased Fire Damage" }, skill = "CandlemakersIncineratePlayer" },
 	["Deathblow"] = {
-		parsed = { "Culling Strike" },
-		unsupported = { "Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies", "Maximum 100 Reaper's Touch" },
+		parsed = { "Culling Strike", "Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies", "Maximum 100 Reaper's Touch" },
 	},
 	["Dustbloom"] = {
 		parsed = { "(10-50)% increased Recoup Speed", "(10-50)% increased Life and Mana Regeneration Rate", "(10-50)% increased Flask Recovery rate",
-			"(10-50)% increased Energy Shield Recharge Rate", "(100-150)% increased Evasion Rating" },
-		unsupported = { "Lose all Fragile Regrowth when Hit to Recover 10% of maximum Life and Mana per Fragile Regrowth over 4 seconds" },
+			"(10-50)% increased Energy Shield Recharge Rate", "(100-150)% increased Evasion Rating", "Lose all Fragile Regrowth when Hit to Recover 10% of maximum Life and Mana per Fragile Regrowth over 4 seconds" },
 		gone = { "0.5% of maximum Life Regenerated per second per Fragile Regrowth" },
 	},
 	["The Everlasting Gaze"] = { parsed = { "(4-6) Life Regeneration per second", "Zealot's Oath" }, skill = "BlessingOfLunarisPlayer" },
@@ -87,8 +82,7 @@ local items = {
 		skill = "ShadowIllusionPlayer",
 	},
 	["Hinekora's Sight"] = {
-		parsed = { "+(500-1000) to Accuracy Rating", "+(500-1000) to Evasion Rating" },
-		unsupported = { "Attack Critical Hits are Inevitable" },
+		parsed = { "+(500-1000) to Accuracy Rating", "+(500-1000) to Evasion Rating", "Attack Critical Hits are Inevitable" },
 		gone = { "Grants Skill: Level (1-20) Future-Past" },
 	},
 	["Icetomb"] = {
