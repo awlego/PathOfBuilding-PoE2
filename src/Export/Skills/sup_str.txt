@@ -22,6 +22,11 @@ return function(skills, mod, flag, skill)
 
 #skill SupportAncestralAidPlayer
 #set SupportAncestralAidPlayer
+statMap = {
+	["strikes_are_ancestrally_boosted"] = {
+		flag("Condition:SupportsAncestralAid"),
+	},
+},
 #mods
 #skillEnd
 
@@ -831,6 +836,11 @@ statMap = {
 
 #skill SupportFirePenetrationPlayerTwo
 #set SupportFirePenetrationPlayerTwo
+statMap = {
+	["hits_ignore_enemy_fire_resistance"] = {
+		flag("IgnoreFireResistance"),
+	},
+},
 #mods
 #skillEnd
 
