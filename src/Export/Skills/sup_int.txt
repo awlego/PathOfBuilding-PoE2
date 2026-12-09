@@ -463,6 +463,11 @@ statMap = {
 
 #skill SupportCrescendoPlayerThree
 #set SupportCrescendoPlayerThree
+statMap = {
+	["final_strike_is_ancestrally_boosted"] = {
+		flag("Condition:SupportsCrescendoAncestralBoost"),
+	},
+},
 #mods
 #skillEnd
 
@@ -930,17 +935,20 @@ statMap = {
 #set SupportTriggeredAnnihilationPlayer
 #flags spell area
 statMap = {
-	-- Display-only stat; conversion is applied dynamically in CalcActiveSkill.lua
-	-- based on the supported curse's tags. Empty mapping silences the "Not
-	-- supported in PoB yet" tooltip line.
+	-- Display-only stat; conversion is applied dynamically in
+	-- CalcActiveSkill.lua based on the supported curse's tags.
+	-- Mapping it to an empty list keeps the gem tooltip from
+	-- flagging the conversion line as "Not supported in PoB yet".
 	["display_annihilation_tag_conversion"] = { },
-	-- Each Annihilation trigger deals N hits; treat as a DPS multiplier so
-	-- per-hit damage stays as listed and total DPS reflects the full burst.
+	-- Each Annihilation trigger deals N hits; treat as a DPS
+	-- multiplier so per-hit damage stays as listed and total
+	-- DPS reflects the full multi-hit burst.
 	["annihilation_hit_intervals"] = {
 		skill("dpsMultiplier", nil),
 	},
-	-- "Hits N times over X seconds" tooltip attaches to the second stat;
-	-- empty mapping silences the red "Not supported in PoB yet" line.
+	-- Tooltip "Hits N times over X seconds" attaches to the
+	-- second stat in the description; empty mapping silences
+	-- the red "Not supported in PoB yet" line.
 	["annihilation_blast_duration_ms"] = { },
 },
 #mods

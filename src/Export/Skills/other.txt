@@ -569,6 +569,11 @@ statMap = {
 #skill MetaHollowFormPlayer
 #set MetaHollowFormPlayer
 #flags
+statMap = {
+	["mantra_of_illusions_bonus_illusions_when_consuming_power_charge"] = {
+		mod("Multiplier:HollowFormBonusImagesPerCharge", "BASE", nil),
+	},
+},
 #mods
 #skillEnd
 
