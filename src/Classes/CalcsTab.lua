@@ -11,6 +11,9 @@ local t_concat = table.concat
 local m_max = math.max
 local m_floor = math.floor
 
+-- Milliseconds of power calculations per frame before yielding back to the UI
+local powerBuilderFrameBudget = 16
+
 local buffModeDropList = {
 	{ label = "Unbuffed", buffMode = "UNBUFFED" },
 	{ label = "Buffed", buffMode = "BUFFED" },
@@ -196,6 +199,7 @@ Effective DPS: Curses and enemy properties (such as resistances and status condi
 
 	self.controls.scrollBar = new("ScrollBarControl"):ScrollBarControl({ "TOPRIGHT", self, "TOPRIGHT" }, { 0, 0, 18, 0 }, 50, "VERTICAL", true)
 	self.powerBuilderInitialized = nil
+	self.nodePowerMaxDepth = 5
 	return self
 end
 
@@ -533,7 +537,10 @@ function CalcsTabClass:BuildPower()
 	if self.powerBuildFlag then
 		self.powerBuildFlag = false
 		self.powerMax = nil
+		self.pathPowerQueue = nil
 		self.powerBuilder = coroutine.create(self.PowerBuilder)
+	elseif not self.powerBuilder and self.pathPowerQueue and self.pathPowerWanted then
+		self.powerBuilder = coroutine.create(self.PathPowerBuilder)
 	end
 	if self.powerBuilder then
 		local res, errMsg = coroutine.resume(self.powerBuilder, self)
@@ -549,58 +556,46 @@ function CalcsTabClass:BuildPower()
 	end
 end
 
+-- Nodes with the same modKey can still calculate differently: radius jewels only apply to the nodes
+-- in their radius, small, notable and ascendancy passives are scaled separately, and weapon set nodes add a condition
+local function powerCacheKey(env, node)
+	local key = node.modKey .. "|" .. node.type .. (node.isAttribute and "|attribute" or "") .. (node.ascendancyName and "|" .. node.ascendancyName or "") .. "|" .. (node.allocMode or 0)
+	for index, rad in ipairs(env.radiusJewelList) do
+		if rad.nodes[node.id] then
+			key = key .. "|" .. index
+		end
+	end
+	return key
+end
+
 -- Estimate the offensive and defensive power of all unallocated nodes
 function CalcsTabClass:PowerBuilder()
-	local profile_powerStart = GetTime()
-	local profile_calcFuncTime = 0
-	local profile_counts = { addSingle = 0, addPath = 0, removeSingle = 0, removePath = 0, cluster = 0, cacheHit = 0, pathHit = 0 }
-	-- Reset the phase-level (initEnv / perform) accumulators in Calcs.lua so the
-	-- summary below reflects only this PowerBuilder run.
-	self.calcs.resetProfile()
+	-- local timer_start = GetTime()
 	local useFullDPS = self.powerStat and self.powerStat.stat == "FullDPS"
-	-- For non-FullDPS sweeps (the heavy hitters: Life, EHP, Offence/Defence) use
-	-- a dedicated calculator that reuses one env across calls and skips the
-	-- item/gem-requirements/skill rebuilds that initEnv otherwise does every
-	-- call. For FullDPS we still need the regular getMiscCalculator path since
-	-- skill state participates in the sweep.
+	-- Only the stats that read EHP pay for its estimations
+	local skipEHP = not (self.powerStat and self.powerStat.requiresEHP)
 	local calcFunc, calcBase
-	if useFullDPS then
-		calcFunc, calcBase = self:GetMiscCalculator()
+	if not useFullDPS then
+		-- Non-FullDPS sweeps (Life, EHP, Offence/Defence) use a dedicated calculator that reuses one env across
+		-- calls and skips the item/gem-requirements/skill rebuilds initEnv otherwise does every call
+		calcFunc, calcBase = self.calcs.getNodePowerCalculator(self.build, skipEHP)
 	else
-		calcFunc, calcBase = self.calcs.getNodePowerCalculator(self.build)
+		calcFunc, calcBase = self:GetMiscCalculator()
 	end
-	local function timedCalcFunc(override, kind)
-		local t0 = GetTime()
-		local output = calcFunc(override, useFullDPS)
-		profile_calcFuncTime = profile_calcFuncTime + (GetTime() - t0)
-		profile_counts[kind] = profile_counts[kind] + 1
-		return output
+	if not useFullDPS then
+		-- calcFunc is already the node calculator
+	elseif calcBase.FullDPS then
+		-- Only the Full DPS roll-up is read, so the main skill pass can be skipped
+		local miscCalcFunc = calcFunc
+		local fastCalcOptions = { fullDPSOnly = true }
+		calcFunc = function(override) return miscCalcFunc(override, true, fastCalcOptions) end
+	else
+		local miscCalcFunc = calcFunc
+		calcFunc = function(override) return miscCalcFunc(override, useFullDPS, nil, skipEHP) end
 	end
 	local cache = { }
-	-- Cache for path-power (and depends-power) calls keyed by the canonical
-	-- mod content of the node set. Different paths through interchangeable
-	-- nodes (e.g. several small +life nodes sharing one modKey) collapse to a
-	-- single calcFunc call.
-	local pathCache = { }
-	local function pathCacheKey(nodeSet, isRemove)
-		local keys = {}
-		for n in pairs(nodeSet) do
-			if n.modKey and n.modKey ~= "" then
-				-- modKey already encapsulates mod content. The other fields are
-				-- the per-node properties initEnv reads when building allocNodes
-				-- counters and the WeaponSet conditional in buildModListForNode.
-				t_insert(keys, string.format("%s\30%s\30%s\30%s\30%s",
-					n.modKey,
-					n.type or "",
-					(n.type == "Mastery") and (n.name or "") or "",
-					n.applyToArmour and "A" or "",
-					tostring(n.allocMode or 0)))
-			end
-		end
-		t_sort(keys)
-		t_insert(keys, isRemove and "\31-" or "\31+")
-		return t_concat(keys, "\29")
-	end
+	-- Whole path calculations are only shown in the power report list, so they are deferred to PathPowerBuilder
+	local pathQueue = { }
 	local distanceMap = { }
 	local distanceList = { }
 	local newPowerMax = {
@@ -616,7 +611,7 @@ function CalcsTabClass:PowerBuilder()
 	if coroutine.running() then
 		coroutine.yield()
 	end
-
+	
 	local start = GetTime()
 	local nodeIndex = 0
 	local total = 0
@@ -669,31 +664,25 @@ function CalcsTabClass:PowerBuilder()
 		end
 		for nodeId, node in pairs(nodes) do
 			if not node.alloc and node.modKey ~= "" and not self.mainEnv.grantedPassives[nodeId] then
-				if not cache[node.modKey] then
-					cache[node.modKey] = timedCalcFunc({ addNodes = { [node] = true } }, "addSingle")
-				else
-					profile_counts.cacheHit = profile_counts.cacheHit + 1
+				local key = powerCacheKey(self.mainEnv, node)
+				if not cache[key] then
+					cache[key] = calcFunc({ addNodes = { [node] = true } }, useFullDPS)
 				end
-				local output = cache[node.modKey]
+				local output = cache[key]
 				if self.powerStat and self.powerStat.stat and not self.powerStat.ignoreForNodes then
 					node.power.singleStat = self:CalculatePowerStat(self.powerStat, output, calcBase)
 					if node.path and not node.ascendancyName then
 						newPowerMax.singleStat = m_max(newPowerMax.singleStat, node.power.singleStat)
-						node.power.pathPower = node.power.singleStat
-						local pathNodes = { }
-						for _, node in pairs(node.path) do
-							pathNodes[node] = true
-						end
-						if distance > 1 then
-							local pkey = pathCacheKey(pathNodes, false)
-							local pathOutput = pathCache[pkey]
-							if not pathOutput then
-								pathOutput = timedCalcFunc({ addNodes = pathNodes }, "addPath")
-								pathCache[pkey] = pathOutput
-							else
-								profile_counts.pathHit = profile_counts.pathHit + 1
+						if distance <= 1 then
+							node.power.pathPower = node.power.singleStat
+						elseif node.power.singleStat > 0 and self.build.treeTab:IsPowerReportNode(node) then
+							-- The unallocated report only includes nodes with a positive standalone score.
+							local pathNodes = { }
+							for _, pathNode in pairs(node.path) do
+								pathNodes[pathNode] = true
 							end
-							node.power.pathPower = self:CalculatePowerStat(self.powerStat, pathOutput, calcBase)
+							node.power.pathPowerPending = true
+							t_insert(pathQueue, { node = node, override = { addNodes = pathNodes } })
 						end
 					end
 				elseif not self.powerStat or not self.powerStat.ignoreForNodes then
@@ -707,36 +696,28 @@ function CalcsTabClass:PowerBuilder()
 					end
 				end
 			elseif node.alloc and node.modKey ~= "" and not self.mainEnv.grantedPassives[nodeId] then
-				if not cache[node.modKey.."_remove"] then
-					cache[node.modKey.."_remove"] = timedCalcFunc({ removeNodes = { [node] = true } }, "removeSingle")
-				else
-					profile_counts.cacheHit = profile_counts.cacheHit + 1
+				local key = powerCacheKey(self.mainEnv, node).."_remove"
+				if not cache[key] then
+					cache[key] = calcFunc({ removeNodes = { [node] = true } }, useFullDPS)
 				end
-				local output = cache[node.modKey.."_remove"]
+				local output = cache[key]
 				if self.powerStat and self.powerStat.stat and not self.powerStat.ignoreForNodes then
 					node.power.singleStat = self:CalculatePowerStat(self.powerStat, output, calcBase)
-					if node.depends and not node.ascendancyName then
+					if node.depends and self.build.treeTab:IsPowerReportNode(node) then
 						node.power.pathPower = node.power.singleStat
-						local pathNodes = { }
-						for _, node in pairs(node.depends) do
-							pathNodes[node] = true
-						end
 						if #node.depends > 1 then
-							local pkey = pathCacheKey(pathNodes, true)
-							local pathOutput = pathCache[pkey]
-							if not pathOutput then
-								pathOutput = timedCalcFunc({ removeNodes = pathNodes }, "removePath")
-								pathCache[pkey] = pathOutput
-							else
-								profile_counts.pathHit = profile_counts.pathHit + 1
+							local pathNodes = { }
+							for _, pathNode in pairs(node.depends) do
+								pathNodes[pathNode] = true
 							end
-							node.power.pathPower = self:CalculatePowerStat(self.powerStat, pathOutput, calcBase)
+							node.power.pathPowerPending = true
+							t_insert(pathQueue, { node = node, override = { removeNodes = pathNodes } })
 						end
 					end
 				end
 			end
 			nodeIndex = nodeIndex + 1
-			if coroutine.running() and GetTime() - start > 100 then
+			if coroutine.running() and GetTime() - start > powerBuilderFrameBudget then
 				if self.build.powerBuilderProgressCallback then
 					self.build.powerBuilderProgressCallback(m_floor(nodeIndex/total*100))
 				end
@@ -755,16 +736,14 @@ function CalcsTabClass:PowerBuilder()
 		wipeTable(node.power)
 		if not node.alloc and node.modKey ~= "" and not self.mainEnv.grantedPassives[nodeId] then
 			if not cache[node.modKey] then
-				cache[node.modKey] = timedCalcFunc({ addNodes = { [node] = true } }, "cluster")
-			else
-				profile_counts.cacheHit = profile_counts.cacheHit + 1
+				cache[node.modKey] = calcFunc({ addNodes = { [node] = true } }, useFullDPS)
 			end
 			local output = cache[node.modKey]
 			if self.powerStat and self.powerStat.stat and not self.powerStat.ignoreForNodes then
 				node.power.singleStat = self:CalculatePowerStat(self.powerStat, output, calcBase)
 			end
 			nodeIndex = nodeIndex + 1
-			if coroutine.running() and GetTime() - start > 100 then
+			if coroutine.running() and GetTime() - start > powerBuilderFrameBudget then
 				if self.build.powerBuilderProgressCallback then
 					self.build.powerBuilderProgressCallback(m_floor(nodeIndex/total*100))
 				end
@@ -775,29 +754,29 @@ function CalcsTabClass:PowerBuilder()
 	end
 	self.powerMax = newPowerMax
 	self.powerBuilderInitialized = true
+	if pathQueue[1] then
+		self.pathPowerQueue = { list = pathQueue, calcFunc = calcFunc, calcBase = calcBase, useFullDPS = useFullDPS }
+	end
+	-- ConPrintf("Power Build time: %d ms", GetTime() - timer_start)
+end
 
-	local profile_totalTime = GetTime() - profile_powerStart
-	local profile_uniqueModKeys = 0
-	for _ in pairs(cache) do profile_uniqueModKeys = profile_uniqueModKeys + 1 end
-	local profile_uniquePathKeys = 0
-	for _ in pairs(pathCache) do profile_uniquePathKeys = profile_uniquePathKeys + 1 end
-	local profile_calcFuncCalls = profile_counts.addSingle + profile_counts.addPath + profile_counts.removeSingle + profile_counts.removePath + profile_counts.cluster
-	local profile_pct = profile_totalTime > 0 and m_floor(profile_calcFuncTime / profile_totalTime * 100) or 0
-	local phase = self.calcs.profile
-	local phase_initPct = profile_calcFuncTime > 0 and m_floor(phase.initEnvMs / profile_calcFuncTime * 100) or 0
-	local phase_performPct = profile_calcFuncTime > 0 and m_floor(phase.performMs / profile_calcFuncTime * 100) or 0
-	local phase_otherMs = profile_calcFuncTime - phase.initEnvMs - phase.performMs
-	ConPrintf("Power Report [%s]: total %d ms | calcFunc %d ms (%d%%) over %d calls | initEnv %d ms (%d%%) | perform %d ms (%d%%) | other %d ms | unique modKeys %d | unique pathKeys %d | cache hits %d | path hits %d | add-single %d, add-path %d, rem-single %d, rem-path %d, cluster %d",
-		self.powerStat and self.powerStat.label or "n/a",
-		profile_totalTime, profile_calcFuncTime, profile_pct, profile_calcFuncCalls,
-		phase.initEnvMs, phase_initPct,
-		phase.performMs, phase_performPct,
-		phase_otherMs,
-		profile_uniqueModKeys, profile_uniquePathKeys,
-		profile_counts.cacheHit, profile_counts.pathHit,
-		profile_counts.addSingle, profile_counts.addPath,
-		profile_counts.removeSingle, profile_counts.removePath,
-		profile_counts.cluster)
+-- Calculate the power of allocating (or removing) the whole path to each node queued by PowerBuilder
+function CalcsTabClass:PathPowerBuilder()
+	local queue = self.pathPowerQueue
+	local start = GetTime()
+	for index, entry in ipairs(queue.list) do
+		local power = entry.node.power
+		power.pathPower = self:CalculatePowerStat(self.powerStat, queue.calcFunc(entry.override, queue.useFullDPS), queue.calcBase)
+		power.pathPowerPending = nil
+		if coroutine.running() and GetTime() - start > powerBuilderFrameBudget then
+			if self.build.powerBuilderProgressCallback then
+				self.build.powerBuilderProgressCallback(m_floor(index / #queue.list * 100), true)
+			end
+			coroutine.yield()
+			start = GetTime()
+		end
+	end
+	self.pathPowerQueue = nil
 end
 
 function CalcsTabClass:CalculatePowerStat(selection, original, modified)
