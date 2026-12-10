@@ -1339,6 +1339,8 @@ Huge sets the radius to 11.
 	{ var = "multiplierLifeSpentPast8s", type = "count", label = "# of ^xE05030Life ^7spent in past 8s:", ifMult = "LifeSpentPast8s", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:LifeSpentPast8s", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "lifeSpentFromMainSkill", type = "check", label = "Add ^xE05030Life ^7spent by main skill?", ifMult = { "LifeSpentRecently", "LifeSpentPast8s" }, tooltip = "Adds the main skill's Life cost per second x 4 to Life spent Recently and x 8 to Life spent in the past 8s,\nso it follows your cast/attack rate. The counts entered above are added on top (e.g. for other skills).\nThe cost per second is taken from a pre-pass without this bonus, so the calculation takes about twice as long.", apply = function(val, modList, enemyModList)
+	end },
 	{ var = "multiplierManaSpentRecently", type = "count", label = "# of ^x7070FFMana ^7spent Recently:", ifMult = "ManaSpentRecently", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:ManaSpentRecently", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },

@@ -1205,6 +1205,38 @@ local function setSpectreSource(modList, sourceSkill, activeSkill, castingMinion
 		end
 	end
 end
+
+-- Life spent per second by the main skill, from a pre-pass on a fresh copy of env without the
+-- automatic Life spent bonus (regen is calculated before skill costs, so a single pass can't see it).
+-- Life costs rarely depend on Life spent, so one pre-pass is a good fixed point.
+local lifeSpentPrepassDepth = 0
+local function calcMainSkillLifeSpentPerSecond(env)
+	local mainSkill = env.player.mainSkill
+	if not mainSkill then
+		return 0
+	end
+	local targetUUID = cacheSkillUUID(mainSkill, env)
+	local override = env.initOverride or env.override
+	-- CALCS keeps the Calcs tab buff mode; anything else (MAIN included, to avoid its UI side effects) uses CALCULATOR
+	local preEnv = calcs.initEnv(env.build, env.mode == "CALCS" and "CALCS" or "CALCULATOR", override)
+	preEnv.override = env.override
+	preEnv.limitedSkills = env.limitedSkills
+	for _, activeSkill in ipairs(preEnv.player.activeSkillList) do
+		if cacheSkillUUID(activeSkill, preEnv) == targetUUID then
+			preEnv.player.mainSkill = activeSkill
+			lifeSpentPrepassDepth = lifeSpentPrepassDepth + 1
+			local ok, err = pcall(calcs.perform, preEnv, true)
+			lifeSpentPrepassDepth = lifeSpentPrepassDepth - 1
+			if not ok then
+				error(err, 0)
+			end
+			local out = preEnv.player.output
+			return (out.LifePerSecondCost or 0) + (out.LifePercentPerSecondCost or 0) * (out.Life or 0) / 100
+		end
+	end
+	return 0
+end
+
 -- Finalises the environment and performs the stat calculations:
 -- 1. Merges keystone modifiers
 -- 2. Initialises minion skills
@@ -1221,6 +1253,17 @@ function calcs.perform(env, skipEHP)
 	local modDB = env.modDB
 	---@type ModDB
 	local enemyDB = env.enemyDB
+
+	-- Config "Add Life spent by main skill?": Life spent Recently (4s) / in the past 8s from the main skill's Life cost per second
+	local mainSkillLifeSpentPerSecond
+	if env.configInput.lifeSpentFromMainSkill and lifeSpentPrepassDepth == 0 then
+		local lifePerSecond = calcMainSkillLifeSpentPerSecond(env)
+		mainSkillLifeSpentPerSecond = lifePerSecond
+		if lifePerSecond > 0 then
+			modDB:NewMod("Multiplier:LifeSpentRecently", "BASE", lifePerSecond * 4, "Main skill Life cost", { type = "Condition", var = "Combat" })
+			modDB:NewMod("Multiplier:LifeSpentPast8s", "BASE", lifePerSecond * 8, "Main skill Life cost", { type = "Condition", var = "Combat" })
+		end
+	end
 
 	-- Merge keystone modifiers
 	env.keystonesAdded = { }
@@ -1241,6 +1284,7 @@ function calcs.perform(env, skipEHP)
 	env.enemy.output = {}
 	---@class Output
 	local output = env.player.output
+	output.MainSkillLifeSpentPerSecond = mainSkillLifeSpentPerSecond
 
 	env.partyMembers = env.build.partyTab.actor
 	env.player.partyMembers = env.partyMembers

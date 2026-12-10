@@ -924,6 +924,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB = env.modDB
 		enemyDB = env.enemyDB
 	end
+	-- Kept so calcs.perform can rebuild an equivalent env (e.g. the Life spent Recently pre-pass)
+	env.initOverride = override
 
 	-- Set buff mode
 	local buffMode
