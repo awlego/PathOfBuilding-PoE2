@@ -826,6 +826,13 @@ local configSettings = {
 	{ var = "ancestralJadeHulkWarcry", type = "check", label = "Buffed by the Jade Hulk's Warcry?", ifSkill = "Ancestral Spirits", tooltip = "The Ancestral Jade Hulk's Warcry buffs allies for 20 seconds, granting 25% Surpassing chance for Slams to cause an Aftershock (value from the official 1.0 patch notes).", apply = function(val, modList, enemyModList)
 		modList:NewMod("AftershockChance", "BASE", 25, "Ancestral Jade Hulk", { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "Combat" })
 	end },
+	{ label = "Shades:", ifSkill = { "Duplicity", "Eclipse", "Nightmare", "Shadow Assault", "Shadow Extraction", "Shroud", "Bloodstalker", "Curtain Call", "Into the Shadows", "Scapegoat", "Shadow Illusion", "Shadowstep", "Void Illusion" } },
+	{ var = "shadesEchoingAmbush", type = "count", label = "# of Shades Echoing your Ambush:", ifSkill = { "Duplicity", "Eclipse", "Nightmare", "Shadow Assault", "Shadow Extraction", "Shroud", "Bloodstalker", "Curtain Call", "Into the Shadows", "Scapegoat", "Shadow Illusion", "Shadowstep", "Void Illusion" }, tooltip = "Ambushing with a Melee Attack causes your Shades to Echo that Attack if they are in range of a target.\nEchoes deal 50% less damage. The count is capped at your Shade Limit (3 by default).\nThis applies to all your Melee Attacks, so set it for the skill you Ambush with.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:ShadesEchoingAmbush", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "multiplierShadeCount", type = "count", label = "# of Shades you have:", ifMult = "ShadeCount", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:ShadeCount", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ label = "Volt:", ifSkill = "Volt" },
 	{ var = "voltVoltaicCharge", type = "count", label = "Voltaic Charge expended (if not max):", ifSkill = "Volt", tooltip = "Volt grants 4 Voltaic Charge per metre travelled, up to 40.\nEach 10 Charge expended gives 10% of Damage as extra Lightning Damage, and each 40 gives the skill +1 Chain.\nLeave empty to assume the maximum.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:VoltaicCharge", "OVERRIDE", val, "Config", { type = "Condition", var = "Combat" })

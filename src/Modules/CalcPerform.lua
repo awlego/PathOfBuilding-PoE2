@@ -916,6 +916,11 @@ local function doActorMisc(env, actor)
 		if easyTarget and easyTarget > 0 and enemyDB:Flag(nil, "Condition:EasyTarget") then
 			enemyDB:NewMod("DamageTaken", "INC", easyTarget, "Easy Target", bit.bor(ModFlag.Attack, ModFlag.Projectile, ModFlag.Hit))
 		end
+		-- Shades: "Ambushing with a Melee Attack will cause your Shades to Echo that Attack if they are in range of a target"
+		local shades = m_min(modDB:Sum("BASE", nil, "Multiplier:ShadesEchoingAmbush"), data.gameConstants["BaseMaximumNumberOfShadesLimit"] + modDB:Sum("BASE", nil, "ShadeLimit"))
+		if shades > 0 then
+			modDB:NewMod("DPS", "MORE", (100 - data.misc.EchoLessDamage) * shades * (1 + modDB:Sum("INC", nil, "ShadeDamage") / 100), "Shades", ModFlag.Melee)
+		end
 		-- Mysticism: 15% more Spell Damage, and Spells have Mana costs Converted to Energy Shield costs
 		if modDB:Flag(nil, "Condition:Mysticism") then
 			local effect = 1 + modDB:Sum("INC", nil, "MysticismEffect") / 100
@@ -2078,6 +2083,10 @@ function calcs.perform(env, skipEHP)
 
 		if (modDB:Flag(nil, type.."FlaskAppliesToLife")) then
 			t_insert(out, modLib.createMod("LifeRecovery", "BASE", flaskTotal / flaskDur, name))
+		end
+		local lifeRecoveryPercent = type == "Mana" and modDB:Sum("BASE", nil, "ManaFlaskRecoveryAppliesToLife") or 0
+		if lifeRecoveryPercent > 0 then
+			t_insert(out, modLib.createMod("LifeRecovery", "BASE", flaskTotal / flaskDur * lifeRecoveryPercent / 100, name))
 		end
 		local wardRecoveryPercent = type == "Life" and modDB:Sum("BASE", nil, "LifeFlaskRecoveryAppliesToWard") or 0
 		if wardRecoveryPercent > 0 then

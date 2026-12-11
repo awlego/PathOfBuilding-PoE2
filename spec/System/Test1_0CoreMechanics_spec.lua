@@ -227,6 +227,34 @@ describe("1.0 core mechanics", function()
 		assert.are.equals(manaCost, output.ESCost)
 	end)
 
+	it("makes Shades Echo an Ambushing Melee Attack for 50% less damage, up to the Shade Limit", function()
+		equip("Plated Mace")
+		build.skillsTab:PasteSocketGroup("Armour Breaker 20/0  1")
+		build.skillsTab:PasteSocketGroup("Shroud 20/0  1")
+		build.mainSocketGroup = 1
+		local base = rebuild().TotalDPS
+		build.configTab.input.shadesEchoingAmbush = 2
+		assert.are.near(base * 2, rebuild().TotalDPS, base * 0.0001)
+		build.configTab.input.shadesEchoingAmbush = 9
+		assert.are.near(base * 2.5, rebuild().TotalDPS, base * 0.0001)
+		build.configTab.input.customMods = "+1 to Shade Limit\n20% increased damage with Shades"
+		assert.are.near(base * (1 + 4 * 0.5 * 1.2), rebuild().TotalDPS, base * 0.0001)
+	end)
+
+	it("applies Mana Flask recovery to Life with Wellspring's line", function()
+		local mods = modLib.parseMod("30% of Mana Recovery from Flasks also applies to Life")
+		assert.are.equals("ManaFlaskRecoveryAppliesToLife", mods[1].name)
+		assert.are.equals(30, mods[1].value)
+	end)
+
+	it("grants Guard equal to Runic Ward with Olroth's Resolve", function()
+		local mods, extra = modLib.parseMod("Gain Guard equal to Current Runic Ward for 10 seconds when Effect ends")
+		assert.is_nil(extra)
+		assert.are.equals("GuardAbsorbRate", mods[1].name)
+		assert.are.equals("GuardAbsorbLimit", mods[2].name)
+		assert.are.equals("Ward", mods[2][1].stat)
+	end)
+
 	it("caps the use speed of skills with a Minimum Use Time", function()
 		equip("Plated Mace")
 		build.skillsTab:PasteSocketGroup("Leap Slam 20/0  1")

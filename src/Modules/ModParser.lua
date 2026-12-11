@@ -1722,6 +1722,7 @@ local modTagList = {
 	["for each golem you have summoned"] = { tag = { type = "PerStat", stat = "ActiveGolemLimit" } },
 	["per summoned golem"] = { tag = { type = "PerStat", stat = "ActiveGolemLimit" } },
 	["per summoned sentinel of purity"] = { tag = { type = "PerStat", stat = "ActiveSentinelOfPurityLimit" } },
+	["per shade you have"] = { tag = { type = "Multiplier", var = "ShadeCount" } },
 	["per summoned skeleton"] = { tag = { type = "PerStat", stat = "ActiveSkeletonLimit" } },
 	["per skeleton you own"] = { tag = { type = "PerStat", stat = "ActiveSkeletonLimit", actor = "parent" } },
 	["per summoned raging spirit"] = { tag = { type = "PerStat", stat = "ActiveRagingSpiritLimit" } },
@@ -2778,7 +2779,24 @@ local specialModList = {
 	["inflict sundered armour on knocking back enemies with fully broken armour"] = { flag("Condition:CanInflictSunderedArmour") },
 	["bleeding enemies you kill with hits shatter"] = { },
 	-- Olroth's Resolve: Guard from Runic Ward, as a % of current Runic Ward (no Guard pool for it yet)
-	["lose (%d+)%% of current runic ward when effect ends to gain (%d+)%% of that amount as guard for %d+ seconds"] = function(lose, _, gain) return { mod("GuardFromRunicWardOnFlaskEnd", "BASE", tonumber(lose) * tonumber(gain) / 100) } end,
+	-- Olroth's Resolve: Guard equal to current Runic Ward (taken as the maximum). It lasts 10 seconds after the Effect ends;
+	-- flask lines apply while the flask is active, which stands in for that window
+	["gain guard equal to current runic ward for %d+ seconds when effect ends"] = {
+		mod("GuardAbsorbRate", "BASE", 100),
+		mod("GuardAbsorbLimit", "BASE", 1, { type = "PercentStat", stat = "Ward", percent = 100 }),
+	},
+	["excess life recovery added as guard for %d+ seconds"] = { }, -- not modelled
+	-- Wellspring: Mana Flask recovery also recovers Life
+	["(%d+)%% of mana recovery from flasks also applies to life"] = function(num) return { mod("ManaFlaskRecoveryAppliesToLife", "BASE", num) } end,
+	["non%-instant recovery from mana flasks also applies to life"] = { mod("ManaFlaskRecoveryAppliesToLife", "BASE", 100) },
+	-- Shades Echo your Ambushing Melee Attacks (see the "# of Shades Echoing your Ambush" option)
+	["%+(%d+) to shade limit"] = function(num) return { mod("ShadeLimit", "BASE", num) } end,
+	["(%d+)%% increased damage with shades"] = function(num) return { mod("ShadeDamage", "INC", num) } end,
+	["(%d+)%% increased shade duration"] = function(num) return { mod("ShadeDuration", "INC", num) } end,
+	["shades have (%d+)%% increased maximum life"] = { },
+	["(%d+)%% of damage from hits is taken from your nearest shade's life before you"] = { },
+	["(%d+)%% chance to gain a power charge when your shades die"] = { },
+	["enemies within (%d+) metres of your shades are haunted"] = { },
 	["gain (%d+) glory per second during life flask effect"] = function(num) return { mod("GloryPerSecond", "BASE", num, { type = "Condition", var = "UsingLifeFlask" }) } end, -- Meginord's Girdle; Glory is not tracked
 	["gain %d+ rage when a life flask ends if you have at least (%d+) strength"] = function(num) return { flag("Condition:CanGainRage", { type = "StatThreshold", stat = "Str", threshold = num }) } end, -- Meginord's Girdle
 	["wind skills have %d+%% chance to count as being empowered by %a+ ground"] = { },
