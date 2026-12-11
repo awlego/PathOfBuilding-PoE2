@@ -1,0 +1,71 @@
+-- 1.0 patch notes: mechanics left "not modelled" by the first pass
+describe("1.0 mechanics, second pass", function()
+	before_each(function()
+		newBuild()
+	end)
+
+	local function slamWithMods(mods)
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nPlated Mace")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Rolling Slam 20/0  1")
+		build.configTab.input.customMods = mods
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		return build.calcsTab.mainOutput, build.calcsTab.mainEnv
+	end
+
+	local function rebuild()
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		return build.calcsTab.mainOutput, build.calcsTab.mainEnv
+	end
+
+	it("doubles Life loss while the enemy has Corrupted Blood", function()
+		local before = slamWithMods("Adds 1000 to 2000 Lightning Damage to Attacks").TotalDPS
+		build.configTab.input.enemyCorruptedBloodPercent = 25
+		local output, env = rebuild()
+		-- 25% of Life as Corrupted Blood: 75% of Life left to deal, so 1/0.75 = 1.333x
+		assert.are.near(4 / 3, env.enemyDB:More(nil, "DamageTaken"), 0.005)
+		assert.is_true(output.TotalDPS > before * 1.3)
+		assert.is_true(env.enemyDB:Flag(nil, "Condition:CorruptedBlood"))
+		build.configTab.input.enemyCorruptedBloodPercent = 80
+		output, env = rebuild()
+		-- capped at half of maximum Life, which is a full doubling
+		assert.are.near(2, env.enemyDB:More(nil, "DamageTaken"), 0.005)
+	end)
+
+	it("lets Freeze and Pin be Consumed once, twice or three times by enemy rarity", function()
+		build.configTab.input.enemyIsBoss = "None"
+		local output = slamWithMods("")
+		assert.are.equals(1, output.FreezeConsumeLimit)
+		assert.are.equals(1, output.PinConsumeLimit)
+		build.configTab.input.conditionEnemyRareOrUnique = true
+		output = rebuild()
+		assert.are.equals(2, output.FreezeConsumeLimit)
+		build.configTab.input.enemyIsBoss = "Boss"
+		output = rebuild()
+		assert.are.equals(3, output.FreezeConsumeLimit)
+		assert.are.equals(3, output.PinConsumeLimit)
+	end)
+
+	it("gives Frostfire 25% more Ignite plus 25% more per Freeze Consumed", function()
+		build.configTab.input.enemyIsBoss = "None"
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1\nFrostfire 1/0  1")
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local cfg = { keywordFlags = KeywordFlag.Ignite }
+		local skillModList = build.calcsTab.mainEnv.player.mainSkill.skillModList
+		local notFrozen = skillModList:More(cfg, "AilmentMagnitude")
+		build.configTab.input.conditionEnemyFrozen = true
+		local _, env = rebuild()
+		skillModList = env.player.mainSkill.skillModList
+		-- Normal enemy: one Freeze to Consume
+		assert.are.near(notFrozen * 1.25 * 1.25, skillModList:More(cfg, "AilmentMagnitude"), 0.01)
+		build.configTab.input.enemyIsBoss = "Boss"
+		_, env = rebuild()
+		skillModList = env.player.mainSkill.skillModList
+		-- Unique enemy: three Freezes to Consume
+		assert.are.near(notFrozen * 1.25 * 1.75, skillModList:More(cfg, "AilmentMagnitude"), 0.01)
+	end)
+end)
