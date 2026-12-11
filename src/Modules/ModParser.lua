@@ -2778,6 +2778,10 @@ local specialModList = {
 	["you cannot be inflicted with flammability"] = { },
 	["knocking back enemies with fully broken armour inflicts sundered armour"] = { },
 	["bleeding enemies you kill with hits shatter"] = { },
+	-- Olroth's Resolve: Guard from Runic Ward, as a % of current Runic Ward (no Guard pool for it yet)
+	["lose (%d+)%% of current runic ward when effect ends to gain (%d+)%% of that amount as guard for %d+ seconds"] = function(lose, _, gain) return { mod("GuardFromRunicWardOnFlaskEnd", "BASE", tonumber(lose) * tonumber(gain) / 100) } end,
+	["gain (%d+) glory per second during life flask effect"] = function(num) return { mod("GloryPerSecond", "BASE", num, { type = "Condition", var = "UsingLifeFlask" }) } end, -- Meginord's Girdle; Glory is not tracked
+	["gain %d+ rage when a life flask ends if you have at least (%d+) strength"] = function(num) return { flag("Condition:CanGainRage", { type = "StatThreshold", stat = "Str", threshold = num }) } end, -- Meginord's Girdle
 	["wind skills have %d+%% chance to count as being empowered by %a+ ground"] = { },
 	["you gain %d+ valour per metre you move"] = { },
 	["alternating every %d+ seconds:"] = { },
@@ -3839,6 +3843,46 @@ local specialModList = {
 	["your skills deal you (%d+)%% of mana cost as (.+) damage"] = function(dmgMult, _, dmgType) return {
 		mod("ScoldsBridleSelfDamage", "LIST", {dmgMult = dmgMult, damageType = dmgType})
 	} end,
+	-- 1.0 unique gap-fill (package p13/uniqgap), official notes
+	["freezes enemies that are on full life"] = { mod("EnemyFreezeChance", "BASE", 100, { type = "Condition", var = "{Hand}Attack" }, { type = "ActorCondition", actor = "enemy", var = "FullLife" }) }, -- Winter's Bite
+	["attack critical hits are inevitable"] = { flag("InevitableCriticalHits", nil, ModFlag.Attack) }, -- Hinekora's Sight
+	-- Aerisvane's Wings: "missing Armour" is the Armour your own Armour Break removes ("% of your Armour Broken" config)
+	["gain deflection rating equal to (%d+)%% of missing armour"] = function(num) return { mod("MissingArmourGainAsDeflection", "BASE", num) } end,
+	["break your armour equal to (%d+)%% of physical damage you deal with hits"] = { flag("CanBreakOwnArmour") },
+	["hits against you break armour equal to (%d+)%% of physical damage"] = { flag("CanBreakOwnArmour") },
+	["you have divine strikes while your armour is fully broken"] = { flag("Condition:DivineStrikes", { type = "Condition", var = "OwnArmourFullyBroken" }) }, -- Divine Strikes' effect is not described
+	-- Trampletoe: the splash is a share of the Overkill damage, unscaled by damage modifiers (Overkill config)
+	["deal (%d+)%% of overkill damage to enemies within %d+ metres of the enemy killed"] = function(num) return { mod("OverkillSplashPercent", "BASE", num) } end,
+	-- Briskwrap: one Corpse consumed every N seconds, so per-Corpse gains become a rate
+	["every (%d+) seconds, consume a corpse in your presence"] = function(num) return { mod("Multiplier:PeriodicCorpseConsumeInterval", "BASE", num) } end,
+	["gain (%d+) (%a+) flask charges when you consume a corpse"] = function(num, _, flaskType) return {
+		mod(firstToUpper(flaskType) .. "FlaskChargesGenerated", "BASE", num, { type = "Multiplier", var = "PeriodicCorpseConsumeInterval", invert = true }),
+	} end,
+	["(%d+)%% chance to gain a frenzy charge when you consume a corpse"] = { },
+	["(%d+)%% chance to knock back bleeding enemies with hits"] = function(num) return { mod("EnemyKnockbackChance", "BASE", num, nil, ModFlag.Hit, { type = "ActorCondition", actor = "enemy", var = "Bleeding" }) } end, -- Beetlebite
+	["your life flask also applies to your minions"] = { flag("FlasksApplyToMinion") }, -- Umbilicus Immortalis (PoE2 recovery flasks are Life and Mana only)
+	["minions cannot die while affected by a life flask"] = { },
+	-- Bloodbarrier: the Corrupted Blood amount is the enemy-side "Enemy Corrupted Blood" config
+	["inflict corrupted blood equal to (%d+)%% of your maximum life when you block"] = { },
+	["deal physical damage equal to (%d+)%% of target's corrupted blood when inflicting parried"] = { },
+	-- Deathblow: Reaper's Touch gives Hits against Normal and Magic enemies Culling Strike with an infinite threshold
+	["gain 1 reaper's touch per power of slain rare or unique enemies"] = { },
+	["maximum (%d+) reaper's touch"] = { },
+	["lose 1 reaper's touch when you hit a normal or magic target to give that hit culling strike and infinite culling strike threshold"] = {
+		mod("CullPercent", "OVERRIDE", 100, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique", neg = true }),
+	},
+	["lose all reaper's touch if you have not gained any in the past (%d+) seconds"] = { },
+	-- Dustbloom: the stacks held when Hit (the stack config) are recovered over 4 seconds, i.e. while "Been Hit Recently"
+	["gain 1 fragile regrowth each second"] = { },
+	["maximum (%d+) fragile regrowth"] = { }, -- the "# of Fragile Regrowth Stacks" config caps at 10
+	["lose all fragile regrowth when hit to recover (%d+)%% of maximum life and mana per fragile regrowth over (%d+) seconds"] = function(num, _, dur) return {
+		mod("LifeRegenPercent", "BASE", num / tonumber(dur), { type = "Multiplier", var = "FragileRegrowthCount" }, { type = "Condition", var = "BeenHitRecently" }),
+		mod("ManaRegen", "BASE", 1, { type = "PercentStat", stat = "Mana", percent = num / tonumber(dur) }, { type = "Multiplier", var = "FragileRegrowthCount" }, { type = "Condition", var = "BeenHitRecently" }),
+	} end,
+	-- Immaculate Adherence: PoB has no Divinity resource (pool, regeneration or costs)
+	["convert (%d+)%% of maximum energy shield to maximum divinity"] = { },
+	["(%d+)%% increased maximum divinity"] = { },
+	["skills cost divinity instead of mana or life"] = { },
 	-- Extra skill/support
 	["grants skill: spear throw"] = { }, -- Display-only; granted by CharacterMeleeSkills.
 	["trigger (.+) on melee critical hit"] = function(_, skill) return triggerExtraSkill(skill, nil, {onCrit = true}) end,

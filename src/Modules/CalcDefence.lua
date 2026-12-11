@@ -1466,6 +1466,12 @@ function calcs.defence(env, actor)
 		end
 
 		output.Armour = m_max(round(output.Armour), 0)
+		-- 1.0 Aerisvane's Wings: Armour Broken on yourself ("% of your Armour Broken" config) is missing Armour
+		local ownArmourBroken = m_min(modDB:Sum("BASE", nil, "OwnArmourBrokenPercent"), 100)
+		if ownArmourBroken > 0 then
+			output.MissingArmour = round(output.Armour * ownArmourBroken / 100)
+			output.Armour = output.Armour - output.MissingArmour
+		end
 		output.ArmourDefense = (modDB:Max(nil, "ArmourDefense") or 0) / 100
 		output.RawArmourDefense = output.ArmourDefense > 0 and ((1 + output.ArmourDefense) * 100) or nil
 		output.Evasion = m_max(round(output.Evasion), 0)
@@ -1564,7 +1570,7 @@ function calcs.defence(env, actor)
 			end
 		end
 
-		output.DeflectionRating = modDB:Sum("BASE", nil, "DeflectionRating") + (output.Evasion * modDB:Sum("BASE", nil, "EvasionGainAsDeflection") / 100 + output.Armour * modDB:Sum("BASE", nil, "ArmourGainAsDeflection") / 100) * calcLib.mod(modDB, nil, "DeflectionRating")
+		output.DeflectionRating = modDB:Sum("BASE", nil, "DeflectionRating") + (output.Evasion * modDB:Sum("BASE", nil, "EvasionGainAsDeflection") / 100 + output.Armour * modDB:Sum("BASE", nil, "ArmourGainAsDeflection") / 100 + (output.MissingArmour or 0) * modDB:Sum("BASE", nil, "MissingArmourGainAsDeflection") / 100) * calcLib.mod(modDB, nil, "DeflectionRating")
 		output.DeflectChance = calcs.deflectChance(output.DeflectionRating, enemyAccuracy)
 		if modDB:Flag(nil, "DeflectIsLucky") then
 			local notDeflect = 1 - output.DeflectChance / 100

@@ -709,6 +709,7 @@ return {
 		{ breakdown = "OffHand.ImpaleModifier" },
 	}, },
 	{ label = "Impale DPS", flag = "notAverage", { format = "{1:output:ImpaleDPS}", { breakdown = "ImpaleDPS" }, }, },
+	{ label = "Overkill Splash", haveOutput = "OverkillSplashDamage", { format = "{1:output:OverkillSplashDamage}", { breakdown = "OverkillSplashDamage" }, { modName = { "OverkillSplashPercent", "OverkillPercentOfHit" } }, }, },
 	{ label = "Impale Damage", flag = "showAverage", { format = "{1:output:ImpaleDPS}", { breakdown = "ImpaleDPS" }, }, },
 } }
 } },
