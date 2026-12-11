@@ -1897,7 +1897,7 @@ skills["SupportCloudOfVipersPlayer"] = {
 	}
 }
 skills["CloudOfVipersAttackPlayer"] = {
-	name = "Cloud of Vipers (<<support_context_attack>>)",
+	name = "Cloud of Vipers (Attack)",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Totemable] = true, [SkillType.Nature] = true, },
@@ -1950,7 +1950,7 @@ skills["CloudOfVipersAttackPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Cloud of Vipers ()",
+			label = "Cloud of Vipers (Attack)",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cloud_of_vipers",
 			baseFlags = {
@@ -2015,7 +2015,7 @@ skills["CloudOfVipersAttackPlayer"] = {
 	}
 }
 skills["CloudOfVipersSpellPlayer"] = {
-	name = "Cloud of Vipers (<<support_context_spell>>)",
+	name = "Cloud of Vipers (Spell)",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Totemable] = true, [SkillType.Nature] = true, },
@@ -2068,7 +2068,7 @@ skills["CloudOfVipersSpellPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Cloud of Vipers ()",
+			label = "Cloud of Vipers (Spell)",
 			baseEffectiveness = 0.47999998927116,
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0096000004559755,

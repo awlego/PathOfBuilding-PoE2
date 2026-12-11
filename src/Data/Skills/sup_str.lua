@@ -4338,7 +4338,7 @@ skills["SupportFanTheFlamesPlayer"] = {
 	}
 }
 skills["TriggeredFanTheFlamesSpellPlayer"] = {
-	name = "Fan the Flames (<<support_context_spell>>)",
+	name = "Fan the Flames (Spell)",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
 	description = "Causes a fiery explosion in a cone behind the target.",
@@ -4392,7 +4392,7 @@ skills["TriggeredFanTheFlamesSpellPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Fan the Flames ()",
+			label = "Fan the Flames (Spell)",
 			baseEffectiveness = 2.2999999523163,
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
@@ -4461,7 +4461,7 @@ skills["TriggeredFanTheFlamesSpellPlayer"] = {
 	}
 }
 skills["TriggeredFanTheFlamesPlayer"] = {
-	name = "Fan the Flames (<<support_context_attack>>)",
+	name = "Fan the Flames (Attack)",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
 	description = "Causes a fiery explosion in a cone behind the target, dealing Attack damage which is not based on your Weapon.",
@@ -4515,7 +4515,7 @@ skills["TriggeredFanTheFlamesPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Fan the Flames ()",
+			label = "Fan the Flames (Attack)",
 			baseEffectiveness = 2.2999999523163,
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
@@ -4610,7 +4610,7 @@ skills["SupportFanTheFlamesPlayerTwo"] = {
 	}
 }
 skills["TriggeredFanTheFlamesSpellPlayerTwo"] = {
-	name = "Fan the Flames (<<support_context_spell>>)",
+	name = "Fan the Flames (Spell)",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
 	description = "Causes a fiery explosion in a cone behind the target.",
@@ -4664,7 +4664,7 @@ skills["TriggeredFanTheFlamesSpellPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Fan the Flames ()",
+			label = "Fan the Flames (Spell)",
 			baseEffectiveness = 2.2999999523163,
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
@@ -4734,7 +4734,7 @@ skills["TriggeredFanTheFlamesSpellPlayerTwo"] = {
 	}
 }
 skills["TriggeredFanTheFlamesPlayerTwo"] = {
-	name = "Fan the Flames (<<support_context_attack>>)",
+	name = "Fan the Flames (Attack)",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
 	description = "Causes a fiery explosion in a cone behind the target, dealing Attack damage which is not based on your Weapon.",
@@ -4788,7 +4788,7 @@ skills["TriggeredFanTheFlamesPlayerTwo"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Fan the Flames ()",
+			label = "Fan the Flames (Attack)",
 			baseEffectiveness = 2.2999999523163,
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",

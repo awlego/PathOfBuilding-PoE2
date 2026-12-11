@@ -4,6 +4,18 @@ for row in dat("ActiveSkillType"):Rows() do
 end
 
 
+-- 1.0 names a support's attack and spell variants with a markup token, e.g.
+-- "Mana Flare (<<support_context_spell>>)". Spell it out so the two keep distinct names.
+local baseSanitiseText = sanitiseText
+local function sanitiseText(text)
+	if text then
+		text = text:gsub("%s*%(<<support_context_(%a+)>>%)", function(context)
+			return " (" .. context:sub(1, 1):upper() .. context:sub(2) .. ")"
+		end)
+	end
+	return baseSanitiseText(text)
+end
+
 -- This is here to fix name collisions like in the case of Barrage
 local fullNameGems = {
 	["Metadata/Items/Gems/SupportGemBarrage"] = true,
@@ -195,6 +207,9 @@ directiveTable.skill = function(state, args, out)
 			displayName = gemEffect and trueGemNames[gemEffect.Id] or granted.ActiveSkill.DisplayName
 		end
 		skill.displayName = sanitiseText(displayName)
+		if displayName:find("<<support_context_", 1, true) then
+			displayName = skill.displayName
+		end
 		out:write('\tname = "', displayName, '",\n')
 		out:write('\thidden = true,\n')
 	end
