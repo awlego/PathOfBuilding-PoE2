@@ -209,6 +209,17 @@ statMap = {
 #from tree
 #skill BloodBoilPlayer
 #set BloodBoilPlayer
+statMap = {
+	["blood_boil_application_interval_ms"] = {
+		skill("bloodBoilInterval", nil),
+		div = 1000,
+	},
+	-- "Applying Blood Boils cause targets to take {0}% of their Corrupted Blood as Physical damage over 1 second per Blood Boil"
+	["blood_boil_phys_damage_per_minute_%_corrupted_blood"] = {
+		skill("bloodBoilCorruptedBloodPercent", nil),
+		div = 60,
+	},
+},
 #flags
 #mods
 #skillEnd
@@ -1639,9 +1650,10 @@ statMap = {
 #set SorceryWardPlayer
 #flags
 statMap = {
+	-- capped by aegis_unique_shield_max_value_unscalable_cap (5000)
 	["aegis_unique_shield_max_value_from_%_armour_evasion"] = {
-		mod("ElementalAegisValue", "MAX", nil, 0, 0, { type = "Condition", var = "SorceryWard" }, { type = "Condition", var = "CeremonialAblution", neg = true }, { type = "PercentStat", statList = { "Armour", "Evasion" }, percent = 1 }, { type = "GlobalEffect", effectType = "Buff" }),
-		mod("AegisValue", "MAX", nil, 0, 0, { type = "Condition", var = "SorceryWard" }, { type = "Condition", var = "CeremonialAblution" }, { type = "PercentStat", statList = { "Armour", "Evasion" }, percent = 1 }, { type = "GlobalEffect", effectType = "Buff" }),
+		mod("ElementalAegisValue", "MAX", nil, 0, 0, { type = "Condition", var = "SorceryWard" }, { type = "Condition", var = "CeremonialAblution", neg = true }, { type = "PercentStat", statList = { "Armour", "Evasion" }, percent = 1, limit = 5000, limitTotal = true }, { type = "GlobalEffect", effectType = "Buff" }),
+		mod("AegisValue", "MAX", nil, 0, 0, { type = "Condition", var = "SorceryWard" }, { type = "Condition", var = "CeremonialAblution" }, { type = "PercentStat", statList = { "Armour", "Evasion" }, percent = 1, limit = 5000, limitTotal = true }, { type = "GlobalEffect", effectType = "Buff" }),
 	},
 },
 #mods

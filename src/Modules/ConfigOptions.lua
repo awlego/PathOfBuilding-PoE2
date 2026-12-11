@@ -234,6 +234,11 @@ local configSettings = {
 
 	-- Section: Skill-specific options
 	{ section = "Skill Options", col = 2 },
+	{ label = "Ancestral Spirits:", ifSkill = "Ancestral Spirits" },
+	{ var = "ancestralSpiritTurtleAura", type = "check", label = "Inside the Spirit Turtle's aura?", ifSkill = "Ancestral Spirits", tooltip = "The Ancestral Spirit Turtle makes you gain an ^xB97123Endurance Charge^7 every 6 seconds while you are inside its aura.\nWhen checked you are treated as using ^xB97123Endurance Charges^7 at their maximum; set \"# of Endurance Charges\"\nin the Combat section if you have not been inside the aura for 6 seconds per charge.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:InAncestralSpiritTurtleAura", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+		modList:NewMod("Condition:UseEnduranceCharges", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ label = "Arcane Cloak:", ifSkill = "Arcane Cloak"},
 	{ var = "arcaneCloakUsedRecentlyCheck", type = "check", label = "Include in ^x7070FFMana ^7spent Recently?", ifSkill = "Arcane Cloak", tooltip = "When enabled, the mana spent by Arcane Cloak used at full mana \nwill be added to the value provided in # of ^x7070FFMana ^7spent Recently.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ArcaneCloakUsedRecently", "FLAG", true, "Config")
@@ -289,6 +294,10 @@ local configSettings = {
 	end },
 	{ var = "bladestormInSandstorm", type = "check", label = "Are you in a Sandstorm?", ifSkill = "Bladestorm", includeTransfigured = true, apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:BladestormInSandstorm", "FLAG", true, "Config", { type = "SkillName", skillName = "Bladestorm", includeTransfigured = true })
+	end },
+	{ label = "Blood Boil:", ifSkill = "Blood Boil" },
+	{ var = "bloodBoilsOnEnemy", type = "count", label = "# of Blood Boils on the enemy:", ifSkill = "Blood Boil", tooltip = "Each Blood Boil applied makes the target take a percentage of its Corrupted Blood as Physical Damage\nover 1 second, per Blood Boil on it. Set the enemy's Corrupted Blood with \"Enemy Corrupted Blood\" in the Enemy section.\nDefaults to Blood Boil duration / application interval. The enemy's maximum Life is the base Life for the enemy level.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:BloodBoilsOnEnemy", "BASE", val, "Config", { type = "SkillName", skillName = "Blood Boil" })
 	end },
 	{ label = "Blood Sacrament:", ifSkill = "Blood Sacrament" },
 	{ var = "bloodSacramentReservationEHP", type = "check", label = "Count Skill Reservation towards eHP?", ifSkill = "Blood Sacrament", tooltip = "Use this option to disable the skill reservation factoring into eHP calculations",apply = function(val, modList, enemyModList)
@@ -453,7 +462,7 @@ local configSettings = {
 		modList:NewMod("SkillData", "LIST", { key = "hoaOverkill", value = val }, "Config", { type = "SkillName", skillName = "Herald of Ash" })
 	end },
 	{ label = "Hollow Form:", ifSkill = "Hollow Form" },
-	{ var = "hollowFormPowerChargesConsumed", type = "count", label = "# of ^xFFFF77Power Charges^7 consumed per cast:", ifSkill = "Hollow Form", tooltip = "Each consumed ^xFFFF77Power Charge^7 creates additional Images (2 by default from Hollow Form).\nThe supported skill's damage is scaled to represent the total Images per channel:\n  total = 1 + (charges + extra) * bonus_per_charge * (1 + consumed_charge_effect%)\nAutomatically picks up:\n  - Heightened Charges (chance to double the effect of consuming a charge)\n  - Quarterstaff Skills count as consuming an additional ^xFFFF77Power Charge^7\nDoes not model the quality-based chance to skip consuming a charge.", apply = function(val, modList, enemyModList, build)
+	{ var = "hollowFormPowerChargesConsumed", type = "count", label = "# of ^xFFFF77Power Charges^7 consumed per cast:", ifSkill = "Hollow Form", tooltip = "Each consumed ^xFFFF77Power Charge^7 creates additional Images (2 by default from Hollow Form).\nThe supported skill's damage is scaled to represent the total Images per channel:\n  total = 1 + (charges + extra) * bonus_per_charge * (1 + consumed_charge_effect%)\nAutomatically picks up:\n  - Heightened Charges (chance to double the effect of consuming a charge)\n  - Quarterstaff Skills count as consuming an additional ^xFFFF77Power Charge^7\nCapped at your maximum ^xFFFF77Power Charges^7: since 1.0 you cannot gain Power Charges while using Hollow Form.\nDoes not model the quality-based chance to skip consuming a charge.", apply = function(val, modList, enemyModList, build)
 		-- The actual QuantityMultiplier is applied in CalcPerform.applyHollowFormImages, after
 		-- all support gems are merged into the Hollow Form skill's modList. Reading
 		-- Multiplier:ConsumedPowerChargeEffect (Heightened Charges) here would use stale
@@ -496,9 +505,9 @@ local configSettings = {
 	{ var = "intensifyIntensity", type = "count", label = "# of Intensity:", ifSkill = { "Intensify", "Crackling Lance", "Pinpoint" }, apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:Intensity", "BASE", val, "Config")
 	end },
-	{ label = "Into the Breach:", ifSkill = "Into the Breach" },
-	{ var = "purpleFlameStacks", type = "count", label = "Purple Flames collected:", tooltip = "Number of Purple Flames of Chayula collected (max 10).", ifSkill = "Into the Breach", defaultState = 10, apply = function(val, modList, enemyModList)
-		modList:NewMod("Multiplier:PurpleFlamesCount", "BASE", m_min(val, 10), "Config")
+	{ label = "Purple Flames of Chayula:", ifSkill = { "Into the Breach", "Mantra of Destruction" } },
+	{ var = "purpleFlameStacks", type = "count", label = "Purple Flames collected:", tooltip = "Number of Purple Flames of Chayula you have.\nInto the Breach: max 10.\nMantra of Destruction: one per kill with the Empowered Attack, each with its own duration.", ifSkill = { "Into the Breach", "Mantra of Destruction" }, defaultState = 10, apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:PurpleFlamesCount", "BASE", val, "Config")
 	end },
 	{ label = "Leylines:", ifSkill = "Leylines" },
 	{ var = "onLeyline", type = "check", label = "Are you on a Leyline?", ifSkill = "Leylines", apply = function(val, modList, enemyModList)
@@ -520,6 +529,11 @@ local configSettings = {
 	{ label = "Manabond:", ifSkill = "Manabond" },
 	{ var = "manabondMissingUnreservedManaPercentage", type = "count", label = "Missing Unreserved ^x7070FFMana^7 %:", tooltip = "Ignores values outside the 0-100 range, defaults to 100% if not specified. \nA more realistic value would be to match your Arcane Cloak spend %.", ifSkill = "Manabond", apply = function(val, modList, enemyModList)
 		modList:NewMod("SkillData", "LIST", { key = "ManabondMissingUnreservedManaPercentage", value = m_max(m_min(val,100), 0) }, "Config", { type = "SkillName", skillName = "Manabond" })
+	end },
+	{ label = "Mantra of Destruction:", ifSkill = "Mantra of Destruction" },
+	{ var = "mantraOfDestructionEmpowered", type = "check", label = "Is the attack Empowered by Mantra?", ifSkill = "Mantra of Destruction", tooltip = "Mantra of Destruction Empowers your next Quarterstaff Attack, causing it to gain a percentage of its damage as extra Chaos damage.\nOnly one Attack is Empowered per use of the Mantra.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:EmpoweredByMantraOfDestruction", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+		modList:NewMod("Condition:Empowered", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ label = "Meat Shield:", ifSkill = "Meat Shield" },
 	{ var = "meatShieldEnemyNearYou", type = "check", label = "Is the enemy near you?", ifSkill = "Meat Shield", apply = function(val, modList, enemyModList)
@@ -564,6 +578,14 @@ local configSettings = {
 		if val == "MAX" then
 			modList:NewMod("Condition:PrideMaxEffect", "FLAG", true, "Config")
 		end
+	end },
+	{ label = "Primal Bounty:", ifSkill = "Primal Bounty" },
+	{ var = "primalBountyEmpowered", type = "check", label = "Is the skill Empowered by Primal Bounty?", ifSkill = "Primal Bounty", tooltip = "Primal Bounty Empowers your next Projectile Skill, which flies faster and gains a percentage of its Damage as extra Cold Damage.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:EmpoweredByPrimalBounty", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+		modList:NewMod("Condition:Empowered", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "primalBountyAdditionalFeathers", type = "count", label = "Additional Owl Feathers expended:", ifSkill = "Primal Bounty", tooltip = "The Mhacha's Gift: Dodging can expend up to 2 Owl Feathers, granting Primal Bounty 100% more Empowerment effect per additional Feather expended.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:AdditionalOwlFeathersExpended", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ label = "Rage Vortex:", ifSkill = "Rage Vortex" },
 	{ var = "sacrificedRageCount", type = "count", label = "Amount of ^xFF9922Rage ^7Sacrificed (if not maximum):", ifSkill = "Rage Vortex", apply = function(val, modList, enemyModList)
@@ -1963,6 +1985,7 @@ Huge sets the radius to 11.
 			enemyModList:NewMod("Condition:CorruptedBlood", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 			enemyModList:NewMod("DamageTaken", "MORE", more, "Corrupted Blood", { type = "Condition", var = "Effective" })
 			enemyModList:NewMod("Multiplier:CorruptedBloodDamageTaken", "BASE", more, "Config", { type = "Condition", var = "Effective" })
+			enemyModList:NewMod("Multiplier:CorruptedBloodPercent", "BASE", pct, "Config", { type = "Condition", var = "Effective" })
 		end
 	end },
 	{ var = "multiplierWitheredStackCount", type = "count", label = "# of Withered Stacks:", ifFlag = "Condition:CanWither", tooltip = "Withered applies 5% increased Damage over Time taken per stack to the enemy, up to 10 stacks.", apply = function(val, modList, enemyModList)

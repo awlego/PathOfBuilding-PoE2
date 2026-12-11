@@ -2741,6 +2741,31 @@ function calcs.offence(env, actor, activeSkill)
 			skillData[damageType.."Max"] = base
 		end
 	end
+	-- Blood Boil: each Blood Boil applied makes the target take a percentage of its Corrupted Blood as Physical
+	-- Damage over 1 second, per Blood Boil on it. Averaged over the application interval; the enemy's Corrupted Blood
+	-- comes from the "Enemy Corrupted Blood" config, and its maximum Life from the base Life for the enemy level.
+	if skillData.bloodBoilCorruptedBloodPercent and skillData.bloodBoilInterval and skillData.bloodBoilInterval > 0 then
+		local corruptedBloodPercent = m_min(enemyDB:Sum("BASE", nil, "Multiplier:CorruptedBloodPercent"), 50)
+		local enemyLife = (env.enemyLevel and data.monsterLifeTable[env.enemyLevel] or 100) * (env.data.mapLevelLifeMult[env.enemyLevel] or 1)
+		local boils = skillModList:Sum("BASE", skillCfg, "Multiplier:BloodBoilsOnEnemy")
+		if boils <= 0 then
+			boils = m_max(m_floor((output.Duration or 0) / skillData.bloodBoilInterval), 1)
+		end
+		local corruptedBlood = enemyLife * corruptedBloodPercent / 100
+		local perApplication = corruptedBlood * skillData.bloodBoilCorruptedBloodPercent / 100 * boils
+		skillData.PhysicalDot = perApplication / m_max(skillData.bloodBoilInterval, 1)
+		output.BloodBoilsOnEnemy = boils
+		if breakdown then
+			breakdown.BloodBoilsOnEnemy = {
+				s_format("%d ^8(enemy base maximum Life at level %d)", enemyLife, env.enemyLevel or 0),
+				s_format("x %d%% ^8(enemy Corrupted Blood, from config)", corruptedBloodPercent),
+				s_format("x %.4f%% ^8(Physical Damage per Blood Boil)", skillData.bloodBoilCorruptedBloodPercent),
+				s_format("x %d ^8(Blood Boils on the enemy)", boils),
+				s_format("= %.1f ^8(Physical Damage over 1 second per application)", perApplication),
+				s_format("/ %.2fs ^8(application interval, at least 1 second)", m_max(skillData.bloodBoilInterval, 1)),
+			}
+		end
+	end
 
 	-- Cache global damage disabling flags
 	local canDeal = { }
@@ -4309,11 +4334,15 @@ function calcs.offence(env, actor, activeSkill)
 					local critChance = output.CritChance / 100
 					local nonCritChance = 1 - critChance
 
-					local critBonusMultiplier =
-						1 * critChance + 								  -- 100% crit damage, crit% of the time
-						0.7 * nonCritChance * critChance +				  -- 70% if we roll non-crit then a crit
-						0.4 * m_pow(nonCritChance, 2) * critChance + -- 40% if we roll two non-crit then a crit
-						0.1 * m_pow(nonCritChance, 3) * critChance   -- 10% if we roll three non-crits then a crit
+					-- "Hits have 50% less Critical Damage Bonus for each time Critical Hit chance was re-rolled": the chance is
+					-- re-rolled until it succeeds, and from the roll that would leave no bonus on the Hit has none
+					local lessPerFail = data.misc.InevitableCritBonusLessPerReroll / 100
+					local critBonusMultiplier = 0
+					local fails = 0
+					while 1 - fails * lessPerFail > 1e-9 do
+						critBonusMultiplier = critBonusMultiplier + (1 - fails * lessPerFail) * m_pow(nonCritChance, fails) * critChance
+						fails = fails + 1
+					end
 					if skillModList:Flag(cfg, "BifurcateCrit") then
 						-- The terminating stage can crit twice, so scale its one-or-more-crit bonus
 						-- by the expected number of crits on that stage.

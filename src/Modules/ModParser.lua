@@ -3737,6 +3737,13 @@ local specialModList = {
 	-- Druid -- Oracle
 	["inevitable critical hits"] = { flag("InevitableCriticalHits") },
 	["walk the paths not taken"] = { },
+	-- Loyal Pack: raises the Infernal Hound limit of Summon Infernal Hound
+	["summon (%d+) additional infernal hounds"] = function(num) return { mod("ActiveInfernalHoundLimit", "BASE", num) } end,
+	-- The Mhacha's Gift: each additional Owl Feather expended (config) gives Primal Bounty more Empowerment effect
+	["dodging can expend up to (%d+) owl feathers, granting primal bounty (%d+)%% more empowerment effect per additional feather expended"] = function(num, _, more) return {
+		mod("BuffEffect", "MORE", tonumber(more), { type = "SkillName", skillName = "Primal Bounty" }, { type = "Multiplier", var = "AdditionalOwlFeathersExpended", limit = tonumber(num) }),
+	} end,
+	["skills can store up to double their maximum glory"] = { }, -- not modelled
 	["gain the benefits of bonded modifiers on runes and idols"] = {
 		flag("CanUseBonded"),
 	},

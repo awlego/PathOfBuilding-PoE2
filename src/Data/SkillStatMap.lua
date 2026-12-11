@@ -3551,6 +3551,29 @@ return function(mod, flag, skill)
 ["breach_flame_chaos_addition_%"] = {
 	mod("BreachFlameChaosGain", "BASE", nil),
 },
+-- Mantra of Destruction: the Empowered Quarterstaff Attack gains damage as Chaos, and each
+-- Purple Flame of Chayula collected from kills with it grants a further global gain
+["mantra_of_destruction_grant_all_damage_%_to_gain_as_chaos_with_attacks"] = {
+	mod("DamageGainAsChaos", "BASE", nil, bit.bor(ModFlag.Attack, ModFlag.Staff), 0, { type = "Condition", var = "EmpoweredByMantraOfDestruction" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mantra of Destruction" }),
+},
+["mantra_of_destruction_purple_flame_all_damage_%_gained_as_chaos"] = {
+	mod("DamageGainAsChaos", "BASE", nil, 0, 0, { type = "Multiplier", var = "PurpleFlamesCount" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Purple Flames of Chayula" }),
+},
+-- Primal Bounty: the Empowered Projectile Skill flies faster and gains damage as Cold
+["multishot_empowered_projectile_speed_+%"] = {
+	mod("ProjectileSpeed", "INC", nil, 0, 0, { type = "Condition", var = "EmpoweredByPrimalBounty" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Primal Bounty" }),
+},
+["multishot_empowered_damage_%_to_gain_as_cold"] = {
+	mod("DamageGainAsCold", "BASE", nil, ModFlag.Projectile, 0, { type = "Condition", var = "EmpoweredByPrimalBounty" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Primal Bounty" }),
+},
+-- Unbound Avatar: more Elemental Damage while Unbound
+["ailment_bearer_elemental_damage_+%_final"] = {
+	mod("ElementalDamage", "MORE", nil, 0, 0, { type = "Condition", var = "Unbound" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Unbound Avatar" }),
+},
+-- Summon Infernal Hound
+["number_of_infernal_familiars_allowed"] = {
+	mod("ActiveInfernalHoundLimit", "BASE", nil),
+},
 -- Display only
 ["quality_display_base_additional_arrows_is_gem"] = {
 	-- Display only

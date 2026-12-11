@@ -417,11 +417,10 @@ describe("TestAttacks", function()
 		critChance = 0.1
 		local nonCritChance = 1 - critChance
 
+		-- 1.0: "Hits have 50% less Critical Damage Bonus for each time Critical Hit chance was re-rolled"
 		local critBonusMultiplier =
 			1 * critChance
-			+ .7 * nonCritChance * critChance
-			+ .4 * nonCritChance * nonCritChance * critChance
-			+ .1 * nonCritChance * nonCritChance * nonCritChance * critChance
+			+ .5 * nonCritChance * critChance
 
 		-- When adding them as MORE mods, they get auto rounded after *100, so we need to do the same
 		critBonusMultiplier = math.floor(critBonusMultiplier * 100 + 0.5)/100
@@ -486,9 +485,7 @@ describe("TestAttacks", function()
 		local failedStageChance = (1 - critChance) ^ 2
 		local critBonusMultiplier = 2 * critChance * (
 			1
-			+ .7 * failedStageChance
-			+ .4 * failedStageChance ^ 2
-			+ .1 * failedStageChance ^ 3
+			+ .5 * failedStageChance
 		)
 		critBonusMultiplier = math.floor(critBonusMultiplier * 100 + 0.5) / 100
 

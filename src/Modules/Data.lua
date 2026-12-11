@@ -331,7 +331,8 @@ data.misc = { -- magic numbers
 	PvpNonElemental1 = 0.57,
 	PvpNonElemental2 = 90,
 	SpectreBeastDamageFixup = 1.25, -- 25% more damage server side mod added in 0.3
-	EchoLessDamage = 50, -- Echoes of your skills by clones (ancestral spirits, Shades) deal 50% less damage
+	EchoLessDamage = 50,
+	InevitableCritBonusLessPerReroll = 50, -- Echoes of your skills by clones (ancestral spirits, Shades) deal 50% less damage
 	-- Archon Buffs: base duration and the recovery period after losing one (seconds)
 	ArchonBuffBaseDuration = 10,
 	ArchonBuffBaseRecoveryPeriod = 20,

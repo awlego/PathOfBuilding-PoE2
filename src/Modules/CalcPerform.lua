@@ -1879,7 +1879,7 @@ function calcs.perform(env, skipEHP)
 			activeSkill.infoTrigger = "Saviour"
 		end
 	end
-	local purpleFlameCount = modDB:Sum("BASE", nil, "Multiplier:PurpleFlamesCount")
+	local purpleFlameCount = m_min(modDB:Sum("BASE", nil, "Multiplier:PurpleFlamesCount"), 10)
 	if purpleFlameCount > 0 and maxPurpleFlameChaosGain > 0 then
 		modDB:NewMod("DamageGainAsChaos", "BASE", maxPurpleFlameChaosGain * purpleFlameCount, "Into the Breach", { type = "GlobalEffect", effectType = "Buff", effectName = "Into the Breach" })
 	end
@@ -3981,6 +3981,11 @@ function calcs.perform(env, skipEHP)
 	-- Heightened Charges' ConsumedPowerChargeEffect and Quarterstaff's
 	-- ExtraConsumablePowerCharges are picked up live and update on gem toggles.
 	local hollowFormCharges = env.build.configTab.input["hollowFormPowerChargesConsumed"] or 0
+	-- 1.0: "You cannot gain Power Charges while using this Skill", so a channel can only consume the charges you had
+	-- when it started: at most your maximum Power Charges
+	if output.PowerChargesMax then
+		hollowFormCharges = m_min(hollowFormCharges, output.PowerChargesMax)
+	end
 	if hollowFormCharges > 0 then
 		local hollowFormSkill
 		for _, activeSkill in ipairs(env.player.activeSkillList) do
