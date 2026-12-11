@@ -2868,6 +2868,12 @@ return function(mod, flag, skill)
 ["active_skill_aftershock_damage_+%_final"] = {
 	mod("AftershockDamage", "MORE", nil)
 },
+["chance_to_aftershock_+%_per_250_ms_attack_time"] = {
+	mod("AftershockChanceIncPerQuarterSecond", "BASE", nil)
+},
+["aftershock_damage_+%_final_from_support_dual_cascade_aftershocks"] = {
+	mod("AftershockDamage", "MORE", nil)
+},
 ["slam_aftershock_chance_%"] = {
 	mod("AftershockChance", "BASE", nil)
 },
@@ -3200,6 +3206,24 @@ return function(mod, flag, skill)
 	mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", varList = { "EnduranceCharge", "FrenzyCharge", "PowerCharge" }, threshold = 1 }),
 },
 -- 1.0 active skills
+["active_skill_gain_%_of_damage_as_extra_chaos_per_curse_on_target"] = {
+	mod("DamageGainAsChaos", "BASE", nil, 0, 0, { type = "Multiplier", var = "CurseOnEnemy" }),
+},
+["crushing_earth_max_stages"] = {
+	mod("Multiplier:CrushingEarthMaxStages", "BASE", nil),
+},
+["crushing_earth_damage_+%_final_per_stage"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+},
+["crushing_earth_area_of_effect_+%_final_per_stage"] = {
+	mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", var = "CrushingEarthStage" }),
+},
+["plunging_blade_damage_+%_final_at_max_charge"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "BladePlungeMaxCharge" }),
+},
+["active_skill_damage_+%_final_if_detonated_by_detonator"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "DetonatedByDetonator" }),
+},
 ["damage_+%_final_per_sacrificial_flame_stack"] = {
 	mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SacrificialFlame" }),
 },

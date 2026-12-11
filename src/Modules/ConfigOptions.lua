@@ -458,6 +458,14 @@ local configSettings = {
 		-- Multiplier:ConsumedPowerChargeEffect (Heightened Charges) here would use stale
 		-- activeSkillList state from the previous calc, which doesn't update on gem toggles.
 	end },
+	{ label = "Blade Plunge:", ifSkill = "Blade Plunge" },
+	{ var = "bladePlungePrimed", type = "check", label = "Buried Blades Primed?", ifSkill = "Blade Plunge", tooltip = "Channelling for an additional attack time primes the Buried Blades, making their explosions deal more damage.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:BladePlungeMaxCharge", "FLAG", true, "Config")
+	end },
+	{ label = "Stormblast Bolts:", ifSkill = "Stormblast Bolts" },
+	{ var = "stormblastBoltsDetonated", type = "check", label = "Detonated by a Detonator?", ifSkill = "Stormblast Bolts", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:DetonatedByDetonator", "FLAG", true, "Config")
+	end },
 	{ label = "Firestorm:", ifSkill = "Firestorm" },
 	{ var = "firestormFireInfused", type = "check", label = "Fire Infused?", ifSkill = "Firestorm", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:FirestormFireInfused", "FLAG", true, "Config", { type = "Condition", var = "CannotConsumeInfusion", neg = true })

@@ -1495,16 +1495,6 @@ function calcs.offence(env, actor, activeSkill)
 		modDB:NewMod("DPS", "MORE", detonateTwice, "Grenade Activate Twice")
 	end
 
-	-- Aftershocks repeat the Slam's damage in the same area; chance over 100% gives further Aftershocks
-	if activeSkill.skillTypes[SkillType.Slam] and not (activeSkill.activeEffect.statSet and activeSkill.activeEffect.statSet.label == "Aftershock") then
-		local aftershockChance = skillModList:Sum("BASE", skillCfg, "AftershockChance")
-		if aftershockChance > 0 then
-			output.AftershockChance = aftershockChance
-			output.AftershockDamageMult = calcLib.mod(skillModList, skillCfg, "AftershockDamage")
-			skillModList:NewMod("DPS", "MORE", aftershockChance * output.AftershockDamageMult, "Aftershocks")
-		end
-	end
-
 	-- Dual wield DPS multiplier
 	if skillFlags.bothWeaponAttack and skillData.doubleHitsWhenDualWielding then
 		skillModList:NewMod("DPS", "MORE", 100, "Hits with both weapons")
@@ -3721,6 +3711,33 @@ function calcs.offence(env, actor, activeSkill)
 	local useThisResist = function(cfg, damageType)
 		return not skillModList:Flag(cfg, "Ignore"..damageType.."Resistance", isElemental[damageType] and "IgnoreElementalResistances" or nil) and not enemyDB:Flag(nil, "SelfIgnore"..damageType.."Resistance")
 	end
+	-- Aftershocks repeat the Slam's damage in the same area; chance over 100% gives further Aftershocks
+	if activeSkill.skillTypes[SkillType.Slam] and not (activeSkill.activeEffect.statSet and activeSkill.activeEffect.statSet.label == "Aftershock") then
+		local baseChance = skillModList:Sum("BASE", skillCfg, "AftershockChance")
+		if baseChance > 0 then
+			-- Aftershock III, Reverberate: increased chance for every quarter second of attack time
+			local incPerQuarterSecond = skillModList:Sum("BASE", skillCfg, "AftershockChanceIncPerQuarterSecond")
+			local attackTime = globalOutput.Speed and globalOutput.Speed > 0 and 1 / globalOutput.Speed or 0
+			local inc = incPerQuarterSecond * m_floor(attackTime / 0.25 + 1e-9)
+			local aftershockChance = baseChance * (1 + inc / 100)
+			globalOutput.AftershockChance = aftershockChance
+			globalOutput.AftershockDamageMult = calcLib.mod(skillModList, skillCfg, "AftershockDamage")
+			skillModList:NewMod("DPS", "MORE", aftershockChance * globalOutput.AftershockDamageMult, "Aftershocks")
+			if globalBreakdown then
+				globalBreakdown.AftershockChance = {
+					s_format("%d%% ^8(base chance)", baseChance),
+				}
+				if inc ~= 0 then
+					t_insert(globalBreakdown.AftershockChance, s_format("x %.2f ^8(%d%% increased per 0.25s of %.2fs attack time)", 1 + inc / 100, incPerQuarterSecond, attackTime))
+				end
+				t_insert(globalBreakdown.AftershockChance, s_format("= %.1f%% ^8(expected Aftershocks per Slam: %.2f)", aftershockChance, aftershockChance / 100))
+				if globalOutput.AftershockDamageMult ~= 1 then
+					t_insert(globalBreakdown.AftershockChance, s_format("Aftershocks deal %d%% of the Slam's damage", globalOutput.AftershockDamageMult * 100))
+				end
+			end
+		end
+	end
+
 	--Calculate damage (exerts, crits, ruthless, DPS, etc)
 	for _, pass in ipairs(passList) do
 		globalOutput, globalBreakdown = output, breakdown

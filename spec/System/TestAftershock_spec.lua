@@ -30,6 +30,13 @@ describe("TestAftershock", function()
 		assert.is_true(math.abs(tree.TotalDPS / base.TotalDPS - 2.5) < 1e-6)
 	end)
 
+	it("scales Aftershock III's chance with attack time", function()
+		local support = output("Rolling Slam 20/0  1\nAftershock III 1/0  1")
+		local quarters = math.floor(1 / support.Speed / 0.25 + 1e-9)
+		assert.is_true(quarters >= 1)
+		assert.is_true(math.abs(support.AftershockChance - 15 * (1 + 0.15 * quarters)) < 1e-6)
+	end)
+
 	it("does not apply to skills that are not Slams", function()
 		local strike = output("Mace Strike 20/0  1", "150% Surpassing chance for Slam Skills you use yourself to cause an Aftershock")
 		assert.is_nil(strike.AftershockChance)
