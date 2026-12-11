@@ -3200,6 +3200,9 @@ return function(mod, flag, skill)
 	mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", varList = { "EnduranceCharge", "FrenzyCharge", "PowerCharge" }, threshold = 1 }),
 },
 -- 1.0 active skills
+["damage_+%_final_per_sacrificial_flame_stack"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SacrificialFlame" }),
+},
 ["active_skill_hidden_minion_damage_+%_final"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil) }),
 },

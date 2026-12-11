@@ -1391,6 +1391,9 @@ Huge sets the radius to 11.
 	{ var = "conditionInStealth", type = "check", label = "Are you in Stealth?", ifCond = "InStealth", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:InStealth", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "conditionOpeningBlow", type = "check", label = "Are your Hits Opening Blows?", ifCond = "OpeningBlow", tooltip = "An Opening Blow is a Hit against an enemy that is on Full Life,\nor above your Opening Blow Threshold if you have one.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:OpeningBlow", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionAmbushing", type = "check", label = "Are you Ambushing?", ifCond = "Ambushing", tooltip = "An Ambush is an Attack made from Stealth.\nThis applies modifiers to Ambushing Skills to your Skills.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Ambushing", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
@@ -1399,6 +1402,9 @@ Huge sets the radius to 11.
 	end },
 	{ var = "conditionParrying", type = "check", label = "Are you Parrying?", ifCond = "Parrying", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Parrying", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "multiplierSacrificialFlame", type = "count", label = "# of Sacrificial Flames:", ifMult = "SacrificialFlame", tooltip = "Sacrificial Flames are gained by using Infernal Step.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:SacrificialFlame", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "multiplierBuriedBladeInPresence", type = "count", label = "# of Buried Blades in your Presence:", ifMult = "BuriedBladeInPresence", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:BuriedBladeInPresence", "BASE", val, "Config", { type = "Condition", var = "Combat" })

@@ -8480,8 +8480,7 @@ c["Gain 11% of Fire damage as Extra Physical damage"]={{[1]={flags=0,keywordFlag
 c["Gain 11% of Lightning damage as Extra Physical damage"]={{[1]={flags=0,keywordFlags=0,name="LightningDamageGainAsPhysical",type="BASE",value=11}},nil}
 c["Gain 12% of Damage as Extra Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsCold",type="BASE",value=12}},nil}
 c["Gain 12% of Damage as Extra Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=12}},nil}
-c["Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=12}},"   per Sacrificial Flame "}
-c["Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=12}},"   per Sacrificial Flame Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame "}
+c["Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame"]={{[1]={[1]={type="Multiplier",var="SacrificialFlame"},flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=12}},nil}
 c["Gain 12% of Damage as Extra Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsLightning",type="BASE",value=12}},nil}
 c["Gain 12% of Physical Damage as Extra Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamageGainAsFire",type="BASE",value=12}},nil}
 c["Gain 13 Darkness when you enter Stealth"]={{}," Darkness when you enter Stealth "}
@@ -10003,8 +10002,8 @@ c["Offering Skills have 20% increased Duration"]={{[1]={[1]={skillType=147,type=
 c["Offering Skills have 25% increased Buff effect"]={{[1]={[1]={skillType=147,type="SkillType"},flags=0,keywordFlags=0,name="BuffEffect",type="INC",value=25}},nil}
 c["Offering Skills have 27% increased Buff effect"]={{[1]={[1]={skillType=147,type="SkillType"},flags=0,keywordFlags=0,name="BuffEffect",type="INC",value=27}},nil}
 c["Offering Skills have 30% increased Buff effect"]={{[1]={[1]={skillType=147,type="SkillType"},flags=0,keywordFlags=0,name="BuffEffect",type="INC",value=30}},nil}
-end)();(function()
 c["Offering Skills have 30% increased Duration"]={{[1]={[1]={skillType=147,type="SkillType"},flags=0,keywordFlags=0,name="Duration",type="INC",value=30}},nil}
+end)();(function()
 c["Offering Skills have 30% reduced Duration"]={{[1]={[1]={skillType=147,type="SkillType"},flags=0,keywordFlags=0,name="Duration",type="INC",value=-30}},nil}
 c["Offerings cannot be damaged if they have been created Recently"]={nil,"Offerings cannot be damaged if they have been created Recently "}
 c["Offerings created by Culling Enemies have 1% increased Effect per Power of Culled Enemy"]={{[1]={flags=0,keywordFlags=0,name="UnwillingOffering",type="FLAG",value=true},[2]={[1]={skillNameList={[1]="Bone Offering",[2]="Pain Offering",[3]="Soul Offering"},type="SkillName"},flags=0,keywordFlags=0,name="ExtraSkillMod",type="LIST",value={mod={[1]={limit=20,type="Multiplier",var="UnwillingOfferingPower"},flags=0,keywordFlags=0,name="BuffEffect",type="INC",value=1}}}},nil}
@@ -10029,11 +10028,11 @@ c["Only affects Passives in Small Ring"]={{[1]={flags=0,keywordFlags=0,name="Jew
 c["Only affects Passives in Very Large Ring"]={{[1]={flags=0,keywordFlags=0,name="JewelData",type="LIST",value={key="radiusIndex",value=11}}},nil}
 c["Only affects Passives in Very Small Ring"]={{[1]={flags=0,keywordFlags=0,name="JewelData",type="LIST",value={key="radiusIndex",value=5}}},nil}
 c["Onslaught"]={{[1]={flags=0,keywordFlags=0,name="Condition:Onslaught",type="FLAG",value=true}},nil}
-c["Opening Blows deal 24% increased Damage"]={nil,"Opening Blows deal 24% increased Damage "}
-c["Opening Blows deal 50% increased Damage"]={nil,"Opening Blows deal 50% increased Damage "}
-c["Opening Blows deal 60% increased Damage"]={nil,"Opening Blows deal 60% increased Damage "}
-c["Opening Blows have 30% increased Critical Damage Bonus"]={nil,"Opening Blows have 30% increased Critical Damage Bonus "}
-c["Opening Blows have 45% increased Critical Damage Bonus"]={nil,"Opening Blows have 45% increased Critical Damage Bonus "}
+c["Opening Blows deal 24% increased Damage"]={{[1]={[1]={type="Condition",var="OpeningBlow"},flags=0,keywordFlags=0,name="Damage",type="INC",value=24}},nil}
+c["Opening Blows deal 50% increased Damage"]={{[1]={[1]={type="Condition",var="OpeningBlow"},flags=0,keywordFlags=0,name="Damage",type="INC",value=50}},nil}
+c["Opening Blows deal 60% increased Damage"]={{[1]={[1]={type="Condition",var="OpeningBlow"},flags=0,keywordFlags=0,name="Damage",type="INC",value=60}},nil}
+c["Opening Blows have 30% increased Critical Damage Bonus"]={{[1]={[1]={type="Condition",var="OpeningBlow"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=30}},nil}
+c["Opening Blows have 45% increased Critical Damage Bonus"]={{[1]={[1]={type="Condition",var="OpeningBlow"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=45}},nil}
 c["Orb Skills have +1 to Limit"]={{[1]={[1]={skillType=97,type="SkillType"},flags=0,keywordFlags=0,name="AdditionalCooldownUses",type="BASE",value="1"}},nil}
 c["Other Modifiers to Movement Speed except for Sprinting do not apply"]={nil,"Other Modifiers to Movement Speed except for Sprinting do not apply "}
 c["Other Modifiers to Movement Speed except for Sprinting do not apply Increases Movement Speed by 25%, plus 1% per 600 Evasion Rating, up to a maximum of 75%"]={nil,"Other Modifiers to Movement Speed except for Sprinting do not apply Increases Movement Speed by 25%, plus 1% per 600 Evasion Rating, up to a maximum of 75% "}
