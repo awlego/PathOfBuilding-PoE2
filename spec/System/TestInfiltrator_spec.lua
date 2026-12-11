@@ -138,6 +138,57 @@ describe("TestInfiltrator", function()
 		end
 	end)
 
+	it("calculates the Cluster Trap + Maligaro's Extraction Impale rotation", function()
+		build.characterLevel = 90
+		build.characterLevelAutoMode = false
+		local spec = selectInfiltrator()
+		alloc(spec, "The Grand Heist")
+		alloc(spec, "Maligaro's Perfection")
+		-- traps need a trap weapon
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nBladed Trap\nQuality: 0")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Cluster Trap 20/0  1")
+		runCallback("OnFrame")
+		local trapGroup, maligaroIndex
+		for index, group in ipairs(build.skillsTab.socketGroupList) do
+			if group.displayLabel == "Maligaro's Extraction" then
+				maligaroIndex = index
+			elseif group.displayLabel == "Cluster Trap" then
+				trapGroup = group
+			end
+		end
+		assert.is_not_nil(maligaroIndex)
+		assert.is_not_nil(trapGroup)
+		build.mainSocketGroup = maligaroIndex
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local output = build.calcsTab.mainOutput
+		assert.is_true(output.ImpaleRotationImpaleDPS > 0)
+		assert.is_true(output.ImpaleRotationSourceDPS > 0)
+		assert.is_true(output.ImpaleRotationChannelPercent > 0 and output.ImpaleRotationChannelPercent < 100)
+		assert.are.near(output.ImpaleRotationSourceDPS + output.ImpaleRotationImpaleDPS + output.ImpaleRotationChannelDPS, output.ImpaleRotationDPS, 0.001)
+		local oneHit = output.ImpaleRotationImpaleDPS
+
+		-- more Impaling Hits per use inflict more Impales, until Extraction can no longer keep up
+		build.configTab.input.maligaroSourceHitsPerUse = 2
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		output = build.calcsTab.mainOutput
+		if output.ImpaleRotationExtractedPercent >= 100 then
+			assert.are.near(oneHit * 2, output.ImpaleRotationImpaleDPS, 0.001)
+		else
+			assert.is_true(output.ImpaleRotationImpaleDPS > oneHit)
+		end
+
+		-- a disabled group is left out of the rotation
+		trapGroup.enabled = false
+		build.buildFlag = true
+		runCallback("OnFrame")
+		-- (the Bladed Trap's own Shrapnel Trap stays in it)
+		assert.is_true((build.calcsTab.mainOutput.ImpaleRotationSourceDPS or 0) < output.ImpaleRotationSourceDPS)
+	end)
+
 	it("applies Stolen Sight only against a Blinded enemy", function()
 		local spec = selectInfiltrator()
 		alloc(spec, "Stolen Sight")
