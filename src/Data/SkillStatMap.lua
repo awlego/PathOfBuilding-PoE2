@@ -3171,6 +3171,27 @@ return function(mod, flag, skill)
 ["hexblast_area_of_effect_+%_final_while_curse_is_50%_expired"] = {
 	mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Condition", var = "HexblastCurseHalfExpired" }),
 },
+["support_long_fuse_detonation_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["support_combo_finisher_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["support_attack_skills_elemental_damage_+%_final"] = {
+	mod("ElementalDamage", "MORE", nil, ModFlag.Attack),
+},
+["support_more_duration_skill_effect_duration_+%_final"] = {
+	mod("Duration", "MORE", nil),
+},
+["support_wall_fortress_hit_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Hit),
+},
+["support_executioner_damage_+%_final_while_on_low_life"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "LowLife" }),
+},
+["support_charge_inhibitor_damage_+%_final_if_you_have_charge"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", varList = { "EnduranceCharge", "FrenzyCharge", "PowerCharge" }, threshold = 1 }),
+},
 -- Other
 ["triggered_skill_damage_+%"] = {
 	mod("TriggeredSkillMod", "LIST", { mod = mod("Damage", "INC", nil) }),
