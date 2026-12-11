@@ -672,9 +672,8 @@ local configSettings = {
 		modList:NewMod("Multiplier:EnemyAffectedBySiphoningTrap", "BASE", val, "Config")
 		modList:NewMod("Condition:SiphoningTrapSiphoning", "FLAG", true, "Config")
 	end },
-	{ label = "Spearfield:", ifSkill = "Spearfield" },
-	{ var = "conditionOldSpear", type = "check", label = "Spear older than 0.5s?", ifSkill = "Spearfield", apply = function(val, modList, enemyModList)
-		modList:NewMod("Condition:SpearOlderThanHalfSecond", "FLAG", true, "Config")
+	{ var = "conditionHazardDestroyedEarly", type = "check", label = "Hazard destroyed early by an enemy?", ifCond = "HazardDestroyedEarly", tooltip = "Some Hazards (Spearfield's spears, Brambles) deal less damage if they are destroyed within 0.5 seconds\nby something other than you", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:HazardDestroyedEarly", "FLAG", true, "Config")
 	end },
 	{ label = "Spectral Wolf:", ifSkill = "Summon Spectral Wolf" },
 	{ var = "configSpectralWolfCount", type = "count", label = "# of Active Spectral Wolves:", ifSkill = "Summon Spectral Wolf", tooltip = "Sets the number of active Spectral Wolves.\nThe maximum number of Spectral Wolves is 10.", apply = function(val, modList, enemyModList)
@@ -741,10 +740,21 @@ local configSettings = {
 	{ var = "nearbyBleedingEnemies", type = "count", label = "# of Nearby Bleeding Enemies:", ifSkill = "Thirst for Blood", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:NearbyBleedingEnemies", "BASE", val, "Config" )
 	end },
-	{ label = "Thrill of the Kill II:", ifSkill = "Thrill of the Kill II" },
-	{ var = "thrillOfTheKillIIBuffActive", type = "check", label = "Recently Culled a Shocked Enemy?", ifSkill = "Thrill of the Kill II", tooltip = "While the buff is active (8 seconds after Culling a Shocked enemy with a Supported Skill):\n  Attacks Gain 25% of Damage as Lightning Damage\n  +40% increased chance to Shock", apply = function(val, modList, enemyModList)
-		modList:NewMod("DamageGainAsLightning", "BASE", 25, "Config", ModFlag.Attack)
-		modList:NewMod("EnemyShockChance", "INC", 40, "Config")
+	{ label = "Thrill of the Kill:", ifSkill = { "Thrill of the Kill I", "Thrill of the Kill II" } },
+	{ var = "thrillOfTheKillIIBuffActive", type = "check", label = "Recently Culled a Shocked Enemy?", ifSkill = { "Thrill of the Kill I", "Thrill of the Kill II" }, tooltip = "While the buff is active (8 seconds after Culling a Shocked or Electrocuted enemy with a Supported Skill):\n  Gain 25% of Damage as extra Lightning Damage\n  Thrill of the Kill II also grants 40% increased chance to Shock", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:ThrillOfTheKillActive", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ label = "Practical Magic:", ifSkill = { "Practical Magic", "Practical Magic II" } },
+	{ var = "practicalMagicHeavyStunRecently", type = "check", label = "Heavy Stunned an enemy in the past 8s?", ifSkill = { "Practical Magic", "Practical Magic II" }, tooltip = "Heavy Stunning an enemy with the Supported Skill grants more Spell Damage for 8 seconds.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:HeavyStunnedEnemyRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ label = "Culling Strike II:", ifSkill = "Culling Strike II" },
+	{ var = "conditionCulledInPast20Seconds", type = "check", label = "Culled an enemy in the past 20s?", ifSkill = "Culling Strike II", tooltip = "Culling with the Supported Skill grants increased Culling Strike Threshold for 20 seconds.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:CulledInPast20Seconds", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ label = "Adhesive Grenades II:", ifSkill = "Adhesive Grenades II" },
+	{ var = "multiplierGrenadeStationarySeconds", type = "count", label = "Seconds Grenades were stationary:", ifSkill = "Adhesive Grenades II", tooltip = "Grenades from the Supported Skill deal more Damage for each second they have been stationary, up to a maximum.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:GrenadeStationarySeconds", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
 	{ label = "Tornado Shot:", ifSkill = "Tornado Shot" },
 	{ var = "tornadoShotSecondaryHitChance", type = "count", label = "% chance for second proj to hit:", tooltip = "Override to the percent chance for the secondary projectiles to hit, default of 60% or 80% with helm enchant. (20% per secondary projectile)", ifSkill = "Tornado Shot", apply = function(val, modList, enemyModList)
@@ -1901,10 +1911,10 @@ Huge sets the radius to 11.
 	{ var = "skillPierceCount", type = "count", label = "# of times Skill has Pierced:", ifStat = "PiercedCount", ifFlag = "piercing", apply = function(val, modList, enemyModList)
 		modList:NewMod("PiercedCount", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
-	{ var = "multiplierBoltsReloadedPer6Seconds", type = "countAllowZero", label = "# bolts reloaded past 6 seconds", tooltip = "Override number of bolts reloaded in the past 6 seconds.\nUsed to calculate damage bonus from Fresh Clip I support.\nAssumes calculated average if no value is specified.", ifSkill = "Fresh Clip", apply = function(val, modList, enemyModList)
-		modList:NewMod("Multiplier:BoltsReloadedPastSixSeconds", "OVERRIDE", val, "Config", { type = "Condition", var = "Effective" })
+	{ var = "multiplierBoltsReloadedPer4Seconds", type = "countAllowZero", label = "# bolts reloaded past 4 seconds", tooltip = "Override number of bolts reloaded in the past 4 seconds.\nUsed to calculate damage bonus from Rapid Clip support.\nAssumes calculated average if no value is specified.", ifSkill = "Rapid Clip", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:BoltsReloadedPastFourSeconds", "OVERRIDE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
-	{ var = "multiplierBoltsReloadedPer8Seconds", type = "countAllowZero", label = "# bolts reloaded past 8 seconds", tooltip = "Override number of bolts reloaded in the past 8 seconds.\nUsed to calculate damage bonus from Fresh Clip II support.\nAssumes calculated average if no value is specified.", ifSkill = "Rapid Clip", apply = function(val, modList, enemyModList)
+	{ var = "multiplierBoltsReloadedPer8Seconds", type = "countAllowZero", label = "# bolts reloaded past 8 seconds", tooltip = "Override number of bolts reloaded in the past 8 seconds.\nUsed to calculate damage bonus from Fresh Clip support.\nAssumes calculated average if no value is specified.", ifSkill = "Fresh Clip", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:BoltsReloadedPastEightSeconds", "OVERRIDE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
 	{ var = "multiplierDifferentAmmoFired", type = "count", label = "# different Ammo Types Shot past 10s", tooltip = "Number of different Ammunition types used in tha past 10s", ifMult = "DifferentAmmoFired", defaultPlaceholderState = 1, apply = function(val, modList, enemyModList)

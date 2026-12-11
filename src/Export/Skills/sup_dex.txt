@@ -16,21 +16,11 @@ statMap = {
 
 #skill SupportAdhesiveGrenadesPlayer
 #set SupportAdhesiveGrenadesPlayer
-statMap = {
-	["support_sticky_grenade_damage_+%_final"] = {
-		mod("Damage", "MORE", nil),
-	},
-},
 #mods
 #skillEnd
 
 #skill SupportAdhesiveGrenadesPlayerTwo
 #set SupportAdhesiveGrenadesPlayerTwo
-statMap = {
-	["support_sticky_grenade_damage_+%_final"] = {
-		mod("Damage", "MORE", nil),
-	},
-},
 #mods
 #skillEnd
 
@@ -419,11 +409,6 @@ statMap = {
 
 #skill SupportCullingStrikePlayerTwo
 #set SupportCullingStrikePlayerTwo
-statMap = {
-	["support_culling_strike_vs_rare_or_unique_enemy"] = {
-		mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
-	},
-},
 #mods
 #skillEnd
 

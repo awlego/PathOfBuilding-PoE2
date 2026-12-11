@@ -23288,8 +23288,8 @@ skills["PinnacleOfPowerPlayer"] = {
 					flag("FireCanFreeze", { type = "GlobalEffect", effectType = "Buff" }), flag("FireCanShock", { type = "GlobalEffect", effectType = "Buff" }),
 					flag("LightningCanFreeze", { type = "GlobalEffect", effectType = "Buff" }), flag("LightningCanIgnite", { type = "GlobalEffect", effectType = "Buff" }),
 				},
-				["elemental_power_buff_duration_per_power_charge_ms"] = {
-					mod("Duration", "BASE", nil, 0, 0, { type = "Multiplier", var = "RemovablePowerCharge", scalar = "ConsumedPowerChargeEffect" }),
+				["elemental_power_buff_base_duration_ms"] = {
+					skill("duration", nil),
 					div = 1000,
 				},
 				["quality_stat_elemental_power_elemental_damage_+%_final_per_power_charge_is_gem"] = {

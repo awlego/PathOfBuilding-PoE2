@@ -3147,7 +3147,10 @@ return function(mod, flag, skill)
 	mod("Damage", "MORE", nil, ModFlag.Projectile, 0, { type = "Condition", var = "HitMeleeRecently" } ),
 },
 ["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds"] = {
-	mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastSixSeconds" } ),
+	mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastFourSeconds" } ),
+},
+["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastEightSeconds" } ),
 },
 ["support_crescendo_non_final_strike_attack_speed_+%"] = {
 	mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "Condition", var = "FinalStrike", neg = true }),
@@ -3159,7 +3162,57 @@ return function(mod, flag, skill)
 	mod("ElementalDamage", "MORE", nil, 0, 0, { type = "Multiplier", var = "DifferentElementalSkillUsedRecently" }),
 },
 ["support_undead_minion_damage_+%_final_per_different_persistent_undead_minion"] = {
-	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", actor = "parent", var = "PersistentMinionTypes" }) }),
+	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", actor = "parent", var = "PersistentUndeadMinionTypes" }) }),
+},
+["base_osm_duration"] = {
+	skill("duration", nil),
+	div = 1000,
+},
+["active_skill_faster_burn_%_final"] = {
+	mod("IgniteFaster", "MORE", nil),
+},
+["cannot_heavy_stun"] = {
+	mod("EnemyHeavyStunBuildup", "MORE", nil),
+	value = -100,
+},
+["non_skill_base_all_damage_%_to_gain_as_physical"] = {
+	mod("DamageGainAsPhysical", "BASE", nil),
+},
+-- "X% less damage if destroyed within 0.5 seconds by something other than you"
+["hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "HazardDestroyedEarly" }),
+},
+["pinned_enemies_have_enemy_critical_strike_chance_+%_against_self"] = {
+	mod("CritChance", "INC", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Pinned" }),
+},
+["support_apply_exposure_for_X_ms_on_freeze"] = {
+	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
+	flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
+},
+["marked_enemy_armour_break_taken_+%"] = {
+	mod("ArmourBreakPerHit", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Mark for Death" }),
+},
+["support_crazed_minions_minion_damage_+%_final_if_revived_recently"] = {
+	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "RevivedRecently" }) }),
+},
+["support_stunning_magic_grant_spell_damage_+%_final_buff_on_heavy_stunning"] = {
+	mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "Condition", var = "HeavyStunnedEnemyRecently" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Practical Magic" }),
+},
+["support_thrill_of_the_kill_buff_grant_%_added_lightning_damage"] = {
+	mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "ThrillOfTheKillActive" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Thrill of the Kill" }),
+},
+["support_thrill_of_the_kill_buff_shock_chance_+%"] = {
+	mod("EnemyShockChance", "INC", nil, 0, 0, { type = "Condition", var = "ThrillOfTheKillActive" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Thrill of the Kill" }),
+},
+["support_culling_strike_threshold_+%_on_cull_for_seconds_from_code"] = {
+	mod("CullPercent", "INC", nil, 0, 0, { type = "Condition", var = "CulledInPast20Seconds" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Culling Strike" }),
+},
+-- "Grenades deal X% more Damage for each Second they've been stationary, up to a maximum of Y%"
+["grenade_hit_damage_+%_final_per_500_ms_stopped_up_to_cap"] = {
+	mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "Multiplier", var = "GrenadeStationarySeconds", limitVar = "GrenadeStationaryDamageCap", limitTotal = true }),
+},
+["grenade_hit_damage_+%_final_per_500_ms_stopped_cap"] = {
+	mod("Multiplier:GrenadeStationaryDamageCap", "BASE", nil),
 },
 ["support_loyalty_parent_damage_takes_%_from_companion_life"] = {
 	mod("TakenFromCompanionBeforeYou", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),

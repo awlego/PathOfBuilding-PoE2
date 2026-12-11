@@ -58,11 +58,6 @@ skills["SupportAdhesiveGrenadesPlayer"] = {
 			label = "Adhesive Grenades I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_sticky_grenade_damage_+%_final"] = {
-					mod("Damage", "MORE", nil),
-				},
-			},
 			baseFlags = {
 			},
 			stats = {
@@ -91,11 +86,6 @@ skills["SupportAdhesiveGrenadesPlayerTwo"] = {
 			label = "Adhesive Grenades II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_sticky_grenade_damage_+%_final"] = {
-					mod("Damage", "MORE", nil),
-				},
-			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -2451,11 +2441,6 @@ skills["SupportCullingStrikePlayerTwo"] = {
 			label = "Culling Strike II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_culling_strike_vs_rare_or_unique_enemy"] = {
-					mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
-				},
-			},
 			baseFlags = {
 			},
 			constantStats = {

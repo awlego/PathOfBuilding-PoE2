@@ -1879,11 +1879,6 @@ skills["SupportBrutalityPlayer"] = {
 			label = "Brutality I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_brutality_physical_damage_+%_final"] = {
-					mod("PhysicalDamage", "MORE", nil),
-				},
-			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -1915,11 +1910,6 @@ skills["SupportBrutalityPlayerTwo"] = {
 			label = "Brutality II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_brutality_physical_damage_+%_final"] = {
-					mod("PhysicalDamage", "MORE", nil),
-				},
-			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -5290,11 +5280,6 @@ skills["SupportFreshClipPlayer"] = {
 			label = "Fresh Clip",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastSixSeconds" } ),
-				},
-			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -6990,11 +6975,6 @@ skills["SupportMarkForDeathPlayer"] = {
 			label = "Mark for Death I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["marked_target_%_physical_damage_taken_as_armour_break"] = {
-					flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" } ),
-				},
-			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -8144,11 +8124,6 @@ skills["SupportFreshClipPlayerTwo"] = {
 			label = "Rapid Clip",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastEightSeconds" } ),
-				},
-			},
 			baseFlags = {
 			},
 			constantStats = {

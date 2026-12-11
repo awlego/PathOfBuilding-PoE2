@@ -373,21 +373,11 @@ statMap = {
 
 #skill SupportBrutalityPlayer
 #set SupportBrutalityPlayer
-statMap = {
-	["support_brutality_physical_damage_+%_final"] = {
-		mod("PhysicalDamage", "MORE", nil),
-	},
-},
 #mods
 #skillEnd
 
 #skill SupportBrutalityPlayerTwo
 #set SupportBrutalityPlayerTwo
-statMap = {
-	["support_brutality_physical_damage_+%_final"] = {
-		mod("PhysicalDamage", "MORE", nil),
-	},
-},
 #mods
 #skillEnd
 
@@ -968,11 +958,6 @@ statMap = {
 
 #skill SupportFreshClipPlayer
 #set SupportFreshClipPlayer
-statMap = {
-	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastSixSeconds" } ),
-	},
-},
 #mods
 #skillEnd
 
@@ -1297,11 +1282,6 @@ legacy = true
 
 #skill SupportMarkForDeathPlayer
 #set SupportMarkForDeathPlayer
-statMap = {
-	["marked_target_%_physical_damage_taken_as_armour_break"] = {
-		flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" } ),
-	},
-},
 #mods
 #skillEnd
 
@@ -1524,11 +1504,6 @@ statMap = {
 
 #skill SupportFreshClipPlayerTwo
 #set SupportFreshClipPlayerTwo
-statMap = {
-	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastEightSeconds" } ),
-	},
-},
 #mods
 #skillEnd
 
