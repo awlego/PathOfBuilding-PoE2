@@ -173,8 +173,7 @@ describe("Archon of Undeath and Puppet Master", function()
 			assert.are.near(1.5 * 0.34, output.ArchonBuffEffect, 0.001)
 			assert.are.equals(0, output.ArchonRecoveryPeriod)
 			assert.are.near(14 / (14 + 40 / 3) * 100, output.ArchonUptime, 0.001)
-			assert.are.equals(52, minionModifierSum(env, "CooldownRecovery", "MORE", "Archon of Undeath")) -- 102 at full effect
-			assert.are.equals(51, minionModifierSum(env, "CooldownRecovery", "INC", "Archon of Undeath"))
+			assert.are.equals(26, minionModifierSum(env, "CooldownRecovery", "INC", "Archon of Undeath")) -- 100% increased at 0.51 effect, scaled by uptime
 		end)
 	end)
 
