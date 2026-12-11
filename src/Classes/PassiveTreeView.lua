@@ -2478,6 +2478,10 @@ end
 
 -- Checks if a node has unlockConstraint and if that node is allocated
 function PassiveTreeViewClass:checkUnlockConstraints(build, node)
+	-- "Show hidden nodes" toggle: draw and hover them regardless; allocating still needs the unlock (PassiveSpec)
+	if main.showHiddenTreeNodes then
+		return true
+	end
 	if unseenPathHover and node.unlockConstraint and node.unlockConstraint.nodes[1] == 5571 then
 		return true
 	end

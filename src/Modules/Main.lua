@@ -698,6 +698,9 @@ function main:LoadSettings(ignoreBuild)
 				if node.attrib.notSupportedModTooltips then
 					self.notSupportedModTooltips = node.attrib.notSupportedModTooltips == "true"
 				end
+				if node.attrib.showHiddenTreeNodes then
+					self.showHiddenTreeNodes = node.attrib.showHiddenTreeNodes == "true"
+				end
 				if node.attrib.invertSliderScrollDirection then
 					self.invertSliderScrollDirection = node.attrib.invertSliderScrollDirection == "true"
 				end
@@ -849,6 +852,7 @@ function main:SaveSettings()
 		migrateAugments = tostring(self.migrateAugments),
 		notSupportedModTooltips = tostring(self.notSupportedModTooltips),
 		invertSliderScrollDirection = tostring(self.invertSliderScrollDirection),
+		showHiddenTreeNodes = tostring(self.showHiddenTreeNodes or false),
 		disableDevAutoSave = tostring(self.disableDevAutoSave),
 		--showPublicBuilds = tostring(self.showPublicBuilds),
 		showFlavourText = tostring(self.showFlavourText),

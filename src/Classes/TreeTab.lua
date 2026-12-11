@@ -355,6 +355,10 @@ function TreeTabClass:TreeTab(build)
 		self.viewer.showAllSocketRadii = state
 	end)
 	self.controls.allSocketRadii.tooltipText = "Draw the chosen jewel radius around every jewel socket at once and ring the notables and keystones inside.\nHover a socket to list what its radius reaches."
+	self.controls.showHiddenNodes = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.allSocketRadii, "RIGHT" }, { 150, 0, 20 }, "^7Show hidden nodes:", function(state)
+		main.showHiddenTreeNodes = state
+	end)
+	self.controls.showHiddenNodes.tooltipText = "Always draw the passives the game hides until something unlocks them,\nsuch as the Oracle's extra nodes. They still cannot be allocated without the unlock.\nThis setting applies to every build."
 	local radiusList = { }
 	for i, rad in ipairs(self.build.data.jewelRadius) do
 		if rad.inner == 0 and i <= 4 then
@@ -381,6 +385,9 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	self.controls.predictDiff.state = self.viewer.showPredictionDiff
 	self.controls.allSocketRadii.state = self.viewer.showAllSocketRadii
 	self.controls.allSocketRadiusSelect:SelByValue(self.viewer.allSocketRadiusIndex, "index")
+	self.controls.showHiddenNodes.state = main.showHiddenTreeNodes or false
+	-- leave room for the radius dropdown when it is shown
+	self.controls.showHiddenNodes:SetAnchor("LEFT", self.controls.allSocketRadii, "RIGHT", self.viewer.showAllSocketRadii and 258 or 150, 0)
 	-- the radius toggle sits on its own when the tree has no prediction data
 	self.controls.allSocketRadii:SetAnchor("LEFT", self.build.spec.tree.predictionCoverage and self.controls.predictDiff or self.anchorPredict, "RIGHT", 150, 0)
 
