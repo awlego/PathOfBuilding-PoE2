@@ -512,8 +512,6 @@ Implicits: 1
 +(20-30) to Strength
 +(20-30) to Dexterity
 (8-12) Life Regeneration per second
-UniqueMaximumValour1
-UniqueValourAlwaysMaximum1
 ]],[[
 Irongrasp
 Vagabond Armour

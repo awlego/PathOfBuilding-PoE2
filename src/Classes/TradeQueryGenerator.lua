@@ -807,7 +807,8 @@ function TradeQueryGeneratorClass:EnumerateTimeLostAffixes(testItem)
 	for modId, mod in pairs(testItem.affixes) do
 		if testItem:GetModSpawnWeight(mod) > 0 then
 			local entry = { modId = modId, mod = mod, group = mod.group }
-			if mod.group == "JewelRadiusLargerRadius" then
+			-- The Large upgrade has its own group since 1.0 (JewelRadiusLargerRadiusTwo)
+			if mod.group:find("^JewelRadiusLargerRadius") then
 				t_insert(radiusUpgrades, entry)
 			elseif mod.type == "Prefix" then
 				t_insert(prefixes, entry)

@@ -704,12 +704,13 @@ describe("Versioned item variants", function()
 		end)
 
 		it("replaces changed base implicits while preserving unique implicits", function()
+			-- 1.0: Runeforged Warpick now keeps the Warpick implicit, so use a base pair whose implicit is still replaced
 			local item = new("Item"):Item([[
 				Rarity: Unique
 				Craft Implicit Test
-				Warpick
+				Flowing Raiment
 				Implicits: 2
-				+(5-10)% to Critical Damage Bonus
+				(40-50)% increased Mana Regeneration Rate
 				+17 to maximum Life
 			]])
 			item.implicitModLines[1].range = 0.2
@@ -723,23 +724,24 @@ describe("Versioned item variants", function()
 					if item:CheckModLineVariant(modLine) then
 						active[modLine.line] = true
 					end
-					if modLine.line == "+(5-10)% to Critical Damage Bonus" then
+					if modLine.line == "(40-50)% increased Mana Regeneration Rate" then
 						assert.equals(0.2, modLine.range)
 					end
 				end
-				assert.equals(baseId == 1 or nil, active["+(5-10)% to Critical Damage Bonus"])
-				assert.equals(baseId == 2 or nil, active["(30-40)% increased effect of Fully Broken Armour"])
+				assert.equals(baseId == 1 or nil, active["(40-50)% increased Mana Regeneration Rate"])
+				assert.equals(baseId == 2 or nil, active["(30-40)% increased Runic Ward Regeneration Rate"])
 			end
 		end)
 
 		it("does not duplicate shared implicits or augment an item twice", function()
-			local item = dbItem("The Surrender, Vaal Tower Shield")
-			for _, baseId in ipairs({ 1, 2, 3 }) do
+			-- 1.0: shields no longer have the Raise Shield implicit; Tense Crossbow shares its implicit with its runeforged base
+			local item = dbItem("Rampart Raptor, Tense Crossbow")
+			for _, baseId in ipairs({ 1, 2 }) do
 				item.selectedBase = baseId
 				item:BuildAndParseRaw()
 				local count = 0
 				for _, modLine in ipairs(item.implicitModLines) do
-					if modLine.line == "Grants Skill: Raise Shield" and item:CheckModLineVariant(modLine) then
+					if modLine.line == "(20-30)% increased Bolt Speed" and item:CheckModLineVariant(modLine) then
 						count += 1
 					end
 				end

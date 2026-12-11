@@ -3109,6 +3109,68 @@ return function(mod, flag, skill)
 ["apply_X_stacks_of_critical_weakness_on_hit_vs_enemies_on_full_life"] = {
 	flag("ApplyCriticalWeakness"),
 },
+--
+-- 1.0 support gems
+--
+["support_deceleration_projectile_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Projectile),
+},
+["support_multiple_arrows_projectile_speed_+%_final"] = {
+	mod("ProjectileSpeed", "MORE", nil),
+},
+["support_innervate_chance_to_shock_+%_final"] = {
+	mod("EnemyShockChance", "MORE", nil),
+},
+["support_clustertrap_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["support_swift_affliction_damaging_ailment_effect_+%_final"] = {
+	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Bleed),
+	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Poison),
+	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
+},
+["support_acrimony_damage_over_time_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Dot),
+},
+["support_derange_damage_over_time_+%_final"] = {
+	mod("Damage", "MORE", nil, ModFlag.Dot),
+},
+["support_decay_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["support_impending_doom_curse_duration_+%_final"] = {
+	mod("Duration", "MORE", nil),
+},
+["support_winterblast_chill_effect_+%_final"] = {
+	mod("EnemyChillMagnitude", "MORE", nil),
+},
+["support_ancestral_call_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["support_steel_infusion_elemental_damage_+%_final"] = {
+	mod("ElementalDamage", "MORE", nil),
+},
+["support_meginord_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["support_fury_hit_damage_stun_multiplier_+%_final"] = {
+	mod("EnemyHeavyStunBuildup", "MORE", nil),
+},
+["support_unstable_earth_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["support_chain_reaction_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+["skill_consume_power_charge_to_gain_critical_strike_chance_+%_final"] = {
+	mod("CritChance", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "RemovablePowerCharge", threshold = 1 }),
+},
+["hexblast_damage_+%_final_while_curse_is_50%_expired"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "HexblastCurseHalfExpired" }),
+},
+["hexblast_area_of_effect_+%_final_while_curse_is_50%_expired"] = {
+	mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Condition", var = "HexblastCurseHalfExpired" }),
+},
 -- Other
 ["triggered_skill_damage_+%"] = {
 	mod("TriggeredSkillMod", "LIST", { mod = mod("Damage", "INC", nil) }),

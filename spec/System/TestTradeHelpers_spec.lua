@@ -120,7 +120,8 @@ describe("TradeHelpers trade hash matching", function()
 			assert.equal(25, value)
 		end)
 
-		it("picks the canonical stat on a single line right to left descriptor", function()
+		-- 1.0: the trap movement speed stat was removed and no single line descriptor orders a canonical stat right to left any more
+		pending("picks the canonical stat on a single line right to left descriptor", function()
 			-- "{1}% increased Movement Speed for {0} seconds on Throwing a Trap"
 			local ids, value = tradeHelpers.findTradeHash("15% increased Movement Speed for 9 seconds on Throwing a Trap")
 			assert.is_truthy(isValueInArray(ids,

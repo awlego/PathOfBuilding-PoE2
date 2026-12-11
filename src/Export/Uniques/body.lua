@@ -482,8 +482,6 @@ UniqueLocalIncreasedArmourAndEvasion29
 UniqueStrength20
 UniqueDexterity37
 UniqueLifeRegeneration19
-UniqueMaximumValour1
-UniqueValourAlwaysMaximum1
 ]],[[
 Irongrasp
 Vagabond Armour

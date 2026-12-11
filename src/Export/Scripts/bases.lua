@@ -7,6 +7,7 @@ local s_format = string.format
 
 local directiveTable = { }
 local bases = { All = { } }
+local bestPlainBase = { }
 -- Each base Id is written once. Explicit #base directives take precedence over #baseMatch
 local emittedIds = {}
 local explicitIds = {}
@@ -201,6 +202,13 @@ directiveTable.base = function(state, args, out)
 				implicitLine = "{variant:" .. index .. "}" .. implicitLine
 			end
 			table.insert(implicitLines, implicitLine)
+		end
+	end
+	if not inherentSkillType then
+		-- 1.0 no longer lists the skill a shield grants in ItemInherentSkills
+		local classSkill = baseItemType.ItemClass.Id == "Buckler" and "Parry" or state.type == "Shield" and "Raise Shield"
+		if classSkill then
+			table.insert(implicitLines, "Grants Skill: " .. classSkill)
 		end
 	end
 	if #variantList > 0 then
@@ -409,6 +417,13 @@ directiveTable.base = function(state, args, out)
 		if not bases[state.type][subtype] or itemValueSum > bases[state.type][subtype][2] then
 			bases[state.type][subtype] = { displayName, itemValueSum }
 		end
+		-- Best base that is not Runeforged, tracked on its own as it need not be the one the best Runeforged base was made from
+		if not displayName:match("^Runeforged ") then
+			bestPlainBase[state.type] = bestPlainBase[state.type] or { }
+			if not bestPlainBase[state.type][subtype] or itemValueSum >= bestPlainBase[state.type][subtype][2] then -- on a tie the later (higher level) base wins
+				bestPlainBase[state.type][subtype] = { displayName, itemValueSum }
+			end
+		end
 		bases["All"][displayName] = { state.type, state.subType }
 	end
 end
@@ -467,6 +482,10 @@ directiveTable.setBestBase = function(state, args, out)
 	local base = bases[baseClass][baseSubType][1]
 	-- Runeforged bases win on raw defences because of their Ward, so also offer the base they were forged from
 	local originalBase = base:match("^Runeforged (.+)")
+	local plain = bestPlainBase[baseClass] and bestPlainBase[baseClass][baseSubType]
+	if originalBase and plain then
+		originalBase = plain[1]
+	end
 	if originalBase and bases["All"][originalBase] then
 		writeBestBase(out, itemName, originalBase, values)
 	end

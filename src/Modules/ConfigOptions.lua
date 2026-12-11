@@ -458,6 +458,10 @@ local configSettings = {
 		-- Multiplier:ConsumedPowerChargeEffect (Heightened Charges) here would use stale
 		-- activeSkillList state from the previous calc, which doesn't update on gem toggles.
 	end },
+	{ label = "Hexblast:", ifSkill = "Hexblast" },
+	{ var = "hexblastCurseHalfExpired", type = "check", label = "Curse at least half expired?", ifSkill = "Hexblast", tooltip = "Hexblast explosions are larger and deal more damage when detonating a Curse\nfor which at least half of the duration has expired.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:HexblastCurseHalfExpired", "FLAG", true, "Config")
+	end },
 	{ label = "Ice Nova:", ifSkill = "Ice Nova of Frostbolts" },
 	{ var = "iceNovaCastOnFrostbolt", type = "check", label = "Cast on Frostbolt?", ifSkill = "Ice Nova of Frostbolts", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:CastOnFrostbolt", "FLAG", true, "Config", { type = "SkillName", skillName = "Ice Nova of Frostbolts" })

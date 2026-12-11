@@ -989,7 +989,7 @@ Ruby]])
 			end)
 
 			it("restricts augments that cannot be socketed in unique items", function()
-				local item = new("Item"):Item("Rarity: UNIQUE\nTest Unique\nSlayer Armour\nSockets: S")
+				local item = new("Item"):Item("Rarity: UNIQUE\nTest Unique\nOverclad Armour\nSockets: S")
 				local validRunes = { }
 				for _, rune in ipairs(build.itemsTab:GetValidRunesForItem(item)) do
 					validRunes[rune.name] = true
@@ -1096,7 +1096,7 @@ Ruby]])
 					Item Level: 86
 					--------
 					+83 to Spirit (rune)
-					Idols socketed in this item gain the benefits of their Bonded modifiers (rune)
+					Other Idols socketed in this item gain the benefits of their Bonded modifiers (rune)
 					-1 to Spirit per 2 Levels (rune)
 					Bonded: +8% to Quality of all Skills (rune)
 					--------
@@ -1365,12 +1365,13 @@ Ruby]])
 		end)
 
 		it("groups runes that share a named augment limit", function()
-			selectRune("Helmet Rune #1", "Legacy of Elevore")
-			selectRune("Body Armour Rune #1", "Legacy of Bramblejack")
+			-- 1.0: Aldur's Legacy runes are socket-bound and can no longer go in tattoo slots; use the Emergent augments' shared limit
+			selectRune("Helmet Rune #1", "Emergent Vigour")
+			selectRune("Body Armour Rune #1", "Emergent Possibility")
 
 			local warnings = build.controls.warnings.lines
 			assert.is_not_nil(warnings)
-			assert.equal("You are exceeding augment limit with: Legacy of Bramblejack, Legacy of Elevore", warnings[1])
+			assert.equal("You are exceeding augment limit with: Emergent Possibility, Emergent Vigour", warnings[1])
 		end)
 
 		it("does not group unrelated individually limited runes", function()

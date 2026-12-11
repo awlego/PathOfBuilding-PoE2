@@ -177,7 +177,7 @@ Prefix: IncreasedLife6
 -- Body Armour
 [[
 Armour Chest
-Conqueror Plate
+Abyssal Cuirass
 Crafted: true
 Prefix: LocalIncreasedPhysicalDamageReductionRating5
 Prefix: LocalIncreasedPhysicalDamageReductionRatingPercent5
@@ -233,7 +233,7 @@ Prefix: LocalIncreasedArmourAndEvasion5
 Prefix: IncreasedLife9
 ]],[[
 Armour/Energy Shield Chest
-Wolfskin Mantle
+Zenith Vestments
 Crafted: true
 Prefix: LocalBaseArmourAndEnergyShield5
 Prefix: LocalIncreasedArmourAndEnergyShield5
@@ -247,7 +247,7 @@ Prefix: LocalIncreasedArmourAndEnergyShield5
 Prefix: IncreasedLife9
 ]],[[
 Evasion/Energy Shield Chest
-Sleek Jacket
+Assassin Garb
 Crafted: true
 Prefix: LocalBaseEvasionRatingAndEnergyShield5_
 Prefix: LocalIncreasedEvasionAndEnergyShield5_
