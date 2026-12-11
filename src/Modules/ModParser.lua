@@ -1909,8 +1909,9 @@ local modTagList = {
 	["during any mana flask effect"] = { tag = { type = "Condition", var = "UsingManaFlask" } },
 	["during effect of any life flask"] = { tag = { type = "Condition", var = "UsingLifeFlask" } },
 	["during any life flask effect"] = { tag = { type = "Condition", var = "UsingLifeFlask" } },
-	["if you've used a life flask in the past 10 seconds"] = { tag = { type = "Condition", var = "UsingLifeFlask" } },
-	["if you've used a mana flask in the past 10 seconds"] = { tag = { type = "Condition", var = "UsingManaFlask" } },
+	["if you[' ]h?a?ve used a life flask in the past %d+ seconds"] = { tag = { type = "Condition", var = "UsingLifeFlask" } },
+	["if you[' ]h?a?ve used a mana flask in the past %d+ seconds"] = { tag = { type = "Condition", var = "UsingManaFlask" } },
+	["if you[' ]h?a?ve used a flask in the past %d+ seconds"] = { tag = { type = "Condition", var = "UsingFlask" } },
 	["if you've used a mana flask recently"] = { tag = { type = "Condition", var = "UsingManaFlask" } },
 	["if you've used a mana flask in the past 8 seconds"] = { tag = { type = "Condition", var = "UsingManaFlask" } },
 	["while you have no life flask uses left"] = { tag = { type = "Condition", var = "NoLifeFlaskUsesLeft" } },
@@ -5731,6 +5732,9 @@ local specialModList = {
 		return thresholdFromEnergyShield(firstToUpper(statType) .. "Threshold", num)
 	end,
 	["gain additional (%a+) threshold equal to (%d+)%% of maximum energy shield"] = function(_, statType, num)
+		return thresholdFromEnergyShield(firstToUpper(statType) .. "Threshold", num)
+	end,
+	["add (%d+)%% of maximum energy shield to your (%a+) threshold"] = function(num, _, statType)
 		return thresholdFromEnergyShield(firstToUpper(statType) .. "Threshold", num)
 	end,
 	["(%d+)%% increased maximum life, mana and energy shield"] = function(num) return {

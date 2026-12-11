@@ -11,7 +11,7 @@ liveTargetVersion = "0_1"
 treeVersionList = { "0_1", "0_2", "0_3", "0_4", "0_5", "1_0" }
 --- Always points to the latest skill tree version.
 latestTreeVersion = treeVersionList[#treeVersionList]
----Tree version of the live game. Character import uses it, since latestTreeVersion is the predicted 1.0 tree on this branch.
+---Tree version of the live game. Character import uses it, since 1.0 is not live yet; set it to "1_0" at launch.
 liveTreeVersion = "0_5"
 ---Tree version where multiple skill trees per build were introduced to PoBC.
 defaultTreeVersion = treeVersionList[1]
@@ -38,10 +38,9 @@ treeVersions = {
 		display = "0_5",
 		num = 0.5,
 	},
-	-- Predicted 1.0 tree built from ExileCon 2026 footage (src/Export/Predictions); reuses the 0_5 images.
+	-- The real 1.0 tree, from GGG's published tree JSON (src/Export/Launch/ggg_json_to_tree.py)
 	["1_0"] = {
-		display = "1_0 (predicted)",
+		display = "1_0",
 		num = 1.0,
-		assetsFrom = "0_5",
 	},
 }
