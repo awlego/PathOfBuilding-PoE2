@@ -54,6 +54,8 @@ local function calcMaligaroRotation(env)
 	local busy = 0
 	local impalesPerSec = 0
 	local impaleDamagePerSec = 0
+	local spectralChaosPerSec = 0
+	local spectralExplosionPerSec = 0
 	local sourceDPS = 0
 	for _, activeSkill in ipairs(env.player.activeSkillList) do
 		if activeSkill ~= mainSkill and activeSkill.socketGroup and activeSkill.socketGroup.enabled ~= false
@@ -77,11 +79,15 @@ local function calcMaligaroRotation(env)
 					dps = out.TotalDPS or 0,
 					impalesPerUse = impalesPerUse,
 					perImpale = out.ImpalePerStackDamage,
+					spectralChaos = out.ImpaleSpectralChaosPerStack or 0,
+					spectralExplosion = out.ImpaleSpectralExplosionPerStack or 0,
 				}
 				t_insert(sources, source)
 				busy = busy + source.rate * useTime
 				impalesPerSec = impalesPerSec + source.rate * impalesPerUse
 				impaleDamagePerSec = impaleDamagePerSec + source.rate * impalesPerUse * source.perImpale
+				spectralChaosPerSec = spectralChaosPerSec + source.rate * impalesPerUse * source.spectralChaos
+				spectralExplosionPerSec = spectralExplosionPerSec + source.rate * impalesPerUse * source.spectralExplosion
 				sourceDPS = sourceDPS + source.dps
 			end
 		end
@@ -93,8 +99,21 @@ local function calcMaligaroRotation(env)
 	local extractPerHit = mainSkill.skillData.impalesExtractedPerHit or 1
 	local extractCapacity = channelFraction * (output.Speed or 0) * (output.HitChance or 100) / 100 * extractPerHit
 	local extractedFraction = impalesPerSec > 0 and m_min(1, extractCapacity / impalesPerSec) or 0
+	-- Target: Maligaro's Workshop: the Chaos area damage of Extracting Spectral Impales (the explosion, and the Chaos added to
+	-- this Area Extraction's Hits) inflicts Neurotoxin. With the "Average uptime" config its 20% increased Chaos damage
+	-- taken is weighted by uptime on the added Chaos (the explosion is unscalable); "Always" is already in the enemy's mods
+	local neurotoxinBonus = 0
+	if env.modDB:Flag(nil, "ImpaleExtractionInflictsNeurotoxin") and spectralExplosionPerSec > 0 then
+		local areaChaos = mainSkill.skillTypes[SkillType.Area] and spectralChaosPerSec or 0
+		calcs.neurotoxin(env, output, breakdown, (spectralExplosionPerSec + areaChaos) * extractedFraction)
+		if (env.configInput.enemyNeurotoxin or "AVERAGE") == "AVERAGE" then
+			local takenInc = env.enemyDB:Sum("INC", nil, "DamageTaken", "ChaosDamageTaken")
+			neurotoxinBonus = spectralChaosPerSec * extractedFraction * data.misc.NeurotoxinChaosDamageTakenInc * output.NeurotoxinUptime / 100 / m_max(100 + takenInc, 1)
+		end
+	end
 	output.ImpaleRotationSourceDPS = sourceDPS
-	output.ImpaleRotationImpaleDPS = impaleDamagePerSec * extractedFraction
+	output.ImpaleRotationNeurotoxinDPS = neurotoxinBonus
+	output.ImpaleRotationImpaleDPS = impaleDamagePerSec * extractedFraction + neurotoxinBonus
 	output.ImpaleRotationChannelDPS = (output.TotalDPS or 0) * channelFraction
 	output.ImpaleRotationChannelPercent = channelFraction * 100
 	output.ImpaleRotationExtractedPercent = extractedFraction * 100
@@ -108,6 +127,9 @@ local function calcMaligaroRotation(env)
 		t_insert(lines, s_format("%.1f ^8(DPS of the skills that Impale)", sourceDPS))
 		t_insert(lines, s_format("+ %.1f ^8(Impale damage per second inflicted)", impaleDamagePerSec))
 		t_insert(lines, s_format("    x %.1f%% ^8(Extracted: %.2f Impales/s inflicted, %.2f/s Extraction capacity)", extractedFraction * 100, impalesPerSec, extractCapacity))
+		if neurotoxinBonus > 0 then
+			t_insert(lines, s_format("    + %.1f ^8(Neurotoxin: 20%% increased Chaos damage taken x %.1f%% uptime, on the Spectral Impales' Chaos)", neurotoxinBonus, output.NeurotoxinUptime))
+		end
 		t_insert(lines, s_format("+ %.1f ^8(Maligaro's Extraction DPS)", output.TotalDPS or 0))
 		t_insert(lines, s_format("    x %.1f%% ^8(time spent Channelling)", channelFraction * 100))
 		t_insert(lines, s_format("= %.1f ^8(rotation DPS)", output.ImpaleRotationDPS))
