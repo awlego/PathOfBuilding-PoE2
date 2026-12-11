@@ -1098,6 +1098,10 @@ return function(mod, flag, skill)
 ["base_penetrate_elemental_resistances_%"] = {
 	mod("ElementalPenetration", "BASE", nil),
 },
+["empowered_skills_treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"] = { -- 1.0 name; the description does not limit it to Empowered Skills
+	mod("HitsInvertEleResChance", "CHANCE", nil),
+	div = 100,
+},
 ["treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"] = {
 	mod("HitsInvertEleResChance", "CHANCE", nil),
 	div = 100,

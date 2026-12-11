@@ -1152,6 +1152,7 @@ for _, gemIds in pairs(gemsByName) do
 					local other = data.skills[data.gems[otherId].grantedEffectId]
 					if otherId ~= gemId and #otherShortId < #shortId and shortId:sub(1, #otherShortId) == otherShortId and (other and other.support) == isSupport then
 						gem.shadowedName = true
+						gem.weaponVariant = true
 						break
 					end
 					-- A skill that is not a real gem (Tier 0, such as the Unleash buff) hides behind a real one
