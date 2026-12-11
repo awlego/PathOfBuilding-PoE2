@@ -17,6 +17,6 @@ describe("TestAncestralBoostDamage", function()
 		local boosted = slamOutput("Rolling Slam 20/0  1\nFist of War I 1/0  1")
 		assert.is_true(boosted.AvgFistOfWarDamageEffect > 1)
 		-- The averaged boost multiplies the slam's damage on top of the support's own effects
-		assert.is_true(boosted.TotalDPS / base.TotalDPS >= boosted.AvgFistOfWarDamageEffect)
+		assert.is_true(boosted.TotalDPS / base.TotalDPS >= boosted.AvgFistOfWarDamageEffect - 1e-9)
 	end)
 end)

@@ -29,44 +29,59 @@ describe("TestAilments", function()
 		assert.are.equals(1.1, build.calcsTab.mainOutput.PoisonEffMult)
 	end)
 
+	-- 1.0 removed Flameblast's cooldown and no Fire Spell has a long one, so give it back its 0.5 cooldown
+	-- to have a skill that cannot keep its own Ignite up
+	local function withFlameblastCooldown(fn)
+		local level = data.skills["FlameblastPlayer"].levels[20]
+		local cooldown, storedUses = level.cooldown, level.storedUses
+		level.cooldown, level.storedUses = 10, 1
+		local ok, err = pcall(fn)
+		level.cooldown, level.storedUses = cooldown, storedUses
+		assert(ok, err)
+	end
+
 	it("treats a sustained ignite as permanently applied", function()
-		-- Flameblast's 10 second cooldown only keeps a 4 second ignite up 40% of the time
-		build.skillsTab:PasteSocketGroup("Flameblast 20/0  1\n")
-		runCallback("OnFrame")
+		withFlameblastCooldown(function()
+			-- Flameblast's 10 second cooldown only keeps a 4 second ignite up 40% of the time
+			build.skillsTab:PasteSocketGroup("Flameblast 20/0  1\n")
+			runCallback("OnFrame")
 
-		local baseIgniteDPS = build.calcsTab.mainOutput.IgniteDPS
-		assert.True(baseIgniteDPS and baseIgniteDPS > 0)
-		assert.True(build.calcsTab.mainOutput.IgniteStackPotential < 1)
+			local baseIgniteDPS = build.calcsTab.mainOutput.IgniteDPS
+			assert.True(baseIgniteDPS and baseIgniteDPS > 0)
+			assert.True(build.calcsTab.mainOutput.IgniteStackPotential < 1)
 
-		build.configTab.input.conditionSustainedIgnite = true
-		build.configTab:BuildModList()
-		runCallback("OnFrame")
+			build.configTab.input.conditionSustainedIgnite = true
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
 
-		assert.are.equals(1, build.calcsTab.mainOutput.IgniteStackPotential)
-		assert.True(build.calcsTab.mainOutput.IgniteDPS > baseIgniteDPS)
+			assert.are.equals(1, build.calcsTab.mainOutput.IgniteStackPotential)
+			assert.True(build.calcsTab.mainOutput.IgniteDPS > baseIgniteDPS)
+		end)
 	end)
 
 	it("scales a sustained ignite with faster ignites but not with ignite duration", function()
-		build.skillsTab:PasteSocketGroup("Flameblast 20/0  1\n")
-		build.configTab.input.conditionSustainedIgnite = true
-		build.configTab:BuildModList()
-		runCallback("OnFrame")
+		withFlameblastCooldown(function()
+			build.skillsTab:PasteSocketGroup("Flameblast 20/0  1\n")
+			build.configTab.input.conditionSustainedIgnite = true
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
 
-		local sustainedIgniteDPS = build.calcsTab.mainOutput.IgniteDPS
-		assert.True(sustainedIgniteDPS > 0)
+			local sustainedIgniteDPS = build.calcsTab.mainOutput.IgniteDPS
+			assert.True(sustainedIgniteDPS > 0)
 
-		build.configTab.input.customMods = "100% increased Ignite Duration on Enemies"
-		build.configTab:BuildModList()
-		runCallback("OnFrame")
+			build.configTab.input.customMods = "100% increased Ignite Duration on Enemies"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
 
-		assert.are.equals(sustainedIgniteDPS, build.calcsTab.mainOutput.IgniteDPS)
-		assert.True(build.calcsTab.mainOutput.IgniteDuration > 4)
+			assert.are.equals(sustainedIgniteDPS, build.calcsTab.mainOutput.IgniteDPS)
+			assert.True(build.calcsTab.mainOutput.IgniteDuration > 4)
 
-		build.configTab.input.customMods = "Ignites you inflict deal damage 50% faster"
-		build.configTab:BuildModList()
-		runCallback("OnFrame")
+			build.configTab.input.customMods = "Ignites you inflict deal damage 50% faster"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
 
-		assert.True(math.abs(build.calcsTab.mainOutput.IgniteDPS - sustainedIgniteDPS * 1.5) < 0.0001)
+			assert.True(math.abs(build.calcsTab.mainOutput.IgniteDPS - sustainedIgniteDPS * 1.5) < 0.0001)
+		end)
 	end)
 
 	it("uses damage after enemy resistance for the chance to Shock", function()

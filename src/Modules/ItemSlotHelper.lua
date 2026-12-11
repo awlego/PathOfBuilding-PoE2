@@ -25,7 +25,7 @@ function M.DrawViewer(itemsTab, nodeId, x, y, w, h)
 	local _, jewel = itemsTab:GetSocketAndJewelForNodeID(nodeId)
 	if jewel and jewel.jewelRadiusIndex then
 		local radData = data.jewelRadius[itemsTab.build.spec:GetJewelRadiusIndex(jewel)]
-		local ringSize = radData.outer * data.gameConstants["PassiveTreeJewelDistanceMultiplier"]
+		local ringSize = radData.outer * data.jewelDistanceMultiplier
 		viewer.zoom = math.min(viewer.zoom, itemsTab.build.spec.tree.size / (2 * ringSize) / 1.05)
 	end
 

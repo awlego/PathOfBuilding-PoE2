@@ -105,7 +105,9 @@ describe("Repeat interval skills", function()
 				lineIndex = index
 			end
 		end
-		assert.are.equals(#stats, lineIndex) -- removing the last stat keeps the level values aligned
+		assert.is_not_nil(lineIndex)
+		-- only stats without level values follow it, so removing it keeps the level values aligned
+		assert.are.same({ "returning_projectiles_cannot_trigger_mirror_nova" }, { unpack(stats, lineIndex + 1) })
 		table.remove(stats, lineIndex)
 		local ok, err = pcall(function()
 			local _, env = equipMirrorOfRefraction()

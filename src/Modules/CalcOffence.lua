@@ -3290,7 +3290,8 @@ function calcs.offence(env, actor, activeSkill)
 			end
 			if globalOutput.Cooldown then
 				output.Cooldown = globalOutput.Cooldown
-				if not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") then
+				-- A Channelled skill keeps hitting at its own speed, the cooldown only starts when the channel ends
+				if not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") and not activeSkill.skillTypes[SkillType.Channel] then
 					output.Speed = m_min(output.Speed, 1 / output.Cooldown * output.Repeats)
 				end
 			end
@@ -3395,7 +3396,7 @@ function calcs.offence(env, actor, activeSkill)
 					t_insert(breakdown.Speed, s_format("= %.2f ^8(eff. attack rate)", output.Speed))
 				end
 				-- Cooldown:
-				if output.Cooldown and (1 / output.Cooldown) < output.CastRate and not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") then
+				if output.Cooldown and (1 / output.Cooldown) < output.CastRate and not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") and not activeSkill.skillTypes[SkillType.Channel] then
 					t_insert(breakdown.Speed, s_format("\n"))
 					t_insert(breakdown.Speed, s_format("1 / %.2f ^8(skill cooldown)", output.Cooldown))
 					if output.Repeats > 1 then
@@ -6824,6 +6825,10 @@ function calcs.offence(env, actor, activeSkill)
 				s_format("^8Note: Only the highest Parry Debuff magnitude will be counted"),
 			}
 		end
+	end
+	if skillData.parryDebuffBaseMagnitude and not skillData.parryDebuffDuration then
+		-- 1.0: no longer a stat of the skill
+		skillData.parryDebuffDuration = (data.gameConstants["ParryBaseDurationMS"] or 2000) / 1000
 	end
 	if skillData.parryDebuffDuration and skillData.parryDebuffDuration > 0 then
 		local expirationMult = calcBuffExpirationMult(enemyDB, skillCfg)

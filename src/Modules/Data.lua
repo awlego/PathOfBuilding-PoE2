@@ -690,14 +690,16 @@ data.setJewelRadiiGlobally = function(treeVersion)
 		end
 	end
 	data.jewelRadius = data.jewelRadii[sMajor.."_"..sMinor]
+	-- 1.0 lowered PassiveTreeJewelDistanceMultiplier from 1.2 to 0.84, shrinking every jewel radius. Older trees keep theirs
+	data.jewelDistanceMultiplier = tMajor < 1 and 1.2 or data.gameConstants["PassiveTreeJewelDistanceMultiplier"]
 
 	local maxJewelRadius = 0
 	for _, radiusInfo in ipairs(data.jewelRadius) do
-		radiusInfo.outerSquared = radiusInfo.outer * radiusInfo.outer * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * data.gameConstants["PassiveTreeJewelDistanceMultiplier"]
-		radiusInfo.innerSquared = radiusInfo.inner * radiusInfo.inner * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * data.gameConstants["PassiveTreeJewelDistanceMultiplier"]
+		radiusInfo.outerSquared = radiusInfo.outer * radiusInfo.outer * data.jewelDistanceMultiplier * data.jewelDistanceMultiplier
+		radiusInfo.innerSquared = radiusInfo.inner * radiusInfo.inner * data.jewelDistanceMultiplier * data.jewelDistanceMultiplier
 
 		if radiusInfo.outer > maxJewelRadius then
-			maxJewelRadius = radiusInfo.outer * data.gameConstants["PassiveTreeJewelDistanceMultiplier"]
+			maxJewelRadius = radiusInfo.outer * data.jewelDistanceMultiplier
 		end
 	end
 	data.maxJewelRadius = maxJewelRadius
@@ -1129,16 +1131,36 @@ end
 local toAddGems = { }
 -- 1.0 has hidden gems for skills granted by uniques, ascendancies and other skills' triggers that share
 -- the name of a real gem (Bone Shrapnel, Crater, Herald of Ash, Leylines...). The real gem keeps the name
-local gemNameCount = { }
-for _, gem in pairs(data.gems) do
-	gem.name = sanitiseText(gem.name)
-	gemNameCount[gem.name] = (gemNameCount[gem.name] or 0) + 1
-end
+local gemsByName = { }
 for gemId, gem in pairs(data.gems) do
-	if gemNameCount[gem.name] > 1 then
-		local shortId = gemId:match("[^/]+$")
-		if shortId:match("^SkillGemUnique") or shortId:match("^SkillGemAscendancy") or shortId:match("^SkillGemTriggered") or shortId:match("^SkillGemCorpsewade") then
-			gem.shadowedName = true
+	gem.name = sanitiseText(gem.name)
+	gemsByName[gem.name] = gemsByName[gem.name] or { }
+	t_insert(gemsByName[gem.name], gemId)
+end
+for _, gemIds in pairs(gemsByName) do
+	if #gemIds > 1 then
+		for _, gemId in ipairs(gemIds) do
+			local gem = data.gems[gemId]
+			local shortId = gemId:match("[^/]+$")
+			if shortId:match("^SkillGemUnique") or shortId:match("^SkillGemAscendancy") or shortId:match("^SkillGemTriggered") or shortId:match("^SkillGemCorpsewade") then
+				gem.shadowedName = true
+			else
+				-- Weapon variants of a skill (Parry with a Sword or Dagger) hide behind the plain gem
+				local isSupport = data.skills[gem.grantedEffectId] and data.skills[gem.grantedEffectId].support
+				for _, otherId in ipairs(gemIds) do
+					local otherShortId = otherId:match("[^/]+$")
+					local other = data.skills[data.gems[otherId].grantedEffectId]
+					if otherId ~= gemId and #otherShortId < #shortId and shortId:sub(1, #otherShortId) == otherShortId and (other and other.support) == isSupport then
+						gem.shadowedName = true
+						break
+					end
+					-- A skill that is not a real gem (Tier 0, such as the Unleash buff) hides behind a real one
+					if otherId ~= gemId and (gem.Tier or 0) == 0 and (data.gems[otherId].Tier or 0) > 0 then
+						gem.shadowedName = true
+						break
+					end
+				end
+			end
 		end
 	end
 end

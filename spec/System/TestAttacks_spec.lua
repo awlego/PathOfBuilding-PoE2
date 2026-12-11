@@ -180,9 +180,9 @@ describe("TestAttacks", function()
 		runCallback("OnFrame")
 		-- Add 2 skills with 1 red, 1 blue, 1 green support each
 		-- Test against Quarterstaff Strike (skill slot 1)
-		build.skillsTab:PasteSocketGroup("Quarterstaff Strike 1/0  1\nArmour Break I 1/0  1\nShock 1/0  1\nBiting Frost I 1/0  1")
+		build.skillsTab:PasteSocketGroup("Quarterstaff Strike 1/0  1\nArmour Break 1/0  1\nShock 1/0  1\nBiting Frost I 1/0  1")
 		runCallback("OnFrame")
-		build.skillsTab:PasteSocketGroup("Falling Thunder 1/0  1\nIgnite I 1/0  1\nDaze 1/0  1\nShock Conduction 1/0  1")
+		build.skillsTab:PasteSocketGroup("Falling Thunder 1/0  1\nIgnite I 1/0  1\nDaze 1/0  1\nShock Conduction I 1/0  1")
 		runCallback("OnFrame")
 
 		build.configTab:BuildModList()
@@ -303,7 +303,7 @@ describe("TestAttacks", function()
 			{ gemId = "Metadata/Items/Gems/SkillGemPlayerDefaultSpear", level = 4, dps = 32.8 },
 			{ gemId = "Metadata/Items/Gems/SkillGemWhirlingSlash", level = 1, dps = 11.8 },
 			{ gemId = "Metadata/Items/Gems/SkillGemPlayerDefaultSpearThrow", level = 4, dps = 28.8 },
-			{ gemId = "Metadata/Items/Gems/SkillGemTwister", level = 2, dps = 17.5 },
+			{ gemId = "Metadata/Items/Gems/SkillGemTwister", level = 2, dps = 14.1 },
 		}
 		for _, skill in ipairs(skills) do
 			local group = {
@@ -539,7 +539,7 @@ describe("TestAttacks", function()
 	
 	it("correctly calculates dual wield DPS for double hits", function()
 		setupDualWieldTestConditions()
-		build.skillsTab:PasteSocketGroup("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
+		build.skillsTab:PasteSocketGroup("Boneshatter 20/0  1")
 		runCallback("OnFrame")
 		build.calcsTab:BuildOutput()
 		runCallback("OnFrame")
@@ -563,7 +563,7 @@ describe("TestAttacks", function()
 
 	it("correctly calculates dual wield crit chance for double hits", function()
 		setupDualWieldTestConditions()
-		build.skillsTab:PasteSocketGroup("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
+		build.skillsTab:PasteSocketGroup("Boneshatter 20/0  1")
 		runCallback("OnFrame")
 		build.calcsTab:BuildOutput()
 		runCallback("OnFrame")

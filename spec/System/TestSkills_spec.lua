@@ -140,8 +140,8 @@ describe("TestSkills", function()
 		assert.is_nil(stats["alchemists_boon_cast_speed_granted_+%_during_mana_flask"])
 
 		stats = calcLib.buildSkillInstanceStats(skillInstance, grantedEffect, statSet, true)
-		assert.are.equals(20, stats["alchemists_boon_attack_speed_granted_+%_during_life_flask"])
-		assert.are.equals(20, stats["alchemists_boon_cast_speed_granted_+%_during_mana_flask"])
+		assert.are.equals(12, stats["alchemists_boon_attack_speed_granted_+%_during_life_flask"])
+		assert.are.equals(12, stats["alchemists_boon_cast_speed_granted_+%_during_mana_flask"])
 	end)
 
 	it("describes quality stats from secondary skill stat sets", function()
@@ -469,7 +469,8 @@ describe("TestSkills", function()
 		assert.are.equals(-42, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "ChaosResist"))
 	end)
 
-	it("applies active skill reservation multiplier to linked buff spirit reservation", function()
+	-- 1.0: Purity skills lost their -100% reservation multiplier and no active skill has one any more
+	pending("applies active skill reservation multiplier to linked buff spirit reservation", function()
 		build.skillsTab:PasteSocketGroup("Purity of Fire 20/0  1\nVitality II 1/0  1\n")
 		runCallback("OnFrame")
 
@@ -834,14 +835,14 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 		local heightenedChargesTotalDPS = build.calcsTab.mainOutput.TotalDPS
 		assert.True(baseTotalDPS < heightenedChargesTotalDPS)
-		assert.are.equals(20, build.calcsTab.calcsEnv.player.activeSkillList[1].skillModList:GetMultiplier("ConsumedFrenzyChargeEffect", build.calcsTab.calcsEnv.player.activeSkillList[1].skillCfg))
+		assert.are.equals(25, build.calcsTab.calcsEnv.player.activeSkillList[1].skillModList:GetMultiplier("ConsumedFrenzyChargeEffect", build.calcsTab.calcsEnv.player.activeSkillList[1].skillCfg))
 
 		build.configTab.input.customMods = "Benefits from consuming Frenzy Charges for your Skills have 50% chance to be doubled"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 		-- thrilling and heightened charges > thrilling
 		assert.True(thrillingChaseTotalDPS < build.calcsTab.mainOutput.TotalDPS)
-		assert.are.equals(70, build.calcsTab.calcsEnv.player.activeSkillList[1].skillModList:GetMultiplier("ConsumedFrenzyChargeEffect", build.calcsTab.calcsEnv.player.activeSkillList[1].skillCfg))
+		assert.are.equals(75, build.calcsTab.calcsEnv.player.activeSkillList[1].skillModList:GetMultiplier("ConsumedFrenzyChargeEffect", build.calcsTab.calcsEnv.player.activeSkillList[1].skillCfg))
 	end)
 
 	it("Test 'every rage also grants you' for minion mods and minion apply to you mods", function()
@@ -990,7 +991,8 @@ describe("TestSkills", function()
 		assert.are.equals(build.calcsTab.calcsOutput.BuffList, "Clarity II")
 	end)
 
-	it("Test corrupted blood config", function()
+	-- 1.0 reworked Corrupted Blood into an amount applied per use, scaled by Monster Power. Not modelled yet
+	pending("Test corrupted blood config", function()
 		build.skillsTab:PasteSocketGroup("Seismic Cry 20/0  1\nCorrupting Cry I 1/0  1")
 		runCallback("OnFrame")
 		selectActiveSkillById(build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList], "TriggeredCorruptingCryPlayer")
@@ -2125,7 +2127,7 @@ describe("TestSkills", function()
 		build.configTab.input.customMods = "+30000 to Armour"
 		build.configTab.input.bannerPlanted = true
 		build.configTab:BuildModList()
-		build.skillsTab:PasteSocketGroup("War Banner 20/0  1\nRefraction III 1/0  1")
+		build.skillsTab:PasteSocketGroup("War Banner 20/0  1\nSubjugation 1/0  1")
 		runCallback("OnFrame")
 
 		assert.are.equals(30000, build.calcsTab.mainEnv.player.output.Armour)

@@ -698,7 +698,7 @@ describe("TestLeech", function()
 				Quality: 0
 				Adds 500 to 500 Physical Damage
 			]], "Weapon 2")
-			addSkill("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
+			addSkill("Boneshatter 20/0  1")
 			setEnemyLevel(1)
 			local output = setCustomMods("")
 
@@ -717,7 +717,7 @@ describe("TestLeech", function()
 			]]
 			equipItem(wideMace, "Weapon 1")
 			equipItem(wideMace, "Weapon 2")
-			addSkill("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
+			addSkill("Boneshatter 20/0  1")
 			setEnemyLevel(1)
 			local dualOutput = setCustomMods("")
 			local singleHandAmt = dualOutput.MainHand.LifeLeechBaseEffective * enemyLeechResMult(1)

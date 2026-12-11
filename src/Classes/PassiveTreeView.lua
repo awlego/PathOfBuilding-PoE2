@@ -1319,8 +1319,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	local function drawJewelRadius(jewel, scrX, scrY, tint, jewelSpec)
 		-- Use the spec the ring belongs to, so compared trees can differ (e.g. Baryanic Leylines)
 		local radData = build.data.jewelRadius[jewelSpec:GetJewelRadiusIndex(jewel)]
-		local outerSize = radData.outer * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale
-		local innerSize = radData.inner * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale * 1.06
+		local outerSize = radData.outer * data.jewelDistanceMultiplier * scale
+		local innerSize = radData.inner * data.jewelDistanceMultiplier * scale * 1.06
 		SetDrawColor(tint[1], tint[2], tint[3], tint[4])
 		if jewel.title == "From Nothing" then
 			-- From Nothing ring shows on the allocated Keystone
@@ -1371,8 +1371,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				local jewelSpec = jewel and spec or self.compareSpec
 				local isIncreased = effectiveJewel and jewelSpec and jewelSpec:GetJewelRadiusIndex(effectiveJewel) ~= effectiveJewel.jewelRadiusIndex
 				for _, radData in ipairs(build.data.jewelRadius) do
-					local outerSize = radData.outer * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale
-					local innerSize = radData.inner * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale
+					local outerSize = radData.outer * data.jewelDistanceMultiplier * scale
+					local innerSize = radData.inner * data.jewelDistanceMultiplier * scale
 					if isThreadOfHope then
 						-- Thread of Hope-like: draw the annulus (only radii with a non-zero inner)
 						if innerSize ~= 0 then
@@ -1411,7 +1411,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	-- Draw ring overlays for other sources of intuitive leap-like effects
 	for _, effectData in ipairs(spec.intuitiveLeapLikeNodes) do
 		local radData = build.data.jewelRadius[effectData.radiusIndex]
-		local outerSize = radData.outer * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale
+		local outerSize = radData.outer * data.jewelDistanceMultiplier * scale
 		if effectData.from == "Keystone" then
 			for keystoneName, keystoneNode in pairs(spec.tree.keystoneMap) do
 				if keystoneNode and spec.allocNodes[keystoneNode.id]

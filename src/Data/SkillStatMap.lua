@@ -338,7 +338,8 @@ return function(mod, flag, skill)
 },
 -- 1.0: the support holds the condition, the explosion itself only has skill_triggered_by_support_which_grants_it
 ["support_fan_the_flames_trigger_explosion_on_hit_vs_ignited_enemies"] = {
-	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
+	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
+	value = 100,
 },
 ["chance_to_trigger_fiery_death_on_ignited_enemy_death_%"] = {
 	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
@@ -401,6 +402,10 @@ return function(mod, flag, skill)
 	skill("triggeredBySacredWisps", true,  { type = "SkillType", skillTypeList = {SkillType.Spell, SkillType.RangedAttack}}),
 },
 ["skill_double_hits_when_dual_wielding"] = {
+	skill("doubleHitsWhenDualWielding", true),
+},
+-- 1.0 name
+["display_skill_hits_with_both_weapons_when_dual_wielding"] = {
 	skill("doubleHitsWhenDualWielding", true),
 },
 ["skill_combines_hits_when_dual_wielding"] = { -- NOTE: This is before PoE2 has "combined hit" dual wield skills, so stat will have to be updated in the future
@@ -2354,6 +2359,13 @@ return function(mod, flag, skill)
 ["off_hand_maximum_added_physical_damage_per_5_shield_evasion_rating"] = {
 	mod("PhysicalMax", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", stat = "EvasionOnWeapon 2", div = 5, }),
 },
+-- 1.0: Parry works with Bucklers and Targes, so counts both defences
+["off_hand_minimum_added_physical_damage_per_5_shield_armour_and_evasion_rating"] = {
+	mod("PhysicalMin", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", statList = { "ArmourOnWeapon 2", "EvasionOnWeapon 2" }, div = 5, }),
+},
+["off_hand_maximum_added_physical_damage_per_5_shield_armour_and_evasion_rating"] = {
+	mod("PhysicalMax", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", statList = { "ArmourOnWeapon 2", "EvasionOnWeapon 2" }, div = 5, }),
+},
 ["off_hand_minimum_added_cold_damage_per_15_shield_evasion"] = {
 	mod("ColdMin", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", stat = "EvasionOnWeapon 2", div = 15 }),
 },
@@ -3011,9 +3023,91 @@ return function(mod, flag, skill)
 	skill("parryDebuffBaseMagnitude", nil),
 	flag("CanParry"),
 },
+-- 1.0: the magnitude and duration moved to the game constants ParryBaseDamageTakenPluspercentFinalMagnitude and ParryBaseDurationMS
+["base_skill_applies_parry"] = {
+	mod("DamageTaken", "MORE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
+	skill("parryDebuffBaseMagnitude", nil),
+	flag("CanParry"),
+	value = 50,
+},
 ["base_parry_duration_ms"] = {
 	skill("parryDebuffDuration", nil),
 	div = 1000,
+},
+--
+-- 1.0 names of stats that were renamed
+--
+["active_skill_consume_enemy_freeze_to_gain_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
+},
+["base_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds"] = {
+	mod("ManaCostEfficiency", "INC", nil, 0, 0, { type = "Condition", var = "UsingManaFlask" }),
+},
+["support_uhtreds_chalice_damage_+%_final_if_used_life_flask_in_past_8_seconds"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "UsingLifeFlask" }),
+},
+["support_cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"] = {
+	mod("Speed", "INC", nil, ModFlag.Cast, 0, { type = "Multiplier", var = "NonInstantSpellCastRecently" }),
+},
+["channel_end_duration_as_%_of_use_time"] = {
+	skill("channelPercentOfAttackTime", nil),
+	div = 100,
+},
+["charge_mastery_crit_chance_+%_with_power_charges"] = {
+	mod("CritChance", "INC", nil, 0, 0, { type = "StatThreshold", stat = "PowerCharges", threshold = 1 }, { type = "GlobalEffect", effectType = "Buff", effectName = "Charge Infusion" }),
+},
+["support_medveds_felling_gain_x%_of_maximum_rage_on_melee_hit"] = {
+	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
+},
+["support_medveds_felling_attack_speed_+%_per_5_rage"] = {
+	mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "Rage", div = 5 }),
+},
+["hazard_rearm_surpassing_%_chance"] = {
+	mod("HazardRearmChance", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Hazard } ),
+},
+["skill_leylines_damage_+%_final"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "OnLeyline" }),
+},
+["skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%_final"] = {
+	mod("EnemyAilmentThreshold", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff", effectName = "Overwhelming Presence" }),
+},
+["skill_overwhelming_pressure_aura_enemy_stun_threshold_+%_final"] = {
+	mod("EnemyStunThreshold", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff", effectName = "Overwhelming Presence" }),
+},
+["added_cooldown_count_if_not_instant"] = {
+	mod("AdditionalCooldownUses", "BASE", nil, 0, 0, { type = "SkillType", skillType = SkillType.Instant, neg = true }),
+},
+["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_4_seconds"] = {
+	mod("Damage", "MORE", nil, ModFlag.Melee, 0, { type = "Condition", var = "HitProjectileRecently" } ),
+},
+["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_4_seconds"] = {
+	mod("Damage", "MORE", nil, ModFlag.Projectile, 0, { type = "Condition", var = "HitMeleeRecently" } ),
+},
+["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastSixSeconds" } ),
+},
+["support_crescendo_non_final_strike_attack_speed_+%"] = {
+	mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "Condition", var = "FinalStrike", neg = true }),
+},
+["culling_strike_vs_rare_or_unique_enemy"] = {
+	mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
+},
+["support_elemental_damage_+%_final_per_different_elemental_skill_used_in_the_past_8_seconds"] = {
+	mod("ElementalDamage", "MORE", nil, 0, 0, { type = "Multiplier", var = "DifferentElementalSkillUsedRecently" }),
+},
+["support_undead_minion_damage_+%_final_per_different_persistent_undead_minion"] = {
+	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", actor = "parent", var = "PersistentMinionTypes" }) }),
+},
+["support_loyalty_parent_damage_takes_%_from_companion_life"] = {
+	mod("TakenFromCompanionBeforeYou", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
+},
+-- 1.0 Impales a number of times on Hit instead of having a chance to. The number of Impales is not modelled
+["inflict_impale_X_times_on_hit"] = {
+	mod("ImpaleChance", "BASE", nil, 0, 0),
+	value = 100,
+},
+["apply_X_stacks_of_critical_weakness_on_hit_vs_enemies_on_full_life"] = {
+	flag("ApplyCriticalWeakness"),
 },
 -- Other
 ["triggered_skill_damage_+%"] = {
