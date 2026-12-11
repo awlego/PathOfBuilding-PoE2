@@ -1547,7 +1547,7 @@ c["10% increased Area of Effect for Skills used by Totems"]={{[1]={flags=0,keywo
 c["10% increased Area of Effect of Curses"]={{[1]={flags=0,keywordFlags=2,name="AreaOfEffect",type="INC",value=10}},nil}
 c["10% increased Armour"]={{[1]={flags=0,keywordFlags=0,name="Armour",type="INC",value=10}},nil}
 c["10% increased Armour and Evasion Rating per Summoned Totem in your Presence"]={{[1]={[1]={stat="TotemsSummoned",type="PerStat"},flags=0,keywordFlags=0,name="ArmourAndEvasion",type="INC",value=10}},nil}
-c["10% increased Armour if you've consumed an Endurance Charge in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="Armour",type="INC",value=10}},"  if you've consumed an Endurance Charge in the past 8 seconds "}
+c["10% increased Armour if you've consumed an Endurance Charge in the past 8 seconds"]={{[1]={[1]={limit=1,type="Multiplier",var="RemovableEnduranceCharge"},flags=0,keywordFlags=0,name="Armour",type="INC",value=10}},nil}
 c["10% increased Armour while Shapeshifted"]={{[1]={[1]={type="Condition",var="Shapeshifted"},flags=0,keywordFlags=0,name="Armour",type="INC",value=10}},nil}
 c["10% increased Armour, Evasion and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="Armour",type="INC",value=10},[2]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=10},[3]={flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=10}},nil}
 c["10% increased Armour, Evasion and Energy Shield while your Companion is in your Presence"]={{[1]={[1]={type="Condition",var="CompanionInPresence"},flags=0,keywordFlags=0,name="Armour",type="INC",value=10},[2]={[1]={type="Condition",var="CompanionInPresence"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=10},[3]={[1]={type="Condition",var="CompanionInPresence"},flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=10}},nil}
@@ -1556,15 +1556,14 @@ c["10% increased Attack Damage"]={{[1]={flags=1,keywordFlags=0,name="Damage",typ
 c["10% increased Attack Damage per Summoned Totem in your Presence"]={{[1]={[1]={stat="TotemsSummoned",type="PerStat"},flags=1,keywordFlags=0,name="Damage",type="INC",value=10}},nil}
 c["10% increased Attack Damage while Dual Wielding"]={{[1]={[1]={type="Condition",var="DualWielding"},flags=1,keywordFlags=0,name="Damage",type="INC",value=10}},nil}
 c["10% increased Attack Speed"]={{[1]={flags=1,keywordFlags=0,name="Speed",type="INC",value=10}},nil}
-c["10% increased Attack Speed if you've used a Flask in the past 8 seconds"]={{[1]={flags=1,keywordFlags=0,name="Speed",type="INC",value=10}},"  if you've used a Flask in the past 8 seconds "}
+c["10% increased Attack Speed if you've used a Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=1,keywordFlags=0,name="Speed",type="INC",value=10}},nil}
 c["10% increased Attack Speed with Spears"]={{[1]={flags=268435461,keywordFlags=0,name="Speed",type="INC",value=10}},nil}
 c["10% increased Bleeding Duration"]={{[1]={flags=0,keywordFlags=0,name="EnemyBleedDuration",type="INC",value=10}},nil}
 c["10% increased Blind Effect"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="BlindEffect",type="INC",value=10}}}},nil}
 c["10% increased Block chance"]={{[1]={flags=0,keywordFlags=0,name="BlockChance",type="INC",value=10}},nil}
 c["10% increased Cast Speed"]={{[1]={flags=16,keywordFlags=0,name="Speed",type="INC",value=10}},nil}
 c["10% increased Cast Speed if you've Attacked Recently"]={{[1]={[1]={type="Condition",var="AttackedRecently"},flags=16,keywordFlags=0,name="Speed",type="INC",value=10}},nil}
-c["10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds"]={{[1]={flags=16,keywordFlags=0,name="Speed",type="INC",value=10}},"  if you've used a Mana Flask in the past 8 seconds "}
-c["10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds Mana Flasks gain 0.25 charges per Second"]={{[1]={flags=16,keywordFlags=0,name="Speed",type="INC",value=10}},"  if you've used a Mana Flask in the past 8 seconds Mana Flasks gain 0.25 charges per Second "}
+c["10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingManaFlask"},flags=16,keywordFlags=0,name="Speed",type="INC",value=10}},nil}
 c["10% increased Cast Speed when on Full Life"]={{[1]={[1]={type="Condition",var="FullLife"},flags=16,keywordFlags=0,name="Speed",type="INC",value=10}},nil}
 c["10% increased Cast Speed while Chilled"]={{[1]={[1]={type="Condition",var="Chilled"},flags=16,keywordFlags=0,name="Speed",type="INC",value=10}},nil}
 c["10% increased Cast Speed while Ignited"]={{[1]={[1]={type="Condition",var="Ignited"},flags=16,keywordFlags=0,name="Speed",type="INC",value=10}},nil}
@@ -1671,7 +1670,7 @@ c["10% increased Mana Cost Efficiency"]={{[1]={flags=0,keywordFlags=0,name="Mana
 c["10% increased Mana Cost Efficiency if you have Dodge Rolled Recently"]={{[1]={flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=10}},"  if you have Dodge Rolled Recently "}
 c["10% increased Mana Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="ManaCostEfficiency",type="INC",value=10}},"  used by s "}
 c["10% increased Mana Cost of Skills"]={{[1]={flags=0,keywordFlags=0,name="ManaCost",type="INC",value=10}},nil}
-c["10% increased Mana Recovery Rate if you've used a Mana Flask in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="ManaRecoveryRate",type="INC",value=10}},"  if you've used a Mana Flask in the past 8 seconds "}
+c["10% increased Mana Recovery Rate if you've used a Mana Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingManaFlask"},flags=0,keywordFlags=0,name="ManaRecoveryRate",type="INC",value=10}},nil}
 c["10% increased Mana Recovery from Flasks"]={{[1]={flags=0,keywordFlags=0,name="FlaskManaRecovery",type="INC",value=10}},nil}
 c["10% increased Mana Recovery rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRecoveryRate",type="INC",value=10}},nil}
 c["10% increased Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=10}},nil}
@@ -2059,11 +2058,11 @@ c["12% increased Projectile Damage"]={{[1]={flags=1024,keywordFlags=0,name="Dama
 c["12% increased Reservation Efficiency of Minion Skills"]={{[1]={[1]={skillType=6,type="SkillType"},flags=0,keywordFlags=0,name="ReservationEfficiency",type="INC",value=12}},nil}
 c["12% increased Reservation Efficiency of Skills"]={{[1]={flags=0,keywordFlags=0,name="ReservationEfficiency",type="INC",value=12}},nil}
 c["12% increased Skill Speed"]={{[1]={flags=0,keywordFlags=0,name="Speed",type="INC",value=12},[2]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=12},[3]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=12}},nil}
-c["12% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="Speed",type="INC",value=12},[2]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=12},[3]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=12}},"  if you've consumed a Frenzy Charge in the past 8 seconds "}
+c["12% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds"]={{[1]={[1]={limit=1,type="Multiplier",var="RemovableFrenzyCharge"},flags=0,keywordFlags=0,name="Speed",type="INC",value=12},[2]={[1]={limit=1,type="Multiplier",var="RemovableFrenzyCharge"},flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=12},[3]={[1]={limit=1,type="Multiplier",var="RemovableFrenzyCharge"},flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=12}},nil}
 c["12% increased Spell Damage"]={{[1]={flags=2,keywordFlags=0,name="Damage",type="INC",value=12}},nil}
 c["12% increased Spell Damage for each different Non-Instant Attack you've used in the past 8 seconds"]={{[1]={flags=2,keywordFlags=0,name="Damage",type="INC",value=12}},"   for each different Non-Instant Attack you've used in the past 8 seconds "}
 c["12% increased Spell Damage if you have Shapeshifted to Human form Recently"]={{[1]={[1]={type="Condition",var="ShapeshiftToHuman"},flags=2,keywordFlags=0,name="Damage",type="INC",value=12}},nil}
-c["12% increased Spell Damage if you've used a Mana Flask in the past 8 seconds"]={{[1]={flags=2,keywordFlags=0,name="Damage",type="INC",value=12}},"   if you've used a Mana Flask in the past 8 seconds "}
+c["12% increased Spell Damage if you've used a Mana Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingManaFlask"},flags=2,keywordFlags=0,name="Damage",type="INC",value=12}},nil}
 c["12% increased Spell Damage per 10 Spirit"]={{[1]={[1]={div=10,stat="Spirit",type="PerStat"},flags=2,keywordFlags=0,name="Damage",type="INC",value=12}},nil}
 c["12% increased Spell Damage while on Full Energy Shield"]={{[1]={[1]={type="Condition",var="FullEnergyShield"},flags=2,keywordFlags=0,name="Damage",type="INC",value=12}},nil}
 c["12% increased Spell Damage with Spells that cost Life"]={{[1]={[1]={statList={[1]="LifeCost",[2]="LifePerSecondCost"},threshold=1,type="StatThreshold"},flags=2,keywordFlags=131072,name="Damage",type="INC",value=12}},nil}
@@ -2338,7 +2337,7 @@ c["15% increased Damage for each Poison on you up to a maximum of 75%"]={{[1]={[
 c["15% increased Damage for each type of Elemental Ailment on Enemy"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Electrocuted"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15},[2]={[1]={actor="enemy",type="ActorCondition",var="Frozen"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15},[3]={[1]={actor="enemy",type="ActorCondition",var="Chilled"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15},[4]={[1]={actor="enemy",type="ActorCondition",var="Ignited"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15},[5]={[1]={actor="enemy",type="ActorCondition",var="Shocked"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
 c["15% increased Damage if you have Consumed a Corpse Recently"]={{[1]={[1]={type="Condition",var="ConsumedCorpseRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
 c["15% increased Damage if you have used a skill from Ready Stance Recently"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},"  if you have used a skill from Ready Stance Recently "}
-c["15% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},"  if you've consumed a Frenzy Charge in the past 8 seconds "}
+c["15% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds"]={{[1]={[1]={limit=1,type="Multiplier",var="RemovableFrenzyCharge"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
 c["15% increased Damage per Curse on you"]={{[1]={[1]={type="Multiplier",var="CurseOnSelf"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
 c["15% increased Damage taken while on Full Energy Shield"]={{[1]={[1]={type="Condition",var="FullEnergyShield"},flags=0,keywordFlags=0,name="DamageTaken",type="INC",value=15}},nil}
 c["15% increased Damage while Leeching"]={{[1]={[1]={type="Condition",var="Leeching"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
@@ -2693,7 +2692,7 @@ c["18% increased Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="Cri
 c["18% increased Curse Magnitudes"]={{[1]={flags=0,keywordFlags=0,name="CurseEffect",type="INC",value=18}},nil}
 c["18% increased Damage with Hits against Chilled Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Chilled"},flags=0,keywordFlags=262144,name="Damage",type="INC",value=18}},nil}
 c["18% increased Duration"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=18}},nil}
-c["18% increased Fire Damage if you've consumed an Endurance Charge in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="FireDamage",type="INC",value=18}},"  if you've consumed an Endurance Charge in the past 8 seconds "}
+c["18% increased Fire Damage if you've consumed an Endurance Charge in the past 8 seconds"]={{[1]={[1]={limit=1,type="Multiplier",var="RemovableEnduranceCharge"},flags=0,keywordFlags=0,name="FireDamage",type="INC",value=18}},nil}
 c["18% increased Glory generation for Banner Skills"]={{}," Glory generation for Banner Skills "}
 c["18% increased Golem Damage for each Type of Golem you have Summoned"]={{[1]={[1]={skillType=51,type="SkillType"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={[1]={actor="parent",type="ActorCondition",var="HavePhysicalGolem"},flags=0,keywordFlags=0,name="Damage",type="INC",value=18}}},[2]={[1]={skillType=51,type="SkillType"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={[1]={actor="parent",type="ActorCondition",var="HaveLightningGolem"},flags=0,keywordFlags=0,name="Damage",type="INC",value=18}}},[3]={[1]={skillType=51,type="SkillType"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={[1]={actor="parent",type="ActorCondition",var="HaveColdGolem"},flags=0,keywordFlags=0,name="Damage",type="INC",value=18}}},[4]={[1]={skillType=51,type="SkillType"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={[1]={actor="parent",type="ActorCondition",var="HaveFireGolem"},flags=0,keywordFlags=0,name="Damage",type="INC",value=18}}},[5]={[1]={skillType=51,type="SkillType"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={[1]={actor="parent",type="ActorCondition",var="HaveChaosGolem"},flags=0,keywordFlags=0,name="Damage",type="INC",value=18}}},[6]={[1]={skillType=51,type="SkillType"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={[1]={actor="parent",type="ActorCondition",var="HaveCarrionGolem"},flags=0,keywordFlags=0,name="Damage",type="INC",value=18}}}},nil}
 c["18% increased Life Cost Efficiency"]={{[1]={flags=0,keywordFlags=0,name="LifeCostEfficiency",type="INC",value=18}},nil}
@@ -2792,7 +2791,7 @@ c["2% increased Thorns damage per 10 Tribute"]={{[1]={[1]={actor="parent",div=10
 c["2% increased maximum Life"]={{[1]={flags=0,keywordFlags=0,name="Life",type="INC",value=2}},nil}
 c["2% increased maximum Mana"]={{[1]={flags=0,keywordFlags=0,name="Mana",type="INC",value=2}},nil}
 c["2% of Damage is taken from Mana before Life if you've"]={{[1]={flags=0,keywordFlags=0,name="DamageTakenFromManaBeforeLife",type="BASE",value=2}},"  if you've "}
-c["2% of Damage is taken from Mana before Life if you've used a Mana Flask in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="DamageTakenFromManaBeforeLife",type="BASE",value=2}},"  if you've used a Mana Flask in the past 8 seconds "}
+c["2% of Damage is taken from Mana before Life if you've used a Mana Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingManaFlask"},flags=0,keywordFlags=0,name="DamageTakenFromManaBeforeLife",type="BASE",value=2}},nil}
 c["2% of Damage taken Recouped as Life"]={{[1]={flags=0,keywordFlags=0,name="LifeRecoup",type="BASE",value=2}},nil}
 c["2% reduced Energy Shield Recharge Rate per 25 Tribute"]={{[1]={[1]={actor="parent",div=25,stat="Tribute",type="PerStat"},flags=0,keywordFlags=0,name="EnergyShieldRecharge",type="INC",value=-2}},nil}
 c["2% reduced Light Radius per 10 Tribute"]={{[1]={[1]={actor="parent",div=10,stat="Tribute",type="PerStat"},flags=0,keywordFlags=0,name="LightRadius",type="INC",value=-2}},nil}
@@ -2881,7 +2880,7 @@ c["20% increased Armour and Evasion"]={{[1]={flags=0,keywordFlags=0,name="Armour
 c["20% increased Armour and Evasion Rating"]={{[1]={flags=0,keywordFlags=0,name="ArmourAndEvasion",type="INC",value=20}},nil}
 c["20% increased Armour if you have been Hit Recently"]={{[1]={[1]={type="Condition",var="BeenHitRecently"},flags=0,keywordFlags=0,name="Armour",type="INC",value=20}},nil}
 c["20% increased Armour if you haven't been Hit Recently"]={{[1]={[1]={neg=true,type="Condition",var="BeenHitRecently"},flags=0,keywordFlags=0,name="Armour",type="INC",value=20}},nil}
-c["20% increased Armour if you've consumed an Endurance Charge in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="Armour",type="INC",value=20}},"  if you've consumed an Endurance Charge in the past 8 seconds "}
+c["20% increased Armour if you've consumed an Endurance Charge in the past 8 seconds"]={{[1]={[1]={limit=1,type="Multiplier",var="RemovableEnduranceCharge"},flags=0,keywordFlags=0,name="Armour",type="INC",value=20}},nil}
 c["20% increased Armour while Surrounded"]={{[1]={[1]={type="Condition",var="Surrounded"},flags=0,keywordFlags=0,name="Armour",type="INC",value=20}},nil}
 c["20% increased Armour, Evasion and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="Armour",type="INC",value=20},[2]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=20},[3]={flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=20}},nil}
 c["20% increased Armour, Evasion and Energy Shield from Equipped Shield"]={{[1]={[1]={slotName="Weapon 2",type="SlotName"},[2]={type="Condition",var="UsingShield"},flags=0,keywordFlags=0,name="Armour",type="INC",value=20},[2]={[1]={slotName="Weapon 2",type="SlotName"},[2]={type="Condition",var="UsingShield"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=20},[3]={[1]={slotName="Weapon 2",type="SlotName"},[2]={type="Condition",var="UsingShield"},flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=20}},nil}
@@ -2916,8 +2915,7 @@ c["20% increased Cost Efficiency of Skills if you've consumed a Power Charge Rec
 c["20% increased Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=20}},nil}
 c["20% increased Critical Damage Bonus against Unique Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="RareOrUnique"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=20}},nil}
 c["20% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently"]={{[1]={[1]={neg=true,type="Condition",var="CritRecently"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=20}},nil}
-c["20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=20}},"  if you've consumed a Power Charge in the past 8 seconds "}
-c["20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds Recover 3% of maximum Mana when you consume a Power Charge"]={{[1]={flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=20}},"  if you've consumed a Power Charge in the past 8 seconds Recover 3% of maximum Mana when you consume a Power Charge "}
+c["20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds"]={{[1]={[1]={limit=1,type="Multiplier",var="RemovablePowerCharge"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=20}},nil}
 c["20% increased Critical Damage Bonus while Shocked"]={{[1]={[1]={type="Condition",var="Shocked"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=20}},nil}
 c["20% increased Critical Damage Bonus with Daggers"]={{[1]={flags=524292,keywordFlags=0,name="CritMultiplier",type="INC",value=20}},nil}
 c["20% increased Critical Hit Chance"]={{[1]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=20}},nil}
@@ -2930,7 +2928,7 @@ c["20% increased Damage against Immobilised Enemies"]={{[1]={[1]={actor="enemy",
 c["20% increased Damage against Immobilised Enemies while Shapeshifted"]={{[1]={[1]={type="Condition",var="Shapeshifted"},[2]={actor="enemy",type="ActorCondition",var="Immobilised"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
 c["20% increased Damage for each different Warcry you've used Recently"]={{[1]={flags=0,keywordFlags=4,name="Damage",type="INC",value=20}},"  for each different  you've used Recently "}
 c["20% increased Damage for each type of Elemental Ailment on Enemy"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Electrocuted"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20},[2]={[1]={actor="enemy",type="ActorCondition",var="Frozen"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20},[3]={[1]={actor="enemy",type="ActorCondition",var="Chilled"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20},[4]={[1]={actor="enemy",type="ActorCondition",var="Ignited"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20},[5]={[1]={actor="enemy",type="ActorCondition",var="Shocked"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
-c["20% increased Damage if you've used a Life Flask in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},"  if you've used a Life Flask in the past 8 seconds "}
+c["20% increased Damage if you've used a Life Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingLifeFlask"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
 c["20% increased Damage while Leeching"]={{[1]={[1]={type="Condition",var="Leeching"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
 c["20% increased Damage while Leeching Life"]={{[1]={[1]={type="Condition",var="LeechingLife"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
 c["20% increased Damage while your Companion is in your Presence"]={{[1]={[1]={type="Condition",var="CompanionInPresence"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
@@ -2943,8 +2941,7 @@ c["20% increased Damage with Plant Skills"]={{[1]={[1]={skillType=251,type="Skil
 c["20% increased Daze Duration"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=20}}," Daze  "}
 c["20% increased Daze Duration 20% increased Magnitude of Daze"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=20}}," Daze  20% increased Magnitude of Daze "}
 c["20% increased Deflection Rating"]={{[1]={flags=0,keywordFlags=0,name="DeflectionRating",type="INC",value=20}},nil}
-c["20% increased Deflection Rating if you've used a Life Flask in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="DeflectionRating",type="INC",value=20}},"  if you've used a Life Flask in the past 8 seconds "}
-c["20% increased Deflection Rating if you've used a Life Flask in the past 8 seconds Life Flasks gain 0.25 charges per Second"]={{[1]={flags=0,keywordFlags=0,name="DeflectionRating",type="INC",value=20}},"  if you've used a Life Flask in the past 8 seconds Life Flasks gain 0.25 charges per Second "}
+c["20% increased Deflection Rating if you've used a Life Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingLifeFlask"},flags=0,keywordFlags=0,name="DeflectionRating",type="INC",value=20}},nil}
 c["20% increased Deflection Rating while moving"]={{[1]={[1]={type="Condition",var="Moving"},flags=0,keywordFlags=0,name="DeflectionRating",type="INC",value=20}},nil}
 c["20% increased Duration"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=20}},nil}
 c["20% increased Duration of Damaging Ailments on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyIgniteDuration",type="INC",value=20},[2]={flags=0,keywordFlags=0,name="EnemyBleedDuration",type="INC",value=20},[3]={flags=0,keywordFlags=0,name="EnemyPoisonDuration",type="INC",value=20}},nil}
@@ -2965,9 +2962,7 @@ c["20% increased Energy Shield Recharge Rate while Shapeshifted"]={{[1]={[1]={ty
 c["20% increased Evasion Rating"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=20}},nil}
 c["20% increased Evasion Rating if you have Hit an Enemy Recently"]={{[1]={[1]={type="Condition",var="HitRecently"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=20}},nil}
 c["20% increased Evasion Rating if you haven't been Hit Recently"]={{[1]={[1]={neg=true,type="Condition",var="BeenHitRecently"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=20}},nil}
-c["20% increased Evasion Rating if you've used a Life Flask in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=20}},"  if you've used a Life Flask in the past 8 seconds "}
-c["20% increased Evasion Rating if you've used a Life Flask in the past 8 seconds Life Flasks gain 0.25 charges per Second"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=20}},"  if you've used a Life Flask in the past 8 seconds Life Flasks gain 0.25 charges per Second "}
-c["20% increased Evasion Rating if you've used a Life Flask in the past 8 seconds Life Flasks gain 0.25 charges per Second 25% increased Life Flask Charges gained"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=20}},"  if you've used a Life Flask in the past 8 seconds Life Flasks gain 0.25 charges per Second 25% increased Life Flask Charges gained "}
+c["20% increased Evasion Rating if you've used a Life Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingLifeFlask"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=20}},nil}
 c["20% increased Evasion Rating while Surrounded"]={{[1]={[1]={type="Condition",var="Surrounded"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=20}},nil}
 c["20% increased Evasion Rating while moving"]={{[1]={[1]={type="Condition",var="Moving"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=20}},nil}
 c["20% increased Evasion Rating while you have Energy Shield"]={{[1]={[1]={type="Condition",var="HaveEnergyShield"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=20}},nil}
@@ -3141,7 +3136,7 @@ c["20% of Damage from Hits is taken from your nearest Shade's Life before you"]=
 c["20% of Damage from Hits is taken from your nearest Shade's Life before you Grants Skill: Scapegoat"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="BASE",value=20}},"  from Hits is taken from your nearest Shade's Life before you Grants Skill: Scapegoat "}
 c["20% of Damage is taken from Mana before Life"]={{[1]={flags=0,keywordFlags=0,name="DamageTakenFromManaBeforeLife",type="BASE",value=20}},nil}
 c["20% of Damage is taken from Mana before Life if you've"]={{[1]={flags=0,keywordFlags=0,name="DamageTakenFromManaBeforeLife",type="BASE",value=20}},"  if you've "}
-c["20% of Damage is taken from Mana before Life if you've used a Mana Flask in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="DamageTakenFromManaBeforeLife",type="BASE",value=20}},"  if you've used a Mana Flask in the past 8 seconds "}
+c["20% of Damage is taken from Mana before Life if you've used a Mana Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingManaFlask"},flags=0,keywordFlags=0,name="DamageTakenFromManaBeforeLife",type="BASE",value=20}},nil}
 c["20% of Damage taken Recouped as Life"]={{[1]={flags=0,keywordFlags=0,name="LifeRecoup",type="BASE",value=20}},nil}
 c["20% of Damage taken Recouped as Mana"]={{[1]={flags=0,keywordFlags=0,name="ManaRecoup",type="BASE",value=20}},nil}
 c["20% of Damage taken from Deflected Hits Recouped as Life"]={{[1]={flags=0,keywordFlags=0,name="DamageTaken",type="BASE",value=20}},"  from Deflected Hits Recouped as Life "}
@@ -3391,10 +3386,8 @@ c["25% increased Culling Strike Threshold"]={{[1]={flags=0,keywordFlags=0,name="
 c["25% increased Damage"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=25}},nil}
 c["25% increased Damage if you have Consumed a Corpse Recently"]={{[1]={[1]={type="Condition",var="ConsumedCorpseRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=25}},nil}
 c["25% increased Damage if you've Killed Recently"]={{[1]={[1]={type="Condition",var="KilledRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=25}},nil}
-c["25% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=25}},"  if you've consumed a Frenzy Charge in the past 8 seconds "}
-c["25% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds 5% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=25}},"  if you've consumed a Frenzy Charge in the past 8 seconds 5% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds "}
-c["25% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds 5% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds +10 to Strength"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=25}},"  if you've consumed a Frenzy Charge in the past 8 seconds 5% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds +10 to Strength "}
-c["25% increased Damage if you've used a Life Flask in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=25}},"  if you've used a Life Flask in the past 8 seconds "}
+c["25% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds"]={{[1]={[1]={limit=1,type="Multiplier",var="RemovableFrenzyCharge"},flags=0,keywordFlags=0,name="Damage",type="INC",value=25}},nil}
+c["25% increased Damage if you've used a Life Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingLifeFlask"},flags=0,keywordFlags=0,name="Damage",type="INC",value=25}},nil}
 c["25% increased Damage per Frenzy Charge with Hits against Enemies on Low Life"]={{[1]={[1]={type="Multiplier",var="FrenzyCharge"},[2]={actor="enemy",type="ActorCondition",var="LowLife"},flags=0,keywordFlags=262144,name="Damage",type="INC",value=25}},nil}
 c["25% increased Damage while your Companion is in your Presence"]={{[1]={[1]={type="Condition",var="CompanionInPresence"},flags=0,keywordFlags=0,name="Damage",type="INC",value=25}},nil}
 c["25% increased Damage with Crossbows for each type of Ammunition fired in the past 10 seconds"]={{[1]={[1]={limitVar="AmmoTypes",type="Multiplier",var="DifferentAmmoFired"},flags=67108868,keywordFlags=0,name="Damage",type="INC",value=25}},nil}
@@ -3457,8 +3450,7 @@ c["25% increased Magnitude of Shock if you've consumed a Frenzy Charge Recently"
 c["25% increased Magnitude of Shock you inflict"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockMagnitude",type="INC",value=25}},nil}
 c["25% increased Mana Cost Efficiency"]={{[1]={flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=25}},nil}
 c["25% increased Mana Cost Efficiency of Attacks if you've"]={{[1]={[1]={skillType=1,type="SkillType"},flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=25}},"  if you've "}
-c["25% increased Mana Cost Efficiency of Attacks if you've used a Mana Flask in the past 8 seconds"]={{[1]={[1]={skillType=1,type="SkillType"},flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=25}},"  if you've used a Mana Flask in the past 8 seconds "}
-c["25% increased Mana Cost Efficiency of Attacks if you've used a Mana Flask in the past 8 seconds +10 to Intelligence"]={{[1]={[1]={skillType=1,type="SkillType"},flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=25}},"  if you've used a Mana Flask in the past 8 seconds +10 to Intelligence "}
+c["25% increased Mana Cost Efficiency of Attacks if you've used a Mana Flask in the past 8 seconds"]={{[1]={[1]={skillType=1,type="SkillType"},[2]={type="Condition",var="UsingManaFlask"},flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=25}},nil}
 c["25% increased Mana Cost Efficiency of Channelling Skills"]={{[1]={[1]={skillType=48,type="SkillType"},flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=25}},"  of  "}
 c["25% increased Mana Cost Efficiency while on Low Mana"]={{[1]={[1]={type="Condition",var="LowMana"},flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=25}},nil}
 c["25% increased Mana Recovery from Flasks"]={{[1]={flags=0,keywordFlags=0,name="FlaskManaRecovery",type="INC",value=25}},nil}
@@ -3867,7 +3859,7 @@ c["30% increased Magnitude of Poison you inflict on targets that are not Poisone
 c["30% increased Magnitude of Shock you inflict"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockMagnitude",type="INC",value=30}},nil}
 c["30% increased Mana Cost Efficiency"]={{[1]={flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=30}},nil}
 c["30% increased Mana Cost Efficiency of Attacks if you've"]={{[1]={[1]={skillType=1,type="SkillType"},flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=30}},"  if you've "}
-c["30% increased Mana Cost Efficiency of Attacks if you've used a Mana Flask in the past 8 seconds"]={{[1]={[1]={skillType=1,type="SkillType"},flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=30}},"  if you've used a Mana Flask in the past 8 seconds "}
+c["30% increased Mana Cost Efficiency of Attacks if you've used a Mana Flask in the past 8 seconds"]={{[1]={[1]={skillType=1,type="SkillType"},[2]={type="Condition",var="UsingManaFlask"},flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=30}},nil}
 c["30% increased Mana Cost Efficiency of Skills used by Totems"]={{[1]={flags=0,keywordFlags=16384,name="ManaCostEfficiency",type="INC",value=30}},"  used by s "}
 c["30% increased Mana Recovery from Flasks"]={{[1]={flags=0,keywordFlags=0,name="FlaskManaRecovery",type="INC",value=30}},nil}
 c["30% increased Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=30}},nil}
@@ -3902,7 +3894,7 @@ c["30% increased Runic Ward Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,na
 c["30% increased Skill Effect Duration"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=30}},nil}
 c["30% increased Skill Speed"]={{[1]={flags=0,keywordFlags=0,name="Speed",type="INC",value=30},[2]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=30},[3]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=30}},nil}
 c["30% increased Spell Damage"]={{[1]={flags=2,keywordFlags=0,name="Damage",type="INC",value=30}},nil}
-c["30% increased Spell Damage if you've used a Mana Flask in the past 8 seconds"]={{[1]={flags=2,keywordFlags=0,name="Damage",type="INC",value=30}},"   if you've used a Mana Flask in the past 8 seconds "}
+c["30% increased Spell Damage if you've used a Mana Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingManaFlask"},flags=2,keywordFlags=0,name="Damage",type="INC",value=30}},nil}
 c["30% increased Spell Damage while wielding a Martial Weapon"]={{[1]={flags=2,keywordFlags=0,name="Damage",type="INC",value=30}},"   while wielding a Martial Weapon "}
 c["30% increased Spell Damage while wielding a Martial Weapon +10 to Intelligence"]={{[1]={flags=2,keywordFlags=0,name="Damage",type="INC",value=30}},"   while wielding a Martial Weapon +10 to Intelligence "}
 c["30% increased Spell Damage while you have Arcane Surge"]={{[1]={[1]={type="Condition",var="AffectedByArcaneSurge"},flags=2,keywordFlags=0,name="Damage",type="INC",value=30}},nil}
@@ -3918,7 +3910,7 @@ c["30% increased Thorns Critical Damage Bonus"]={{[1]={flags=32,keywordFlags=0,n
 c["30% increased Totem Placement speed"]={{[1]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=30}},nil}
 c["30% increased Warcry Speed"]={{[1]={flags=0,keywordFlags=4,name="WarcrySpeed",type="INC",value=30}},nil}
 c["30% increased amount of Life Leeched if you've consumed a Frenzy Charge Recently"]={{[1]={[1]={limit=1,type="Multiplier",var="RemovableFrenzyCharge"},flags=0,keywordFlags=0,name="LifeLeechAmount",type="INC",value=30}},nil}
-c["30% increased amount of Life Leeched if you've used a Life Flask in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="LifeLeechAmount",type="INC",value=30}},"  if you've used a Life Flask in the past 8 seconds "}
+c["30% increased amount of Life Leeched if you've used a Life Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingLifeFlask"},flags=0,keywordFlags=0,name="LifeLeechAmount",type="INC",value=30}},nil}
 c["30% increased amount of Mana Leeched"]={{[1]={flags=0,keywordFlags=0,name="ManaLeechAmount",type="INC",value=30}},nil}
 c["30% increased bonuses gained from left Equipped Ring"]={{[1]={flags=0,keywordFlags=0,name="EffectOfBonusesFromRing 1",type="INC",value=30}},nil}
 c["30% increased bonuses gained from right Equipped Ring"]={{[1]={flags=0,keywordFlags=0,name="EffectOfBonusesFromRing 2",type="INC",value=30}},nil}
@@ -4075,7 +4067,7 @@ c["35% increased Critical Hit Chance"]={{[1]={flags=0,keywordFlags=0,name="CritC
 c["35% increased Culling Strike Threshold if you've dealt a Culling Strike Recently"]={{[1]={flags=0,keywordFlags=0,name="CullPercent",type="INC",value=35}},"  if you've dealt a Culling Strike Recently "}
 c["35% increased Damage"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=35}},nil}
 c["35% increased Damage if you have Shocked an Enemy Recently"]={{[1]={[1]={type="Condition",var="ShockedEnemyRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=35}},nil}
-c["35% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=35}},"  if you've consumed a Frenzy Charge in the past 8 seconds "}
+c["35% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds"]={{[1]={[1]={limit=1,type="Multiplier",var="RemovableFrenzyCharge"},flags=0,keywordFlags=0,name="Damage",type="INC",value=35}},nil}
 c["35% increased Damage if you've dealt a Critical Hit in the past 8 seconds"]={{[1]={[1]={type="Condition",var="CritInPast8Sec"},flags=0,keywordFlags=0,name="Damage",type="INC",value=35}},nil}
 c["35% increased Damage while at least 5 Buried Blades are in your Presence"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=35}},"  while at least 5 Buried Blades are in your Presence "}
 c["35% increased Damage with Hits against Burning Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Burning"},flags=0,keywordFlags=262144,name="Damage",type="INC",value=35}},nil}
@@ -4329,7 +4321,7 @@ c["40% increased Jagged Ground Duration"]={{[1]={flags=0,keywordFlags=0,name="Du
 c["40% increased Life Recovery from Flasks"]={{[1]={flags=0,keywordFlags=0,name="FlaskLifeRecovery",type="INC",value=40}},nil}
 c["40% increased Life Recovery from Flasks used when on Low Life"]={{[1]={[1]={type="Condition",var="LowLife"},flags=0,keywordFlags=0,name="FlaskLifeRecovery",type="INC",value=40}},nil}
 c["40% increased Life Regeneration Rate while stationary"]={{[1]={[1]={type="Condition",var="Stationary"},flags=0,keywordFlags=0,name="LifeRegen",type="INC",value=40}},nil}
-c["40% increased Life Regeneration rate if you've used a Life Flask in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="LifeRegen",type="INC",value=40}},"  if you've used a Life Flask in the past 8 seconds "}
+c["40% increased Life Regeneration rate if you've used a Life Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingLifeFlask"},flags=0,keywordFlags=0,name="LifeRegen",type="INC",value=40}},nil}
 c["40% increased Life Regeneration rate while Surrounded"]={{[1]={[1]={type="Condition",var="Surrounded"},flags=0,keywordFlags=0,name="LifeRegen",type="INC",value=40}},nil}
 c["40% increased Life and Mana Recovery from Flasks"]={{[1]={flags=0,keywordFlags=0,name="FlaskLifeRecovery",type="INC",value=40},[2]={flags=0,keywordFlags=0,name="FlaskManaRecovery",type="INC",value=40}},nil}
 c["40% increased Light Radius"]={{[1]={flags=0,keywordFlags=0,name="LightRadius",type="INC",value=40}},nil}
@@ -4579,8 +4571,7 @@ c["5% increased Rarity of Items found"]={{[1]={flags=0,keywordFlags=0,name="Loot
 c["5% increased Sand Disk Travel Distance"]={{}," Sand Disk Travel Distance "}
 c["5% increased Skill Effect Duration"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=5}},nil}
 c["5% increased Skill Speed"]={{[1]={flags=0,keywordFlags=0,name="Speed",type="INC",value=5},[2]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=5},[3]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=5}},nil}
-c["5% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="Speed",type="INC",value=5},[2]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=5},[3]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=5}},"  if you've consumed a Frenzy Charge in the past 8 seconds "}
-c["5% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds +10 to Strength"]={{[1]={flags=0,keywordFlags=0,name="Speed",type="INC",value=5},[2]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=5},[3]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=5}},"  if you've consumed a Frenzy Charge in the past 8 seconds +10 to Strength "}
+c["5% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds"]={{[1]={[1]={limit=1,type="Multiplier",var="RemovableFrenzyCharge"},flags=0,keywordFlags=0,name="Speed",type="INC",value=5},[2]={[1]={limit=1,type="Multiplier",var="RemovableFrenzyCharge"},flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=5},[3]={[1]={limit=1,type="Multiplier",var="RemovableFrenzyCharge"},flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=5}},nil}
 c["5% increased Spell Damage per 100 Maximum Life"]={{[1]={[1]={div=100,stat="Life",type="PerStat"},flags=2,keywordFlags=0,name="Damage",type="INC",value=5}},nil}
 c["5% increased Spell Damage per 100 maximum Mana"]={{[1]={[1]={div=100,stat="Mana",type="PerStat"},flags=2,keywordFlags=0,name="Damage",type="INC",value=5}},nil}
 c["5% increased Spirit Reservation Efficiency of Skills"]={{[1]={flags=0,keywordFlags=0,name="SpiritReservationEfficiency",type="INC",value=5}},nil}
@@ -4663,9 +4654,7 @@ c["50% chance to gain an additional random Charge when you gain a Charge"]={nil,
 c["50% chance to inflict Bleeding on Hit"]={{[1]={flags=0,keywordFlags=0,name="BleedChance",type="BASE",value=50}},nil}
 c["50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"]={{}," when you gain a Frenzy Charge to gain an additional Frenzy Charge "}
 c["50% faster start of Energy Shield Recharge"]={{[1]={flags=0,keywordFlags=0,name="EnergyShieldRechargeFaster",type="INC",value=50}},nil}
-c["50% increased Accuracy Rating if you've used a Life Flask in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="Accuracy",type="INC",value=50}},"  if you've used a Life Flask in the past 8 seconds "}
-c["50% increased Accuracy Rating if you've used a Life Flask in the past 8 seconds Life Flasks gain 0.25 charges per Second"]={{[1]={flags=0,keywordFlags=0,name="Accuracy",type="INC",value=50}},"  if you've used a Life Flask in the past 8 seconds Life Flasks gain 0.25 charges per Second "}
-c["50% increased Accuracy Rating if you've used a Life Flask in the past 8 seconds Life Flasks gain 0.25 charges per Second Mana Flasks gain 0.25 charges per Second"]={{[1]={flags=0,keywordFlags=0,name="Accuracy",type="INC",value=50}},"  if you've used a Life Flask in the past 8 seconds Life Flasks gain 0.25 charges per Second Mana Flasks gain 0.25 charges per Second "}
+c["50% increased Accuracy Rating if you've used a Life Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingLifeFlask"},flags=0,keywordFlags=0,name="Accuracy",type="INC",value=50}},nil}
 c["50% increased Arctic Armour Buff Effect"]={{[1]={[1]={includeTransfigured=true,skillName="Arctic Armour",type="SkillName"},flags=0,keywordFlags=0,name="BuffEffect",type="INC",value=50}},nil}
 c["50% increased Armour"]={{[1]={flags=0,keywordFlags=0,name="Armour",type="INC",value=50}},nil}
 c["50% increased Armour and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="ArmourAndEnergyShield",type="INC",value=50}},nil}
@@ -4719,7 +4708,7 @@ c["50% increased Effect of Prefixes"]={{},nil}
 c["50% increased Effect of Suffixes"]={{},nil}
 c["50% increased Electrocute Buildup against Shocked Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Shocked"},flags=0,keywordFlags=0,name="EnemyElectrocuteBuildup",type="INC",value=50}},nil}
 c["50% increased Elemental Ailment Duration on you"]={{[1]={flags=0,keywordFlags=0,name="SelfElementalAilmentDuration",type="INC",value=50}},nil}
-c["50% increased Elemental Damage with Attack Skills if you've used a Flask in the past 8 seconds"]={{[1]={flags=0,keywordFlags=65536,name="ElementalDamage",type="INC",value=50}},"   if you've used a Flask in the past 8 seconds "}
+c["50% increased Elemental Damage with Attack Skills if you've used a Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=0,keywordFlags=65536,name="ElementalDamage",type="INC",value=50}},nil}
 c["50% increased Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=50}},nil}
 c["50% increased Energy Shield Recharge Rate"]={{[1]={flags=0,keywordFlags=0,name="EnergyShieldRecharge",type="INC",value=50}},nil}
 c["50% increased Energy Shield from Equipped Body Armour"]={{[1]={[1]={slotName="Body Armour",type="SlotName"},flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=50}},nil}
@@ -4839,7 +4828,7 @@ c["50% of Physical Damage Converted to Lightning Damage"]={{[1]={flags=0,keyword
 c["50% of Physical Damage prevented Recouped as Life"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamageMitigatedLifeRecoup",type="BASE",value=50}},nil}
 c["50% of Physical Damage taken as Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamageTakenAsFire",type="BASE",value=50}},nil}
 c["50% of Physical damage from Hits taken as Lightning damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamageFromHitsTakenAsLightning",type="BASE",value=50}},nil}
-c["50% of Skill Mana costs Converted to Life Costs if you've used a Life Flask in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="HybridManaAndLifeCost_Life",type="BASE",value=50}},"  if you've used a Life Flask in the past 8 seconds "}
+c["50% of Skill Mana costs Converted to Life Costs if you've used a Life Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingLifeFlask"},flags=0,keywordFlags=0,name="HybridManaAndLifeCost_Life",type="BASE",value=50}},nil}
 c["50% of your Base Life Regeneration is granted to Allies in your Presence"]={{[1]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=0,name="LifeRegen",type="BASE",value=50},onlyAllies=true}}}," your Base  is granted to "}
 c["50% of your Base Life Regeneration is granted to Allies in your Presence +10 to all Attributes"]={{[1]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=0,name="LifeRegen",type="BASE",value=50},onlyAllies=true}}}," your Base  is granted to +10 to all Attributes "}
 c["50% of your Base Life Regeneration is granted to Allies in your Presence +30 to Dexterity"]={{[1]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=0,name="LifeRegen",type="BASE",value=50},onlyAllies=true}}}," your Base  is granted to +30 to Dexterity "}
@@ -4933,8 +4922,7 @@ c["6% increased Attack Area Damage"]={{[1]={flags=513,keywordFlags=0,name="Damag
 c["6% increased Attack Damage"]={{[1]={flags=1,keywordFlags=0,name="Damage",type="INC",value=6}},nil}
 c["6% increased Attack Speed"]={{[1]={flags=1,keywordFlags=0,name="Speed",type="INC",value=6}},nil}
 c["6% increased Attack Speed if you've been Hit Recently"]={{[1]={[1]={type="Condition",var="BeenHitRecently"},flags=1,keywordFlags=0,name="Speed",type="INC",value=6}},nil}
-c["6% increased Attack Speed if you've used a Flask in the past 8 seconds"]={{[1]={flags=1,keywordFlags=0,name="Speed",type="INC",value=6}},"  if you've used a Flask in the past 8 seconds "}
-c["6% increased Attack Speed if you've used a Flask in the past 8 seconds 25% increased Damage if you've used a Life Flask in the past 8 seconds"]={{[1]={flags=1,keywordFlags=0,name="Speed",type="INC",value=6}},"  if you've used a Flask in the past 8 seconds 25% increased Damage if you've used a Life Flask in the past 8 seconds "}
+c["6% increased Attack Speed if you've used a Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=1,keywordFlags=0,name="Speed",type="INC",value=6}},nil}
 c["6% increased Attack Speed with Flails"]={{[1]={flags=134217733,keywordFlags=0,name="Speed",type="INC",value=6}},nil}
 c["6% increased Attack Speed with One Handed Melee Weapons"]={{[1]={flags=21474836485,keywordFlags=0,name="Speed",type="INC",value=6}},nil}
 c["6% increased Attack and Cast Speed"]={{[1]={flags=0,keywordFlags=0,name="Speed",type="INC",value=6}},nil}
@@ -5001,7 +4989,6 @@ c["6% increased bonuses gained from Equipped Quiver"]={{[1]={flags=0,keywordFlag
 c["6% increased chance to inflict Ailments"]={{[1]={flags=0,keywordFlags=0,name="AilmentChance",type="INC",value=6}},nil}
 c["6% increased maximum Life"]={{[1]={flags=0,keywordFlags=0,name="Life",type="INC",value=6}},nil}
 c["6% increased maximum Mana"]={{[1]={flags=0,keywordFlags=0,name="Mana",type="INC",value=6}},nil}
-end)();(function()
 c["6% increased speed of Recoup Effects"]={{[1]={flags=0,keywordFlags=0,name="RecoupSpeed",type="INC",value=6}},nil}
 c["6% of Damage taken Recouped as Life"]={{[1]={flags=0,keywordFlags=0,name="LifeRecoup",type="BASE",value=6}},nil}
 c["6% of Physical Damage taken Recouped as Life"]={{[1]={flags=0,keywordFlags=0,name="PhysicalLifeRecoup",type="BASE",value=6}},nil}
@@ -5014,6 +5001,7 @@ c["60% chance for Lightning Skills to Chain an additional time"]={{[1]={flags=0,
 c["60% chance for Spell Damage with Critical Hits to be Lucky"]={{[1]={[1]={type="Condition",var="CriticalStrike"},flags=2,keywordFlags=0,name="Damage",type="BASE",value=60}}," for    to be Lucky "}
 c["60% chance for Spell Damage with Critical Hits to be Lucky +10% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier"]={{[1]={[1]={type="Condition",var="CriticalStrike"},[2]={type="Multiplier",var="ColdResistModItem"},flags=2,keywordFlags=0,name="Damage",type="BASE",value=60}}," for    to be Lucky +10% to Fire and Lightning Resistances  "}
 c["60% chance to Poison on Hit with this weapon"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=166,type="SkillType"},flags=8192,keywordFlags=0,name="PoisonChance",type="BASE",value=60}},nil}
+end)();(function()
 c["60% increased Armour"]={{[1]={flags=0,keywordFlags=0,name="Armour",type="INC",value=60}},nil}
 c["60% increased Armour and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="ArmourAndEnergyShield",type="INC",value=60}},nil}
 c["60% increased Armour and Evasion"]={{[1]={flags=0,keywordFlags=0,name="ArmourAndEvasion",type="INC",value=60}},nil}
@@ -5498,26 +5486,18 @@ c["Adapt to the highest Elemental Damage Type of each Hit you take 10% less Elem
 c["Adapt to the highest Elemental Damage Type of each Hit you take 10% less Elemental Damage taken 10% less Damage taken of each Elemental Damage Type per matching Adaptation"]={nil,"Adapt to the highest Elemental Damage Type of each Hit you take 10% less Elemental Damage taken 10% less Damage taken of each Elemental Damage Type per matching Adaptation "}
 c["Adaptations have a duration of 5 seconds"]={nil,"Adaptations have a duration of 5 seconds "}
 c["Adaptations have a duration of 5 seconds Double Adaptation Effect"]={{[1]={[1]={globalLimit=100,globalLimitKey="DurationDoubledLimit",type="Multiplier",var="DurationDoubled"},flags=0,keywordFlags=0,name="Duration",type="MORE",value=100},[2]={flags=0,keywordFlags=0,name="Multiplier:DurationDoubled",type="OVERRIDE",value=1}},"Adaptations have a  of 5 seconds  Adaptation Effect "}
-c["Add 12% of maximum Energy Shield to your Ailment Threshold"]={nil,"Add 12% of maximum Energy Shield to your Ailment Threshold "}
-c["Add 12% of maximum Energy Shield to your Stun Threshold"]={nil,"Add 12% of maximum Energy Shield to your Stun Threshold "}
-c["Add 12% of maximum Energy Shield to your Stun Threshold Add 12% of maximum Energy Shield to your Ailment Threshold"]={nil,"Add 12% of maximum Energy Shield to your Stun Threshold Add 12% of maximum Energy Shield to your Ailment Threshold "}
-c["Add 15% of maximum Energy Shield to your Ailment Threshold"]={nil,"Add 15% of maximum Energy Shield to your Ailment Threshold "}
-c["Add 15% of maximum Energy Shield to your Ailment Threshold 3% increased maximum Life, Mana and Energy Shield"]={nil,"Add 15% of maximum Energy Shield to your Ailment Threshold 3% increased maximum Life, Mana and Energy Shield "}
-c["Add 15% of maximum Energy Shield to your Freeze Threshold"]={nil,"Add 15% of maximum Energy Shield to your Freeze Threshold "}
-c["Add 15% of maximum Energy Shield to your Stun Threshold"]={nil,"Add 15% of maximum Energy Shield to your Stun Threshold "}
-c["Add 15% of maximum Energy Shield to your Stun Threshold Add 15% of maximum Energy Shield to your Ailment Threshold"]={nil,"Add 15% of maximum Energy Shield to your Stun Threshold Add 15% of maximum Energy Shield to your Ailment Threshold "}
-c["Add 15% of maximum Energy Shield to your Stun Threshold Add 15% of maximum Energy Shield to your Ailment Threshold 3% increased maximum Life, Mana and Energy Shield"]={nil,"Add 15% of maximum Energy Shield to your Stun Threshold Add 15% of maximum Energy Shield to your Ailment Threshold 3% increased maximum Life, Mana and Energy Shield "}
-c["Add 20% of maximum Energy Shield to your Ailment Threshold"]={nil,"Add 20% of maximum Energy Shield to your Ailment Threshold "}
-c["Add 20% of maximum Energy Shield to your Stun Threshold"]={nil,"Add 20% of maximum Energy Shield to your Stun Threshold "}
-c["Add 20% of maximum Energy Shield to your Stun Threshold 20% increased Stun Threshold while on Full Life"]={nil,"Add 20% of maximum Energy Shield to your Stun Threshold 20% increased Stun Threshold while on Full Life "}
-c["Add 20% of maximum Energy Shield to your Stun Threshold Add 20% of maximum Energy Shield to your Ailment Threshold"]={nil,"Add 20% of maximum Energy Shield to your Stun Threshold Add 20% of maximum Energy Shield to your Ailment Threshold "}
-c["Add 30% of maximum Energy Shield to your Ailment Threshold"]={nil,"Add 30% of maximum Energy Shield to your Ailment Threshold "}
-c["Add 30% of maximum Energy Shield to your Ailment Threshold 10% reduced duration of Ailments on you"]={nil,"Add 30% of maximum Energy Shield to your Ailment Threshold 10% reduced duration of Ailments on you "}
-c["Add 30% of maximum Energy Shield to your Stun Threshold"]={nil,"Add 30% of maximum Energy Shield to your Stun Threshold "}
-c["Add 50% of maximum Energy Shield to your Freeze Threshold"]={nil,"Add 50% of maximum Energy Shield to your Freeze Threshold "}
-c["Add 8% of maximum Energy Shield to your Ailment Threshold"]={nil,"Add 8% of maximum Energy Shield to your Ailment Threshold "}
-c["Add 8% of maximum Energy Shield to your Stun Threshold"]={nil,"Add 8% of maximum Energy Shield to your Stun Threshold "}
-c["Add 8% of maximum Energy Shield to your Stun Threshold Add 8% of maximum Energy Shield to your Ailment Threshold"]={nil,"Add 8% of maximum Energy Shield to your Stun Threshold Add 8% of maximum Energy Shield to your Ailment Threshold "}
+c["Add 12% of maximum Energy Shield to your Ailment Threshold"]={{[1]={[1]={percent=12,stat="EnergyShield",type="PercentStat"},flags=0,keywordFlags=0,name="AilmentThreshold",type="BASE",value=1}},nil}
+c["Add 12% of maximum Energy Shield to your Stun Threshold"]={{[1]={[1]={percent=12,stat="EnergyShield",type="PercentStat"},flags=0,keywordFlags=0,name="StunThreshold",type="BASE",value=1}},nil}
+c["Add 15% of maximum Energy Shield to your Ailment Threshold"]={{[1]={[1]={percent=15,stat="EnergyShield",type="PercentStat"},flags=0,keywordFlags=0,name="AilmentThreshold",type="BASE",value=1}},nil}
+c["Add 15% of maximum Energy Shield to your Freeze Threshold"]={{[1]={[1]={percent=15,stat="EnergyShield",type="PercentStat"},flags=0,keywordFlags=0,name="FreezeThreshold",type="BASE",value=1}},nil}
+c["Add 15% of maximum Energy Shield to your Stun Threshold"]={{[1]={[1]={percent=15,stat="EnergyShield",type="PercentStat"},flags=0,keywordFlags=0,name="StunThreshold",type="BASE",value=1}},nil}
+c["Add 20% of maximum Energy Shield to your Ailment Threshold"]={{[1]={[1]={percent=20,stat="EnergyShield",type="PercentStat"},flags=0,keywordFlags=0,name="AilmentThreshold",type="BASE",value=1}},nil}
+c["Add 20% of maximum Energy Shield to your Stun Threshold"]={{[1]={[1]={percent=20,stat="EnergyShield",type="PercentStat"},flags=0,keywordFlags=0,name="StunThreshold",type="BASE",value=1}},nil}
+c["Add 30% of maximum Energy Shield to your Ailment Threshold"]={{[1]={[1]={percent=30,stat="EnergyShield",type="PercentStat"},flags=0,keywordFlags=0,name="AilmentThreshold",type="BASE",value=1}},nil}
+c["Add 30% of maximum Energy Shield to your Stun Threshold"]={{[1]={[1]={percent=30,stat="EnergyShield",type="PercentStat"},flags=0,keywordFlags=0,name="StunThreshold",type="BASE",value=1}},nil}
+c["Add 50% of maximum Energy Shield to your Freeze Threshold"]={{[1]={[1]={percent=50,stat="EnergyShield",type="PercentStat"},flags=0,keywordFlags=0,name="FreezeThreshold",type="BASE",value=1}},nil}
+c["Add 8% of maximum Energy Shield to your Ailment Threshold"]={{[1]={[1]={percent=8,stat="EnergyShield",type="PercentStat"},flags=0,keywordFlags=0,name="AilmentThreshold",type="BASE",value=1}},nil}
+c["Add 8% of maximum Energy Shield to your Stun Threshold"]={{[1]={[1]={percent=8,stat="EnergyShield",type="PercentStat"},flags=0,keywordFlags=0,name="StunThreshold",type="BASE",value=1}},nil}
 c["Adds 1 to 10 Lightning Damage for each Shocked Enemy you've Killed Recently"]={{[1]={[1]={type="Multiplier",var="ShockedEnemyKilledRecently"},flags=0,keywordFlags=0,name="LightningMin",type="BASE",value=1},[2]={[1]={type="Multiplier",var="ShockedEnemyKilledRecently"},flags=0,keywordFlags=0,name="LightningMax",type="BASE",value=10}},nil}
 c["Adds 1 to 10 Lightning Damage to Attacks per 20 Intelligence"]={{[1]={[1]={div=20,stat="Int",type="PerStat"},flags=0,keywordFlags=65536,name="LightningMin",type="BASE",value=1},[2]={[1]={div=20,stat="Int",type="PerStat"},flags=0,keywordFlags=65536,name="LightningMax",type="BASE",value=10}},nil}
 c["Adds 1 to 10 Lightning Damage to Attacks with this Weapon per 10 Intelligence"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=166,type="SkillType"},[3]={div=10,stat="Int",type="PerStat"},flags=8192,keywordFlags=65536,name="LightningMin",type="BASE",value=1},[2]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=166,type="SkillType"},[3]={div=10,stat="Int",type="PerStat"},flags=8192,keywordFlags=65536,name="LightningMax",type="BASE",value=10}},nil}
@@ -7924,7 +7904,7 @@ c["Gain 15% of Damage as Extra Chaos Damage"]={{[1]={flags=0,keywordFlags=0,name
 c["Gain 15% of Damage as Extra Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsCold",type="BASE",value=15}},nil}
 c["Gain 15% of Damage as Extra Cold Damage while on Chilled Ground"]={{[1]={[1]={type="Condition",var="OnChilledGround"},flags=0,keywordFlags=0,name="DamageGainAsCold",type="BASE",value=15}},nil}
 c["Gain 15% of Damage as Extra Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=15}},nil}
-c["Gain 15% of Damage as Extra Fire Damage if you've consumed an Endurance Charge in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=15}},"   if you've consumed an Endurance Charge in the past 8 seconds "}
+c["Gain 15% of Damage as Extra Fire Damage if you've consumed an Endurance Charge in the past 8 seconds"]={{[1]={[1]={limit=1,type="Multiplier",var="RemovableEnduranceCharge"},flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=15}},nil}
 c["Gain 15% of Damage as Extra Fire Damage while on Ignited Ground"]={{[1]={[1]={type="Condition",var="OnIgnitedGround"},flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=15}},nil}
 c["Gain 15% of Damage as Extra Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsLightning",type="BASE",value=15}},nil}
 c["Gain 15% of Damage as Extra Lightning Damage while on Shocked Ground"]={{[1]={[1]={type="Condition",var="OnShockedGround"},flags=0,keywordFlags=0,name="DamageGainAsLightning",type="BASE",value=15}},nil}
@@ -10003,7 +9983,6 @@ c["Socketed Gems are Supported by Level 30 Generosity"]={nil,nil}
 c["Socketed Gems are Supported by Level 30 Melee Physical Damage"]={nil,nil}
 c["Socketed Gems are Supported by Level 5 Cold to Fire"]={nil,nil}
 c["Socketed Gems are Supported by Level 5 Concentrated Effect"]={nil,nil}
-end)();(function()
 c["Socketed Gems are Supported by Level 5 Elemental Proliferation"]={nil,nil}
 c["Socketed Gems are Supported by Level 5 Increased Area of Effect"]={nil,nil}
 c["Socketed Gems are Supported by Level 8 Trap"]={nil,nil}
@@ -10024,6 +10003,7 @@ c["Socketed Gems have 10% chance to cause Enemies to Flee on Hit"]={{}," to caus
 c["Socketed Gems have 20% reduced Reservation Efficiency"]={{[1]={[1]={slotName="{SlotName}",type="SocketedIn"},flags=0,keywordFlags=0,name="ExtraSkillMod",type="LIST",value={mod={flags=0,keywordFlags=0,name="ReservationEfficiency",type="INC",value=-20}}}},nil}
 c["Socketed Gems have 25% increased Reservation Efficiency"]={{[1]={[1]={slotName="{SlotName}",type="SocketedIn"},flags=0,keywordFlags=0,name="ExtraSkillMod",type="LIST",value={mod={flags=0,keywordFlags=0,name="ReservationEfficiency",type="INC",value=25}}}},nil}
 c["Socketed Gems have 30% increased Reservation Efficiency"]={{[1]={[1]={slotName="{SlotName}",type="SocketedIn"},flags=0,keywordFlags=0,name="ExtraSkillMod",type="LIST",value={mod={flags=0,keywordFlags=0,name="ReservationEfficiency",type="INC",value=30}}}},nil}
+end)();(function()
 c["Socketed Gems have 45% increased Reservation Efficiency"]={{[1]={[1]={slotName="{SlotName}",type="SocketedIn"},flags=0,keywordFlags=0,name="ExtraSkillMod",type="LIST",value={mod={flags=0,keywordFlags=0,name="ReservationEfficiency",type="INC",value=45}}}},nil}
 c["Socketed Gems have 70% reduced Skill Effect Duration"]={{[1]={[1]={slotName="{SlotName}",type="SocketedIn"},flags=0,keywordFlags=0,name="ExtraSkillMod",type="LIST",value={mod={flags=0,keywordFlags=0,name="Duration",type="INC",value=-70}}}},nil}
 c["Socketed Gems have Elemental Equilibrium"]={nil,"Elemental Equilibrium "}
@@ -10625,8 +10605,6 @@ c["their Explicit Modifiers are transformed into more powerful related Modifiers
 c["until you take no Damage to Life for 3 seconds"]={nil,"until you take no Damage to Life for 3 seconds "}
 c["until you take no Damage to Life for 5 seconds"]={nil,"until you take no Damage to Life for 5 seconds "}
 c["until you take no Damage to Life for 5 seconds Life that would be lost by taking Damage is instead Reserved"]={nil,"until you take no Damage to Life for 5 seconds Life that would be lost by taking Damage is instead Reserved "}
-c["used a Mana Flask in the past 8 seconds"]={nil,"used a Mana Flask in the past 8 seconds "}
-c["used a Mana Flask in the past 8 seconds +10 to Intelligence"]={nil,"used a Mana Flask in the past 8 seconds +10 to Intelligence "}
 c["you Shapeshift to an Animal form"]={nil,"you Shapeshift to an Animal form "}
 c["you Shapeshift to an Animal form Modifiers gained this way are lost after 30 seconds or when you next Shapeshift"]={nil,"you Shapeshift to an Animal form Modifiers gained this way are lost after 30 seconds or when you next Shapeshift "}
 c["your maximum number of Power Charges"]={nil,"your maximum number of Power Charges "}
