@@ -848,6 +848,9 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	if level.attackSpeedMultiplier then
 		activeSkill.skillData.attackSpeedMultiplier = level.attackSpeedMultiplier
 	end
+	if level.totalAttackTime then
+		skillModList:NewMod("TotalAttackTime", "BASE", level.totalAttackTime, activeEffect.grantedEffect.modSource)
+	end
 	if level.cooldown then
 		activeSkill.skillData.cooldown = level.cooldown
 	end

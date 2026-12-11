@@ -25125,6 +25125,13 @@ return {
 			refTo="",
 			type="Int",
 			width=150
+		},
+		[24]={
+			list=false,
+			name="TotalAttackTime",
+			refTo="",
+			type="Int",
+			width=120
 		}
 	},
 	grantedeffectstatsets={

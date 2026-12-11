@@ -290,6 +290,10 @@ directiveTable.skill = function(state, args, out)
 		if levelRow.AttackSpeedMultiplier and levelRow.AttackSpeedMultiplier ~= 0 then
 			level.extra.attackSpeedMultiplier = levelRow.AttackSpeedMultiplier
 		end
+		-- Flat time added to the whole attack, in milliseconds (1.0 moved this here from the total_attack_time_+_ms stat)
+		if levelRow.TotalAttackTime and levelRow.TotalAttackTime ~= 0 then
+			level.extra.totalAttackTime = levelRow.TotalAttackTime / 1000
+		end
 		if levelRow.AttackTime ~= 0 then
 			level.extra.attackTime = levelRow.AttackTime
 		end
