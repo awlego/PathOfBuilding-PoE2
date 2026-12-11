@@ -2123,7 +2123,7 @@ describe("TestSkills", function()
 		assert.are.equals(2, #restoredGroup.gemList)
 	end)
 
-	it("Test Refraction III exposure scales from player armour", function()
+	it("Test Subjugation (Refraction III) exposure scales from player armour, capped at 50%", function()
 		build.configTab.input.customMods = "+30000 to Armour"
 		build.configTab.input.bannerPlanted = true
 		build.configTab:BuildModList()
@@ -2131,8 +2131,8 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 
 		assert.are.equals(30000, build.calcsTab.mainEnv.player.output.Armour)
-		assert.are.equals(60, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure"))
-		assert.are.equals(20, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist"))
+		assert.are.equals(50, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure"))
+		assert.are.equals(25, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist"))
 		assert.True(build.calcsTab.mainEnv.enemyDB:Flag(nil, "Condition:HasExposure"))
 	end)
 
