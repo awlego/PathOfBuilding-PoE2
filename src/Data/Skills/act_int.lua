@@ -13005,6 +13005,9 @@ skills["FlickerStrikePlayer"] = {
 				["flicker_strike_additional_flickers_from_power_charges"] = {
 					mod("AdditionalFlickersPerPowerCharge", "BASE", nil, 0, 0, { type = "Multiplier", var = "RemovablePowerCharge", scalar = "ConsumedPowerChargeEffect" }),
 				},
+				["flicker_strike_repeat_attack_speed_+%_final"] = {
+					mod("Speed", "MORE", nil, ModFlag.Attack),
+				},
 				["cannot_gain_power_charges_during_skill"] = {
 					-- Display Only
 				},
@@ -13016,9 +13019,6 @@ skills["FlickerStrikePlayer"] = {
 				attack = true,
 				melee = true,
 				area = true,
-			},
-			baseMods = {
-				mod("Speed", "MORE", 285, ModFlag.Attack),
 			},
 			constantStats = {
 				{ "flicker_strike_additional_flickers_from_power_charges", 2 },

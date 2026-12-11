@@ -848,6 +848,9 @@ statMap = {
 	["flicker_strike_additional_flickers_from_power_charges"] = {
 		mod("AdditionalFlickersPerPowerCharge", "BASE", nil, 0, 0, { type = "Multiplier", var = "RemovablePowerCharge", scalar = "ConsumedPowerChargeEffect" }),
 	},
+	["flicker_strike_repeat_attack_speed_+%_final"] = {
+		mod("Speed", "MORE", nil, ModFlag.Attack),
+	},
 	["cannot_gain_power_charges_during_skill"] = {
 		-- Display Only
 	},
@@ -855,7 +858,6 @@ statMap = {
 		-- Override
 	},
 },
-#baseMod mod("Speed", "MORE", 285, ModFlag.Attack)
 #mods
 #skillEnd
 

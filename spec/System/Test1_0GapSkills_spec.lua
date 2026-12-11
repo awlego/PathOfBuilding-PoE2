@@ -42,6 +42,37 @@ describe("Official 1.0 notes, round 2: skill and support gaps", function()
 		assert.is_falsy(env.player.output.ManaHasCost)
 	end)
 
+	it("computes Molten Blast's Armour Break from 50% of its Ignite damage", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nPlated Mace\nAdds 50 to 100 Fire Damage")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Molten Blast 20/0  1")
+		local out = rebuild()
+		assert.is_true((out.IgniteDPS or 0) > 0)
+		assert.are.near(out.IgniteDPS * 0.5, out.IgniteArmourBreakPerSecond, 0.01)
+	end)
+
+	it("adds Leap Slam's Attack Time by the distance travelled", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nPlated Mace")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Leap Slam 20/0  1")
+		local function time(percent)
+			build.configTab.input.leapDistanceTravelledPercent = percent
+			return 1 / rebuild().Speed
+		end
+		local none = time(0)
+		assert.are.near(none + 0.25, time(50), 0.001)
+		assert.are.near(none + 0.5, time(100), 0.001)
+	end)
+
+	it("gives Flicker Strike's extra strikes the client's 185% more Attack Speed", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nWrapped Quarterstaff")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Flicker Strike 20/0  1")
+		rebuild()
+		local skill = build.calcsTab.mainEnv.player.mainSkill
+		assert.are.near(2.85, skill.skillModList:More(skill.skillCfg, "Speed"), 0.0001)
+	end)
+
 	it("gives Companions their own 15 second Revive timer", function()
 		build.skillsTab:PasteSocketGroup("Tamed Companion 20/0  1")
 		local output = rebuild()
