@@ -568,6 +568,20 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		end
 		if skillFlags.attack then
 			skillFlags.bothWeaponAttack = skillFlags.weapon1Attack and skillFlags.weapon2Attack
+			-- 1.0: while dual wielding, a triggered attack granted by a weapon (triggered by that weapon's Hits) uses that
+			-- weapon's damage; other triggered attacks alternate weapons like any other attack
+			local srcInstance = activeEffect.srcInstance
+			if skillFlags.bothWeaponAttack and srcInstance and srcInstance.fromItem and srcInstance.sourceLevel and (srcInstance.triggered or skillTypes[SkillType.Triggered]) then
+				if activeSkill.slotName == "Weapon 1" then
+					skillFlags.weapon2Attack = nil
+					activeSkill.weapon2Flags = nil
+					skillFlags.bothWeaponAttack = nil
+				elseif activeSkill.slotName == "Weapon 2" then
+					skillFlags.weapon1Attack = nil
+					activeSkill.weapon1Flags = nil
+					skillFlags.bothWeaponAttack = nil
+				end
+			end
 		end
 	end
 
