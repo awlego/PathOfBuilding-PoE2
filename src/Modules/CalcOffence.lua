@@ -1496,7 +1496,7 @@ function calcs.offence(env, actor, activeSkill)
 	end
 
 	-- Aftershocks repeat the Slam's damage in the same area; chance over 100% gives further Aftershocks
-	if activeSkill.skillTypes[SkillType.Slam] and activeSkill.activeEffect.statSet.label ~= "Aftershock" then
+	if activeSkill.skillTypes[SkillType.Slam] and not (activeSkill.activeEffect.statSet and activeSkill.activeEffect.statSet.label == "Aftershock") then
 		local aftershockChance = skillModList:Sum("BASE", skillCfg, "AftershockChance")
 		if aftershockChance > 0 then
 			output.AftershockChance = aftershockChance
