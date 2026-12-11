@@ -3362,6 +3362,8 @@ local specialModList = {
 	} end,
 	["non%-critical hits penetrate (%d+)%% of enemy elemental resistances"] = function(num) return { mod("ElementalPenetration", "BASE", num, { type = "Condition", var = "CriticalStrike", neg = true }) } end,
 	["consecrated ground you create applies (%d+)%% increased damage taken to enemies"] = function(num) return { mod("EnemyModifier", "LIST", { mod = mod("DamageTakenConsecratedGround", "INC", num, { type = "Condition", var = "OnConsecratedGround" }) }) } end,
+	-- Infiltrator: the Stolen Sight buff is applied in CalcPerform, scaled by the effect of the Blind you inflict. A Blinded enemy stands in for "a Blinded enemy is in your Presence"
+	["you have stolen sight while a blinded enemy is in your presence"] = { flag("StolenSight", { type = "ActorCondition", actor = "enemy", var = "Blinded" }) },
 	-- Infiltrator (predicted 1.0): Leave No Trace. Being detonated is the "Detonated by a Detonator?" config
 	["non%-persistent area fire skills are detonators"] = { },
 	["skills detonated by detonators deal (%d+)%% more damage"] = function(num) return { mod("Damage", "MORE", num, { type = "Condition", var = "DetonatedByDetonator" }) } end,

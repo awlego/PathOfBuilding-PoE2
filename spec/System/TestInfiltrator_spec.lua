@@ -288,6 +288,31 @@ describe("TestInfiltrator", function()
 		build.configTab:BuildModList()
 		build.buildFlag = true
 		runCallback("OnFrame")
+		-- the path to Stolen Sight takes a "15% increased Blind Effect" passive: 20% * 1.15
+		assert.are.equals(1.23, build.calcsTab.mainEnv.player.modDB:More(nil, "Evasion"))
+		assert.are.equals(1.23, build.calcsTab.mainEnv.player.modDB:More(nil, "Accuracy"))
+		assert.are.equals(34, build.calcsTab.mainEnv.player.modDB:Sum("INC", nil, "CritChance"))
+	end)
+
+	it("scales Stolen Sight with the effect of the Blind you inflict", function()
+		local spec = selectInfiltrator()
+		alloc(spec, "Stolen Sight")
+		build.configTab.input.conditionEnemyBlinded = true
+		build.configTab.input.customMods = "50% increased Blind Effect"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local modDB = build.calcsTab.mainEnv.player.modDB
+		-- 15% from the pathed passive + 50%
+		assert.are.equals(1.33, modDB:More(nil, "Evasion"))
+		assert.are.equals(1.33, modDB:More(nil, "Accuracy"))
+		assert.are.equals(49, modDB:Sum("INC", nil, "CritChance"))
+		assert.are.equals(165, build.calcsTab.mainOutput.StolenSightEffect)
+		-- The "Effect of Blind (if not maximum)" config caps it, as it does the Blind itself
+		build.configTab.input.overrideBuffBlinded = 100
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
 		assert.are.equals(1.2, build.calcsTab.mainEnv.player.modDB:More(nil, "Evasion"))
 	end)
 
