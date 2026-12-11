@@ -851,4 +851,23 @@ Garment
 League: Dawn of the Hunt
 Sockets: J J J J J J
 ]],
+-- 1.0
+[[
+The Wanderer
+Leather Vest
+UniqueAilmentThreshold3
+UniqueExperienceIncrease2
+UniqueExperiencePerLevel1
+UniqueNoMovementPenaltyFromArmor1
+UniqueNoItemRarity1
+]],[[
+The Leviathan
+Chieftain Cuirass
+UniqueLocalIncreasedPhysicalDamageReductionRatingPercent24
+UniqueIncreasedSpirit5
+UniqueFireAndColdResistance1
+UniqueGainLeviathanPlates1
+UniqueLeviathanPlateStacks1
+UniqueLightningResistanceDoesNotExist1
+]],
 }

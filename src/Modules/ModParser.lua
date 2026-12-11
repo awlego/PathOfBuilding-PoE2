@@ -135,6 +135,7 @@ local formList = {
 	["adds (%d+) to (%d+) (%a+) damage"] = "DMG",
 	["adds (%d+)%-(%d+) (%a+) damage"] = "DMG",
 	["adds (%d+) to (%d+) (%a+) damage to attacks"] = "DMGATTACKS",
+	["(%d+) to (%d+) added (%a+) damage to melee attacks"] = "DMGMELEE",
 	["adds (%d+)%-(%d+) (%a+) damage to attacks"] = "DMGATTACKS",
 	["adds (%d+) to (%d+) (%a+) attack damage"] = "DMGATTACKS",
 	["adds (%d+)%-(%d+) (%a+) attack damage"] = "DMGATTACKS",
@@ -1187,6 +1188,7 @@ local modFlagList = {
 	["with command skills"] = { tag = { type = "Condition", var = "CommandableSkill" } },
 	["for command skills"] = { tag = { type = "Condition", var = "CommandableSkill" } },
 	["while shapeshifted"] = { tag = { type = "Condition", var = "Shapeshifted" } },
+	["with ambushing skills"] = { tag = { type = "Condition", var = "Ambushing" } }, -- An Ambush is an Attack made from Stealth
 	["with plant skills"] = { tag = { type = "SkillType", skillType = SkillType.Plant } },
 	["for plant skills"] = { tag = { type = "SkillType", skillType = SkillType.Plant } },
 	["with shield skills"] = { tag = { type = "SkillType", skillType = SkillType.ShieldSkill } },
@@ -1469,6 +1471,8 @@ local preFlagList = {
 	["^scion: "] = { tag = { type = "Condition", var = "ConnectedToScionStart" } },
 	["^skills supported by spellslinger have "] = { tag = { type = "Condition", var = "SupportedBySpellslinger" } },
 	["^skills that have dealt a critical hit in the past 8 seconds deal "] = { tag = { type = "Condition", var = "CritInPast8Sec" } },
+	["^skills used while readied have "] = { tag = { type = "Condition", var = "Readied" } },
+	["^skills used while readied "] = { tag = { type = "Condition", var = "Readied" } },
 	["^blink arrow and mirror arrow have "] = { tag = { type = "SkillName", skillNameList = { "Blink Arrow", "Mirror Arrow" }, includeTransfigured = true } },
 	["attacks with energy blades "] = { flags = ModFlag.Attack, tag = { type = "Condition", var = "AffectedByEnergyBlade" } },
 	["^for each nearby corpse, "] = { tag = { type = "Multiplier", var = "NearbyCorpse" } },
@@ -1831,6 +1835,18 @@ local modTagList = {
 	["if you have shapeshifted to an animal form recently"] = { tag = { type = "Condition", var = "ShapeshiftToAnimal"} },
 	["if you have shapeshifted to human form recently"] = { tag = { type = "Condition", var = "ShapeshiftToHuman"} },
 	["if you have consumed an elemental infusion recently"] = { tag = { type = "Condition", var = "InfusionConsumedRecently"} },
+	["if you've collected a fire infusion in the past 8 seconds"] = { tag = { type = "Condition", var = "CollectedFireInfusionInPast8Sec" } },
+	["if you've collected a cold infusion in the past 8 seconds"] = { tag = { type = "Condition", var = "CollectedColdInfusionInPast8Sec" } },
+	["if you've collected a lightning infusion in the past 8 seconds"] = { tag = { type = "Condition", var = "CollectedLightningInfusionInPast8Sec" } },
+	["if you have collected a remnant recently"] = { tag = { type = "Condition", var = "CollectedRemnantRecently" } },
+	["while in stealth"] = { tag = { type = "Condition", var = "InStealth" } },
+	["while readied"] = { tag = { type = "Condition", var = "Readied" } },
+	["if you have used a skill from ready stance recently"] = { tag = { type = "Condition", var = "UsedReadiedSkillRecently" } },
+	["while parrying"] = { tag = { type = "Condition", var = "Parrying" } },
+	["inflicted on parried targets"] = { tag = { type = "Condition", var = "ParryActive" } },
+	["while a buried blade is in your presence"] = { tag = { type = "MultiplierThreshold", var = "BuriedBladeInPresence", threshold = 1 } },
+	["while at least (%d+) buried blades are in your presence"] = function(num) return { tag = { type = "MultiplierThreshold", var = "BuriedBladeInPresence", threshold = num } } end,
+	["per buried blade in your presence"] = { tag = { type = "Multiplier", var = "BuriedBladeInPresence" } },
 	["if used while y?o?u?%s?a?r?e?%s?on low life"] = { tag = { type = "Condition", var = "LowLife" } },
 	["wh[ie][ln]e? y?o?u?%s?a?r?e?%s?on low life"] = { tag = { type = "Condition", var = "LowLife" } },
 	["on reaching low life"] = { tag = { type = "Condition", var = "LowLife" } },
@@ -2265,6 +2281,14 @@ for _, gem in ipairs(gems) do
 	if not gemIdLookup[gemName] or (not (grantedEffect.support or gemData.uniqueTriggered) and (not gemData.weaponVariant or gemIdLookupShadowed[gemName])) then
 		gemIdLookup[gemName] = grantedEffect.id
 		gemIdLookupShadowed[gemName] = gemData.weaponVariant
+	end
+end
+-- Items can name a skill by its base type name instead (Ashcaller grants "Spirits of Ngamahu", the gem is "Spirit of Ngamahu")
+for _, gem in ipairs(gems) do
+	local gemData = data.gems[gem]
+	local altName = gemData.baseTypeName and gemData.baseTypeName:lower()
+	if altName and not gemIdLookup[altName] and not gemData.grantedEffect.support then
+		gemIdLookup[altName] = gemData.grantedEffect.id
 	end
 end
 local function grantedExtraSkill(name, level, noSupports)
@@ -6389,6 +6413,11 @@ local specialModList = {
 	["(%d+)%% reduced movement speed penalty from using skills while moving"] = function(num) return { mod("MovementSpeedPenalty", "INC", -num) } end,
 	["(%d+)%% reduced movement speed penalty while actively blocking"] = function(num) return { mod("MovementSpeedPenalty", "INC", -num, { type = "SkillType", skillType = SkillType.ActiveBlock }) } end,
 	["(%d+)%% reduced movement speed penalty while blocking"] = function(num) return { mod("MovementSpeedPenalty", "INC", -num, { type = "SkillType", skillType = SkillType.ActiveBlock }) } end, -- 1.0 wording of the line above
+	["(%d+)%% reduced movement speed penalty while readied"] = function(num) return { mod("MovementSpeedPenalty", "INC", -num, { type = "Condition", var = "Readied" }) } end,
+	["(%d+)%% increased movement speed penalty while readied"] = function(num) return { mod("MovementSpeedPenalty", "INC", num, { type = "Condition", var = "Readied" }) } end,
+	["skills used while readied have (%d+)%% increased bleeding magnitude"] = function(num) return { mod("AilmentMagnitude", "INC", num, nil, 0, KeywordFlag.Bleed, { type = "Condition", var = "Readied" }) } end,
+	["cannot be critically hit while parrying"] = { mod("EnemyModifier", "LIST", { mod = flag("NeverCrit") }, { type = "Condition", var = "Parrying" }) },
+	["ready stance has (%d+)%% less movement speed penalty"] = function(num) return { mod("MovementSpeedPenalty", "MORE", -num, { type = "Condition", var = "Readied" }) } end,
 	["(%d+)%% increased movement speed penalty from using skills while moving"] = function(num) return { mod("MovementSpeedPenalty", "INC", num) } end,
 	["(%d+)%% reduced movement speed penalty from using (%a+) skills while moving"] = function(num, _, element)
 		local keywordFlag = ({ fire = KeywordFlag.Fire, cold = KeywordFlag.Cold, lightning = KeywordFlag.Lightning, chaos = KeywordFlag.Chaos, physical = KeywordFlag.Physical })[element]
@@ -7056,6 +7085,14 @@ local function parseMod(line, order)
 		modValue = { tonumber(formCap[1]), tonumber(formCap[2]) }
 		modName = { damageType.."Min", damageType.."Max" }
 		modFlag = modFlag or { keywordFlags = KeywordFlag.Attack }
+	elseif modForm == "DMGMELEE" then
+		local damageType = dmgTypes[formCap[3]]
+		if not damageType then
+			return { }, line
+		end
+		modValue = { tonumber(formCap[1]), tonumber(formCap[2]) }
+		modName = { damageType.."Min", damageType.."Max" }
+		modFlag = modFlag or { flags = ModFlag.Melee, keywordFlags = KeywordFlag.Attack }
 	elseif modForm == "DMGSPELLS" then
 		local damageType = dmgTypes[formCap[3]]
 		if not damageType then

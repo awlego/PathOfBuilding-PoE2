@@ -420,9 +420,11 @@ c["+15% to Lightning and Chaos Resistances"]={{[1]={flags=0,keywordFlags=0,name=
 c["+15% to all Elemental Resistances"]={{[1]={flags=0,keywordFlags=0,name="ElementalResist",type="BASE",value=15}},nil}
 c["+150 Strength Requirement"]={{[1]={flags=0,keywordFlags=0,name="StrRequirement",type="BASE",value=150}},nil}
 c["+150 to Accuracy Rating"]={{[1]={flags=0,keywordFlags=0,name="Accuracy",type="BASE",value=150}},nil}
+c["+150 to Ailment Threshold"]={{[1]={flags=0,keywordFlags=0,name="AilmentThreshold",type="BASE",value=150}},nil}
 c["+150 to Armour"]={{[1]={flags=0,keywordFlags=0,name="Armour",type="BASE",value=150}},nil}
 c["+150 to Deflection Rating per 50 missing Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="DeflectionRating",type="BASE",value=150}},"  per 50 missing Energy Shield "}
 c["+150 to Evasion Rating"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="BASE",value=150}},nil}
+c["+150 to Spirit"]={{[1]={flags=0,keywordFlags=0,name="Spirit",type="BASE",value=150}},nil}
 c["+150 to Stun Threshold"]={{[1]={flags=0,keywordFlags=0,name="StunThreshold",type="BASE",value=150}},nil}
 c["+150 to maximum Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="EnergyShield",type="BASE",value=150}},nil}
 c["+150 to maximum Life"]={{[1]={flags=0,keywordFlags=0,name="Life",type="BASE",value=150}},nil}
@@ -516,6 +518,7 @@ c["+2 to Maximum Life per 10 Dexterity"]={{[1]={[1]={div=10,stat="Dex",type="Per
 c["+2 to Maximum Power Charges"]={{[1]={flags=0,keywordFlags=0,name="PowerChargesMax",type="BASE",value=2}},nil}
 c["+2 to Maximum Rage"]={{[1]={flags=0,keywordFlags=0,name="MaximumRage",type="BASE",value=2}},nil}
 c["+2 to Shade Limit"]={{}," Shade Limit "}
+c["+2 to Shade Limit 10% increased Movement Speed while in Stealth"]={{[1]={[1]={type="Condition",var="InStealth"},flags=0,keywordFlags=0,name="MovementSpeed",type="BASE",value=2}}," Shade Limit 10% increased   "}
 c["+2 to Strength per 25 Tribute"]={{[1]={[1]={actor="parent",div=25,stat="Tribute",type="PerStat"},flags=0,keywordFlags=0,name="Str",type="BASE",value=2}},nil}
 c["+2 to Stun Threshold per Strength"]={{[1]={[1]={stat="Str",type="PerStat"},flags=0,keywordFlags=0,name="StunThreshold",type="BASE",value=2}},nil}
 c["+2 to Weapon Range"]={{[1]={flags=0,keywordFlags=0,name="WeaponRange",type="BASE",value=2}},nil}
@@ -1179,6 +1182,7 @@ c["+35% to Lightning Resistance"]={{[1]={flags=0,keywordFlags=0,name="LightningR
 c["+35% to all Elemental Resistances"]={{[1]={flags=0,keywordFlags=0,name="ElementalResist",type="BASE",value=35}},nil}
 c["+350 to Accuracy Rating"]={{[1]={flags=0,keywordFlags=0,name="Accuracy",type="BASE",value=350}},nil}
 c["+350 to maximum Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="EnergyShield",type="BASE",value=350}},nil}
+c["+350 to maximum Life"]={{[1]={flags=0,keywordFlags=0,name="Life",type="BASE",value=350}},nil}
 c["+350 to maximum Mana"]={{[1]={flags=0,keywordFlags=0,name="Mana",type="BASE",value=350}},nil}
 c["+36 to maximum Mana"]={{[1]={flags=0,keywordFlags=0,name="Mana",type="BASE",value=36}},nil}
 c["+36% to Cold Resistance"]={{[1]={flags=0,keywordFlags=0,name="ColdResist",type="BASE",value=36}},nil}
@@ -1337,6 +1341,7 @@ c["+50% to Chaos Resistance during any Flask Effect"]={{[1]={[1]={type="Conditio
 c["+50% to Cold Resistance"]={{[1]={flags=0,keywordFlags=0,name="ColdResist",type="BASE",value=50}},nil}
 c["+50% to Elemental Resistances during Effect"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=0,keywordFlags=0,name="ElementalResist",type="BASE",value=50}},nil}
 c["+50% to Fire Resistance"]={{[1]={flags=0,keywordFlags=0,name="FireResist",type="BASE",value=50}},nil}
+c["+50% to Fire and Cold Resistances"]={{[1]={flags=0,keywordFlags=0,name="FireResist",type="BASE",value=50},[2]={flags=0,keywordFlags=0,name="ColdResist",type="BASE",value=50}},nil}
 c["+50% to Lightning Resistance"]={{[1]={flags=0,keywordFlags=0,name="LightningResist",type="BASE",value=50}},nil}
 c["+500 to Accuracy Rating"]={{[1]={flags=0,keywordFlags=0,name="Accuracy",type="BASE",value=500}},nil}
 c["+500 to Armour per Endurance Charge"]={{[1]={[1]={type="Multiplier",var="EnduranceCharge"},flags=0,keywordFlags=0,name="Armour",type="BASE",value=500}},nil}
@@ -1499,7 +1504,7 @@ c["-1 Prefix Modifier allowed"]={{},nil}
 c["-1 Suffix Modifier allowed"]={{},nil}
 c["-1 metre to Dodge Roll distance if you've Dodge Rolled Recently"]={{[1]={[1]={type="Condition",var="DodgeRolledRecently"},flags=0,keywordFlags=0,name="DodgeRollDistance",type="BASE",value=-1}},nil}
 c["-1 second to Energy Shield Recharge Delay when you enter Stealth"]={{[1]={flags=0,keywordFlags=0,name="EnergyShield",type="BASE",value=-1}}," second to  Recharge Delay when you enter Stealth "}
-c["-1 second to Energy Shield Recharge Delay when you enter Stealth 40% increased Mana Regeneration rate while in Stealth"]={{[1]={flags=0,keywordFlags=0,name="EnergyShield",type="BASE",value=-1}}," second to  Recharge Delay when you enter Stealth 40% increased Mana Regeneration rate while in Stealth "}
+c["-1 second to Energy Shield Recharge Delay when you enter Stealth 40% increased Mana Regeneration rate while in Stealth"]={{[1]={[1]={type="Condition",var="InStealth"},flags=0,keywordFlags=0,name="EnergyShield",type="BASE",value=-1}}," second to  Recharge Delay when you enter Stealth 40% increased Mana Regeneration rate  "}
 c["-1 second to base Energy Shield Recharge delay"]={{[1]={flags=0,keywordFlags=0,name="EnergyShieldRechargeFaster",type="BASE",value=-1}},nil}
 c["-1 to Maximum Frenzy Charges"]={{[1]={flags=0,keywordFlags=0,name="FrenzyChargesMax",type="BASE",value=-1}},nil}
 c["-1 to Maximum Power Charges"]={{[1]={flags=0,keywordFlags=0,name="PowerChargesMax",type="BASE",value=-1}},nil}
@@ -1680,6 +1685,7 @@ c["1% of damage taken Recouped as Mana per 10 Tribute"]={{[1]={[1]={actor="paren
 c["1% reduced Duration of Damaging Ailments per 10 Tribute"]={{[1]={[1]={actor="parent",div=10,stat="Tribute",type="PerStat"},flags=0,keywordFlags=0,name="EnemyIgniteDuration",type="INC",value=-1},[2]={[1]={actor="parent",div=10,stat="Tribute",type="PerStat"},flags=0,keywordFlags=0,name="EnemyBleedDuration",type="INC",value=-1},[3]={[1]={actor="parent",div=10,stat="Tribute",type="PerStat"},flags=0,keywordFlags=0,name="EnemyPoisonDuration",type="INC",value=-1}},nil}
 c["1% reduced Elemental Damage taken from Hits per Endurance Charge"]={{[1]={[1]={type="Multiplier",var="EnduranceCharge"},flags=0,keywordFlags=0,name="ElementalDamageTakenWhenHit",type="INC",value=-1}},nil}
 c["1% reduced Experience gained per 5 Player levels"]={{}," Experience gained  "}
+c["1% reduced Experience gained per 5 Player levels Ignore all Movement Penalties from Armour"]={{[1]={[1]={div=5,type="Multiplier",var="Level"},flags=0,keywordFlags=0,name="Armour",type="INC",value=-1}}," Experience gained  Ignore all Movement Penalties from  "}
 c["1% reduced Mana Cost of Skills per 10 Devotion"]={{[1]={[1]={actor="parent",div=10,stat="Devotion",type="PerStat"},flags=0,keywordFlags=0,name="ManaCost",type="INC",value=-1}},nil}
 c["10 Life Regeneration per second"]={{[1]={flags=0,keywordFlags=0,name="LifeRegen",type="BASE",value=10}},nil}
 c["10 Life Regeneration per second per Socket filled"]={{[1]={[1]={type="Multiplier",var="RunesSocketedIn{SlotName}"},flags=0,keywordFlags=0,name="LifeRegen",type="BASE",value=10}},nil}
@@ -1796,7 +1802,7 @@ c["10% increased Curse Magnitudes"]={{[1]={flags=0,keywordFlags=0,name="CurseEff
 c["10% increased Damage"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=10}},nil}
 c["10% increased Damage against Immobilised Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Immobilised"},flags=0,keywordFlags=0,name="Damage",type="INC",value=10}},nil}
 c["10% increased Damage for each Hazard triggered in the last 8 seconds, up to 50%"]={{[1]={[1]={limit=50,limitTotal=true,type="Multiplier",var="HazardsTriggeredRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=10}},nil}
-c["10% increased Damage if you have used a skill from Ready Stance Recently"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=10}},"  if you have used a skill from Ready Stance Recently "}
+c["10% increased Damage if you have used a skill from Ready Stance Recently"]={{[1]={[1]={type="Condition",var="UsedReadiedSkillRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=10}},nil}
 c["10% increased Damage if you've Killed Recently"]={{[1]={[1]={type="Condition",var="KilledRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=10}},nil}
 c["10% increased Damage over Time"]={{[1]={flags=8,keywordFlags=0,name="Damage",type="INC",value=10}},nil}
 c["10% increased Damage per Endurance Charge"]={{[1]={[1]={type="Multiplier",var="EnduranceCharge"},flags=0,keywordFlags=0,name="Damage",type="INC",value=10}},nil}
@@ -1894,7 +1900,7 @@ c["10% increased Movement Speed when on Low Life"]={{[1]={[1]={type="Condition",
 c["10% increased Movement Speed while Ignited"]={{[1]={[1]={type="Condition",var="Ignited"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=10}},nil}
 c["10% increased Movement Speed while Sprinting"]={{[1]={[1]={type="Condition",var="Sprinting"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=10}},nil}
 c["10% increased Movement Speed while Surrounded"]={{[1]={[1]={type="Condition",var="Surrounded"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=10}},nil}
-c["10% increased Movement Speed while in Stealth"]={{[1]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=10}},"  while in Stealth "}
+c["10% increased Movement Speed while in Stealth"]={{[1]={[1]={type="Condition",var="InStealth"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=10}},nil}
 c["10% increased Parried Debuff Duration"]={{[1]={flags=0,keywordFlags=0,name="ParryDebuffDuration",type="INC",value=10}},nil}
 c["10% increased Parried Debuff Magnitude"]={{[1]={flags=0,keywordFlags=0,name="ParryDebuffMagnitude",type="INC",value=10}},nil}
 c["10% increased Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamage",type="INC",value=10}},nil}
@@ -1993,7 +1999,7 @@ c["10% reduced Light Radius"]={{[1]={flags=0,keywordFlags=0,name="LightRadius",t
 c["10% reduced Magnitude of Ignite on you"]={{[1]={flags=0,keywordFlags=0,name="SelfIgniteEffect",type="INC",value=-10}},nil}
 c["10% reduced Movement Speed"]={{[1]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=-10}},nil}
 c["10% reduced Movement Speed Penalty while Blocking"]={{[1]={[1]={skillType=255,type="SkillType"},flags=0,keywordFlags=0,name="MovementSpeedPenalty",type="INC",value=-10}},nil}
-c["10% reduced Movement Speed Penalty while Readied"]={{[1]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=-10}},"  Penalty while Readied "}
+c["10% reduced Movement Speed Penalty while Readied"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="MovementSpeedPenalty",type="INC",value=-10}},nil}
 c["10% reduced Projectile Speed"]={{[1]={flags=0,keywordFlags=0,name="ProjectileSpeed",type="INC",value=-10}},nil}
 c["10% reduced Projectile Speed for Spell Skills"]={{[1]={flags=2,keywordFlags=0,name="ProjectileSpeed",type="INC",value=-10}},nil}
 c["10% reduced Shock duration on you"]={{[1]={flags=0,keywordFlags=0,name="SelfShockDuration",type="INC",value=-10}},nil}
@@ -2047,7 +2053,7 @@ c["100% increased Chill Duration on Enemies when in Off Hand"]={{[1]={[1]={num=2
 c["100% increased Claw Physical Damage when on Low Life"]={{[1]={[1]={type="Condition",var="LowLife"},flags=262148,keywordFlags=0,name="PhysicalDamage",type="INC",value=100}},nil}
 c["100% increased Critical Hit Chance"]={{[1]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=100}},nil}
 c["100% increased Critical Hit Chance against Enemies that are on Full Life"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="FullLife"},flags=0,keywordFlags=0,name="CritChance",type="INC",value=100}},nil}
-c["100% increased Critical Hit chance with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=100}},"  with Ambushing Skills "}
+c["100% increased Critical Hit chance with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="CritChance",type="INC",value=100}},nil}
 c["100% increased Culling Strike Threshold"]={{[1]={flags=0,keywordFlags=0,name="CullPercent",type="INC",value=100}},nil}
 c["100% increased Damage while on Low Life"]={{[1]={[1]={type="Condition",var="LowLife"},flags=0,keywordFlags=0,name="Damage",type="INC",value=100}},nil}
 c["100% increased Damage while on Low Mana"]={{[1]={[1]={type="Condition",var="LowMana"},flags=0,keywordFlags=0,name="Damage",type="INC",value=100}},nil}
@@ -2079,6 +2085,7 @@ c["100% increased Freeze Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyFree
 c["100% increased Freeze Duration on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyFreezeDuration",type="INC",value=100}},nil}
 c["100% increased Global Physical Damage while Frozen"]={{[1]={[1]={type="Global"},[2]={type="Condition",var="Frozen"},flags=0,keywordFlags=0,name="PhysicalDamage",type="INC",value=100}},nil}
 c["100% increased Ignite Magnitude"]={{[1]={flags=0,keywordFlags=8388608,name="AilmentMagnitude",type="INC",value=100}},nil}
+c["100% increased Immobilisation Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=100}},nil}
 c["100% increased Life Recovery from Flasks"]={{[1]={flags=0,keywordFlags=0,name="FlaskLifeRecovery",type="INC",value=100}},nil}
 c["100% increased Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="LightningDamage",type="INC",value=100}},nil}
 c["100% increased Magnitude of Abyssal Wasting you inflict"]={{[1]={flags=0,keywordFlags=0,name="AbyssalWastingEffect",type="INC",value=100}},nil}
@@ -2226,7 +2233,7 @@ c["12% increased Critical Spell Damage Bonus"]={{[1]={flags=2,keywordFlags=0,nam
 c["12% increased Curse Magnitudes"]={{[1]={flags=0,keywordFlags=0,name="CurseEffect",type="INC",value=12}},nil}
 c["12% increased Damage"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=12}},nil}
 c["12% increased Damage while Shapeshifted"]={{[1]={[1]={type="Condition",var="Shapeshifted"},flags=0,keywordFlags=0,name="Damage",type="INC",value=12}},nil}
-c["12% increased Damage while a Buried Blade is in your Presence"]={{[1]={[1]={includeTransfigured=true,skillName="Buried Blade",type="SkillName"},flags=0,keywordFlags=0,name="Damage",type="INC",value=12}},"  while ais in your Presence "}
+c["12% increased Damage while a Buried Blade is in your Presence"]={{[1]={[1]={threshold=1,type="MultiplierThreshold",var="BuriedBladeInPresence"},flags=0,keywordFlags=0,name="Damage",type="INC",value=12}},nil}
 c["12% increased Damage while affected by a Herald"]={{[1]={[1]={type="Condition",var="AffectedByHerald"},flags=0,keywordFlags=0,name="Damage",type="INC",value=12}},nil}
 c["12% increased Damage while your Companion is in your Presence"]={{[1]={[1]={type="Condition",var="CompanionInPresence"},flags=0,keywordFlags=0,name="Damage",type="INC",value=12}},nil}
 c["12% increased Damage with Axes"]={{[1]={flags=65540,keywordFlags=0,name="Damage",type="INC",value=12}},nil}
@@ -2366,7 +2373,7 @@ c["13% increased Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="Cri
 c["13% increased Crossbow Reload speed"]={{[1]={flags=67108865,keywordFlags=0,name="ReloadSpeed",type="INC",value=13}},nil}
 c["13% increased Curse Magnitudes"]={{[1]={flags=0,keywordFlags=0,name="CurseEffect",type="INC",value=13}},nil}
 c["13% increased Damage per Curse on you"]={{[1]={[1]={type="Multiplier",var="CurseOnSelf"},flags=0,keywordFlags=0,name="Damage",type="INC",value=13}},nil}
-c["13% increased Damage with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=13}},"  with Ambushing Skills "}
+c["13% increased Damage with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="Damage",type="INC",value=13}},nil}
 c["13% increased Damage with One Handed Weapons"]={{[1]={flags=17179869188,keywordFlags=0,name="Damage",type="INC",value=13}},nil}
 c["13% increased Damage with Two Handed Weapons"]={{[1]={flags=34359738372,keywordFlags=0,name="Damage",type="INC",value=13}},nil}
 c["13% increased Duration of Elemental Ailments on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyElementalAilmentDuration",type="INC",value=13}},nil}
@@ -2572,14 +2579,14 @@ c["15% increased Damage against Dazed Enemies"]={{[1]={[1]={actor="enemy",type="
 c["15% increased Damage for each Poison on you up to a maximum of 75%"]={{[1]={[1]={limit=75,limitTotal=true,type="Multiplier",var="PoisonStacks"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
 c["15% increased Damage for each type of Elemental Ailment on Enemy"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Electrocuted"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15},[2]={[1]={actor="enemy",type="ActorCondition",var="Frozen"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15},[3]={[1]={actor="enemy",type="ActorCondition",var="Chilled"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15},[4]={[1]={actor="enemy",type="ActorCondition",var="Ignited"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15},[5]={[1]={actor="enemy",type="ActorCondition",var="Shocked"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
 c["15% increased Damage if you have Consumed a Corpse Recently"]={{[1]={[1]={type="Condition",var="ConsumedCorpseRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
-c["15% increased Damage if you have used a skill from Ready Stance Recently"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},"  if you have used a skill from Ready Stance Recently "}
+c["15% increased Damage if you have used a skill from Ready Stance Recently"]={{[1]={[1]={type="Condition",var="UsedReadiedSkillRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
 c["15% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds"]={{[1]={[1]={limit=1,type="Multiplier",var="RemovableFrenzyCharge"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
 c["15% increased Damage per Curse on you"]={{[1]={[1]={type="Multiplier",var="CurseOnSelf"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
 c["15% increased Damage taken while on Full Energy Shield"]={{[1]={[1]={type="Condition",var="FullEnergyShield"},flags=0,keywordFlags=0,name="DamageTaken",type="INC",value=15}},nil}
 c["15% increased Damage while Leeching"]={{[1]={[1]={type="Condition",var="Leeching"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
 c["15% increased Damage while Leeching Life"]={{[1]={[1]={type="Condition",var="LeechingLife"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
 c["15% increased Damage while you have an active Charm"]={{[1]={[1]={type="Condition",var="UsingCharm"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
-c["15% increased Damage with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},"  with Ambushing Skills "}
+c["15% increased Damage with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
 c["15% increased Damage with Axes"]={{[1]={flags=65540,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
 c["15% increased Damage with Bows"]={{[1]={flags=131076,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
 c["15% increased Damage with Claws"]={{[1]={flags=262148,keywordFlags=0,name="Damage",type="INC",value=15}},nil}
@@ -2947,7 +2954,7 @@ c["18% increased Lightning Damage per Frenzy Charge"]={{[1]={[1]={type="Multipli
 c["18% increased Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=18}},nil}
 c["18% increased Melee Damage"]={{[1]={flags=256,keywordFlags=0,name="Damage",type="INC",value=18}},nil}
 c["18% increased Movement Speed"]={{[1]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=18}},nil}
-c["18% increased Movement Speed Penalty while Readied"]={{[1]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=18}},"  Penalty while Readied "}
+c["18% increased Movement Speed Penalty while Readied"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="MovementSpeedPenalty",type="INC",value=18}},nil}
 c["18% increased Poison Duration"]={{[1]={flags=0,keywordFlags=0,name="EnemyPoisonDuration",type="INC",value=18}},nil}
 c["18% increased Rarity of Items found"]={{[1]={flags=0,keywordFlags=0,name="LootRarity",type="INC",value=18}},nil}
 c["18% increased Rarity of Items found Your other Modifiers to Rarity of Items found do not apply"]={{[1]={flags=0,keywordFlags=0,name="LootRarity",type="INC",value=18}},"  Your other Modifiers to Rarity of Items found do not apply "}
@@ -3014,7 +3021,7 @@ c["2% increased Intelligence for each Unique Item Equipped"]={{[1]={[1]={type="M
 c["2% increased Life Recovery rate per 10 Tribute"]={{[1]={[1]={actor="parent",div=10,stat="Tribute",type="PerStat"},flags=0,keywordFlags=0,name="LifeRecoveryRate",type="INC",value=2}},nil}
 c["2% increased Magnitude of Curses you inflict on targets per Impale on them up to 20%"]={{}," Magnitude of Curses you inflict on targets per Impale on them up to 20% "}
 c["2% increased Magnitude of Damaging Ailments you inflict per 10 Tribute"]={{[1]={[1]={actor="parent",div=10,stat="Tribute",type="PerStat"},flags=0,keywordFlags=14680064,name="AilmentMagnitude",type="INC",value=2}},nil}
-c["2% increased Magnitude of Shock you inflict per Buried Blade in your Presence"]={{[1]={[1]={includeTransfigured=true,skillName="Buried Blade",type="SkillName"},flags=0,keywordFlags=0,name="EnemyShockMagnitude",type="INC",value=2}},"  perin your Presence "}
+c["2% increased Magnitude of Shock you inflict per Buried Blade in your Presence"]={{[1]={[1]={type="Multiplier",var="BuriedBladeInPresence"},flags=0,keywordFlags=0,name="EnemyShockMagnitude",type="INC",value=2}},nil}
 c["2% increased Mana Cost Efficiency per 10 Tribute"]={{[1]={[1]={actor="parent",div=10,stat="Tribute",type="PerStat"},flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=2}},nil}
 c["2% increased Mana Recovery rate per 10 Tribute"]={{[1]={[1]={actor="parent",div=10,stat="Tribute",type="PerStat"},flags=0,keywordFlags=0,name="ManaRecoveryRate",type="INC",value=2}},nil}
 c["2% increased Mana Reservation Efficiency of Skills per 250 total Attributes"]={{[1]={[1]={div=250,statList={[1]="Str",[2]="Dex",[3]="Int"},type="PerStat"},flags=0,keywordFlags=0,name="ManaReservationEfficiency",type="INC",value=2}},nil}
@@ -3028,7 +3035,7 @@ c["2% increased Movement Speed while Sprinting"]={{[1]={[1]={type="Condition",va
 c["2% increased Parried Debuff Duration per 10 Tribute"]={{[1]={[1]={actor="parent",div=10,stat="Tribute",type="PerStat"},flags=0,keywordFlags=0,name="ParryDebuffDuration",type="INC",value=2}},nil}
 c["2% increased Physical Damage Over Time per 10 Dexterity"]={{[1]={[1]={div=10,stat="Dex",type="PerStat"},flags=0,keywordFlags=16777216,name="PhysicalDamage",type="INC",value=2}},nil}
 c["2% increased Quantity of Items found per Chest opened Recently"]={{[1]={flags=0,keywordFlags=0,name="LootQuantity",type="INC",value=2}},"  per Chest opened Recently "}
-c["2% increased Rage effect per Buried Blade in your Presence"]={{[1]={[1]={includeTransfigured=true,skillName="Buried Blade",type="SkillName"},flags=0,keywordFlags=0,name="RageEffect",type="INC",value=2}},"  perin your Presence "}
+c["2% increased Rage effect per Buried Blade in your Presence"]={{[1]={[1]={type="Multiplier",var="BuriedBladeInPresence"},flags=0,keywordFlags=0,name="RageEffect",type="INC",value=2}},nil}
 c["2% increased Reservation Efficiency of Skills per Idol in your Equipment"]={{[1]={[1]={actor="player",type="Multiplier",var="IdolsInEquipment"},flags=0,keywordFlags=0,name="ReservationEfficiency",type="INC",value=2}},nil}
 c["2% increased Skill Speed"]={{[1]={flags=0,keywordFlags=0,name="Speed",type="INC",value=2},[2]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=2},[3]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=2}},nil}
 c["2% increased Skill Speed with Channelling Skills"]={{[1]={[1]={skillType=45,type="SkillType"},flags=0,keywordFlags=0,name="Speed",type="INC",value=2},[2]={[1]={skillType=45,type="SkillType"},flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=2},[3]={[1]={skillType=45,type="SkillType"},flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=2}},nil}
@@ -3190,7 +3197,7 @@ c["20% increased Damage if you've used a Life Flask in the past 8 seconds"]={{[1
 c["20% increased Damage while Leeching"]={{[1]={[1]={type="Condition",var="Leeching"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
 c["20% increased Damage while Leeching Life"]={{[1]={[1]={type="Condition",var="LeechingLife"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
 c["20% increased Damage while your Companion is in your Presence"]={{[1]={[1]={type="Condition",var="CompanionInPresence"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
-c["20% increased Damage with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},"  with Ambushing Skills "}
+c["20% increased Damage with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
 c["20% increased Damage with Crossbows"]={{[1]={flags=67108868,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
 c["20% increased Damage with Hits  for each Level higher the Enemy is than you"]={{[1]={flags=0,keywordFlags=262144,name="Damage",type="INC",value=20}},"    for each Level higher the Enemy is than you "}
 c["20% increased Damage with Hits against Blinded Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Blinded"},flags=0,keywordFlags=262144,name="Damage",type="INC",value=20}},nil}
@@ -3227,6 +3234,7 @@ c["20% increased Evasion Rating while moving"]={{[1]={[1]={type="Condition",var=
 c["20% increased Evasion Rating while you have Energy Shield"]={{[1]={[1]={type="Condition",var="HaveEnergyShield"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=20}},nil}
 c["20% increased Evasion and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="EvasionAndEnergyShield",type="INC",value=20}},nil}
 c["20% increased Experience gain"]={{}," Experience gain "}
+c["20% increased Experience gain 1% reduced Experience gained per 5 Player levels"]={{}," Experience gain 1% reduced Experience gained  "}
 c["20% increased Exposure Effect"]={{[1]={flags=0,keywordFlags=0,name="FireExposureEffect",type="INC",value=20},[2]={flags=0,keywordFlags=0,name="ColdExposureEffect",type="INC",value=20},[3]={flags=0,keywordFlags=0,name="LightningExposureEffect",type="INC",value=20}},nil}
 c["20% increased Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="FireDamage",type="INC",value=20}},nil}
 c["20% increased Fire Damage taken"]={{[1]={flags=0,keywordFlags=0,name="FireDamageTaken",type="INC",value=20}},nil}
@@ -3251,7 +3259,7 @@ c["20% increased Hinder Duration"]={{[1]={flags=0,keywordFlags=0,name="Duration"
 c["20% increased Ignite Duration on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyIgniteDuration",type="INC",value=20}},nil}
 c["20% increased Ignite Magnitude"]={{[1]={flags=0,keywordFlags=8388608,name="AilmentMagnitude",type="INC",value=20}},nil}
 c["20% increased Immobilisation Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=20}},nil}
-c["20% increased Immobilisation Buildup with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=20}},"  with Ambushing Skills "}
+c["20% increased Immobilisation Buildup with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=20}},nil}
 c["20% increased Impale Magnitude"]={{[1]={flags=0,keywordFlags=0,name="ImpaleEffect",type="INC",value=20}},nil}
 c["20% increased Knockback Distance"]={{[1]={flags=0,keywordFlags=0,name="EnemyKnockbackDistance",type="INC",value=20}},nil}
 c["20% increased Life Flask Charges gained"]={{[1]={flags=0,keywordFlags=0,name="LifeFlaskChargesGained",type="INC",value=20}},nil}
@@ -3280,7 +3288,7 @@ c["20% increased Mana Recovery from Flasks"]={{[1]={flags=0,keywordFlags=0,name=
 c["20% increased Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=20}},nil}
 c["20% increased Mana Regeneration Rate while Shapeshifted"]={{[1]={[1]={type="Condition",var="Shapeshifted"},flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=20}},nil}
 c["20% increased Mana Regeneration Rate while stationary"]={{[1]={[1]={type="Condition",var="Stationary"},flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=20}},nil}
-c["20% increased Mana Regeneration rate while in Stealth"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=20}},"  while in Stealth "}
+c["20% increased Mana Regeneration rate while in Stealth"]={{[1]={[1]={type="Condition",var="InStealth"},flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=20}},nil}
 c["20% increased Melee Damage"]={{[1]={flags=256,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
 c["20% increased Melee Damage against Heavy Stunned enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="HeavyStunned"},flags=256,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
 c["20% increased Melee Damage against Immobilised Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Immobilised"},flags=256,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
@@ -3339,7 +3347,7 @@ c["20% increased Stun Duration"]={{[1]={flags=0,keywordFlags=0,name="EnemyStunDu
 c["20% increased Stun Recovery"]={{[1]={flags=0,keywordFlags=0,name="StunRecovery",type="INC",value=20}},nil}
 c["20% increased Stun Threshold"]={{[1]={flags=0,keywordFlags=0,name="StunThreshold",type="INC",value=20}},nil}
 c["20% increased Stun Threshold if you haven't been Stunned Recently"]={{[1]={[1]={neg=true,type="Condition",var="StunnedRecently"},flags=0,keywordFlags=0,name="StunThreshold",type="INC",value=20}},nil}
-c["20% increased Stun Threshold while Parrying"]={{[1]={flags=0,keywordFlags=0,name="StunThreshold",type="INC",value=20}},"  while Parrying "}
+c["20% increased Stun Threshold while Parrying"]={{[1]={[1]={type="Condition",var="Parrying"},flags=0,keywordFlags=0,name="StunThreshold",type="INC",value=20}},nil}
 c["20% increased Stun Threshold while on Full Life"]={{[1]={[1]={type="Condition",var="FullLife"},flags=0,keywordFlags=0,name="StunThreshold",type="INC",value=20}},nil}
 c["20% increased Stun buildup if you have Shapeshifted to an Animal form Recently"]={{[1]={[1]={type="Condition",var="ShapeshiftToAnimal"},flags=0,keywordFlags=0,name="EnemyHeavyStunBuildup",type="INC",value=20}},nil}
 c["20% increased Surrounded Area of Effect"]={{[1]={flags=0,keywordFlags=0,name="SurroundedArea",type="INC",value=20}},nil}
@@ -3669,7 +3677,7 @@ c["25% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds
 c["25% increased Damage if you've used a Life Flask in the past 8 seconds"]={{[1]={[1]={type="Condition",var="UsingLifeFlask"},flags=0,keywordFlags=0,name="Damage",type="INC",value=25}},nil}
 c["25% increased Damage per Frenzy Charge with Hits against Enemies on Low Life"]={{[1]={[1]={type="Multiplier",var="FrenzyCharge"},[2]={actor="enemy",type="ActorCondition",var="LowLife"},flags=0,keywordFlags=262144,name="Damage",type="INC",value=25}},nil}
 c["25% increased Damage while your Companion is in your Presence"]={{[1]={[1]={type="Condition",var="CompanionInPresence"},flags=0,keywordFlags=0,name="Damage",type="INC",value=25}},nil}
-c["25% increased Damage with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=25}},"  with Ambushing Skills "}
+c["25% increased Damage with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="Damage",type="INC",value=25}},nil}
 c["25% increased Damage with Crossbows for each type of Ammunition fired in the past 10 seconds"]={{[1]={[1]={limitVar="AmmoTypes",type="Multiplier",var="DifferentAmmoFired"},flags=67108868,keywordFlags=0,name="Damage",type="INC",value=25}},nil}
 c["25% increased Damage with Flails"]={{[1]={flags=134217732,keywordFlags=0,name="Damage",type="INC",value=25}},nil}
 c["25% increased Damage with Hits against Blinded Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Blinded"},flags=0,keywordFlags=262144,name="Damage",type="INC",value=25}},nil}
@@ -3691,7 +3699,7 @@ c["25% increased Elemental Damage"]={{[1]={flags=0,keywordFlags=0,name="Elementa
 c["25% increased Elemental Damage while Shapeshifted"]={{[1]={[1]={type="Condition",var="Shapeshifted"},flags=0,keywordFlags=0,name="ElementalDamage",type="INC",value=25}},nil}
 c["25% increased Elemental Damage with Attacks"]={{[1]={flags=0,keywordFlags=65536,name="ElementalDamage",type="INC",value=25}},nil}
 c["25% increased Evasion Rating"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=25}},nil}
-c["25% increased Evasion Rating while Parrying"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=25}},"  while Parrying "}
+c["25% increased Evasion Rating while Parrying"]={{[1]={[1]={type="Condition",var="Parrying"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=25}},nil}
 c["25% increased Evasion Rating while Sprinting"]={{[1]={[1]={type="Condition",var="Sprinting"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=25}},nil}
 c["25% increased Exposure Effect"]={{[1]={flags=0,keywordFlags=0,name="FireExposureEffect",type="INC",value=25},[2]={flags=0,keywordFlags=0,name="ColdExposureEffect",type="INC",value=25},[3]={flags=0,keywordFlags=0,name="LightningExposureEffect",type="INC",value=25}},nil}
 c["25% increased Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="FireDamage",type="INC",value=25}},nil}
@@ -3745,7 +3753,7 @@ c["25% increased Melee Strike Range with this weapon"]={{[1]={[1]={type="Conditi
 c["25% increased Minion Duration"]={{[1]={[1]={skillType=74,type="SkillType"},flags=0,keywordFlags=0,name="Duration",type="INC",value=25}},nil}
 c["25% increased Movement Skill Mana Cost"]={{[1]={flags=0,keywordFlags=0,name="ManaCost",type="INC",value=25}}," Movement Skill  "}
 c["25% increased Movement Speed"]={{[1]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=25}},nil}
-c["25% increased Movement Speed Penalty while Readied"]={{[1]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=25}},"  Penalty while Readied "}
+c["25% increased Movement Speed Penalty while Readied"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="MovementSpeedPenalty",type="INC",value=25}},nil}
 c["25% increased Movement Speed while affected by an Ailment"]={{[1]={[1]={type="Condition",varList={[1]="Bleeding",[2]="Poisoned",[3]="Ignited",[4]="Chilled",[5]="Frozen",[6]="Shocked",[7]="Electrocuted"}},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=25}},nil}
 c["25% increased Parried Debuff Magnitude"]={{[1]={flags=0,keywordFlags=0,name="ParryDebuffMagnitude",type="INC",value=25}},nil}
 c["25% increased Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamage",type="INC",value=25}},nil}
@@ -3856,7 +3864,7 @@ c["25% reduced Magnitude of Ignite on you"]={{[1]={flags=0,keywordFlags=0,name="
 c["25% reduced Magnitude of Poison you inflict"]={{[1]={flags=0,keywordFlags=2097152,name="AilmentMagnitude",type="INC",value=-25}},nil}
 c["25% reduced Mana Cost of Minion Skills"]={{[1]={[1]={skillType=6,type="SkillType"},flags=0,keywordFlags=0,name="ManaCost",type="INC",value=-25}},nil}
 c["25% reduced Mana Regeneration Rate while stationary"]={{[1]={[1]={type="Condition",var="Stationary"},flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=-25}},nil}
-c["25% reduced Movement Speed Penalty while Readied"]={{[1]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=-25}},"  Penalty while Readied "}
+c["25% reduced Movement Speed Penalty while Readied"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="MovementSpeedPenalty",type="INC",value=-25}},nil}
 c["25% reduced Physical Damage taken over time"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamageTakenOverTime",type="INC",value=-25}},nil}
 c["25% reduced Poison Duration on you"]={{[1]={flags=0,keywordFlags=0,name="SelfPoisonDuration",type="INC",value=-25}},nil}
 c["25% reduced Presence Area of Effect"]={{[1]={flags=0,keywordFlags=0,name="PresenceArea",type="INC",value=-25}},nil}
@@ -3883,7 +3891,7 @@ c["250% increased Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="EnergyShie
 c["250% increased Evasion Rating"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=250}},nil}
 c["250% increased Flammability Magnitude"]={{[1]={flags=0,keywordFlags=0,name="EnemyIgniteChance",type="INC",value=250}},nil}
 c["250% increased Freeze Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=250}},nil}
-c["250% increased Freeze Buildup inflicted on Parried targets"]={{[1]={flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=250}},"  inflicted on Parried targets "}
+c["250% increased Freeze Buildup inflicted on Parried targets"]={{[1]={[1]={type="Condition",var="ParryActive"},flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=250}},nil}
 c["250% increased Magnitude of Ignite inflicted with this weapon"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=157,type="SkillType"},flags=8192,keywordFlags=8388608,name="AilmentMagnitude",type="INC",value=250}},nil}
 c["250% increased Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamage",type="INC",value=250}},nil}
 c["250% increased bonuses gained from Equipped Quiver"]={{[1]={flags=0,keywordFlags=0,name="EffectOfBonusesFromQuiver",type="INC",value=250}},nil}
@@ -3974,7 +3982,7 @@ c["3% increased Movement Speed"]={{[1]={flags=0,keywordFlags=0,name="MovementSpe
 c["3% increased Movement Speed if you've Killed Recently"]={{[1]={[1]={type="Condition",var="KilledRecently"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=3}},nil}
 c["3% increased Movement Speed while Dual Wielding"]={{[1]={[1]={type="Condition",var="DualWielding"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=3}},nil}
 c["3% increased Movement Speed while Sprinting"]={{[1]={[1]={type="Condition",var="Sprinting"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=3}},nil}
-c["3% increased Movement Speed while in Stealth"]={{[1]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=3}},"  while in Stealth "}
+c["3% increased Movement Speed while in Stealth"]={{[1]={[1]={type="Condition",var="InStealth"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=3}},nil}
 c["3% increased Movement Speed while you have Energy Shield"]={{[1]={[1]={type="Condition",var="HaveEnergyShield"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=3}},nil}
 c["3% increased Poison Duration per Power Charge"]={{[1]={[1]={type="Multiplier",var="PowerCharge"},flags=0,keywordFlags=0,name="EnemyPoisonDuration",type="INC",value=3}},nil}
 c["3% increased Skill Speed"]={{[1]={flags=0,keywordFlags=0,name="Speed",type="INC",value=3},[2]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=3},[3]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=3}},nil}
@@ -4083,9 +4091,7 @@ c["30% increased Damage against High Alert Enemies 30% increased Flask Charges g
 c["30% increased Damage if you've killed a Bleeding Enemy Recently"]={{[1]={[1]={type="Condition",var="KilledRecently"},[2]={actor="enemy",type="ActorCondition",var="Bleeding"},flags=0,keywordFlags=0,name="Damage",type="INC",value=30}},nil}
 c["30% increased Damage per Curse on you"]={{[1]={[1]={type="Multiplier",var="CurseOnSelf"},flags=0,keywordFlags=0,name="Damage",type="INC",value=30}},nil}
 c["30% increased Damage while you have an active Charm"]={{[1]={[1]={type="Condition",var="UsingCharm"},flags=0,keywordFlags=0,name="Damage",type="INC",value=30}},nil}
-c["30% increased Damage with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=30}},"  with Ambushing Skills "}
-c["30% increased Damage with Ambushing Skills 30% increased Evasion Rating if Stealth has broken Recently"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=30}},"  with Ambushing Skills 30% increased Evasion Rating if Stealth has broken Recently "}
-c["30% increased Damage with Ambushing Skills 30% increased Evasion Rating if Stealth has broken Recently 6% increased Movement Speed while in Stealth"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=30}},"  with Ambushing Skills 30% increased Evasion Rating if Stealth has broken Recently 6% increased Movement Speed while in Stealth "}
+c["30% increased Damage with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="Damage",type="INC",value=30}},nil}
 c["30% increased Damage with Flails"]={{[1]={flags=134217732,keywordFlags=0,name="Damage",type="INC",value=30}},nil}
 c["30% increased Damage with Hits against Burning Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Burning"},flags=0,keywordFlags=262144,name="Damage",type="INC",value=30}},nil}
 c["30% increased Damage with Hits against Chilled Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Chilled"},flags=0,keywordFlags=262144,name="Damage",type="INC",value=30}},nil}
@@ -4111,9 +4117,9 @@ c["30% increased Endurance Charge Duration"]={{[1]={flags=0,keywordFlags=0,name=
 c["30% increased Energy Shield Recharge Rate"]={{[1]={flags=0,keywordFlags=0,name="EnergyShieldRecharge",type="INC",value=30}},nil}
 c["30% increased Evasion Rating"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=30}},nil}
 c["30% increased Evasion Rating if Stealth has broken Recently"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=30}},"  if Stealth has broken Recently "}
-c["30% increased Evasion Rating if Stealth has broken Recently 6% increased Movement Speed while in Stealth"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=30}},"  if Stealth has broken Recently 6% increased Movement Speed while in Stealth "}
+c["30% increased Evasion Rating if Stealth has broken Recently 6% increased Movement Speed while in Stealth"]={{[1]={[1]={type="Condition",var="InStealth"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=30}},"  if Stealth has broken Recently 6% increased Movement Speed  "}
 c["30% increased Evasion Rating if you have Hit an Enemy Recently"]={{[1]={[1]={type="Condition",var="HitRecently"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=30}},nil}
-c["30% increased Evasion Rating while Parrying"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=30}},"  while Parrying "}
+c["30% increased Evasion Rating while Parrying"]={{[1]={[1]={type="Condition",var="Parrying"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=30}},nil}
 c["30% increased Evasion Rating while Phasing"]={{[1]={[1]={type="Condition",var="Phasing"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=30}},nil}
 c["30% increased Evasion Rating while Surrounded"]={{[1]={[1]={type="Condition",var="Surrounded"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=30}},nil}
 c["30% increased Evasion Rating while moving"]={{[1]={[1]={type="Condition",var="Moving"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=30}},nil}
@@ -4135,7 +4141,7 @@ c["30% increased Hazard Duration"]={{[1]={[1]={skillType=193,type="SkillType"},f
 c["30% increased Hazard Immobilisation buildup"]={{[1]={[1]={skillType=193,type="SkillType"},flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=30}},nil}
 c["30% increased Ignite Magnitude"]={{[1]={flags=0,keywordFlags=8388608,name="AilmentMagnitude",type="INC",value=30}},nil}
 c["30% increased Immobilisation Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=30}},nil}
-c["30% increased Immobilisation Buildup with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=30}},"  with Ambushing Skills "}
+c["30% increased Immobilisation Buildup with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="EnemyImmobilisationBuildup",type="INC",value=30}},nil}
 c["30% increased Life Cost of Skills"]={{[1]={flags=0,keywordFlags=0,name="LifeCost",type="INC",value=30}},nil}
 c["30% increased Life Recovery from Flasks"]={{[1]={flags=0,keywordFlags=0,name="FlaskLifeRecovery",type="INC",value=30}},nil}
 c["30% increased Life Regeneration Rate while stationary"]={{[1]={[1]={type="Condition",var="Stationary"},flags=0,keywordFlags=0,name="LifeRegen",type="INC",value=30}},nil}
@@ -4296,6 +4302,8 @@ c["300% increased Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="EnergyShie
 c["300% increased Evasion Rating"]={{[1]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=300}},nil}
 c["300% increased Flammability Magnitude"]={{[1]={flags=0,keywordFlags=0,name="EnemyIgniteChance",type="INC",value=300}},nil}
 c["300% increased Freeze Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=300}},nil}
+c["300% increased Freeze Buildup inflicted on Parried targets"]={{[1]={[1]={type="Condition",var="ParryActive"},flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=300}},nil}
+c["300% increased Magnitude of Ignite inflicted with this weapon"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=157,type="SkillType"},flags=8192,keywordFlags=8388608,name="AilmentMagnitude",type="INC",value=300}},nil}
 c["300% increased Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamage",type="INC",value=300}},nil}
 c["300% increased maximum Charges"]={{[1]={flags=0,keywordFlags=0,name="FlaskCharges",type="INC",value=300}},nil}
 c["305% increased Armour, Evasion and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="Armour",type="INC",value=305},[2]={flags=0,keywordFlags=0,name="Evasion",type="INC",value=305},[3]={flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=305}},nil}
@@ -4368,13 +4376,13 @@ c["35% increased Cooldown Recovery Rate for Grenade Skills"]={{[1]={[1]={skillTy
 c["35% increased Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=35}},nil}
 c["35% increased Critical Damage Bonus against Enemies that have exited your Presence Recently"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="ExitedPresenceRecently"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=35}},nil}
 c["35% increased Critical Hit Chance"]={{[1]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=35}},nil}
-c["35% increased Critical Hit chance with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=35}},"  with Ambushing Skills "}
+c["35% increased Critical Hit chance with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="CritChance",type="INC",value=35}},nil}
 c["35% increased Culling Strike Threshold if you've dealt a Culling Strike Recently"]={{[1]={flags=0,keywordFlags=0,name="CullPercent",type="INC",value=35}},"  if you've dealt a Culling Strike Recently "}
 c["35% increased Damage"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=35}},nil}
 c["35% increased Damage if you have Shocked an Enemy Recently"]={{[1]={[1]={type="Condition",var="ShockedEnemyRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=35}},nil}
 c["35% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds"]={{[1]={[1]={limit=1,type="Multiplier",var="RemovableFrenzyCharge"},flags=0,keywordFlags=0,name="Damage",type="INC",value=35}},nil}
 c["35% increased Damage if you've dealt a Critical Hit in the past 8 seconds"]={{[1]={[1]={type="Condition",var="CritInPast8Sec"},flags=0,keywordFlags=0,name="Damage",type="INC",value=35}},nil}
-c["35% increased Damage while at least 5 Buried Blades are in your Presence"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=35}},"  while at least 5 Buried Blades are in your Presence "}
+c["35% increased Damage while at least 5 Buried Blades are in your Presence"]={{[1]={[1]={threshold=5,type="MultiplierThreshold",var="BuriedBladeInPresence"},flags=0,keywordFlags=0,name="Damage",type="INC",value=35}},nil}
 c["35% increased Damage with Hits against Burning Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Burning"},flags=0,keywordFlags=262144,name="Damage",type="INC",value=35}},nil}
 c["35% increased Damage with Hits against Enemies that are on Low Life"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="LowLife"},flags=0,keywordFlags=262144,name="Damage",type="INC",value=35}},nil}
 c["35% increased Daze Duration"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=35}}," Daze  "}
@@ -4392,7 +4400,7 @@ c["35% increased Life Recovery from Flasks"]={{[1]={flags=0,keywordFlags=0,name=
 c["35% increased Life Recovery rate"]={{[1]={flags=0,keywordFlags=0,name="LifeRecoveryRate",type="INC",value=35}},nil}
 c["35% increased Life Regeneration rate while Surrounded"]={{[1]={[1]={type="Condition",var="Surrounded"},flags=0,keywordFlags=0,name="LifeRegen",type="INC",value=35}},nil}
 c["35% increased Life and Mana Recovery from Flasks"]={{[1]={flags=0,keywordFlags=0,name="FlaskLifeRecovery",type="INC",value=35},[2]={flags=0,keywordFlags=0,name="FlaskManaRecovery",type="INC",value=35}},nil}
-c["35% increased Lightning Damage while at least 5 Buried Blades are in your Presence"]={{[1]={flags=0,keywordFlags=0,name="LightningDamage",type="INC",value=35}},"  while at least 5 Buried Blades are in your Presence "}
+c["35% increased Lightning Damage while at least 5 Buried Blades are in your Presence"]={{[1]={[1]={threshold=5,type="MultiplierThreshold",var="BuriedBladeInPresence"},flags=0,keywordFlags=0,name="LightningDamage",type="INC",value=35}},nil}
 c["35% increased Magnitude of Chill you inflict"]={{[1]={flags=0,keywordFlags=0,name="EnemyChillMagnitude",type="INC",value=35}},nil}
 c["35% increased Magnitude of Daze"]={{}," Magnitude of Daze "}
 c["35% increased Magnitude of Elemental Ailments you inflict with Spells"]={{[1]={flags=0,keywordFlags=1082261504,name="AilmentMagnitude",type="INC",value=35},[2]={flags=0,keywordFlags=131072,name="EnemyShockMagnitude",type="INC",value=35},[3]={flags=0,keywordFlags=131072,name="EnemyChillMagnitude",type="INC",value=35}},nil}
@@ -4519,7 +4527,7 @@ c["4% increased Movement Speed"]={{[1]={flags=0,keywordFlags=0,name="MovementSpe
 c["4% increased Movement Speed if you've Killed Recently"]={{[1]={[1]={type="Condition",var="KilledRecently"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=4}},nil}
 c["4% increased Movement Speed if you've used a Mark Recently"]={{[1]={[1]={type="Condition",var="CastMarkRecently"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=4}},nil}
 c["4% increased Movement Speed per Frenzy Charge"]={{[1]={[1]={type="Multiplier",var="FrenzyCharge"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=4}},nil}
-c["4% increased Movement Speed while in Stealth"]={{[1]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=4}},"  while in Stealth "}
+c["4% increased Movement Speed while in Stealth"]={{[1]={[1]={type="Condition",var="InStealth"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=4}},nil}
 c["4% increased Skeleton Movement Speed"]={{[1]={[1]={includeTransfigured=true,skillName="Summon Skeletons",type="SkillName"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=4}}}},nil}
 c["4% increased Skill Effect Duration"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=4}},nil}
 c["4% increased Skill Speed"]={{[1]={flags=0,keywordFlags=0,name="Speed",type="INC",value=4},[2]={flags=0,keywordFlags=0,name="WarcrySpeed",type="INC",value=4},[3]={flags=0,keywordFlags=0,name="TotemPlacementSpeed",type="INC",value=4}},nil}
@@ -4591,13 +4599,12 @@ c["40% increased Critical Damage Bonus against Enemies with Fully Broken Armour"
 c["40% increased Critical Damage Bonus against Unique Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="RareOrUnique"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=40}},nil}
 c["40% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently"]={{[1]={[1]={neg=true,type="Condition",var="CritRecently"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=40}},nil}
 c["40% increased Critical Damage Bonus if you've gained a Power Charge Recently"]={{[1]={[1]={type="Condition",var="GainedPowerChargeRecently"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=40}},nil}
-c["40% increased Critical Damage Bonus with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=40}},"  with Ambushing Skills "}
-c["40% increased Critical Damage Bonus with Ambushing Skills 8% increased Movement Speed while in Stealth"]={{[1]={flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=40}},"  with Ambushing Skills 8% increased Movement Speed while in Stealth "}
+c["40% increased Critical Damage Bonus with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=40}},nil}
 c["40% increased Critical Damage Bonus with Spears"]={{[1]={flags=268435460,keywordFlags=0,name="CritMultiplier",type="INC",value=40}},nil}
 c["40% increased Critical Hit Chance"]={{[1]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=40}},nil}
 c["40% increased Critical Hit Chance against Blinded Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Blinded"},flags=0,keywordFlags=0,name="CritChance",type="INC",value=40}},nil}
 c["40% increased Critical Hit Chance for Spells"]={{[1]={flags=2,keywordFlags=0,name="CritChance",type="INC",value=40}},nil}
-c["40% increased Critical Hit chance with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=40}},"  with Ambushing Skills "}
+c["40% increased Critical Hit chance with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="CritChance",type="INC",value=40}},nil}
 c["40% increased Critical Spell Damage Bonus"]={{[1]={flags=2,keywordFlags=0,name="CritMultiplier",type="INC",value=40}},nil}
 c["40% increased Crossbow Reload speed"]={{[1]={flags=67108865,keywordFlags=0,name="ReloadSpeed",type="INC",value=40}},nil}
 c["40% increased Culling Strike Threshold against Immobilised Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Immobilised"},flags=0,keywordFlags=0,name="CullPercent",type="INC",value=40}},nil}
@@ -4656,7 +4663,7 @@ c["40% increased Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="Ma
 c["40% increased Mana Regeneration Rate while Shapeshifted"]={{[1]={[1]={type="Condition",var="Shapeshifted"},flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=40}},nil}
 c["40% increased Mana Regeneration Rate while on Full Life"]={{[1]={[1]={type="Condition",var="FullLife"},flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=40}},nil}
 c["40% increased Mana Regeneration Rate while stationary"]={{[1]={[1]={type="Condition",var="Stationary"},flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=40}},nil}
-c["40% increased Mana Regeneration rate while in Stealth"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=40}},"  while in Stealth "}
+c["40% increased Mana Regeneration rate while in Stealth"]={{[1]={[1]={type="Condition",var="InStealth"},flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=40}},nil}
 c["40% increased Melee Damage"]={{[1]={flags=256,keywordFlags=0,name="Damage",type="INC",value=40}},nil}
 c["40% increased Melee Damage against Heavy Stunned enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="HeavyStunned"},flags=256,keywordFlags=0,name="Damage",type="INC",value=40}},nil}
 c["40% increased Melee Damage with Hits on targets within 2 metres"]={{[1]={flags=256,keywordFlags=262144,name="Damage",type="INC",value=40}},"   on targets within 2 metres "}
@@ -4690,7 +4697,7 @@ c["40% increased Strength Requirement"]={{[1]={flags=0,keywordFlags=0,name="StrR
 c["40% increased Stun Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyHeavyStunBuildup",type="INC",value=40}},nil}
 c["40% increased Stun Buildup against enemies within 2 metres"]={{[1]={[1]={threshold=20,type="MultiplierThreshold",upper=true,var="enemyDistance"},flags=0,keywordFlags=0,name="EnemyHeavyStunBuildup",type="INC",value=40}},nil}
 c["40% increased Stun Recovery"]={{[1]={flags=0,keywordFlags=0,name="StunRecovery",type="INC",value=40}},nil}
-c["40% increased Stun Threshold while Parrying"]={{[1]={flags=0,keywordFlags=0,name="StunThreshold",type="INC",value=40}},"  while Parrying "}
+c["40% increased Stun Threshold while Parrying"]={{[1]={[1]={type="Condition",var="Parrying"},flags=0,keywordFlags=0,name="StunThreshold",type="INC",value=40}},nil}
 c["40% increased Stun buildup if you have Shapeshifted to an Animal form Recently"]={{[1]={[1]={type="Condition",var="ShapeshiftToAnimal"},flags=0,keywordFlags=0,name="EnemyHeavyStunBuildup",type="INC",value=40}},nil}
 c["40% increased Surrounded Area of Effect"]={{[1]={flags=0,keywordFlags=0,name="SurroundedArea",type="INC",value=40}},nil}
 c["40% increased Totem Damage"]={{[1]={flags=0,keywordFlags=16384,name="Damage",type="INC",value=40}},nil}
@@ -4772,7 +4779,7 @@ c["45% increased Area Damage"]={{[1]={flags=512,keywordFlags=0,name="Damage",typ
 c["45% increased Armour"]={{[1]={flags=0,keywordFlags=0,name="Armour",type="INC",value=45}},nil}
 c["45% increased Armour and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="ArmourAndEnergyShield",type="INC",value=45}},nil}
 c["45% increased Critical Hit Chance against Marked Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Marked"},flags=0,keywordFlags=0,name="CritChance",type="INC",value=45}},nil}
-c["45% increased Critical Hit chance with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=45}},"  with Ambushing Skills "}
+c["45% increased Critical Hit chance with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="CritChance",type="INC",value=45}},nil}
 c["45% increased Damage against Enemies with Fully Broken Armour"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="ArmourFullyBroken"},flags=0,keywordFlags=0,name="Damage",type="INC",value=45}},nil}
 c["45% increased Elemental Damage with Attacks"]={{[1]={flags=0,keywordFlags=65536,name="ElementalDamage",type="INC",value=45}},nil}
 c["45% increased Energy Shield Recharge Rate if you've Blocked Recently"]={{[1]={[1]={type="Condition",var="BlockedRecently"},flags=0,keywordFlags=0,name="EnergyShieldRecharge",type="INC",value=45}},nil}
@@ -4994,6 +5001,7 @@ c["50% increased Armour"]={{[1]={flags=0,keywordFlags=0,name="Armour",type="INC"
 c["50% increased Armour and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="ArmourAndEnergyShield",type="INC",value=50}},nil}
 c["50% increased Armour and Evasion"]={{[1]={flags=0,keywordFlags=0,name="ArmourAndEvasion",type="INC",value=50}},nil}
 c["50% increased Armour from Equipped Body Armour"]={{[1]={[1]={slotName="Body Armour",type="SlotName"},flags=0,keywordFlags=0,name="Armour",type="INC",value=50}},nil}
+end)();(function()
 c["50% increased Armour while Bleeding"]={{[1]={[1]={type="Condition",var="Bleeding"},flags=0,keywordFlags=0,name="Armour",type="INC",value=50}},nil}
 c["50% increased Armour while Ignited"]={{[1]={[1]={type="Condition",var="Ignited"},flags=0,keywordFlags=0,name="Armour",type="INC",value=50}},nil}
 c["50% increased Armour, Evasion and Energy Shield from Equipped Shield"]={{[1]={[1]={slotName="Weapon 2",type="SlotName"},[2]={type="Condition",var="UsingShield"},flags=0,keywordFlags=0,name="Armour",type="INC",value=50},[2]={[1]={slotName="Weapon 2",type="SlotName"},[2]={type="Condition",var="UsingShield"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=50},[3]={[1]={slotName="Weapon 2",type="SlotName"},[2]={type="Condition",var="UsingShield"},flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=50}},nil}
@@ -5001,7 +5009,6 @@ c["50% increased Attack Damage"]={{[1]={flags=1,keywordFlags=0,name="Damage",typ
 c["50% increased Attack Damage if you've Blocked a Hit with a Blocking Skill Recently"]={{[1]={flags=1,keywordFlags=0,name="Damage",type="INC",value=50}},"  if you've Blocked a Hit with a Blocking Skill Recently "}
 c["50% increased Attack Damage while moving"]={{[1]={[1]={type="Condition",var="Moving"},flags=1,keywordFlags=0,name="Damage",type="INC",value=50}},nil}
 c["50% increased Attack Speed"]={{[1]={flags=1,keywordFlags=0,name="Speed",type="INC",value=50}},nil}
-end)();(function()
 c["50% increased Attack, Cast and Movement Speed during Effect"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=0,keywordFlags=0,name="Speed",type="INC",value=50},[2]={[1]={type="Condition",var="UsingFlask"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=50}},nil}
 c["50% increased Attribute Requirements"]={{[1]={flags=0,keywordFlags=0,name="StrRequirement",type="INC",value=50},[2]={flags=0,keywordFlags=0,name="DexRequirement",type="INC",value=50},[3]={flags=0,keywordFlags=0,name="IntRequirement",type="INC",value=50}},nil}
 c["50% increased Ballista Immobilisation buildup"]={{[1]={[1]={type="Condition",var="BallistaSkill"},flags=0,keywordFlags=16384,name="EnemyImmobilisationBuildup",type="INC",value=50}},nil}
@@ -5009,7 +5016,7 @@ c["50% increased Blind Effect"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifie
 c["50% increased Block chance"]={{[1]={flags=0,keywordFlags=0,name="BlockChance",type="INC",value=50}},nil}
 c["50% increased Broken Stance Magnitude"]={{}," Broken Stance Magnitude "}
 c["50% increased Chaos Damage while affected by Herald of Agony"]={{[1]={flags=0,keywordFlags=0,name="ChaosDamage",type="INC",value=50}},"  while affected by Herald of Agony "}
-c["50% increased Cold Damage if you've collected a Cold Infusion in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="ColdDamage",type="INC",value=50}},"  if you've collected a Cold Infusion in the past 8 seconds "}
+c["50% increased Cold Damage if you've collected a Cold Infusion in the past 8 seconds"]={{[1]={[1]={type="Condition",var="CollectedColdInfusionInPast8Sec"},flags=0,keywordFlags=0,name="ColdDamage",type="INC",value=50}},nil}
 c["50% increased Cold Damage while affected by Herald of Ice"]={{[1]={[1]={type="Condition",var="AffectedByHeraldofIce"},flags=0,keywordFlags=0,name="ColdDamage",type="INC",value=50}},nil}
 c["50% increased Cooldown Recovery Rate"]={{[1]={flags=0,keywordFlags=0,name="CooldownRecovery",type="INC",value=50}},nil}
 c["50% increased Corrupted Charms effect duration"]={{[1]={flags=0,keywordFlags=0,name="LocalEffect",type="INC",value=50}}," Corrupted Charms  duration "}
@@ -5021,18 +5028,18 @@ c["50% increased Critical Damage Bonus after 7 metres"]={{[1]={flags=0,keywordFl
 c["50% increased Critical Damage Bonus against Enemies that are on Low Life"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="LowLife"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=50}},nil}
 c["50% increased Critical Damage Bonus against Stunned Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Stunned"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=50}},nil}
 c["50% increased Critical Damage Bonus against Unique Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="RareOrUnique"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=50}},nil}
-c["50% increased Critical Damage Bonus with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=50}},"  with Ambushing Skills "}
+c["50% increased Critical Damage Bonus with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=50}},nil}
 c["50% increased Critical Damage Bonus with Crossbows"]={{[1]={flags=67108868,keywordFlags=0,name="CritMultiplier",type="INC",value=50}},nil}
 c["50% increased Critical Hit Chance"]={{[1]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=50}},nil}
 c["50% increased Critical Hit Chance for Spells"]={{[1]={flags=2,keywordFlags=0,name="CritChance",type="INC",value=50}},nil}
-c["50% increased Critical Hit chance with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=50}},"  with Ambushing Skills "}
+c["50% increased Critical Hit chance with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="CritChance",type="INC",value=50}},nil}
 c["50% increased Critical Spell Damage Bonus"]={{[1]={flags=2,keywordFlags=0,name="CritMultiplier",type="INC",value=50}},nil}
 c["50% increased Culling Strike Threshold against Rare or Unique Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="RareOrUnique"},flags=0,keywordFlags=0,name="CullPercent",type="INC",value=50}},nil}
 c["50% increased Damage"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=50}},nil}
 c["50% increased Damage against Enemies with Fully Broken Armour"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="ArmourFullyBroken"},flags=0,keywordFlags=0,name="Damage",type="INC",value=50}},nil}
 c["50% increased Damage against Immobilised Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Immobilised"},flags=0,keywordFlags=0,name="Damage",type="INC",value=50}},nil}
 c["50% increased Damage against Immobilised Enemies while Shapeshifted"]={{[1]={[1]={type="Condition",var="Shapeshifted"},[2]={actor="enemy",type="ActorCondition",var="Immobilised"},flags=0,keywordFlags=0,name="Damage",type="INC",value=50}},nil}
-c["50% increased Damage if you have used a skill from Ready Stance Recently"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=50}},"  if you have used a skill from Ready Stance Recently "}
+c["50% increased Damage if you have used a skill from Ready Stance Recently"]={{[1]={[1]={type="Condition",var="UsedReadiedSkillRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=50}},nil}
 c["50% increased Damage if you've Triggered a Skill Recently"]={{[1]={[1]={type="Condition",var="TriggeredSkillRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=50}},nil}
 c["50% increased Damage while Leeching"]={{[1]={[1]={type="Condition",var="Leeching"},flags=0,keywordFlags=0,name="Damage",type="INC",value=50}},nil}
 c["50% increased Damage while you have a Totem"]={{[1]={[1]={type="Condition",var="HaveTotem"},flags=0,keywordFlags=0,name="Damage",type="INC",value=50}},nil}
@@ -5059,7 +5066,7 @@ c["50% increased Evasion Rating if you've Dodge Rolled Recently"]={{[1]={[1]={ty
 c["50% increased Evasion Rating when on Full Life"]={{[1]={[1]={type="Condition",var="FullLife"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=50}},nil}
 c["50% increased Evasion and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="EvasionAndEnergyShield",type="INC",value=50}},nil}
 c["50% increased Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="FireDamage",type="INC",value=50}},nil}
-c["50% increased Fire Damage if you've collected a Fire Infusion in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="FireDamage",type="INC",value=50}},"  if you've collected a Fire Infusion in the past 8 seconds "}
+c["50% increased Fire Damage if you've collected a Fire Infusion in the past 8 seconds"]={{[1]={[1]={type="Condition",var="CollectedFireInfusionInPast8Sec"},flags=0,keywordFlags=0,name="FireDamage",type="INC",value=50}},nil}
 c["50% increased Fire Damage while Ignited"]={{[1]={[1]={type="Condition",var="Ignited"},flags=0,keywordFlags=0,name="FireDamage",type="INC",value=50}},nil}
 c["50% increased Fire Damage while affected by Herald of Ash"]={{[1]={[1]={type="Condition",var="AffectedByHeraldofAsh"},flags=0,keywordFlags=0,name="FireDamage",type="INC",value=50}},nil}
 c["50% increased Fishing Pool Consumption"]={{}," Fishing Pool Consumption "}
@@ -5081,9 +5088,10 @@ c["50% increased Life Recovery rate"]={{[1]={flags=0,keywordFlags=0,name="LifeRe
 c["50% increased Life Regeneration rate"]={{[1]={flags=0,keywordFlags=0,name="LifeRegen",type="INC",value=50}},nil}
 c["50% increased Light Radius"]={{[1]={flags=0,keywordFlags=0,name="LightRadius",type="INC",value=50}},nil}
 c["50% increased Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="LightningDamage",type="INC",value=50}},nil}
-c["50% increased Lightning Damage if you've collected a Lightning Infusion in the past 8 seconds"]={{[1]={flags=0,keywordFlags=0,name="LightningDamage",type="INC",value=50}},"  if you've collected a Lightning Infusion in the past 8 seconds "}
+c["50% increased Lightning Damage if you've collected a Lightning Infusion in the past 8 seconds"]={{[1]={[1]={type="Condition",var="CollectedLightningInfusionInPast8Sec"},flags=0,keywordFlags=0,name="LightningDamage",type="INC",value=50}},nil}
 c["50% increased Lightning Damage while affected by Herald of Thunder"]={{[1]={[1]={type="Condition",var="AffectedByHeraldofThunder"},flags=0,keywordFlags=0,name="LightningDamage",type="INC",value=50}},nil}
 c["50% increased Magnitude of Bleeding you inflict"]={{[1]={flags=0,keywordFlags=4194304,name="AilmentMagnitude",type="INC",value=50}},nil}
+c["50% increased Magnitude of Non-Damaging Ailments you inflict"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockMagnitude",type="INC",value=50},[2]={flags=0,keywordFlags=0,name="EnemyChillMagnitude",type="INC",value=50},[3]={flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=50}},nil}
 c["50% increased Magnitude of Poison you inflict"]={{[1]={flags=0,keywordFlags=2097152,name="AilmentMagnitude",type="INC",value=50}},nil}
 c["50% increased Mana Cost Efficiency of Curses"]={{[1]={flags=0,keywordFlags=2,name="ManaCostEfficiency",type="INC",value=50}},nil}
 c["50% increased Mana Cost of Skills"]={{[1]={flags=0,keywordFlags=0,name="ManaCost",type="INC",value=50}},nil}
@@ -5311,7 +5319,7 @@ c["6% increased Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="Man
 c["6% increased Minion Duration"]={{[1]={[1]={skillType=74,type="SkillType"},flags=0,keywordFlags=0,name="Duration",type="INC",value=6}},nil}
 c["6% increased Movement Speed if you've successfully Parried Recently"]={{[1]={[1]={type="Condition",var="ParriedRecently"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=6}},nil}
 c["6% increased Movement Speed per Frenzy Charge"]={{[1]={[1]={type="Multiplier",var="FrenzyCharge"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=6}},nil}
-c["6% increased Movement Speed while in Stealth"]={{[1]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=6}},"  while in Stealth "}
+c["6% increased Movement Speed while in Stealth"]={{[1]={[1]={type="Condition",var="InStealth"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=6}},nil}
 c["6% increased Movement Speed while you have an active Charm"]={{[1]={[1]={type="Condition",var="UsingCharm"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=6}},nil}
 c["6% increased Parried Debuff Magnitude"]={{[1]={flags=0,keywordFlags=0,name="ParryDebuffMagnitude",type="INC",value=6}},nil}
 c["6% increased Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamage",type="INC",value=6}},nil}
@@ -5484,10 +5492,10 @@ c["70% increased Armour and Evasion"]={{[1]={flags=0,keywordFlags=0,name="Armour
 c["70% increased Attack Damage if your other Ring is a Shaper Item"]={{[1]={flags=1,keywordFlags=0,name="Damage",type="INC",value=70}},"  if your other Ring is a Shaper Item "}
 c["70% increased Attack Damage while Surrounded"]={{[1]={[1]={type="Condition",var="Surrounded"},flags=1,keywordFlags=0,name="Damage",type="INC",value=70}},nil}
 c["70% increased Chaos Damage"]={{[1]={flags=0,keywordFlags=0,name="ChaosDamage",type="INC",value=70}},nil}
-c["70% increased Damage if you have used a skill from Ready Stance Recently"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=70}},"  if you have used a skill from Ready Stance Recently "}
-c["70% increased Damage while at least 5 Buried Blades are in your Presence"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=70}},"  while at least 5 Buried Blades are in your Presence "}
+c["70% increased Damage if you have used a skill from Ready Stance Recently"]={{[1]={[1]={type="Condition",var="UsedReadiedSkillRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=70}},nil}
+c["70% increased Damage while at least 5 Buried Blades are in your Presence"]={{[1]={[1]={threshold=5,type="MultiplierThreshold",var="BuriedBladeInPresence"},flags=0,keywordFlags=0,name="Damage",type="INC",value=70}},nil}
 c["70% increased Damage while you have no Frenzy Charges"]={{[1]={[1]={stat="FrenzyCharges",threshold=0,type="StatThreshold",upper=true},flags=0,keywordFlags=0,name="Damage",type="INC",value=70}},nil}
-c["70% increased Damage with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=70}},"  with Ambushing Skills "}
+c["70% increased Damage with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="Damage",type="INC",value=70}},nil}
 c["70% increased Desecrated Modifier magnitudes"]={{},nil}
 c["70% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels"]={{[1]={flags=0,keywordFlags=0,name="JewelData",type="LIST",value={key="corruptedMagicJewelIncEffect",value=70}}},nil}
 c["70% increased Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=70}},nil}
@@ -5527,6 +5535,7 @@ c["75% increased Armour and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="
 c["75% increased Armour and Evasion"]={{[1]={flags=0,keywordFlags=0,name="ArmourAndEvasion",type="INC",value=75}},nil}
 c["75% increased Arrow Speed"]={{[1]={flags=0,keywordFlags=2048,name="ProjectileSpeed",type="INC",value=75}},nil}
 c["75% increased Charges gained by Other Flasks during Effect"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=0,keywordFlags=0,name="FlaskChargesGained",type="INC",value=75}},"  by Other Flasks  "}
+c["75% increased Critical Hit Chance"]={{[1]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=75}},nil}
 c["75% increased Critical Spell Damage Bonus"]={{[1]={flags=2,keywordFlags=0,name="CritMultiplier",type="INC",value=75}},nil}
 c["75% increased Elemental Damage with Attacks"]={{[1]={flags=0,keywordFlags=65536,name="ElementalDamage",type="INC",value=75}},nil}
 c["75% increased Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=75}},nil}
@@ -5625,8 +5634,7 @@ c["8% increased Curse Magnitudes"]={{[1]={flags=0,keywordFlags=0,name="CurseEffe
 c["8% increased Damage"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=8}},nil}
 c["8% increased Damage for each time you've Warcried Recently"]={{[1]={[1]={type="Multiplier",var="WarcryUsedRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=8}},nil}
 c["8% increased Damage per Minion"]={{[1]={[1]={type="Multiplier",var="SummonedMinion"},flags=0,keywordFlags=0,name="Damage",type="INC",value=8}},nil}
-c["8% increased Damage with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=8}},"  with Ambushing Skills "}
-c["8% increased Damage with Ambushing Skills +2 to Maximum Darkness"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=8}},"  with Ambushing Skills +2 to Maximum Darkness "}
+c["8% increased Damage with Ambushing Skills"]={{[1]={[1]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="Damage",type="INC",value=8}},nil}
 c["8% increased Damage with Warcries"]={{[1]={flags=0,keywordFlags=4,name="Damage",type="INC",value=8}},nil}
 c["8% increased Deflection Rating"]={{[1]={flags=0,keywordFlags=0,name="DeflectionRating",type="INC",value=8}},nil}
 c["8% increased Dexterity"]={{[1]={flags=0,keywordFlags=0,name="Dex",type="INC",value=8}},nil}
@@ -5657,7 +5665,7 @@ c["8% increased Melee Attack Speed"]={{[1]={flags=257,keywordFlags=0,name="Speed
 c["8% increased Melee Damage"]={{[1]={flags=256,keywordFlags=0,name="Damage",type="INC",value=8}},nil}
 c["8% increased Minion Duration"]={{[1]={[1]={skillType=74,type="SkillType"},flags=0,keywordFlags=0,name="Duration",type="INC",value=8}},nil}
 c["8% increased Movement Speed while Sprinting"]={{[1]={[1]={type="Condition",var="Sprinting"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=8}},nil}
-c["8% increased Movement Speed while in Stealth"]={{[1]={flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=8}},"  while in Stealth "}
+c["8% increased Movement Speed while in Stealth"]={{[1]={[1]={type="Condition",var="InStealth"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=8}},nil}
 c["8% increased Parried Debuff Duration"]={{[1]={flags=0,keywordFlags=0,name="ParryDebuffDuration",type="INC",value=8}},nil}
 c["8% increased Parry Hit Area of Effect"]={{[1]={[1]={includeTransfigured=true,skillName="Parry",type="SkillName"},flags=0,keywordFlags=0,name="AreaOfEffect",type="INC",value=8}},"Hit  "}
 c["8% increased Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamage",type="INC",value=8}},nil}
@@ -5836,8 +5844,8 @@ c["93% increased Attack Damage while Surrounded"]={{[1]={[1]={type="Condition",v
 c["93% increased Chaos Damage"]={{[1]={flags=0,keywordFlags=0,name="ChaosDamage",type="INC",value=93}},nil}
 c["93% increased Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="ColdDamage",type="INC",value=93}},nil}
 c["93% increased Damage against Enemies with Fully Broken Armour"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="ArmourFullyBroken"},flags=0,keywordFlags=0,name="Damage",type="INC",value=93}},nil}
-c["93% increased Damage if you have used a skill from Ready Stance Recently"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=93}},"  if you have used a skill from Ready Stance Recently "}
-c["93% increased Damage while at least 5 Buried Blades are in your Presence"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=93}},"  while at least 5 Buried Blades are in your Presence "}
+c["93% increased Damage if you have used a skill from Ready Stance Recently"]={{[1]={[1]={type="Condition",var="UsedReadiedSkillRecently"},flags=0,keywordFlags=0,name="Damage",type="INC",value=93}},nil}
+c["93% increased Damage while at least 5 Buried Blades are in your Presence"]={{[1]={[1]={threshold=5,type="MultiplierThreshold",var="BuriedBladeInPresence"},flags=0,keywordFlags=0,name="Damage",type="INC",value=93}},nil}
 c["93% increased Damage while you have a Totem"]={{[1]={[1]={type="Condition",var="HaveTotem"},flags=0,keywordFlags=0,name="Damage",type="INC",value=93}},nil}
 c["93% increased Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="FireDamage",type="INC",value=93}},nil}
 c["93% increased Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="LightningDamage",type="INC",value=93}},nil}
@@ -5965,6 +5973,7 @@ c["Adds 13 to 21 Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalM
 c["Adds 13 to 24 Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalMin",type="BASE",value=13},[2]={flags=0,keywordFlags=0,name="PhysicalMax",type="BASE",value=24}},nil}
 c["Adds 130 to 160 Cold Damage to Spells"]={{[1]={flags=0,keywordFlags=131072,name="ColdMin",type="BASE",value=130},[2]={flags=0,keywordFlags=131072,name="ColdMax",type="BASE",value=160}},nil}
 c["Adds 136 to 260 Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="FireMin",type="BASE",value=136},[2]={flags=0,keywordFlags=0,name="FireMax",type="BASE",value=260}},nil}
+c["Adds 138 to 242 Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="ColdMin",type="BASE",value=138},[2]={flags=0,keywordFlags=0,name="ColdMax",type="BASE",value=242}},nil}
 c["Adds 14 to 20 Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalMin",type="BASE",value=14},[2]={flags=0,keywordFlags=0,name="PhysicalMax",type="BASE",value=20}},nil}
 c["Adds 14 to 21 Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalMin",type="BASE",value=14},[2]={flags=0,keywordFlags=0,name="PhysicalMax",type="BASE",value=21}},nil}
 c["Adds 14 to 22 Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="ColdMin",type="BASE",value=14},[2]={flags=0,keywordFlags=0,name="ColdMax",type="BASE",value=22}},nil}
@@ -5982,6 +5991,7 @@ c["Adds 15 to 26 Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalM
 c["Adds 15 to 31 Fire Damage to Spells"]={{[1]={flags=0,keywordFlags=131072,name="FireMin",type="BASE",value=15},[2]={flags=0,keywordFlags=131072,name="FireMax",type="BASE",value=31}},nil}
 c["Adds 15 to 33 Chaos Damage"]={{[1]={flags=0,keywordFlags=0,name="ChaosMin",type="BASE",value=15},[2]={flags=0,keywordFlags=0,name="ChaosMax",type="BASE",value=33}},nil}
 c["Adds 151 to 269 Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="FireMin",type="BASE",value=151},[2]={flags=0,keywordFlags=0,name="FireMax",type="BASE",value=269}},nil}
+c["Adds 157 to 367 Chaos damage"]={{[1]={flags=0,keywordFlags=0,name="ChaosMin",type="BASE",value=157},[2]={flags=0,keywordFlags=0,name="ChaosMax",type="BASE",value=367}},nil}
 c["Adds 16 to 25 Chaos Damage to Attacks"]={{[1]={flags=0,keywordFlags=65536,name="ChaosMin",type="BASE",value=16},[2]={flags=0,keywordFlags=65536,name="ChaosMax",type="BASE",value=25}},nil}
 c["Adds 16 to 25 Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="ColdMin",type="BASE",value=16},[2]={flags=0,keywordFlags=0,name="ColdMax",type="BASE",value=25}},nil}
 c["Adds 16 to 26 Chaos Damage to Attacks while you have a Bestial Minion"]={{[1]={[1]={type="Condition",var="HaveBestialMinion"},flags=0,keywordFlags=65536,name="ChaosMin",type="BASE",value=16},[2]={[1]={type="Condition",var="HaveBestialMinion"},flags=0,keywordFlags=65536,name="ChaosMax",type="BASE",value=26}},nil}
@@ -6049,6 +6059,7 @@ c["Adds 250 to 300 Cold Damage to Counterattacks"]={{[1]={flags=0,keywordFlags=0
 c["Adds 251 to 371 Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="FireMin",type="BASE",value=251},[2]={flags=0,keywordFlags=0,name="FireMax",type="BASE",value=371}},nil}
 c["Adds 26 to 31 Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalMin",type="BASE",value=26},[2]={flags=0,keywordFlags=0,name="PhysicalMax",type="BASE",value=31}},nil}
 c["Adds 26 to 32 Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalMin",type="BASE",value=26},[2]={flags=0,keywordFlags=0,name="PhysicalMax",type="BASE",value=32}},nil}
+c["Adds 268 to 410 Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="FireMin",type="BASE",value=268},[2]={flags=0,keywordFlags=0,name="FireMax",type="BASE",value=410}},nil}
 c["Adds 27 to 45 Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalMin",type="BASE",value=27},[2]={flags=0,keywordFlags=0,name="PhysicalMax",type="BASE",value=45}},nil}
 c["Adds 270 to 315 Cold Damage in Off Hand"]={{[1]={[1]={num=2,type="InSlot"},flags=0,keywordFlags=0,name="ColdMin",type="BASE",value=270},[2]={[1]={num=2,type="InSlot"},flags=0,keywordFlags=0,name="ColdMax",type="BASE",value=315}},nil}
 c["Adds 270 to 315 Fire Damage in Main Hand"]={{[1]={[1]={num=1,type="InSlot"},flags=0,keywordFlags=0,name="FireMin",type="BASE",value=270},[2]={[1]={num=1,type="InSlot"},flags=0,keywordFlags=0,name="FireMax",type="BASE",value=315}},nil}
@@ -6079,6 +6090,7 @@ c["Adds 305 to 400 Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="ColdMin",ty
 c["Adds 31 to 100 Lightning Damage to Spells"]={{[1]={flags=0,keywordFlags=131072,name="LightningMin",type="BASE",value=31},[2]={flags=0,keywordFlags=131072,name="LightningMax",type="BASE",value=100}},nil}
 c["Adds 31 to 46 Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="ColdMin",type="BASE",value=31},[2]={flags=0,keywordFlags=0,name="ColdMax",type="BASE",value=46}},nil}
 c["Adds 31 to 50 Chaos damage"]={{[1]={flags=0,keywordFlags=0,name="ChaosMin",type="BASE",value=31},[2]={flags=0,keywordFlags=0,name="ChaosMax",type="BASE",value=50}},nil}
+c["Adds 32 to 48 Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalMin",type="BASE",value=32},[2]={flags=0,keywordFlags=0,name="PhysicalMax",type="BASE",value=48}},nil}
 c["Adds 32 to 50 Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="FireMin",type="BASE",value=32},[2]={flags=0,keywordFlags=0,name="FireMax",type="BASE",value=50}},nil}
 c["Adds 33 to 78 Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalMin",type="BASE",value=33},[2]={flags=0,keywordFlags=0,name="PhysicalMax",type="BASE",value=78}},nil}
 c["Adds 35 to 50 Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalMin",type="BASE",value=35},[2]={flags=0,keywordFlags=0,name="PhysicalMax",type="BASE",value=50}},nil}
@@ -6272,6 +6284,7 @@ c["Allies in your Presence Regenerate Mana equal to 3% of your maximum Mana per 
 c["Allies in your Presence deal 1 to 15 added Attack Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=65536,name="LightningMin",type="BASE",value=1},onlyAllies=true}},[2]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=65536,name="LightningMax",type="BASE",value=15},onlyAllies=true}}},nil}
 c["Allies in your Presence deal 1 to 63 added Attack Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=65536,name="LightningMin",type="BASE",value=1},onlyAllies=true}},[2]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=65536,name="LightningMax",type="BASE",value=63},onlyAllies=true}}},nil}
 c["Allies in your Presence deal 1 to 70 added Attack Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=65536,name="LightningMin",type="BASE",value=1},onlyAllies=true}},[2]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=65536,name="LightningMax",type="BASE",value=70},onlyAllies=true}}},nil}
+c["Allies in your Presence deal 10 to 17 added Attack Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=65536,name="PhysicalMin",type="BASE",value=10},onlyAllies=true}},[2]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=65536,name="PhysicalMax",type="BASE",value=17},onlyAllies=true}}},nil}
 c["Allies in your Presence deal 15 to 31 added Attack Chaos Damage"]={{[1]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=65536,name="ChaosMin",type="BASE",value=15},onlyAllies=true}},[2]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=65536,name="ChaosMax",type="BASE",value=31},onlyAllies=true}}},nil}
 c["Allies in your Presence deal 16% increased Damage"]={{[1]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=0,name="Damage",type="INC",value=16},onlyAllies=true}}},nil}
 c["Allies in your Presence deal 17 to 37 added Attack Chaos Damage"]={{[1]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=65536,name="ChaosMin",type="BASE",value=17},onlyAllies=true}},[2]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=65536,name="ChaosMax",type="BASE",value=37},onlyAllies=true}}},nil}
@@ -7305,6 +7318,8 @@ c["Ammunition Skills load 50% increased number of Bolts"]={nil,"Ammunition Skill
 c["An additional Curse can be applied to you"]={nil,"An additional Curse can be applied to you "}
 c["Ancestral Bond"]={{[1]={flags=0,keywordFlags=0,name="Keystone",type="LIST",value="Ancestral Bond"},[2]={flags=0,keywordFlags=0,name="Condition:HaveAncestralBond",type="FLAG",value=true}},nil}
 c["Ancestral Boost has 20% increased effect on your skills per summoned Spirit of Ngamahu"]={nil,"Ancestral Boost has 20% increased effect on your skills per summoned Spirit of Ngamahu "}
+c["Ancestral Boost has 25% increased effect on your skills per summoned Spirit of Ngamahu"]={nil,"Ancestral Boost has 25% increased effect on your skills per summoned Spirit of Ngamahu "}
+c["Ancestral Boost has 25% increased effect on your skills per summoned Spirit of Ngamahu +1 to maximum Fire Infusions"]={nil,"Ancestral Boost has 25% increased effect on your skills per summoned Spirit of Ngamahu +1 to maximum Fire Infusions "}
 c["Ancestrally Boosted Attacks deal 16% increased Damage"]={{[1]={flags=1,keywordFlags=0,name="AncestralBoostDamage",type="INC",value=16}},nil}
 c["Ancestrally Boosted Attacks deal 30% increased Damage"]={{[1]={flags=1,keywordFlags=0,name="AncestralBoostDamage",type="INC",value=30}},nil}
 c["Ancestrally Boosted Attacks deal 8% increased Damage"]={{[1]={flags=1,keywordFlags=0,name="AncestralBoostDamage",type="INC",value=8}},nil}
@@ -7391,7 +7406,9 @@ c["Attacks have added Physical damage equal to 3% of maximum Life"]={{[1]={[1]={
 c["Attacks have added Physical damage equal to 5% of maximum Life"]={{[1]={[1]={percent=5,stat="Life",type="PercentStat"},[2]={skillType=1,type="SkillType"},flags=0,keywordFlags=0,name="PhysicalMin",type="BASE",value=1},[2]={[1]={percent=5,stat="Life",type="PercentStat"},[2]={skillType=1,type="SkillType"},flags=0,keywordFlags=0,name="PhysicalMax",type="BASE",value=1}},nil}
 c["Attacks spend 5% of your maximum Runic Ward if possible to gain that much added Physical damage"]={nil,"Attacks spend 5% of your maximum Runic Ward if possible to gain that much added Physical damage "}
 c["Attacks that Fire Projectiles Consume up to 1 additional Steel Shard"]={nil,"Attacks that Fire Projectiles Consume up to 1 additional Steel Shard "}
+c["Attacks that consume Blood-Soaked deal 3 to 6 Added Physical"]={nil,"Attacks that consume Blood-Soaked deal 3 to 6 Added Physical "}
 c["Attacks that consume Blood-Soaked deal 3 to 6 Added Physical  Damage per 10 Blood Loss on you"]={nil,"Attacks that consume Blood-Soaked deal 3 to 6 Added Physical  Damage per 10 Blood Loss on you "}
+c["Attacks that consume Blood-Soaked deal 3 to 6 Added Physical Damage per 10 Blood Loss on you"]={{[1]={flags=0,keywordFlags=0,name="PhysicalMin",type="BASE",value=3},[2]={flags=0,keywordFlags=0,name="PhysicalMax",type="BASE",value=6}},"Attacks that consume Blood-Soaked deal  per 10 Blood Loss on you "}
 c["Attacks used by Ballistas have 10% increased Attack Speed"]={{[1]={[1]={type="Condition",var="BallistaSkill"},flags=1,keywordFlags=16384,name="Speed",type="INC",value=10}},nil}
 c["Attacks used by Ballistas have 4% increased Attack Speed"]={{[1]={[1]={type="Condition",var="BallistaSkill"},flags=1,keywordFlags=16384,name="Speed",type="INC",value=4}},nil}
 c["Attacks used by Totems have 2% increased Attack Speed"]={{[1]={flags=1,keywordFlags=16384,name="Speed",type="INC",value=2}},nil}
@@ -7453,7 +7470,9 @@ c["Bear Spirit gains Embrace of the Wild"]={nil,"Bear Spirit gains Embrace of th
 c["Bear Spirit gains Embrace of the Wild Vivid Stags leap towards enemies"]={nil,"Bear Spirit gains Embrace of the Wild Vivid Stags leap towards enemies "}
 c["Bear Spirit gains Embrace of the Wild Vivid Stags leap towards enemies Central Projectile of Owl Feather-Empowered Skills leaves a trail of Soaring Ground"]={nil,"Bear Spirit gains Embrace of the Wild Vivid Stags leap towards enemies Central Projectile of Owl Feather-Empowered Skills leaves a trail of Soaring Ground "}
 c["Bejewelled"]={nil,"Bejewelled "}
+c["Bejewelled No Physical Damage"]={nil,"Bejewelled No Physical Damage "}
 c["Bells you create are Immune to Elemental Ailments"]={nil,"Bells you create are Immune to Elemental Ailments "}
+c["Bells you create are Immune to Elemental Ailments Hits with this weapon do not count towards the number of Hits Bells take to destroy"]={nil,"Bells you create are Immune to Elemental Ailments Hits with this weapon do not count towards the number of Hits Bells take to destroy "}
 c["Benefits from consuming Frenzy Charges for your Skills have 50% chance to be doubled"]={{[1]={flags=0,keywordFlags=0,name="Multiplier:ConsumedFrenzyChargeEffect",type="BASE",value="50"}},nil}
 c["Benefits granted by Archmage also apply to Attacks"]={nil,"Benefits granted by Archmage also apply to Attacks "}
 c["Benefits granted by Mana Tempest also apply to Attacks"]={nil,"Benefits granted by Mana Tempest also apply to Attacks "}
@@ -7622,7 +7641,7 @@ c["Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently"]={{[1]={
 c["Cannot be Blinded"]={{[1]={flags=0,keywordFlags=0,name="Condition:CannotBeBlinded",type="FLAG",value=true},[2]={flags=0,keywordFlags=0,name="BlindImmune",type="FLAG",value=true}},nil}
 c["Cannot be Blinded while on Full Life"]={{[1]={[1]={type="Condition",var="FullLife"},flags=0,keywordFlags=0,name="Condition:CannotBeBlinded",type="FLAG",value=true}},nil}
 c["Cannot be Chilled"]={{[1]={flags=0,keywordFlags=0,name="ChillImmune",type="FLAG",value=true}},nil}
-c["Cannot be Critically Hit while Parrying"]={{},"Critically Hit while Parrying "}
+c["Cannot be Critically Hit while Parrying"]={{[1]={[1]={type="Condition",var="Parrying"},flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="NeverCrit",type="FLAG",value=true}}}},nil}
 c["Cannot be Frozen"]={{[1]={flags=0,keywordFlags=0,name="FreezeImmune",type="FLAG",value=true}},nil}
 c["Cannot be Frozen if Dexterity is higher than Intelligence"]={{[1]={[1]={type="Condition",var="DexHigherThanInt"},flags=0,keywordFlags=0,name="FreezeImmune",type="FLAG",value=true}},nil}
 c["Cannot be Heavy Stunned while Sprinting"]={{[1]={[1]={type="Condition",var="Sprinting"},flags=0,keywordFlags=0,name="StunImmune",type="FLAG",value=true}},nil}
@@ -7686,6 +7705,7 @@ c["Chain from Terrain an additional time Cannot collide with targets"]={nil,"Cha
 c["Chance is doubled against Undead and Demons"]={{},"Chance   and Demons "}
 c["Chance to Block Damage is Lucky"]={{[1]={flags=0,keywordFlags=0,name="BlockChanceIsLucky",type="FLAG",value=true}},nil}
 c["Chance to Deflect Hits is Lucky if Stealth has broken Recently"]={nil,"Chance to Deflect Hits is Lucky if Stealth has broken Recently "}
+c["Chance to Deflect Hits is Lucky if Stealth has broken Recently Surprise enemies in your Presence when you break Stealth"]={nil,"Chance to Deflect Hits is Lucky if Stealth has broken Recently Surprise enemies in your Presence when you break Stealth "}
 c["Chance to Deflect is Lucky"]={{[1]={flags=0,keywordFlags=0,name="DeflectIsLucky",type="FLAG",value=true}},nil}
 c["Chance to Deflect is Lucky while on Low Life"]={{[1]={[1]={type="Condition",var="LowLife"},flags=0,keywordFlags=0,name="DeflectIsLucky",type="FLAG",value=true}},nil}
 c["Chance to Evade Hits is Lucky if Stealth has broken Recently"]={nil,"Chance to Evade Hits is Lucky if Stealth has broken Recently "}
@@ -7945,6 +7965,8 @@ c["Damage over Time bypasses your Energy Shield"]={nil,"Damage over Time bypasse
 c["Damage over Time bypasses your Energy Shield While not on Full Life, Sacrifice 1% of maximum Mana per Second to Recover that much Life"]={nil,"Damage over Time bypasses your Energy Shield While not on Full Life, Sacrifice 1% of maximum Mana per Second to Recover that much Life "}
 c["Damage over Time bypasses your Energy Shield While not on Full Life, Sacrifice 10% of maximum Mana per Second to Recover that much Life"]={nil,"Damage over Time bypasses your Energy Shield While not on Full Life, Sacrifice 10% of maximum Mana per Second to Recover that much Life "}
 c["Damage over Time cannot bypass your Energy Shield"]={nil,"Damage over Time cannot bypass your Energy Shield "}
+c["Damage per 10 Blood Loss on you"]={nil,"Damage per 10 Blood Loss on you "}
+c["Damage per 10 Blood Loss on you Take Physical Damage equal to 8% of your maximum Life when you use an Attack"]={nil,"Damage per 10 Blood Loss on you Take Physical Damage equal to 8% of your maximum Life when you use an Attack "}
 c["Damage taken Recouped as Life is also Recouped as Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="AddLifeRecoupToEnergyShieldRecoup",type="FLAG",value=true}},nil}
 c["Damage with Hits is Lucky against Heavy Stunned Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="HeavyStunned"},flags=0,keywordFlags=0,name="LuckyHitsChance",type="BASE",value=100}},nil}
 c["Damaging Ailments Cannot Be inflicted on you while you already have one"]={nil,"Damaging Ailments Cannot Be inflicted on you while you already have one "}
@@ -8259,7 +8281,7 @@ c["Every 5 seconds, gain a Verisium Infusion 150% increased Armour and Energy Sh
 c["Every Rage also Grants 2% increased Freeze Buildup"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=2}},nil}
 c["Every Rage also grants 1 Life Regeneration per second"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=0,keywordFlags=0,name="LifeRegen",type="BASE",value=1}},nil}
 c["Every Rage also grants 1 Life gained per enemy killed"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=0,keywordFlags=0,name="LifeOnKill",type="BASE",value=1}},nil}
-c["Every Rage also grants 1 to 3 Added Physical Damage to Melee Attacks"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=256,keywordFlags=0,name="PhysicalMin",type="BASE",value=1},[2]={[1]={type="Multiplier",var="RageEffect"},flags=256,keywordFlags=0,name="PhysicalMax",type="BASE",value=3}}," to  Attacks "}
+c["Every Rage also grants 1 to 3 Added Physical Damage to Melee Attacks"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=256,keywordFlags=65536,name="PhysicalMin",type="BASE",value=1},[2]={[1]={type="Multiplier",var="RageEffect"},flags=256,keywordFlags=65536,name="PhysicalMax",type="BASE",value=3}},nil}
 c["Every Rage also grants 1% increased Armour"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=0,keywordFlags=0,name="Armour",type="INC",value=1}},nil}
 c["Every Rage also grants 1% increased Evasion Rating"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=0,keywordFlags=0,name="Evasion",type="INC",value=1}},nil}
 c["Every Rage also grants 1% increased Fire Damage"]={{[1]={[1]={type="Multiplier",var="RageEffect"},flags=0,keywordFlags=0,name="FireDamage",type="INC",value=1}},nil}
@@ -8295,8 +8317,10 @@ c["Extra blood"]={nil,"Extra blood "}
 c["Extra gore"]={{},nil}
 c["Extract an additional Impale on Hit"]={nil,"Extract an additional Impale on Hit "}
 c["Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds"]={nil,"Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds "}
+c["Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds Targets you have Extracted Impale from cannot ever recover life"]={nil,"Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds Targets you have Extracted Impale from cannot ever recover life "}
 c["Extracts an additional Impale on Hit"]={nil,"Extracts an additional Impale on Hit "}
 c["Fangs of Agnar inflicts Bleeding"]={nil,"inflicts Bleeding "}
+c["Fangs of Agnar inflicts Bleeding Your Sand Disks deal 35% more Damage against Frozen enemies"]={nil,"inflicts Bleeding Your Sand Disks deal 35% more Damage against Frozen enemies "}
 c["Far Shot"]={{[1]={flags=0,keywordFlags=0,name="FarShot",type="FLAG",value=true}},nil}
 c["Feral"]={nil,"Feral "}
 c["Final Echo of Cascadable Spells also Cascades to either side of the targeted Area along a random axis"]={nil,"Final Echo of Cascadable Spells also Cascades to either side of the targeted Area along a random axis "}
@@ -8372,6 +8396,7 @@ c["Fully Broken Armour you inflict also increases Fire Damage Taken from Hits"]=
 c["Fully Broken Armour you inflict increases all Damage Taken from Hits instead"]={{[1]={[1]={effectName="ImplodingImpacts",effectType="Buff",type="GlobalEffect"},flags=0,keywordFlags=0,name="FullyBrokenArmourIncreasesAllDamageFromHits",type="FLAG",value=true}},nil}
 c["Gain 0% to 40% increased Movement Speed at random when Hit, until Hit again"]={{[1]={flags=0,keywordFlags=0,name="Condition:HaveGamblesprint",type="FLAG",value=true}},nil}
 c["Gain 1 Crushing Pressure every 0.25 seconds while stationary, up to a maximum of 15"]={{}," Crushing Pressure every 0.25 seconds , up to a maximum of 15 "}
+c["Gain 1 Crushing Pressure every 0.25 seconds while stationary, up to a maximum of 15 Consume 1 Crushing Pressure to Trigger Mountain's Wake every 0.2 seconds while moving"]={{}," Crushing Pressure every 0.25 seconds , up to a maximum of 15 Consume 1 Crushing Pressure to Triggerevery 0.2 seconds  "}
 c["Gain 1 Daresso's Dance whenever you Consume a Frenzy Charge"]={{}," Daresso's Dance whenever you Consume a Frenzy Charge "}
 c["Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence"]={{}," Dark Whisper every second there is a Cursed Enemy in your Presence "}
 c["Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence 40% increased Damage with Hits against targets in your Presence"]={{[1]={[1]={type="Condition",var="EnemyInPresence"},flags=0,keywordFlags=262144,name="Damage",type="BASE",value=1}}," Dark Whisper every second there is a Cursed Enemy in your Presence 40% increased    "}
@@ -8390,6 +8415,7 @@ c["Gain 1 Fragile Regrowth each second"]={{}," Fragile Regrowth each second "}
 c["Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame"]={{}," Frenzy Charge every 1 second while at maximum Sacrificial Flame "}
 c["Gain 1 Killstreak per Power of slain enemies"]={{}," Killstreak per Power of slain enemies "}
 c["Gain 1 Leviathan Scale every 4 seconds"]={{}," Leviathan Scale every 4 seconds "}
+c["Gain 1 Leviathan Scale every 4 seconds Gain 3 Leviathan Scales for each Endurance Charge you consume"]={{}," Leviathan Scale every 4 seconds Gain 3 Leviathan Scales for each Endurance Charge you consume "}
 c["Gain 1 Life on Kill per Level"]={{[1]={[1]={type="Condition",var="KilledRecently"},[2]={type="Multiplier",var="Level"},flags=0,keywordFlags=0,name="Life",type="BASE",value=1}},nil}
 c["Gain 1 Magic Barrier when you inflict Parried"]={{}," Magic Barrier when you inflict Parried "}
 c["Gain 1 Mana on Kill per Level"]={{[1]={[1]={type="Condition",var="KilledRecently"},[2]={type="Multiplier",var="Level"},flags=0,keywordFlags=0,name="Mana",type="BASE",value=1}},nil}
@@ -8456,6 +8482,7 @@ c["Gain 11% of Lightning damage as Extra Physical damage"]={{[1]={flags=0,keywor
 c["Gain 12% of Damage as Extra Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsCold",type="BASE",value=12}},nil}
 c["Gain 12% of Damage as Extra Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=12}},nil}
 c["Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=12}},"   per Sacrificial Flame "}
+c["Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=12}},"   per Sacrificial Flame Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flame "}
 c["Gain 12% of Damage as Extra Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsLightning",type="BASE",value=12}},nil}
 c["Gain 12% of Physical Damage as Extra Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamageGainAsFire",type="BASE",value=12}},nil}
 c["Gain 13 Darkness when you enter Stealth"]={{}," Darkness when you enter Stealth "}
@@ -8520,6 +8547,7 @@ c["Gain 25 Mana per enemy killed"]={{[1]={flags=0,keywordFlags=0,name="ManaOnKil
 c["Gain 25% of Cold Damage as Extra Fire Damage against Frozen targets"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Frozen"},flags=0,keywordFlags=0,name="ColdDamageGainAsFire",type="BASE",value=25}},nil}
 c["Gain 25% of Damage as Extra Chaos Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsChaos",type="BASE",value=25}},nil}
 c["Gain 25% of Damage as Extra Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsCold",type="BASE",value=25}},nil}
+c["Gain 25% of Damage as Extra Cold Damage against Frozen targets"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Frozen"},flags=0,keywordFlags=0,name="DamageGainAsCold",type="BASE",value=25}},nil}
 c["Gain 25% of Damage as Extra Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=25}},nil}
 c["Gain 25% of Damage as Extra Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsLightning",type="BASE",value=25}},nil}
 c["Gain 25% of Physical Damage as Extra Fire Damage against Heavy Stunned Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="HeavyStunned"},flags=0,keywordFlags=0,name="PhysicalDamageGainAsFire",type="BASE",value=25}},nil}
@@ -8536,6 +8564,7 @@ c["Gain 28% of Damage as Extra Lightning Damage"]={{[1]={flags=0,keywordFlags=0,
 c["Gain 28% of Damage as Extra Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsPhysical",type="BASE",value=28}},nil}
 c["Gain 3 Energy Shield per Enemy Hit with Attacks"]={{[1]={flags=4,keywordFlags=65536,name="EnergyShieldOnHit",type="BASE",value=3}},nil}
 c["Gain 3 Leviathan Scales for each Endurance Charge you consume"]={{}," Leviathan Scales for each Endurance Charge you consume "}
+c["Gain 3 Leviathan Scales for each Endurance Charge you consume You have no Lightning Resistance"]={{[1]={flags=0,keywordFlags=0,name="LightningResist",type="BASE",value=3}}," Leviathan Scales for each Endurance Charge you consume You have no  "}
 c["Gain 3 Life per Elemental Ailment on Enemies Hit with Attacks"]={{[1]={flags=0,keywordFlags=65536,name="Life",type="BASE",value=3}},"  per Elemental Ailment  Hit  "}
 c["Gain 3 Life per Elemental Ailment on Enemies Hit with Spells"]={{[1]={flags=0,keywordFlags=131072,name="Life",type="BASE",value=3}},"  per Elemental Ailment  Hit  "}
 c["Gain 3 Life per Enemy Hit with Attacks"]={{[1]={flags=4,keywordFlags=65536,name="LifeOnHit",type="BASE",value=3}},nil}
@@ -8556,6 +8585,8 @@ c["Gain 30 Mana per Enemy Hit with Attacks"]={{[1]={flags=4,keywordFlags=65536,n
 c["Gain 30 Mana per Grand Spectrum"]={{[1]={[1]={type="Multiplier",var="GrandSpectrum"},flags=0,keywordFlags=0,name="Mana",type="BASE",value=30}},nil}
 c["Gain 30 Mana per enemy killed"]={{[1]={flags=0,keywordFlags=0,name="ManaOnKill",type="BASE",value=30}},nil}
 c["Gain 30 Rage when Critically Hit by an Enemy"]={{}," Rage when Critically Hit by an Enemy "}
+c["Gain 30% of Damage as Extra Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsCold",type="BASE",value=30}},nil}
+c["Gain 30% of Damage as Extra Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsLightning",type="BASE",value=30}},nil}
 c["Gain 30% of Evasion Rating as extra Armour"]={{[1]={flags=0,keywordFlags=0,name="EvasionGainAsArmour",type="BASE",value=30}},nil}
 c["Gain 30% of Physical Damage as Extra Fire Damage with Attacks"]={{[1]={flags=0,keywordFlags=65536,name="PhysicalDamageGainAsFire",type="BASE",value=30}},nil}
 c["Gain 30% of maximum Life as Extra maximum Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="LifeGainAsEnergyShield",type="BASE",value=30}},nil}
@@ -8743,6 +8774,7 @@ c["Gain Power Charges instead of Frenzy Charges Gain Frenzy Charges instead of E
 c["Gain Redblade Ferocity for 8 seconds when your Warcry counts at least 20 Power"]={nil,"Redblade Ferocity  when your Warcry counts at least 20 Power "}
 c["Gain Sand-Ingrained after inflicting a total of 50 Wind Blades"]={nil,"Sand-Ingrained after inflicting a total of 50 Wind Blades "}
 c["Gain Sand-Ingrained after using a Skill from Ready Stance"]={nil,"Sand-Ingrained after using a Skill from Ready Stance "}
+c["Gain Sand-Ingrained after using a Skill from Ready Stance Hits Break 102 Armour"]={nil,"Sand-Ingrained after using a Skill from Ready Stance Hits Break 102 Armour "}
 c["Gain Soul Eater during any Flask Effect"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=0,keywordFlags=0,name="Condition:CanHaveSoulEater",type="FLAG",value=true}},nil}
 c["Gain Stun Threshold equal to the lowest of Evasion and Armour on your Helmet"]={{[1]={[1]={stat="LowestOfArmourAndEvasionOnHelmet",type="PerStat"},flags=0,keywordFlags=0,name="StunThreshold",type="BASE",value=1}},nil}
 c["Gain Tailwind on Critical Hit, no more than once per second"]={{[1]={[1]={type="Condition",var="CriticalStrike"},flags=0,keywordFlags=0,name="Condition:CanHaveTailwind",type="FLAG",value=true}},", no more than once per second "}
@@ -8968,10 +9000,14 @@ c["Grants Skill: Kelari's Deception"]={nil,nil}
 c["Grants Skill: Kelari's Judgement"]={nil,nil}
 c["Grants Skill: Kelari's Malediction"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="CorpseBeetlesPlayer"}}},nil}
 c["Grants Skill: Kelari, the Tainted Sands"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="SummonSandDjinnPlayer"}}},nil}
+c["Grants Skill: Level 11 Abyssal Pact"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="AbyssalPactPlayer"}}},nil}
 c["Grants Skill: Level 11 Azmerian Swarms"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="AzmerianSwarmPlayer"}}},nil}
 c["Grants Skill: Level 11 Azmerian Wolf"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="SummonAzmerianWolfPlayer"}}},nil}
+c["Grants Skill: Level 11 Batwing Brume"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="BatwingBrumePlayer"}}},nil}
 c["Grants Skill: Level 11 Black Powder Blitz"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="BlackPowderBlitzReservationPlayer"}}},nil}
 c["Grants Skill: Level 11 Bone Blast"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="BoneBlastPlayer"}}},nil}
+c["Grants Skill: Level 11 Bunkerbuster"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="BunkerbusterPlayer"}}},nil}
+c["Grants Skill: Level 11 Burning Effigy"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="FlameEffigyPlayer"}}},nil}
 c["Grants Skill: Level 11 Bursting Fen Toad"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="ExplodingPoisonToadPlayer"}}},nil}
 c["Grants Skill: Level 11 Cackling Companions"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="HyenaCacklePlayer"}}},nil}
 c["Grants Skill: Level 11 Cast on Block"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="MetaCastOnBlockPlayer"}}},nil}
@@ -8982,9 +9018,11 @@ c["Grants Skill: Level 11 Coiling Bolts"]={{[1]={flags=0,keywordFlags=0,name="Ex
 c["Grants Skill: Level 11 Compose Requiem"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="CrossbowRequiemAmmoPlayer"}}},nil}
 c["Grants Skill: Level 11 Crackling Palm"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="CracklingPalmPlayer"}}},nil}
 c["Grants Skill: Level 11 Crushing Fear"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="CrushingFearPlayer"}}},nil}
+c["Grants Skill: Level 11 Curtain Call"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="CurtainCallPlayer"}}},nil}
 c["Grants Skill: Level 11 Decompose"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="CorpseCloudPlayer"}}},nil}
 c["Grants Skill: Level 11 Discipline"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="DisciplinePlayer"}}},nil}
 c["Grants Skill: Level 11 Ember Fusillade"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="EmberFusilladePlayer"}}},nil}
+c["Grants Skill: Level 11 Fangs of Agnar"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="FangsOfAgnarDividePlayer"}}},nil}
 c["Grants Skill: Level 11 Feast of Flesh"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="FeastOfFleshPlayer"}}},nil}
 c["Grants Skill: Level 11 Firebolt"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="FireboltPlayer"}}},nil}
 c["Grants Skill: Level 11 Freezing Shards"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="FreezingShardsPlayer"}}},nil}
@@ -8998,7 +9036,9 @@ c["Grants Skill: Level 11 Herald of Thunder"]={{[1]={flags=0,keywordFlags=0,name
 c["Grants Skill: Level 11 Herald of the Royal Queen"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="UniqueAtziriHeraldPlayer"}}},nil}
 c["Grants Skill: Level 11 Icestorm"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="IcestormPlayer"}}},nil}
 c["Grants Skill: Level 11 Impurity"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="ImpurityPlayer"}}},nil}
+c["Grants Skill: Level 11 Infernal Step"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="InfernalStepPlayer"}}},nil}
 c["Grants Skill: Level 11 Life Remnants"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="LifeRemnantsPlayer"}}},nil}
+c["Grants Skill: Level 11 Lightless Stalker"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="LightlessStalkerPlayer"}}},nil}
 c["Grants Skill: Level 11 Lightning Bolt"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="LightningBoltPlayer"}}},nil}
 c["Grants Skill: Level 11 Malice"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="MalicePlayer"}}},nil}
 c["Grants Skill: Level 11 Mana Drain"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="ManaDrainPlayer"}}},nil}
@@ -9007,6 +9047,8 @@ c["Grants Skill: Level 11 Mirror of Refraction"]={{[1]={flags=0,keywordFlags=0,n
 c["Grants Skill: Level 11 Mist Raven"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="SummonMistRavenPlayer"}}},nil}
 c["Grants Skill: Level 11 Molten Crash"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="MoltenCrashPlayer"}}},nil}
 c["Grants Skill: Level 11 Molten Shower"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="TriggeredMoltenShowerPlayer"}}},nil}
+c["Grants Skill: Level 11 Mountain's Wake"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="TriggeredMountainsWakePlayer"}}},nil}
+c["Grants Skill: Level 11 Perfect Squall"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="PerfectSquallPlayer"}}},nil}
 c["Grants Skill: Level 11 Phantasmal Arrow"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="PhantasmalArrowPlayer"}}},nil}
 c["Grants Skill: Level 11 Power Siphon"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="PowerSiphonPlayer"}}},nil}
 c["Grants Skill: Level 11 Purity of Fire"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="PurityOfFirePlayer"}}},nil}
@@ -9018,12 +9060,14 @@ c["Grants Skill: Level 11 Runic Tempering"]={{[1]={flags=0,keywordFlags=0,name="
 c["Grants Skill: Level 11 Sand Blink"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="BlinkSandPlayer"}}},nil}
 c["Grants Skill: Level 11 Sanguine Revelry"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="SanguineRevelryPlayer"}}},nil}
 c["Grants Skill: Level 11 Shattering Spite"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="ShatteringSpitePlayer"}}},nil}
+c["Grants Skill: Level 11 Siege of Sands"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="SiegeOfSandsPlayer"}}},nil}
 c["Grants Skill: Level 11 Sigil of Power"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="SigilOfPowerPlayer"}}},nil}
 c["Grants Skill: Level 11 Skeletal Warrior Minion"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="SummonSkeletalWarriorsPlayer"}}},nil}
 c["Grants Skill: Level 11 Solar Orb"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="SolarOrbPlayer"}}},nil}
 c["Grants Skill: Level 11 Spark"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="SparkPlayer"}}},nil}
 c["Grants Skill: Level 11 Spiralling Conspiracy"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="SummonSpiralingConspiracyPlayer"}}},nil}
 c["Grants Skill: Level 11 Spirit Vessel"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="SpiritVesselPlayer"}}},nil}
+c["Grants Skill: Level 11 Spirits of Ngamahu"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="SummonSpiritOfNgamahuPlayer"}}},nil}
 c["Grants Skill: Level 11 Starborn Onslaught"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="StarbornOnslaughtPlayer"}}},nil}
 c["Grants Skill: Level 11 The Stars Answer"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="TheStarsAnswerPlayer"}}},nil}
 c["Grants Skill: Level 11 Thundergod's Wrath"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="MetaCastLightningSpellOnHitPlayer"}}},nil}
@@ -9031,10 +9075,14 @@ c["Grants Skill: Level 11 Valako's Charge"]={{[1]={flags=0,keywordFlags=0,name="
 c["Grants Skill: Level 11 Volatile Dead"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="VolatileDeadPlayer"}}},nil}
 c["Grants Skill: Level 11 Wildwood's Gifts"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="AncientGiftsPlayer"}}},nil}
 c["Grants Skill: Level 11 Withering Presence"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="WitheringPresencePlayer"}}},nil}
+c["Grants Skill: Level 20 Abyssal Pact"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="AbyssalPactPlayer"}}},nil}
 c["Grants Skill: Level 20 Azmerian Swarms"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="AzmerianSwarmPlayer"}}},nil}
 c["Grants Skill: Level 20 Azmerian Wolf"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="SummonAzmerianWolfPlayer"}}},nil}
+c["Grants Skill: Level 20 Batwing Brume"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="BatwingBrumePlayer"}}},nil}
 c["Grants Skill: Level 20 Black Powder Blitz"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="BlackPowderBlitzReservationPlayer"}}},nil}
 c["Grants Skill: Level 20 Bone Blast"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="BoneBlastPlayer"}}},nil}
+c["Grants Skill: Level 20 Bunkerbuster"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="BunkerbusterPlayer"}}},nil}
+c["Grants Skill: Level 20 Burning Effigy"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="FlameEffigyPlayer"}}},nil}
 c["Grants Skill: Level 20 Bursting Fen Toad"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="ExplodingPoisonToadPlayer"}}},nil}
 c["Grants Skill: Level 20 Cackling Companions"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="HyenaCacklePlayer"}}},nil}
 c["Grants Skill: Level 20 Cast on Block"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="MetaCastOnBlockPlayer"}}},nil}
@@ -9045,9 +9093,11 @@ c["Grants Skill: Level 20 Coiling Bolts"]={{[1]={flags=0,keywordFlags=0,name="Ex
 c["Grants Skill: Level 20 Compose Requiem"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="CrossbowRequiemAmmoPlayer"}}},nil}
 c["Grants Skill: Level 20 Crackling Palm"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="CracklingPalmPlayer"}}},nil}
 c["Grants Skill: Level 20 Crushing Fear"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="CrushingFearPlayer"}}},nil}
+c["Grants Skill: Level 20 Curtain Call"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="CurtainCallPlayer"}}},nil}
 c["Grants Skill: Level 20 Decompose"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="CorpseCloudPlayer"}}},nil}
 c["Grants Skill: Level 20 Discipline"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="DisciplinePlayer"}}},nil}
 c["Grants Skill: Level 20 Ember Fusillade"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="EmberFusilladePlayer"}}},nil}
+c["Grants Skill: Level 20 Fangs of Agnar"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="FangsOfAgnarDividePlayer"}}},nil}
 c["Grants Skill: Level 20 Feast of Flesh"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="FeastOfFleshPlayer"}}},nil}
 c["Grants Skill: Level 20 Firebolt"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="FireboltPlayer"}}},nil}
 c["Grants Skill: Level 20 Freezing Shards"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="FreezingShardsPlayer"}}},nil}
@@ -9069,7 +9119,9 @@ c["Grants Skill: Level 20 His Vile Intrusion"]={{[1]={flags=0,keywordFlags=0,nam
 c["Grants Skill: Level 20 His Winnowing Flame"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="HisWinnowingFlamePlayer"}}},nil}
 c["Grants Skill: Level 20 Icestorm"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="IcestormPlayer"}}},nil}
 c["Grants Skill: Level 20 Impurity"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="ImpurityPlayer"}}},nil}
+c["Grants Skill: Level 20 Infernal Step"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="InfernalStepPlayer"}}},nil}
 c["Grants Skill: Level 20 Life Remnants"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="LifeRemnantsPlayer"}}},nil}
+c["Grants Skill: Level 20 Lightless Stalker"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="LightlessStalkerPlayer"}}},nil}
 c["Grants Skill: Level 20 Lightning Bolt"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="LightningBoltPlayer"}}},nil}
 c["Grants Skill: Level 20 Malice"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="MalicePlayer"}}},nil}
 c["Grants Skill: Level 20 Mana Drain"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="ManaDrainPlayer"}}},nil}
@@ -9078,6 +9130,8 @@ c["Grants Skill: Level 20 Mirror of Refraction"]={{[1]={flags=0,keywordFlags=0,n
 c["Grants Skill: Level 20 Mist Raven"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="SummonMistRavenPlayer"}}},nil}
 c["Grants Skill: Level 20 Molten Crash"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="MoltenCrashPlayer"}}},nil}
 c["Grants Skill: Level 20 Molten Shower"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="TriggeredMoltenShowerPlayer"}}},nil}
+c["Grants Skill: Level 20 Mountain's Wake"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="TriggeredMountainsWakePlayer"}}},nil}
+c["Grants Skill: Level 20 Perfect Squall"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="PerfectSquallPlayer"}}},nil}
 c["Grants Skill: Level 20 Phantasmal Arrow"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="PhantasmalArrowPlayer"}}},nil}
 c["Grants Skill: Level 20 Power Siphon"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="PowerSiphonPlayer"}}},nil}
 c["Grants Skill: Level 20 Purity of Fire"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="PurityOfFirePlayer"}}},nil}
@@ -9089,12 +9143,14 @@ c["Grants Skill: Level 20 Runic Tempering"]={{[1]={flags=0,keywordFlags=0,name="
 c["Grants Skill: Level 20 Sand Blink"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="BlinkSandPlayer"}}},nil}
 c["Grants Skill: Level 20 Sanguine Revelry"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="SanguineRevelryPlayer"}}},nil}
 c["Grants Skill: Level 20 Shattering Spite"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="ShatteringSpitePlayer"}}},nil}
+c["Grants Skill: Level 20 Siege of Sands"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="SiegeOfSandsPlayer"}}},nil}
 c["Grants Skill: Level 20 Sigil of Power"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="SigilOfPowerPlayer"}}},nil}
 c["Grants Skill: Level 20 Skeletal Warrior Minion"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="SummonSkeletalWarriorsPlayer"}}},nil}
 c["Grants Skill: Level 20 Solar Orb"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="SolarOrbPlayer"}}},nil}
 c["Grants Skill: Level 20 Spark"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="SparkPlayer"}}},nil}
 c["Grants Skill: Level 20 Spiralling Conspiracy"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="SummonSpiralingConspiracyPlayer"}}},nil}
 c["Grants Skill: Level 20 Spirit Vessel"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="SpiritVesselPlayer"}}},nil}
+c["Grants Skill: Level 20 Spirits of Ngamahu"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="SummonSpiritOfNgamahuPlayer"}}},nil}
 c["Grants Skill: Level 20 Starborn Onslaught"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="StarbornOnslaughtPlayer"}}},nil}
 c["Grants Skill: Level 20 The Stars Answer"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="TheStarsAnswerPlayer"}}},nil}
 c["Grants Skill: Level 20 Thundergod's Wrath"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="MetaCastLightningSpellOnHitPlayer"}}},nil}
@@ -9197,6 +9253,7 @@ c["Has 8 to 12 Physical damage, +3 to +4 per Boss's Face Broken"]={{[1]={flags=0
 c["Has 9 to 14 Fire damage, +3 to +5 per Boss's Face Broken"]={{[1]={flags=0,keywordFlags=0,name="FacebreakerFireMin",type="BASE",value=9},[2]={flags=0,keywordFlags=0,name="FacebreakerFireMax",type="BASE",value=14},[3]={[1]={type="Multiplier",var="BossFaceBroken"},flags=0,keywordFlags=0,name="FacebreakerFireMin",type="BASE",value=3},[4]={[1]={type="Multiplier",var="BossFaceBroken"},flags=0,keywordFlags=0,name="FacebreakerFireMax",type="BASE",value=5}},nil}
 c["Has Consumed 1 Gem"]={nil,"Has Consumed 1 Gem "}
 c["Has No Spirit"]={nil,"Has No Spirit "}
+c["Has No Spirit Allies in your Presence deal 10 to 17 added Attack Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=65536,name="PhysicalMin",type="BASE",value=10},onlyAllies=true}},[2]={flags=0,keywordFlags=0,name="ExtraAura",type="LIST",value={mod={flags=0,keywordFlags=65536,name="PhysicalMax",type="BASE",value=17},onlyAllies=true}}},"Has No   "}
 c["Has no Accuracy Penalty from Range"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},flags=0,keywordFlags=0,name="NoAccuracyDistancePenalty",type="FLAG",value=true}},nil}
 c["Has no Attribute Requirements"]={{[1]={flags=0,keywordFlags=0,name="NoAttributeRequirements",type="FLAG",value=true}},nil}
 c["Has no Sockets"]={{[1]={flags=0,keywordFlags=0,name="NoSockets",type="FLAG",value=true}},nil}
@@ -9228,6 +9285,7 @@ c["Historic"]={{},nil}
 c["Hit damage is taken from Mana before Life if your current Mana is higher than your current Life"]={nil,"Hit damage is taken from Mana before Life if your current Mana is higher than your current Life "}
 c["Hit damage is taken from Mana before Life if your current Mana is higher than your current Life 15% less maximum Life"]={nil,"Hit damage is taken from Mana before Life if your current Mana is higher than your current Life 15% less maximum Life "}
 c["Hit damage is taken from Mana before Life if your current Mana is higher than your current Life 15% less maximum Life 15% less maximum Mana"]={nil,"Hit damage is taken from Mana before Life if your current Mana is higher than your current Life 15% less maximum Life 15% less maximum Mana "}
+c["Hits Break 102 Armour"]={nil,"Hits Break 102 Armour "}
 c["Hits Break 30% increased Armour on targets with Ailments"]={{[1]={[1]={actor="enemy",type="ActorCondition",varList={[1]="Frozen",[2]="Chilled",[3]="Shocked",[4]="Electrocuted",[5]="Ignited",[6]="Poisoned",[7]="Bleeding"}},flags=0,keywordFlags=0,name="ArmourBreakPerHit",type="INC",value=30}},nil}
 c["Hits Break 50% increased Armour on targets with Ailments"]={{[1]={[1]={actor="enemy",type="ActorCondition",varList={[1]="Frozen",[2]="Chilled",[3]="Shocked",[4]="Electrocuted",[5]="Ignited",[6]="Poisoned",[7]="Bleeding"}},flags=0,keywordFlags=0,name="ArmourBreakPerHit",type="INC",value=50}},nil}
 c["Hits Daze enemies that are on full life"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Condition",var="FullLife"},flags=0,keywordFlags=0,name="Condition:Dazed",type="FLAG",value=true}}}},nil}
@@ -9272,6 +9330,7 @@ c["Hits treat Frozen Enemy Monster Elemental Resistance values as inverted"]={ni
 c["Hits which inflict Wind Blades on Unique targets inflict +1 Wind Blade"]={nil,"Hits which inflict Wind Blades on Unique targets inflict +1 Wind Blade "}
 c["Hits with Empowered Attacks Impale"]={{[1]={[1]={type="Condition",var="Empowered"},flags=1,keywordFlags=262144,name="ImpaleChance",type="BASE",value=100}},nil}
 c["Hits with this Weapon Impale 5 times"]={nil,"Hits with this Weapon Impale 5 times "}
+c["Hits with this Weapon Impale 5 times Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds"]={nil,"Hits with this Weapon Impale 5 times Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds "}
 c["Hits with this Weapon Impale Frozen Enemies 5 times"]={nil,"Hits with this Weapon Impale Frozen Enemies 5 times "}
 c["Hits with this Weapon Penetrate 20% Cold Resistance"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=157,type="SkillType"},flags=8192,keywordFlags=0,name="ColdPenetration",type="BASE",value=20}},"Hits    "}
 c["Hits with this Weapon Penetrate 20% Fire Resistance"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=157,type="SkillType"},flags=8192,keywordFlags=0,name="FirePenetration",type="BASE",value=20}},"Hits    "}
@@ -9279,7 +9338,9 @@ c["Hits with this Weapon Penetrate 20% Lightning Resistance"]={{[1]={[1]={type="
 c["Hits with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={skillType=1,type="SkillType"},[3]={actor="enemy",type="ActorCondition",var="Frozen"},flags=4,keywordFlags=0,name="ColdPenetration",type="BASE",value=50}},nil}
 c["Hits with this Weapon Shock Enemies as though dealing 300% more Damage"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={skillType=1,type="SkillType"},flags=4,keywordFlags=0,name="ShockAsThoughDealing",type="MORE",value=300}},nil}
 c["Hits with this Weapon always Ignite targets that are on Full Life"]={nil,"Hits with this Weapon always Ignite targets that are on Full Life "}
+c["Hits with this Weapon always Ignite targets that are on Full Life Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame"]={nil,"Hits with this Weapon always Ignite targets that are on Full Life Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame "}
 c["Hits with this Weapon have 3 to 6 Added Cold Damage per Player Level"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={skillType=1,type="SkillType"},[3]={type="Multiplier",var="Level"},flags=4,keywordFlags=0,name="ColdMin",type="BASE",value=3},[2]={[1]={type="Condition",var="{Hand}Attack"},[2]={skillType=1,type="SkillType"},[3]={type="Multiplier",var="Level"},flags=4,keywordFlags=0,name="ColdMax",type="BASE",value=6}},nil}
+c["Hits with this Weapon have 4 to 7 Added Cold Damage per Player Level"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={skillType=1,type="SkillType"},[3]={type="Multiplier",var="Level"},flags=4,keywordFlags=0,name="ColdMin",type="BASE",value=4},[2]={[1]={type="Condition",var="{Hand}Attack"},[2]={skillType=1,type="SkillType"},[3]={type="Multiplier",var="Level"},flags=4,keywordFlags=0,name="ColdMax",type="BASE",value=7}},nil}
 c["Hits with this Weapon have 5% chance to Trigger Molten Shower per 25 Strength"]={{}," to Trigger Molten Shower  "}
 c["Hits with this Weapon have 5% chance to Trigger Molten Shower per 25 Strength 120% increased Physical Damage"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={skillType=1,type="SkillType"},[3]={div=25,stat="Str",type="PerStat"},flags=4,keywordFlags=0,name="PhysicalDamage",type="BASE",value=5}}," to Trigger Molten Shower  120% increased  "}
 c["Hits with this Weapon have Culling Strike against Bleeding Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Bleeding"},flags=0,keywordFlags=0,name="CanCull",type="FLAG",value=1}},nil}
@@ -9288,7 +9349,9 @@ c["Hits with this Weapon inflict 4 Gruelling Madness"]={nil,"Hits with this Weap
 c["Hits with this Weapon inflict 5 Gruelling Madness"]={nil,"Hits with this Weapon inflict 5 Gruelling Madness "}
 c["Hits with this Weapon inflict 5 Gruelling Madness Enemies in your Presence have additional Power equal to their Gruelling Madness"]={nil,"Hits with this Weapon inflict 5 Gruelling Madness Enemies in your Presence have additional Power equal to their Gruelling Madness "}
 c["Hits with this weapon Penetrate infinite Cold Resistance of Chilled monsters"]={nil,"Hits with this weapon Penetrate infinite Cold Resistance of Chilled monsters "}
+c["Hits with this weapon Penetrate infinite Cold Resistance of Chilled monsters 50% increased Magnitude of Non-Damaging Ailments you inflict"]={nil,"Hits with this weapon Penetrate infinite Cold Resistance of Chilled monsters 50% increased Magnitude of Non-Damaging Ailments you inflict "}
 c["Hits with this weapon Penetrate infinite Lightning Resistance of Shocked monsters"]={nil,"Hits with this weapon Penetrate infinite Lightning Resistance of Shocked monsters "}
+c["Hits with this weapon Penetrate infinite Lightning Resistance of Shocked monsters Hits with this weapon Penetrate infinite Cold Resistance of Chilled monsters"]={nil,"Hits with this weapon Penetrate infinite Lightning Resistance of Shocked monsters Hits with this weapon Penetrate infinite Cold Resistance of Chilled monsters "}
 c["Hits with this weapon do not count towards the number of Hits Bells take to destroy"]={nil,"Hits with this weapon do not count towards the number of Hits Bells take to destroy "}
 c["Hits with this weapon have 2 to 4 Added Physical Damage per 10 Spirit"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={skillType=1,type="SkillType"},[3]={div=10,stat="Spirit",type="PerStat"},flags=4,keywordFlags=0,name="PhysicalMin",type="BASE",value=2},[2]={[1]={type="Condition",var="{Hand}Attack"},[2]={skillType=1,type="SkillType"},[3]={div=10,stat="Spirit",type="PerStat"},flags=4,keywordFlags=0,name="PhysicalMax",type="BASE",value=4}},nil}
 c["Hits with this weapon have 2 to 5 Added Physical Damage per 1% Block Chance"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={skillType=1,type="SkillType"},[3]={div=1,stat="BlockChance",type="PerStat"},flags=4,keywordFlags=0,name="PhysicalMin",type="BASE",value=2},[2]={[1]={type="Condition",var="{Hand}Attack"},[2]={skillType=1,type="SkillType"},[3]={div=1,stat="BlockChance",type="PerStat"},flags=4,keywordFlags=0,name="PhysicalMax",type="BASE",value=5}},nil}
@@ -9759,6 +9822,8 @@ c["Minions deal 76% increased Damage"]={{[1]={flags=0,keywordFlags=0,name="Minio
 c["Minions deal 8% increased Damage"]={{[1]={flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="Damage",type="INC",value=8}}}},nil}
 c["Minions deal 80% increased Damage"]={{[1]={flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="Damage",type="INC",value=80}}}},nil}
 c["Minions explode on death, dealing 10% of their maximum life as Physical Damage to enemies within 2 metres"]={nil,"explode on death, dealing 10% of their maximum life as Physical Damage to enemies within 2 metres "}
+c["Minions explode on death, dealing 12% of their maximum"]={nil,"explode on death, dealing 12% of their maximum "}
+c["Minions explode on death, dealing 12% of their maximum life as Physical Damage to enemies within 2 metres"]={nil,"explode on death, dealing 12% of their maximum life as Physical Damage to enemies within 2 metres "}
 c["Minions gain 13% of their maximum Life as Extra maximum Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={[1]={percent=13,stat="Life",type="PercentStat"},flags=0,keywordFlags=0,name="EnergyShield",type="BASE",value=1}}}},nil}
 c["Minions gain 15% of their maximum Life as Extra maximum Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={[1]={percent=15,stat="Life",type="PercentStat"},flags=0,keywordFlags=0,name="EnergyShield",type="BASE",value=1}}}},nil}
 c["Minions gain 20% increased Movement Speed if they have dealt a Critical Hit Recently"]={{[1]={flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="MovementSpeed",type="BASE",value=20}}}},"increased  if they have dealt a Critical Hit Recently "}
@@ -9938,6 +10003,7 @@ c["Offering Skills have 20% increased Area of Effect"]={{[1]={[1]={skillType=147
 c["Offering Skills have 20% increased Duration"]={{[1]={[1]={skillType=147,type="SkillType"},flags=0,keywordFlags=0,name="Duration",type="INC",value=20}},nil}
 c["Offering Skills have 25% increased Buff effect"]={{[1]={[1]={skillType=147,type="SkillType"},flags=0,keywordFlags=0,name="BuffEffect",type="INC",value=25}},nil}
 c["Offering Skills have 27% increased Buff effect"]={{[1]={[1]={skillType=147,type="SkillType"},flags=0,keywordFlags=0,name="BuffEffect",type="INC",value=27}},nil}
+end)();(function()
 c["Offering Skills have 30% increased Buff effect"]={{[1]={[1]={skillType=147,type="SkillType"},flags=0,keywordFlags=0,name="BuffEffect",type="INC",value=30}},nil}
 c["Offering Skills have 30% increased Duration"]={{[1]={[1]={skillType=147,type="SkillType"},flags=0,keywordFlags=0,name="Duration",type="INC",value=30}},nil}
 c["Offering Skills have 30% reduced Duration"]={{[1]={[1]={skillType=147,type="SkillType"},flags=0,keywordFlags=0,name="Duration",type="INC",value=-30}},nil}
@@ -10003,7 +10069,6 @@ c["Passives in radius of Conduit can be Allocated without being connected to you
 c["Passives in radius of Crimson Assault can be Allocated without being connected to your tree"]={{[1]={flags=0,keywordFlags=0,name="JewelData",type="LIST",value={key="fromNothingKeystone",value="crimson assault"}},[2]={flags=0,keywordFlags=0,name="FromNothingKeystones",type="LIST",value={key="crimson assault",value=true}}},nil}
 c["Passives in radius of Dance with Death can be Allocated without being connected to your tree"]={{[1]={flags=0,keywordFlags=0,name="JewelData",type="LIST",value={key="fromNothingKeystone",value="dance with death"}},[2]={flags=0,keywordFlags=0,name="FromNothingKeystones",type="LIST",value={key="dance with death",value=true}}},nil}
 c["Passives in radius of Eldritch Battery can be Allocated without being connected to your tree"]={{[1]={flags=0,keywordFlags=0,name="JewelData",type="LIST",value={key="fromNothingKeystone",value="eldritch battery"}},[2]={flags=0,keywordFlags=0,name="FromNothingKeystones",type="LIST",value={key="eldritch battery",value=true}}},nil}
-end)();(function()
 c["Passives in radius of Elemental Equilibrium can be Allocated without being connected to your tree"]={{[1]={flags=0,keywordFlags=0,name="JewelData",type="LIST",value={key="fromNothingKeystone",value="elemental equilibrium"}},[2]={flags=0,keywordFlags=0,name="FromNothingKeystones",type="LIST",value={key="elemental equilibrium",value=true}}},nil}
 c["Passives in radius of Eternal Youth can be Allocated without being connected to your tree"]={{[1]={flags=0,keywordFlags=0,name="JewelData",type="LIST",value={key="fromNothingKeystone",value="eternal youth"}},[2]={flags=0,keywordFlags=0,name="FromNothingKeystones",type="LIST",value={key="eternal youth",value=true}}},nil}
 c["Passives in radius of Giant's Blood can be Allocated without being connected to your tree"]={{[1]={flags=0,keywordFlags=0,name="JewelData",type="LIST",value={key="fromNothingKeystone",value="giant's blood"}},[2]={flags=0,keywordFlags=0,name="FromNothingKeystones",type="LIST",value={key="giant's blood",value=true}}},nil}
@@ -10042,6 +10107,7 @@ c["Physical Damage with Hits is Lucky"]={{[1]={flags=0,keywordFlags=0,name="Phys
 c["Physical Spell Critical Hits build Pin"]={{[1]={[1]={type="Condition",var="CriticalStrike"},flags=2,keywordFlags=16,name="CanPin",type="FLAG",value=true}},nil}
 c["Physical damage from Hits Contributes to Chill Magnitude and Freeze Buildup"]={{[1]={flags=0,keywordFlags=0,name="PhysicalCanChill",type="FLAG",value=true},[2]={flags=0,keywordFlags=0,name="PhysicalCanFreeze",type="FLAG",value=true}},nil}
 c["Physical damage from Hits Contributes to Flammability and Ignite Magnitudes, Freeze Buildup, and Shock Chance"]={nil,"Physical damage from Hits Contributes to Flammability and Ignite Magnitudes, Freeze Buildup, and Shock Chance "}
+c["Physical damage taken this way causes Blood Loss"]={nil,"Physical damage taken this way causes Blood Loss "}
 c["Pin Enemies which are Primed for Pinning"]={nil,"Pin Enemies which are Primed for Pinning "}
 c["Pin Enemies which are Primed for Pinning Require 4 fewer enemies to be Surrounded"]={nil,"Pin Enemies which are Primed for Pinning Require 4 fewer enemies to be Surrounded "}
 c["Pinned enemies cannot perform actions"]={nil,"Pinned enemies cannot perform actions "}
@@ -10192,16 +10258,20 @@ c["Rain Skills fire an additional Projectile Adds 21 to 37 Physical Damage"]={{[
 c["Rain Skills fire an additional Projectile Adds 78 to 120 Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="FireMin",type="BASE",value=78},[2]={flags=0,keywordFlags=0,name="FireMax",type="BASE",value=120}},"Rain Skills fire an additional   "}
 c["Raise Shield inflicts Parried on Hit"]={nil,"Raise Shield inflicts Parried on Hit "}
 c["Raise Zombie does not Consume a Corpse or Power Charge"]={nil,"does not Consume a Corpse or Power Charge "}
+c["Raise Zombie does not Consume a Corpse or Power Charge Take Physical Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie"]={nil,"does not Consume a Corpse or Power Charge Take Physical Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie "}
 c["Raised Zombies are always empowered"]={nil,"Raised Zombies are always empowered "}
+c["Raised Zombies are always empowered Raised Zombies have infinite Duration"]={nil,"Raised Zombies are always empowered Raised Zombies have infinite Duration "}
 c["Raised Zombies deal 113% more Physical Damage"]={{[1]={[1]={includeTransfigured=true,skillName="Raise Zombie",type="SkillName"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="PhysicalDamage",type="MORE",value=113}}}},nil}
 c["Raised Zombies have +28% to all Resistances"]={{[1]={[1]={includeTransfigured=true,skillName="Raise Zombie",type="SkillName"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="ElementalResist",type="BASE",value=28}}},[2]={[1]={includeTransfigured=true,skillName="Raise Zombie",type="SkillName"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="ChaosResist",type="BASE",value=28}}}},nil}
 c["Raised Zombies have +5000 to maximum Life"]={{[1]={[1]={includeTransfigured=true,skillName="Raise Zombie",type="SkillName"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="Life",type="BASE",value=5000}}}},nil}
 c["Raised Zombies have infinite Duration"]={nil,"infinite Duration "}
 c["Rallies for 11% of Weapon Damage"]={nil,"Rallies for 11% of Weapon Damage "}
+c["Rallies for 12% of Weapon Damage"]={nil,"Rallies for 12% of Weapon Damage "}
+c["Rallies for 12% of Weapon Damage +15% to Critical Hit Chance"]={nil,"Rallies for 12% of Weapon Damage +15% to Critical Hit Chance "}
 c["Rallies for 35% of Weapon Damage"]={nil,"Rallies for 35% of Weapon Damage "}
 c["Rampage"]={{[1]={flags=0,keywordFlags=0,name="Condition:Rampage",type="FLAG",value=true}},nil}
 c["Raven-Touched"]={{},nil}
-c["Ready Stance has 25% less Movement Speed Penalty"]={nil,"Ready Stance has 25% less Movement Speed Penalty "}
+c["Ready Stance has 25% less Movement Speed Penalty"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="MovementSpeedPenalty",type="MORE",value=-25}},nil}
 c["Recover 0.75% of maximum Life per Poison affecting Enemies you Kill"]={nil,"Recover 0.75% of maximum Life per Poison affecting Enemies you Kill "}
 c["Recover 1% of maximum Energy Shield on Kill"]={nil,"Recover 1% of maximum Energy Shield on Kill "}
 c["Recover 1% of maximum Life for each Endurance Charge consumed"]={nil,"Recover 1% of maximum Life for each Endurance Charge consumed "}
@@ -10399,10 +10469,10 @@ c["Regenerate 2 Mana per Second per Power Charge"]={{[1]={[1]={type="Multiplier"
 c["Regenerate 2% of maximum Energy Shield per second"]={{[1]={flags=0,keywordFlags=0,name="EnergyShieldRegenPercent",type="BASE",value=2}},nil}
 c["Regenerate 2% of maximum Energy Shield per second while on Low Life"]={{[1]={[1]={type="Condition",var="LowLife"},flags=0,keywordFlags=0,name="EnergyShieldRegenPercent",type="BASE",value=2}},nil}
 c["Regenerate 2% of maximum Life per second"]={{[1]={flags=0,keywordFlags=0,name="LifeRegenPercent",type="BASE",value=2}},nil}
-c["Regenerate 2% of maximum Life per second if you have collected a Remnant Recently"]={{[1]={flags=0,keywordFlags=0,name="LifeRegenPercent",type="BASE",value=2}}," if you have collected a Remnant Recently "}
+c["Regenerate 2% of maximum Life per second if you have collected a Remnant Recently"]={{[1]={[1]={type="Condition",var="CollectedRemnantRecently"},flags=0,keywordFlags=0,name="LifeRegenPercent",type="BASE",value=2}},nil}
 c["Regenerate 2% of maximum Life per second while Ignited"]={{[1]={[1]={type="Condition",var="Ignited"},flags=0,keywordFlags=0,name="LifeRegenPercent",type="BASE",value=2}},nil}
 c["Regenerate 2% of maximum Life per second while on Low Life"]={{[1]={[1]={type="Condition",var="LowLife"},flags=0,keywordFlags=0,name="LifeRegenPercent",type="BASE",value=2}},nil}
-c["Regenerate 2% of maximum Mana per second if you have collected a Remnant Recently"]={{[1]={flags=0,keywordFlags=0,name="ManaRegenPercent",type="BASE",value=2}}," if you have collected a Remnant Recently "}
+c["Regenerate 2% of maximum Mana per second if you have collected a Remnant Recently"]={{[1]={[1]={type="Condition",var="CollectedRemnantRecently"},flags=0,keywordFlags=0,name="ManaRegenPercent",type="BASE",value=2}},nil}
 c["Regenerate 2% of your Armour as Life over 1 second when you Block"]={nil,"Regenerate 2% of your Armour as Life over 1 second when you Block "}
 c["Regenerate 2.25% of maximum Life per second"]={{[1]={flags=0,keywordFlags=0,name="LifeRegenPercent",type="BASE",value=2.25}},nil}
 c["Regenerate 2.5% of maximum Life per second while Surrounded"]={{[1]={[1]={type="Condition",var="Surrounded"},flags=0,keywordFlags=0,name="LifeRegenPercent",type="BASE",value=2.5}},nil}
@@ -10473,6 +10543,8 @@ c["Repeatable Attacks have 20% chance to Repeat an additional time"]={nil,"Repea
 c["Repeatable Attacks have 20% chance to Repeat an additional time Projectiles have 50% additional chance to Chain"]={nil,"Repeatable Attacks have 20% chance to Repeat an additional time Projectiles have 50% additional chance to Chain "}
 c["Repeatable Attacks have 20% chance to Repeat an additional time Projectiles have 50% additional chance to Chain Targets can be affected by +1 of your Poisons at the same time"]={nil,"Repeatable Attacks have 20% chance to Repeat an additional time Projectiles have 50% additional chance to Chain Targets can be affected by +1 of your Poisons at the same time "}
 c["Repeatable Attacks have 23% chance to Repeat an additional time"]={nil,"Repeatable Attacks have 23% chance to Repeat an additional time "}
+c["Repeatable Attacks have 25% chance to Repeat an additional time"]={nil,"Repeatable Attacks have 25% chance to Repeat an additional time "}
+c["Repeatable Attacks have 25% chance to Repeat an additional time 120% increased Physical Damage"]={nil,"Repeatable Attacks have 25% chance to Repeat an additional time 120% increased Physical Damage "}
 c["Repeatable Attacks with this Bow Repeat +1 time if no enemies are in your Presence"]={nil,"Repeatable Attacks with this Bow Repeat +1 time if no enemies are in your Presence "}
 c["Repeatable Attacks with this Bow Repeat +1 time if no enemies are in your Presence Repeatable Attacks with this Bow Repeat +2 times if no enemies are in your Presence"]={nil,"Repeatable Attacks with this Bow Repeat +1 time if no enemies are in your Presence Repeatable Attacks with this Bow Repeat +2 times if no enemies are in your Presence "}
 c["Repeatable Attacks with this Bow Repeat +2 times if no enemies are in your Presence"]={nil,"Repeatable Attacks with this Bow Repeat +2 times if no enemies are in your Presence "}
@@ -10622,27 +10694,26 @@ c["Skills used by Overgrown Totems have: Fissures Branch an additional time"]={n
 c["Skills used by Overgrown Totems have: Fissures Branch an additional time Strikes deal Splash Damage"]={nil,"Skills used by Overgrown Totems have: Fissures Branch an additional time Strikes deal Splash Damage "}
 c["Skills used by Overgrown Totems have: Fissures Branch an additional time Strikes deal Splash Damage Slams have 25% chance to cause an additional Aftershock"]={nil,"Skills used by Overgrown Totems have: Fissures Branch an additional time Strikes deal Splash Damage Slams have 25% chance to cause an additional Aftershock "}
 c["Skills used by Totems have 30% more Skill Speed"]={{[1]={flags=0,keywordFlags=16384,name="Speed",type="MORE",value=30},[2]={flags=0,keywordFlags=16384,name="WarcrySpeed",type="MORE",value=30},[3]={flags=0,keywordFlags=16384,name="TotemPlacementSpeed",type="MORE",value=30}},nil}
-c["Skills used while Readied Gain 30% of Damage as Extra Physical Damage"]={nil,"Skills used while Readied Gain 30% of Damage as Extra Physical Damage "}
-c["Skills used while Readied Gain 5% of Damage as Extra Physical Damage"]={nil,"Skills used while Readied Gain 5% of Damage as Extra Physical Damage "}
-c["Skills used while Readied Gain 5% of Damage as Extra Physical Damage Skills used while Readied have 10% increased Area of Effect"]={nil,"Skills used while Readied Gain 5% of Damage as Extra Physical Damage Skills used while Readied have 10% increased Area of Effect "}
-c["Skills used while Readied have 10% increased Area of Effect"]={nil,"Skills used while Readied have 10% increased Area of Effect "}
-c["Skills used while Readied have 10% increased Critical Damage Bonus"]={nil,"Skills used while Readied have 10% increased Critical Damage Bonus "}
-c["Skills used while Readied have 10% increased Critical Damage Bonus 10% increased Damage if you have used a skill from Ready Stance Recently"]={nil,"Skills used while Readied have 10% increased Critical Damage Bonus 10% increased Damage if you have used a skill from Ready Stance Recently "}
-c["Skills used while Readied have 11% increased Area of Effect"]={nil,"Skills used while Readied have 11% increased Area of Effect "}
-c["Skills used while Readied have 15% increased Area of Effect"]={nil,"Skills used while Readied have 15% increased Area of Effect "}
-c["Skills used while Readied have 20% increased Critical Damage Bonus"]={nil,"Skills used while Readied have 20% increased Critical Damage Bonus "}
-c["Skills used while Readied have 23% increased Area of Effect"]={nil,"Skills used while Readied have 23% increased Area of Effect "}
-c["Skills used while Readied have 25% increased Area of Effect"]={nil,"Skills used while Readied have 25% increased Area of Effect "}
-c["Skills used while Readied have 28% increased Area of Effect"]={nil,"Skills used while Readied have 28% increased Area of Effect "}
-c["Skills used while Readied have 30% increased Bleeding Magnitude"]={nil,"Skills used while Readied have 30% increased Bleeding Magnitude "}
-c["Skills used while Readied have 30% increased amount Leeched"]={nil,"Skills used while Readied have 30% increased amount Leeched "}
-c["Skills used while Readied have 40% increased Bleeding Magnitude"]={nil,"Skills used while Readied have 40% increased Bleeding Magnitude "}
-c["Skills used while Readied have 50% increased Critical Damage Bonus"]={nil,"Skills used while Readied have 50% increased Critical Damage Bonus "}
+c["Skills used while Readied Gain 30% of Damage as Extra Physical Damage"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="DamageGainAsPhysical",type="BASE",value=30}},nil}
+c["Skills used while Readied Gain 5% of Damage as Extra Physical Damage"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="DamageGainAsPhysical",type="BASE",value=5}},nil}
+c["Skills used while Readied have 10% increased Area of Effect"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="AreaOfEffect",type="INC",value=10}},nil}
+c["Skills used while Readied have 10% increased Critical Damage Bonus"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=10}},nil}
+c["Skills used while Readied have 11% increased Area of Effect"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="AreaOfEffect",type="INC",value=11}},nil}
+c["Skills used while Readied have 15% increased Area of Effect"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="AreaOfEffect",type="INC",value=15}},nil}
+c["Skills used while Readied have 20% increased Critical Damage Bonus"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=20}},nil}
+c["Skills used while Readied have 23% increased Area of Effect"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="AreaOfEffect",type="INC",value=23}},nil}
+c["Skills used while Readied have 25% increased Area of Effect"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="AreaOfEffect",type="INC",value=25}},nil}
+c["Skills used while Readied have 28% increased Area of Effect"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="AreaOfEffect",type="INC",value=28}},nil}
+c["Skills used while Readied have 30% increased Bleeding Magnitude"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=4194304,name="AilmentMagnitude",type="INC",value=30}},nil}
+c["Skills used while Readied have 30% increased amount Leeched"]={{}," amount Leeched "}
+c["Skills used while Readied have 40% increased Bleeding Magnitude"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=4194304,name="AilmentMagnitude",type="INC",value=40}},nil}
+c["Skills used while Readied have 50% increased Critical Damage Bonus"]={{[1]={[1]={type="Condition",var="Readied"},flags=0,keywordFlags=0,name="CritMultiplier",type="INC",value=50}},nil}
 c["Skills which Empower an Attack have 15% chance to not count that Attack"]={nil,"Skills which Empower an Attack have 15% chance to not count that Attack "}
 c["Skills which Empower an Attack have 20% chance to not count that Attack"]={nil,"Skills which Empower an Attack have 20% chance to not count that Attack "}
 c["Skills which Empower an Attack have 20% chance to not count that Attack 50 to 100 added Physical Thorns damage per Runic Plate"]={nil,"Skills which Empower an Attack have 20% chance to not count that Attack 50 to 100 added Physical Thorns damage per Runic Plate "}
 c["Skills which Throw Traps have +1 Cooldown Use"]={{[1]={flags=0,keywordFlags=4096,name="AdditionalCooldownUses",type="BASE",value=1}},nil}
 c["Skills which create Bells have +2 to Limit"]={nil,"Skills which create Bells have +2 to Limit "}
+c["Skills which create Bells have +2 to Limit Bells you create are Immune to Elemental Ailments"]={nil,"Skills which create Bells have +2 to Limit Bells you create are Immune to Elemental Ailments "}
 c["Skills which create Fissures deal 12% increased Damage"]={{[1]={[1]={skillType=156,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=12}},nil}
 c["Skills which create Fissures have 10% increased Duration"]={{[1]={[1]={skillType=156,type="SkillType"},flags=0,keywordFlags=0,name="Duration",type="INC",value=10}},nil}
 c["Skills which create Fissures have a 20% chance to create an additional Fissure"]={{}," to create an additional Fissure "}
@@ -10799,7 +10870,9 @@ c["Storm and Plant Spells: deal 50% more damage cost 50% less"]={{},"Storm and P
 c["Storm and Plant Spells: deal 50% more damage cost 50% less have 75% less duration"]={{[1]={[1]={skillTypeList={[1]=242,[2]=239},type="SkillType"},flags=0,keywordFlags=131072,name="Damage",type="MORE",value=50},[2]={[1]={skillTypeList={[1]=242,[2]=239},type="SkillType"},flags=0,keywordFlags=131072,name="Cost",type="MORE",value=-50},[3]={[1]={skillTypeList={[1]=242,[2]=239},type="SkillType"},flags=0,keywordFlags=131072,name="Duration",type="MORE",value=-75}},nil}
 c["Strength can satisfy other Attribute Requirements of Melee Weapons and Melee Skills"]={{[1]={flags=0,keywordFlags=0,name="StrengthSatisfiesMeleeWeaponsAndSkills",type="FLAG",value=true}},nil}
 c["Strike skills which create Bells are Ancestrally Boosted"]={nil,"Strike skills which create Bells are Ancestrally Boosted "}
+c["Strike skills which create Bells are Ancestrally Boosted Skills which create Bells have +2 to Limit"]={nil,"Strike skills which create Bells are Ancestrally Boosted Skills which create Bells have +2 to Limit "}
 c["Strikes are Ancestrally Boosted, no more than once every 6 seconds"]={nil,"Strikes are Ancestrally Boosted, no more than once every 6 seconds "}
+c["Strikes are Ancestrally Boosted, no more than once every 6 seconds Adds 138 to 242 Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="ColdMin",type="BASE",value=138},[2]={flags=0,keywordFlags=0,name="ColdMax",type="BASE",value=242}},"Strikes are Ancestrally Boosted, no more than once every 6 seconds  "}
 c["Strikes deal Splash Damage"]={nil,"Strikes deal Splash Damage "}
 c["Strikes deal Splash Damage 172% increased Physical Damage"]={nil,"Strikes deal Splash Damage 172% increased Physical Damage "}
 c["Strikes deal Splash Damage 180% increased Physical Damage"]={nil,"Strikes deal Splash Damage 180% increased Physical Damage "}
@@ -10823,6 +10896,7 @@ c["Summoned Golems are Aggressive"]={nil,"Summoned Golems are Aggressive "}
 c["Summoned Golems have 38% increased Cooldown Recovery Rate"]={{[1]={[1]={skillType=48,type="SkillType"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="CooldownRecovery",type="INC",value=38}}}},nil}
 c["Summoned Raging Spirits refresh their Duration when they Kill an Ignited Enemy"]={nil,"Summoned Raging Spirits refresh their Duration when they Kill an Ignited Enemy "}
 c["Surprise enemies in your Presence when you break Stealth"]={nil,"Surprise enemies in your Presence when you break Stealth "}
+c["Surprise enemies in your Presence when you break Stealth Trigger Curtain Call when your Marks Activate"]={nil,"Surprise enemies in your Presence when you break Stealth Trigger Curtain Call when your Marks Activate "}
 c["Survival"]={{},nil}
 c["Sword Skills Convert 73% of Physical Damage to Chaos Damage"]={{[1]={[1]={type="SkillType"},flags=0,keywordFlags=0,name="PhysicalDamageConvertToChaos",type="BASE",value="73"}},nil}
 c["Sword Skills have 3% increased Area of Effect per Enemy killed Recently, up to a maximum of 30%"]={{[1]={[1]={limit=30,limitTotal=true,type="Multiplier",var="EnemyKilledRecently"},flags=4194304,keywordFlags=0,name="AreaOfEffect",type="INC",value=3}},nil}
@@ -10848,7 +10922,10 @@ c["Take 50% less Damage over Time if you've started taking Damage over Time in t
 c["Take 50% more Damage over Time if you haven't started taking Damage over Time in the past second"]={{[1]={flags=8,keywordFlags=0,name="DamageTaken",type="MORE",value=50}},"  if you haven't started taking Damage over Time in the past second "}
 c["Take 63% of Mana Costs you pay for Skills as Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="ManaCostAsPhysical",type="BASE",value=63}}," s you pay for Skills  "}
 c["Take Physical Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie"]={nil,"Physical Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie "}
+c["Take Physical Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie Raised Zombies are always empowered"]={nil,"Physical Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie Raised Zombies are always empowered "}
+c["Take Physical Damage equal to 8% of your maximum Life when you use an Attack"]={nil,"Physical Damage equal to 8% of your maximum Life when you use an Attack "}
 c["Take Physical Damage equal to 8% of your maximum Life when you use an Attack  Physical damage taken this way causes Blood Loss"]={nil,"Physical Damage equal to 8% of your maximum Life when you use an Attack  Physical damage taken this way causes Blood Loss "}
+c["Take Physical Damage equal to 8% of your maximum Life when you use an Attack Physical damage taken this way causes Blood Loss"]={nil,"Physical Damage equal to 8% of your maximum Life when you use an Attack Physical damage taken this way causes Blood Loss "}
 c["Take Physical Damage per total unmet Strength Requirement when you Attack"]={nil,"Physical Damage per total unmet Strength Requirement when you Attack "}
 c["Take no Extra Damage from Critical Hits"]={{[1]={[1]={effectType="Global",type="GlobalEffect",unscalable=true},flags=0,keywordFlags=0,name="ReduceCritExtraDamage",type="BASE",value=100}},nil}
 c["Tame Beast can capture Unique Beasts"]={nil,"can capture Unique Beasts "}
@@ -10884,6 +10961,7 @@ c["The Bodach haunts your Presence"]={nil,"The Bodach haunts your Presence "}
 c["The Effect of Blind on you is reversed"]={{[1]={flags=0,keywordFlags=0,name="BlindEffectReversed",type="FLAG",value=true}},nil}
 c["The Effect of Chill on you is reversed"]={{[1]={flags=0,keywordFlags=0,name="SelfChillEffectIsReversed",type="FLAG",value=true}},nil}
 c["The next 3 Fire Spells you cast after gaining a Fire Infusion are Ancestrally Boosted"]={nil,"The next 3 Fire Spells you cast after gaining a Fire Infusion are Ancestrally Boosted "}
+c["The next 3 Fire Spells you cast after gaining a Fire Infusion are Ancestrally Boosted Ancestral Boost has 25% increased effect on your skills per summoned Spirit of Ngamahu"]={nil,"The next 3 Fire Spells you cast after gaining a Fire Infusion are Ancestrally Boosted Ancestral Boost has 25% increased effect on your skills per summoned Spirit of Ngamahu "}
 c["The next Attack you use within 4 seconds after Heavy Stunning a Rare or Unique Enemy is Ancestrally Boosted"]={nil,"The next Attack you use within 4 seconds after Heavy Stunning a Rare or Unique Enemy is Ancestrally Boosted "}
 c["The next Attack you use within 4 seconds after Heavy Stunning a Rare or Unique Enemy is Ancestrally Boosted Ancestrally Boosted Attacks deal 30% increased Damage"]={nil,"The next Attack you use within 4 seconds after Heavy Stunning a Rare or Unique Enemy is Ancestrally Boosted Ancestrally Boosted Attacks deal 30% increased Damage "}
 c["The next Fire Spell you cast yourself after using a Warcry is Ancestrally Boosted"]={nil,"The next Fire Spell you cast yourself after using a Warcry is Ancestrally Boosted "}
@@ -11180,6 +11258,7 @@ c["You and your Keeper of the Flame Melee Hits grant the other Flame Training Gr
 c["You and your Totems Regenerate 0.5% of maximum Life per second for each Summoned Totem"]={nil,"You and your Totems Regenerate 0.5% of maximum Life per second for each Summoned Totem "}
 c["You are Blind"]={{[1]={[1]={neg=true,type="Condition",var="CannotBeBlinded"},flags=0,keywordFlags=0,name="Condition:Blinded",type="FLAG",value=true}},nil}
 c["You are Blood-Soaked"]={nil,"Blood-Soaked "}
+c["You are Blood-Soaked Attacks that consume Blood-Soaked deal 3 to 6 Added Physical"]={nil,"Blood-Soaked Attacks that consume Blood-Soaked deal 3 to 6 Added Physical "}
 c["You are Cursed with Despair"]={{[1]={flags=0,keywordFlags=0,name="ExtraCurse",type="LIST",value={applyToPlayer=true,level=1,skillId="DespairPlayer"}}},nil}
 c["You are Immune to Bleeding"]={{[1]={flags=0,keywordFlags=0,name="BleedImmune",type="FLAG",value=true}},nil}
 c["You are Sand-Ingrained"]={nil,"Sand-Ingrained "}
@@ -11359,6 +11438,8 @@ c["Your Offerings can target Enemies in Culling range"]={nil,"Your Offerings can
 c["Your Offerings can target Enemies in Culling range Your Offerings affect you instead of your Minions"]={nil,"Your Offerings can target Enemies in Culling range Your Offerings affect you instead of your Minions "}
 c["Your Offerings can target Enemies in Culling range Your Offerings affect you instead of your Minions Offerings created by Culling Enemies have 1% increased Effect per Power of Culled Enemy"]={nil,"Your Offerings can target Enemies in Culling range Your Offerings affect you instead of your Minions Offerings created by Culling Enemies have 1% increased Effect per Power of Culled Enemy "}
 c["Your Sand Disks deal 30% more Damage against Frozen enemies"]={nil,"Your Sand Disks deal 30% more Damage against Frozen enemies "}
+c["Your Sand Disks deal 35% more Damage against Frozen enemies"]={nil,"Your Sand Disks deal 35% more Damage against Frozen enemies "}
+c["Your Sand Disks deal 35% more Damage against Frozen enemies Hits with this Weapon have 4 to 7 Added Cold Damage per Player Level"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Frozen"},[2]={type="Condition",var="{Hand}Attack"},[3]={neg=true,skillType=157,type="SkillType"},flags=8192,keywordFlags=0,name="ColdMin",type="BASE",value=4},[2]={[1]={actor="enemy",type="ActorCondition",var="Frozen"},[2]={type="Condition",var="{Hand}Attack"},[3]={neg=true,skillType=157,type="SkillType"},flags=8192,keywordFlags=0,name="ColdMax",type="BASE",value=7}},"Your Sand Disks deal 35% more   Hits  have  per Player Level "}
 c["Your Shades are Spectral"]={nil,"Your Shades are Spectral "}
 c["Your Skills treat Electrocuted targets as though also Frozen Can Consume Electrocution from targets as though it was Freeze"]={nil,"Your Skills treat Electrocuted targets as though also Frozen Can Consume Electrocution from targets as though it was Freeze "}
 c["Your Spells are disabled"]={{[1]={[1]={skillType=2,type="SkillType"},flags=0,keywordFlags=0,name="DisableSkill",type="FLAG",value=true}},nil}
@@ -11392,6 +11473,7 @@ c["as being boosted by Shocked Ground"]={nil,"as being boosted by Shocked Ground
 c["being Shapeshifted for at least 8 seconds"]={nil,"being Shapeshifted for at least 8 seconds "}
 c["for 4 seconds, every 0.25 seconds while Raised"]={nil,"for 4 seconds, every 0.25 seconds while Raised "}
 c["gain 6 Cold Surges or 6 Fire Surges"]={{}," Cold Surges or 6 Fire Surges "}
+c["life as Physical Damage to enemies within 2 metres"]={nil,"life as Physical Damage to enemies within 2 metres "}
 c["stay within 1.5 metres for 0.5 seconds"]={nil,"stay within 1.5 metres for 0.5 seconds "}
 c["that much Life over 4 seconds"]={nil,"that much Life over 4 seconds "}
 c["that much Life over 4 seconds 30% less effects of Rage"]={nil,"that much Life over 4 seconds 30% less effects of Rage "}

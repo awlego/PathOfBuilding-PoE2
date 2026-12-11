@@ -78,4 +78,16 @@ UniqueIncreasedMana41
 UniqueChaosResist29
 UniqueSpellWitherOnHitChance1
 ]],
+-- 1.0
+[[
+Ashcaller
+Searing Wand
+Implicits: 1
+Grants Skill: Level (1-20) Spirits of Ngamahu
+UniqueDamageGainedAsFire5
+UniqueFireDamageOnWeapon1
+UniqueBoostXFireSpellsOnCollectingFireInfusion1
+UniqueAncestralBoostEffectPerAncestralSpirit1
+UniqueMaximumFireInfusions1
+]],
 }

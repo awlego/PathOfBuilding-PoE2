@@ -94,4 +94,17 @@ Grants Skill: Level (1-20) Chaos Bolt
 +(7-13)% to Chaos Resistance
 Spells have a 25% chance to inflict Withered for 4 seconds on Hit
 ]],
+-- 1.0
+[[
+Ashcaller
+Searing Wand
+Implicits: 2
+Grants Skill: Level (1-20) Burning Effigy
+Grants Skill: Level (1-20) Spirits of Ngamahu
+Gain 50% of Damage as Extra Fire Damage
+(80-120)% increased Fire Damage
+The next (2-3) Fire Spells you cast after gaining a Fire Infusion are Ancestrally Boosted
+Ancestral Boost has (15-25)% increased effect on your skills per summoned Spirit of Ngamahu
++1 to maximum Fire Infusions
+]],
 }

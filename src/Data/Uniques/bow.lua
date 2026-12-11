@@ -124,4 +124,20 @@ Widowhail
 Crude Bow
 (150-250)% increased bonuses gained from Equipped Quiver
 ]],
+-- 1.0
+[[
+Windripper
+Double Limb Bow
+Requires Level 65
+Implicits: 2
+Grants Skill: Level (1-20) Perfect Squall
+Repeatable Attacks have (20-25)% chance to Repeat an additional time
+(100-120)% increased Physical Damage
+Gain (20-30)% of Damage as Extra Lightning Damage
+Gain (20-30)% of Damage as Extra Cold Damage
+(8-12)% increased Attack Speed
+Hits with this weapon Penetrate infinite Lightning Resistance of Shocked monsters
+Hits with this weapon Penetrate infinite Cold Resistance of Chilled monsters
+(30-50)% increased Magnitude of Non-Damaging Ailments you inflict
+]],
 }

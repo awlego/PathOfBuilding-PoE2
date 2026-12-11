@@ -577,4 +577,27 @@ Equipment and Skill Gems have 25% increased Attribute Requirements
 {variant:1}You can Socket an additional copy of each Lineage Support Gem, in different Skills
 {variant:2}You can Socket 2 additional copies of each Lineage Support Gem, in different Skills
 ]],
+-- 1.0
+[[
+Abyssus
+Goliath Greathelm
+Requires Level 60
+(200-300)% increased Armour
++15 to all Attributes
+(40-75)% increased Critical Hit Chance
+Every Rage also grants 1 to 3 Added Physical Damage to Melee Attacks
+Every Rage also grants 1% increased physical Damage Taken
+Every Rage also grants 1 Life gained per enemy killed
+Extra gore
+]],[[
+Fidelio
+Shaded Mask
+Implicits: 1
+Grants Skill: Level (1-20) Curtain Call
+(100-120)% increased Evasion and Energy Shield
++(10-20) to Dexterity and Intelligence
+Chance to Deflect Hits is Lucky if Stealth has broken Recently
+Surprise enemies in your Presence when you break Stealth
+Trigger Curtain Call when your Marks Activate
+]],
 }

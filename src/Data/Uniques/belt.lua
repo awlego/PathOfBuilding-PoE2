@@ -301,4 +301,19 @@ Has (1-3) Charm Slot
 Corrupted Blood cannot be inflicted on you
 {variant:1,2}(10-30)% increased Charm Charges used
 ]],
+-- 1.0
+[[
+Siegebreaker
+Ornate Belt
+Requires Level 50
+Implicits: 3
+Grants Skill: Level (1-20) Bunkerbuster
+Has (1-3) Charm Slot
+(10-15)% reduced Charm Charges used
++(80-100) to maximum Life
++(20-30) to Strength
+Minions have (20-30)% increased maximum Life
+Minions Regenerate (1-2)% of maximum Life per second
+-1.5 seconds to Minion Revival timer when you cast Bunkerbuster
+]],
 }

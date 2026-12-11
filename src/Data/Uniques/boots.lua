@@ -280,4 +280,25 @@ Dodge Roll avoids all Hits
 {variant:3}Your speed is unaffected by Slows while Sprinting
 {variant:1,2}10% less Movement and Skill Speed per Dodge Roll in the past 20 seconds
 ]],
+-- 1.0
+[[
+Kaom's Roots
+Monument Greaves
+Implicits: 1
+Grants Skill: Level (1-20) Mountain's Wake
++(200-350) to maximum Life
+Cannot be Knocked Back
+Cannot be Light Stunned
+Your speed is unaffected by Slows
+Gain 1 Crushing Pressure every 0.25 seconds while stationary, up to a maximum of 15
+Consume 1 Crushing Pressure to Trigger Mountain's Wake every 0.2 seconds while moving
+]],[[
+Nightwalker
+Frayed Shoes
+10% increased Movement Speed
++(20-30) to Evasion Rating
++(15-25) to maximum Energy Shield
++(1-2) to Shade Limit
+10% increased Movement Speed while in Stealth
+]],
 }

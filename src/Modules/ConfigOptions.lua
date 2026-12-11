@@ -1373,8 +1373,35 @@ Huge sets the radius to 11.
 	{ var = "conditionInfusionConsumedRecently", type = "check", label = "Infusion consumed recently?", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:InfusionConsumedRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "conditionCollectedFireInfusionInPast8Sec", type = "check", label = "Collected a ^xB97123Fire ^7Infusion in the past 8s?", ifCond = "CollectedFireInfusionInPast8Sec", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:CollectedFireInfusionInPast8Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionCollectedColdInfusionInPast8Sec", type = "check", label = "Collected a ^x3F6DB3Cold ^7Infusion in the past 8s?", ifCond = "CollectedColdInfusionInPast8Sec", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:CollectedColdInfusionInPast8Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionCollectedLightningInfusionInPast8Sec", type = "check", label = "Collected a ^xADAA47Lightning ^7Infusion in the past 8s?", ifCond = "CollectedLightningInfusionInPast8Sec", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:CollectedLightningInfusionInPast8Sec", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionCollectedRemnantRecently", type = "check", label = "Have you collected a Remnant Recently?", ifCond = "CollectedRemnantRecently", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:CollectedRemnantRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionInDodgeRoll", type = "check", label = "Are you in dodge roll?", ifCond = "InDodgeRoll", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:InDodgeRoll", "FLAG", true, "Config", { type = "Condition", var = "Combat" }, { type = "Condition", var ="CannotDodgeRoll", neg = true })
+	end },
+	{ var = "conditionInStealth", type = "check", label = "Are you in Stealth?", ifCond = "InStealth", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:InStealth", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionAmbushing", type = "check", label = "Are you Ambushing?", ifCond = "Ambushing", tooltip = "An Ambush is an Attack made from Stealth.\nThis applies modifiers to Ambushing Skills to your Skills.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:Ambushing", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionReadied", type = "check", label = "Are you Readied?", ifCond = "Readied", tooltip = "You are Readied while in Ready Stance.\nThis applies modifiers to Skills used while Readied to your Skills.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:Readied", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionParrying", type = "check", label = "Are you Parrying?", ifCond = "Parrying", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:Parrying", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "multiplierBuriedBladeInPresence", type = "count", label = "# of Buried Blades in your Presence:", ifMult = "BuriedBladeInPresence", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:BuriedBladeInPresence", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
 
 	{ var = "conditionBeenHitRecently", type = "check", label = "Have you been Hit Recently?", ifCond = "BeenHitRecently", apply = function(val, modList, enemyModList)
@@ -1506,6 +1533,10 @@ Huge sets the radius to 11.
 	end },
 	{ var = "multiplierSkillUsedRecently", type = "count", label = "# of Skills Used Recently:", ifMult = "SkillUsedRecently", implyCond = "UsedSkillRecently", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:SkillUsedRecently", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+		modList:NewMod("Condition:UsedSkillRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionUsedReadiedSkillRecently", type = "check", label = "Used a Skill from Ready Stance Recently?", ifCond = "UsedReadiedSkillRecently", implyCond = "UsedSkillRecently", tooltip = "This also implies that you have used a Skill Recently.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:UsedReadiedSkillRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 		modList:NewMod("Condition:UsedSkillRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "conditionAttackedRecently", type = "check", label = "Have you Attacked Recently?", ifCond = "AttackedRecently", implyCond = "UsedSkillRecently", tooltip = "This also implies that you have used a Skill Recently.\nYou will automatically be considered to have Attacked Recently if your main skill is an attack,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)

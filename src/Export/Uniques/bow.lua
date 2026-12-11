@@ -114,4 +114,18 @@ Widowhail
 Crude Bow
 UniqueQuiverModifierEffect1
 ]],
+-- 1.0
+[[
+Windripper
+Double Limb Bow
+Implicits: 1
+Grants Skill: Level (1-20) Perfect Squall
+UniqueLocalIncreasedPhysicalDamagePercent20
+UniqueDomhanJamanraEndgame2
+UniqueDamageGainedAsCold3
+UniqueLocalIncreasedAttackSpeed40
+UniqueLocalHitsInfinitePenLightningRes1
+UniqueLocalHitsInfinitePenColdRes1
+UniqueAilmentMagnitude1
+]],
 }

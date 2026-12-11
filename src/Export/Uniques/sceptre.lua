@@ -116,4 +116,15 @@ UniqueAllAttributes19
 UniqueCompanionDamageAgainstMarkedTargets1
 UniqueUnlimitedCompanionsOfDifferentTypes1
 ]],
+-- 1.0
+[[
+Hand of Weeping Black
+Rattling Sceptre
+UniqueNoLocalSpirit1
+UniqueNearbyAlliesAddedPhysicalDamage1
+UniqueRaisedZombiesUseNoCorpsesOrCharges1
+UniqueTakePhysicalDamageOnRaisingZombies1
+UniqueRaisedZombiesAlwaysEmpowered1
+UniqueRaisedZombiesInfiniteDuration1
+]],
 }

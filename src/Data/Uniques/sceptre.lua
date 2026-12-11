@@ -124,4 +124,18 @@ Allies in your Presence Regenerate (50-100) Life per second
 Companions deal (50-100)% increased damage to your Marked targets
 You can have any number of Companions of different types
 ]],
+-- 1.0
+[[
+Hand of Weeping Black
+Rattling Sceptre
+Requires Level 26
+Implicits: 1
+Grants Skill: Level (1-20) Skeletal Warrior Minion
+Has No Spirit
+Allies in your Presence deal (6-10) to (12-17) added Attack Physical Damage
+Raise Zombie does not Consume a Corpse or Power Charge
+Take Physical Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie
+Raised Zombies are always empowered
+Raised Zombies have infinite Duration
+]],
 }

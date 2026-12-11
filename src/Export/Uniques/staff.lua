@@ -209,4 +209,26 @@ UniqueDesecratedModEffect1
 {variant:11}UniqueKulemakChaosDamageAndExplosion_1
 {variant:12}UniqueKulemakUnholyMightAndMagnitude_1
 ]],
+-- 1.0
+[[
+The Watcher in the Dark
+Rotwood Oar
+Implicits: 1
+Grants Skill: Level (1-20) Lightless Stalker
+UniqueIncreasedSpirit13
+UniqueGlobalMinionSpellSkillGemLevel2
+UniqueIncreasedCastSpeed6
+UniqueMinionDamage2
+UniqueMinionsExplodeAsPercentPhysicalOnDeath1
+]],[[
+Ako's Answer
+Barrier Quarterstaff
+UniqueLocalIncreasedPhysicalDamagePercent28
+UniqueGlobalMeleeGemLevel1
+UniqueStunDamageIncrease3
+UniqueBellSkillsAreAncestrallyBoosted1
+UniqueBellSkillLimit1
+UniqueBellsAreImmuneToElementalAilments1
+UniqueHitsWithThisWeaponDoNotDecreaseBellCount1
+]],
 }

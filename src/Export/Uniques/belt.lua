@@ -237,4 +237,16 @@ UniqueCharmChargesToLifeFlasks1
 {variant:3}UniqueCorruptedSkillCostEfficiencyDuringFlaskEffect1
 {variant:3}UniqueCorruptedCharmDuration1
 ]],
+-- 1.0
+[[
+Siegebreaker
+Ornate Belt
+Implicits: 1
+Grants Skill: Level (1-20) Bunkerbuster
+UniqueIncreasedLife7
+UniqueStrength10
+UniqueMinionLife1
+UniqueMinionLifeRegeneration1
+UniqueMinionResummonTimeBunkerbuster1
+]],
 }

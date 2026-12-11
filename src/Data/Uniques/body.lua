@@ -897,4 +897,24 @@ Garment
 League: Dawn of the Hunt
 Sockets: J J J J J J
 ]],
+-- 1.0
+[[
+The Wanderer
+Leather Vest
++(100-150) to Ailment Threshold
+20% increased Experience gain
+1% reduced Experience gained per 5 Player levels
+Ignore all Movement Penalties from Armour
+You cannot increase the Rarity of Items found
+]],[[
+The Leviathan
+Chieftain Cuirass
+Requires Level 60
+(200-300)% increased Armour
++30 to Spirit
++(35-50)% to Fire and Cold Resistances
+Gain 1 Leviathan Scale every 4 seconds
+Gain 3 Leviathan Scales for each Endurance Charge you consume
+You have no Lightning Resistance
+]],
 }
