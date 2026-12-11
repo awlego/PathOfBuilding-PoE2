@@ -175,7 +175,8 @@ function PassiveTreeClass:PassiveTree(treeVersion)
 				[1] = coords.x / data.width,
 				[2] = coords.y / data.height,
 				[3] = (coords.x + coords.w) / data.width,
-				[4] = (coords.y + coords.h) / data.height
+				[4] = (coords.y + coords.h) / data.height,
+				[5] = 1, -- texture layer; the draw calls shared with the DDS sheets always pass one
 			}
 		end
 	end

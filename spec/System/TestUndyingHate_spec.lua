@@ -98,8 +98,21 @@ describe("UndyingHate", function()
 		build.spec:BuildAllDependsAndPaths()
 	end
 
-	before_each(function()
+	-- The recordings, sockets and clock positions below are from the 0.5 tree; 1.0 moved the jewel sockets
+	local function newBuild05()
 		newBuild()
+		build.treeTab.specList[1] = new("PassiveSpec"):PassiveSpec(build, "0_5")
+		build.treeTab:SetActiveSpec(1)
+	end
+
+	local liveTreeVersion = latestTreeVersion
+	before_each(function()
+		latestTreeVersion = liveTreeVersion
+		newBuild05()
+	end)
+
+	teardown(function()
+		latestTreeVersion = liveTreeVersion
 	end)
 
 	teardown(function()
@@ -197,7 +210,7 @@ describe("UndyingHate", function()
 		end
 
 		-- no seed for this socket: notables keep their own stats and say why
-		newBuild()
+		newBuild05()
 		local treeName = build.spec.tree.nodes[8957].dn
 		socketJewel(7960, undyingHate(15473, "Kurgal", lines))
 		assert.are.equals(treeName, build.spec.nodes[8957].dn)
@@ -216,26 +229,26 @@ describe("UndyingHate", function()
 		for nodeId, name in pairs(recordings[1].notables) do
 			assert.are.equals(name, build.spec.nodes[nodeId].dn)
 		end
-		newBuild()
+		newBuild05()
 		socketJewel(60735, undyingHate(15473, "Kurgal", { "Hidden Seed: 21603 @5", "Hidden Seed: -20616 @4 o'clock" }))
 		for nodeId, name in pairs(recordings[2].notables) do
 			assert.are.equals(name, build.spec.nodes[nodeId].dn)
 		end
 
 		-- a seed for the socket's node id comes before one for its clock position, which comes before a general one
-		newBuild()
+		newBuild05()
 		socketJewel(46882, undyingHate(15473, "Kurgal", { "Hidden Seed: 7", "Hidden Seed: 2818 @5", "Hidden Seed: 21603 @46882" }))
 		for nodeId, name in pairs(recordings[1].notables) do
 			assert.are.equals(name, build.spec.nodes[nodeId].dn)
 		end
-		newBuild()
+		newBuild05()
 		socketJewel(60735, undyingHate(15473, "Kurgal", { "Hidden Seed: 7", "Hidden Seed: -20616 @4" }))
 		for nodeId, name in pairs(recordings[2].notables) do
 			assert.are.equals(name, build.spec.nodes[nodeId].dn)
 		end
 
 		-- no seed for this socket (11 o'clock): the note lists where there are seeds and asks for one here by clock position
-		newBuild()
+		newBuild05()
 		local treeName = build.spec.tree.nodes[8957].dn
 		socketJewel(7960, undyingHate(15473, "Kurgal", { "Hidden Seed: 21603 @5", "Hidden Seed: -20616 @60735", "Hidden Seed: 1 @12" }))
 		assert.are.equals(treeName, build.spec.nodes[8957].dn)
@@ -317,6 +330,8 @@ describe("UndyingHate", function()
 		end
 		local className = build.spec.curClassName
 
+		-- import always targets the live tree; this character is a 0.5 one
+		latestTreeVersion = "0_5" -- before_each puts it back
 		newBuild()
 		build.importTab:ImportPassiveTreeAndJewels({
 			name = "Test", class = className, league = "Standard", level = 90,
@@ -356,7 +371,7 @@ describe("UndyingHate", function()
 		-- the shared legion nodes keep their own source
 		assert.are.equals("Tree:abyss_notable_2", build.spec.tree.legion.nodeById["abyss_notable_2"].modList[1].source)
 
-		newBuild()
+		newBuild05()
 		socketJewel(26725, undyingHate(15473, "Kurgal"))
 		assert.are.equals("Sacrifice of Mind", build.spec.nodes[44017].dn)
 		for _, mod in ipairs(build.spec.nodes[44017].modList) do
@@ -391,7 +406,7 @@ describe("UndyingHate", function()
 		assert.are.equals("+3 to Tribute", build.spec.nodes[4527].sd[#build.spec.nodes[4527].sd])
 		assert.are_not.equals("Tribute", build.spec.nodes[4527].dn)
 
-		newBuild()
+		newBuild05()
 		socketJewel(60735, undyingHate(15473, "Kurgal"))
 		assert.are.equals(treeName, build.spec.nodes[35809].dn)
 		assert.is_not_nil(build.spec.nodes[35809].conquestNote)

@@ -657,6 +657,9 @@ Item Level: 80
 	end)
 
 	it("weapon-set allocation paths around jewel sockets", function()
+		-- 0.5 layout: socket 60735 sits on the path to attribute node 26432 (1.0 moved the jewel sockets)
+		build.treeTab.specList[1] = new("PassiveSpec"):PassiveSpec(build, "0_5")
+		build.treeTab:SetActiveSpec(1)
 		local spec = build.spec
 		allocNode(spec, 56651, 0)
 		local socket = spec.nodes[60735]

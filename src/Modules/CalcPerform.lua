@@ -1425,7 +1425,7 @@ function calcs.perform(env, skipEHP)
 		end
 	end
 	if archonOfUndeath or modDB:Flag(nil, "Condition:AffectedByArchonBuff") then
-		local effect = m_max(1 + modDB:Sum("INC", nil, "ArchonBuffEffect") / 100, 0)
+		local effect = m_max(1 + modDB:Sum("INC", nil, "ArchonBuffEffect") / 100, 0) * modDB:More(nil, "ArchonBuffEffect")
 		output.ArchonBuffEffect = effect
 		local scale = effect * (archonOfUndeath and output.ArchonUptime / 100 or 1)
 		local source = "Archon Buff"

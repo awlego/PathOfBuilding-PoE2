@@ -66,6 +66,32 @@ Expected failure modes, most likely first:
   `AscendancyShadow1Start` is named "Assassin", so do not assume the predictions' Shadow1 = Infiltrator.
 - **Missing stat descriptions**: `TreeData/1_0/missingStats.txt` lists them.
 
+## 3b. Before the client can be exported: tree from GGG's JSON
+
+GGG publishes the tree at https://github.com/grindinggear/poe2-skilltree-export (tags per patch). When that is
+out before the client data can be read, build `TreeData/1_0` from it:
+
+```
+git clone --depth 1 --branch 1.0.0 https://github.com/grindinggear/poe2-skilltree-export <scratchpad>/ggg
+python -I src/Export/Launch/ggg_json_to_tree.py <scratchpad>/ggg src/TreeData/0_5 src/TreeData/1_0
+```
+
+Done 2026-12-10 for 1.0.0 (branch `1.0`). The converter takes nodes, groups, connections, classes and jewel slots from
+the JSON and reuses the 0.5 art sheets; icons, mastery patterns and ascendancy portraits that 0.5 lacks come
+from GGG's half-resolution web sheets (`*.webp`, `spriteCoords` in tree.lua). `--compare` with the JSON of the
+baseline's own version checks the converter: the 0.5.5h JSON reproduces `TreeData/0_5` apart from six
+connections to two unreleased nodes and four stat lines that changed between patches.
+
+What the JSON cannot give, so the real export (step 3) still has to replace this tree:
+
+- full-resolution art for the new icons, per-ascendancy node frames for the new ascendancies (generic frames are used);
+- mastery art on new notables (taken from the group's mastery), `applyToArmour`, ascendancy jewel socket frames
+  (all carried over from 0.5 by node id);
+- unarmed base damage for Duelist and Shadow (`data.unarmedWeaponData`, assumed values);
+- 1.0 "variant" notables (`variantEffects`, e.g. Bannerlord, Implanted Gems) have no option nodes in the JSON.
+  The converter creates one small option node per effect around the notable, as the 0.5 tree had them. The
+  option ids are the effect ids, which match the 0.5 option nodes.
+
 ## 4. Make it usable, then commit
 
 - Start PoB from the worktree (GUI test recipe in memory `project_claude_harness`: launch

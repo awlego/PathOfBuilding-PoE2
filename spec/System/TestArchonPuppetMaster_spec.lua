@@ -168,11 +168,11 @@ describe("Archon of Undeath and Puppet Master", function()
 			setMods(sourceMods .. "\nAllocates Dominion")
 			build.configTab.input.conditionArchonOfUndeath = true
 			local output, env = rebuild()
-			-- 50% increased and 50% reduced effect cancel out, and there is no recovery period
-			assert.are.near(1, output.ArchonBuffEffect, 0.001)
+			-- 1.0 Dominion: 66% less effect, multiplicative with the 50% increased; no recovery period
+			assert.are.near(1.5 * 0.34, output.ArchonBuffEffect, 0.001)
 			assert.are.equals(0, output.ArchonRecoveryPeriod)
 			assert.are.near(14 / (14 + 40 / 3) * 100, output.ArchonUptime, 0.001)
-			assert.are.equals(102, minionModifierSum(env, "CooldownRecovery", "MORE", "Archon of Undeath"))
+			assert.are.equals(52, minionModifierSum(env, "CooldownRecovery", "MORE", "Archon of Undeath")) -- 102 at full effect
 		end)
 	end)
 
