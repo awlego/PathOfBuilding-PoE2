@@ -2091,6 +2091,10 @@ Huge sets the radius to 11.
 	end },
 	{ var = "enemyCriticalWeaknessStacks", type = "countAllowZero", label = "Critical Weakness stacks:", ifOption = "conditionEnemyCriticalWeakness", tooltip = "Each stack adds +1% to Total Critical Hit Chance against the enemy, up to 10 stacks.", defaultPlaceholderState = 10, apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("SelfCritChance", "BASE", m_max(m_min(val, 10), 0), "Critical Weakness", { type = "Condition", var = "ApplyCriticalWeakness" })
+	{ var = "conditionEnemyCriticalWeakness", type = "check", label = "Is the enemy Critically Weak", ifFlag = "ApplyCriticalWeakness", tooltip = "Hits against Critically Weak enemies have up to +10% Critical Hit Chance.\nThis is added after the Hit's increased/more Critical Hit Chance modifiers (1.0).\nThis option will also allow you to input the effect of Critical Weakness.", apply = function(val, modList, enemyModList)
+	{ var = "enemyCriticalWeaknessStacks", type = "count", label = "Critical weakness stacks:", ifOption = "conditionEnemyCriticalWeakness", tooltip = "Each stack of Critical Weakness grants +1% to Critical Hit Chance against the affected target, up to 10 stacks.\nIt lasts 8 seconds by default.", defaultPlaceholderState = 10, apply = function(val, modList, enemyModList)
+		-- 1.0: +1% to (not base) Critical Hit Chance per stack, up to 10 stacks; not scaled by the Hit's percentage modifiers
+		enemyModList:NewMod("SelfCritChanceUnscaled", "BASE", m_max(m_min(val or 10, 10), 0), "Critical Weakness", { type = "Condition", var = "ApplyCriticalWeakness" })
 	end },
 	{ var = "conditionEnemyCoveredInAsh", type = "check", label = "Is the enemy covered in Ash?", tooltip = "Covered in Ash applies the following to the enemy:\n\t20% increased ^xB97123Fire ^7Damage taken\n\t20% less Movement Speed", apply = function(val, modList, enemyModList)
 		modList:NewMod("CoveredInAshEffect", "BASE", 20, "Covered in Ash")

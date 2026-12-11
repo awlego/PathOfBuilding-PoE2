@@ -4206,8 +4206,11 @@ function calcs.offence(env, actor, activeSkill)
 					inc = skillModList:Sum("INC", cfg, "CritChance") + (env.mode_effective and enemyDB:Sum("INC", nil, "SelfCritChance") or 0)
 					more = skillModList:More(cfg, "CritChance")
 				end
+				-- 1.0: Critical Weakness adds to Critical Hit Chance after the Hit's percentage modifiers
+				local unscaled = (not critOverride and env.mode_effective) and enemyDB:Sum("BASE", nil, "SelfCritChanceUnscaled") or 0
 				-- The game uses an integer permyriad chance for each critical strike roll.
 				output.CritChance = round(((baseCrit + base) * (1 + inc / 100) * more + enemyCritChance) * 100) / 100
+				output.CritChance = round(((baseCrit + base) * (1 + inc / 100) * more + unscaled) * 100) / 100
 				local preCapCritChance = output.CritChance
 				output.CritChance = m_min(output.CritChance, skillModList:Override(nil, "CritChanceCap") or skillModList:Sum("BASE", cfg, "CritChanceCap"))
 				if (baseCrit + base) > 0 then
@@ -4272,6 +4275,8 @@ function calcs.offence(env, actor, activeSkill)
 					end
 					if enemyCritChance ~= 0 then
 						t_insert(breakdown.CritChance, s_format("+ %g ^8(Critical Weakness)", enemyCritChance))
+					if unscaled ~= 0 then
+						t_insert(breakdown.CritChance, s_format("+ %g ^8(Critical Weakness)", unscaled))
 					end
 					t_insert(breakdown.CritChance, s_format("= %.2f%% ^8(crit chance)", output.PreEffectiveCritChance))
 					if preCapCritChance > 100 then
