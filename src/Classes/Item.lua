@@ -1110,6 +1110,10 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 					-- Older builds saved some same-named bases with a suffix, e.g. "Shrine Sceptre (Purity of Fire)"
 					baseName = baseName:gsub(" %(.+%)$", "")
 				end
+				if not data.itemBasesByName[baseName] and data.itemBaseRenames[baseName] then
+					-- The base was renamed by a later patch
+					baseName = data.itemBaseRenames[baseName]
+				end
 				local baseCandidates = data.itemBasesByName[baseName]
 				if baseCandidates then
 					-- Items with variants can have multiple bases

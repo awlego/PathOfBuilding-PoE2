@@ -3192,6 +3192,19 @@ return function(mod, flag, skill)
 ["support_charge_inhibitor_damage_+%_final_if_you_have_charge"] = {
 	mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", varList = { "EnduranceCharge", "FrenzyCharge", "PowerCharge" }, threshold = 1 }),
 },
+-- 1.0 active skills
+["active_skill_hidden_minion_damage_+%_final"] = {
+	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil) }),
+},
+["sword_slam_maximum_number_of_stages"] = {
+	mod("Multiplier:WorldcutterMaxStages", "BASE", nil),
+},
+["world_cutter_damage_+%_final_per_additional_stage"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst" }),
+},
+["firestorm_damage_+%_final_if_consumed_fire_infusion"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "FirestormFireInfused" }),
+},
 -- Other
 ["triggered_skill_damage_+%"] = {
 	mod("TriggeredSkillMod", "LIST", { mod = mod("Damage", "INC", nil) }),

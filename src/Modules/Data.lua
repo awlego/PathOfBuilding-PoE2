@@ -1247,9 +1247,15 @@ for _, list in pairs(data.itemBasesByName) do
 	end)
 end
 
+-- Names of bases that were renamed, so that items saved before the rename still load
+data.itemBaseRenames = LoadModule("Data/BaseRenames")
+
 -- Returns the default (first) base for a display name
 function data.getItemBase(name)
 	local list = name and (data.itemBasesByName[name] or data.itemBasesByName[name:gsub(" %(.+%)$", "")])
+	if name and not list and data.itemBaseRenames[name] then
+		list = data.itemBasesByName[data.itemBaseRenames[name]]
+	end
 	return list and list[1]
 end
 
