@@ -710,6 +710,7 @@ return {
 	}, },
 	{ label = "Impale DPS", flag = "notAverage", { format = "{1:output:ImpaleDPS}", { breakdown = "ImpaleDPS" }, }, },
 	{ label = "Overkill Splash", haveOutput = "OverkillSplashDamage", { format = "{1:output:OverkillSplashDamage}", { breakdown = "OverkillSplashDamage" }, { modName = { "OverkillSplashPercent", "OverkillPercentOfHit" } }, }, },
+	{ label = "Impale Splash DPS", haveOutput = "ImpaleExplosionSplashDPS", { format = "{1:output:ImpaleExplosionSplashDPS}", { breakdown = "ImpaleExplosionSplashDPS" }, }, },
 	{ label = "Impale Damage", flag = "showAverage", { format = "{1:output:ImpaleDPS}", { breakdown = "ImpaleDPS" }, }, },
 } }
 } },
