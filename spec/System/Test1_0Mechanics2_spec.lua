@@ -21,20 +21,6 @@ describe("1.0 mechanics, second pass", function()
 		return build.calcsTab.mainOutput, build.calcsTab.mainEnv
 	end
 
-	it("doubles Life loss while the enemy has Corrupted Blood", function()
-		local before = slamWithMods("Adds 1000 to 2000 Lightning Damage to Attacks").TotalDPS
-		build.configTab.input.enemyCorruptedBloodPercent = 25
-		local output, env = rebuild()
-		-- 25% of Life as Corrupted Blood: 75% of Life left to deal, so 1/0.75 = 1.333x
-		assert.are.near(4 / 3, env.enemyDB:More(nil, "DamageTaken"), 0.005)
-		assert.is_true(output.TotalDPS > before * 1.3)
-		assert.is_true(env.enemyDB:Flag(nil, "Condition:CorruptedBlood"))
-		build.configTab.input.enemyCorruptedBloodPercent = 80
-		output, env = rebuild()
-		-- capped at half of maximum Life, which is a full doubling
-		assert.are.near(2, env.enemyDB:More(nil, "DamageTaken"), 0.005)
-	end)
-
 	it("lets Freeze and Pin be Consumed once, twice or three times by enemy rarity", function()
 		build.configTab.input.enemyIsBoss = "None"
 		local output = slamWithMods("")

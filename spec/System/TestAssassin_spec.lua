@@ -120,6 +120,8 @@ describe("TestAssassin", function()
 		}
 		local unsupported = {
 			["Regenerate 3 Darkness per second"] = true,
+			["Skills that consume Darkness count as consuming 8% increased amount of Darkness"] = true,
+			["Enemies within 10 metres have 15% reduced Stealth detection range"] = true,
 		}
 		for _, node in pairs(main:LoadTree("1_0").nodes) do
 			if node.ascendancyName == "Assassin" then
@@ -143,7 +145,7 @@ describe("TestAssassin", function()
 		assert.is_not_nil(activeSkill("Assassin's Mark"))
 		assert.are.equals(0.6, data.skills.BloodstalkerPlayer.castTime)
 		assert.are.equals(0.5, data.skills.AssassinsMarkPlayer.castTime)
-		alloc(spec, "Veil of Night or Elusive Shade")
+		alloc(spec, "Into the Shadows")
 		alloc(spec, "Veil of Night")
 		assert.is_not_nil(activeSkill("Into the Shadows"))
 		alloc(spec, "Elusive Shade")
@@ -160,10 +162,13 @@ describe("TestAssassin", function()
 		alloc(spec, "Marked for Death")
 		output = recalc()
 		assert.is_true(build.calcsTab.mainEnv.player.modDB:Flag(nil, "ApplyCriticalWeakness"))
-		assert.are.near(before + 14.2, output.PreEffectiveCritChance, 0.01)
+		-- the Mark's "increased Critical Weakness Magnitude" grows with its level
+		local magnitude = activeSkill("Assassin's Mark").skillModList:Max(nil, "CriticalWeaknessMagnitude")
+		assert.is_true(magnitude >= 25)
+		assert.are.near(before + 10 * (1 + magnitude / 100), output.PreEffectiveCritChance, 0.01)
 		build.configTab.input.enemyCriticalWeaknessStacks = 5
 		output = recalc()
-		assert.are.near(before + 7.1, output.PreEffectiveCritChance, 0.01)
+		assert.are.near(before + 5 * (1 + magnitude / 100), output.PreEffectiveCritChance, 0.01)
 	end)
 
 	describe("Lethal Venom", function()
@@ -242,7 +247,7 @@ describe("TestAssassin", function()
 
 	it("makes Elusive Shade deflect every Hit while in Stealth", function()
 		local spec = selectAssassin()
-		alloc(spec, "Veil of Night or Elusive Shade")
+		alloc(spec, "Into the Shadows")
 		alloc(spec, "Elusive Shade")
 		local output = recalc()
 		assert.is_true(output.DeflectChance < 100)

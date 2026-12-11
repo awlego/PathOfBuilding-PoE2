@@ -47,6 +47,43 @@ end
 -- Skills that Electrify Impales (Electrocution Trap) are used in the rotation too: each use Electrifies the Impales from one
 -- use of the Impaling skills, so min(1, Electrifying uses / Impaling uses) of the Impales deal extra Lightning when
 -- Extracted. The Electrocute they also inflict is not modelled.
+-- Value of a constant stat on the stat set an active skill is using
+local function activeStatSetConstant(activeSkill, statName)
+	local statSet = activeSkill.activeEffect.statSet
+	for _, stat in ipairs(statSet and statSet.constantStats or { }) do
+		if stat[1] == statName then
+			return stat[2]
+		end
+	end
+end
+
+-- Electrocution Trap Electrifies the Impales on the targets it Hits; the client data only says so in its description
+local function electrifiesImpales(activeSkill)
+	-- the description is on the gem's first part (the throw); the part that Hits is the one the Trap triggers
+	if activeSkill.skillTypes[SkillType.ThrowsTrap] then
+		return false
+	end
+	local gemData = activeSkill.activeEffect.gemData
+	local description = gemData and gemData.grantedEffect and gemData.grantedEffect.description or activeSkill.activeEffect.grantedEffect.description
+	return activeSkill.skillData.electrifiesImpales or (description and description:find("Impale on targets Hit is Electrified", 1, true) ~= nil)
+end
+
+-- 1.0 Trap skills come in two parts: the throw, which has the cooldown and the throw time, and the Triggered skill the
+-- Trap uses. Returns how often the Trap can be thrown and how long a throw takes, for the Trap's Triggered part
+local function trapThrowRate(env, activeSkill)
+	if not activeSkill.skillTypes[SkillType.TriggeredByTrap] then
+		return
+	end
+	for _, other in ipairs(env.player.activeSkillList) do
+		if other ~= activeSkill and other.skillTypes[SkillType.ThrowsTrap] and other.socketGroup == activeSkill.socketGroup
+			and other.activeEffect.srcInstance == activeSkill.activeEffect.srcInstance then
+			local throwTime = other.activeEffect.grantedEffect.castTime or 1
+			local cooldown = calcSkillCooldown(other.skillModList, other.skillCfg, other.skillData) or 0
+			return 1 / m_max(cooldown, throwTime), throwTime
+		end
+	end
+end
+
 local function calcMaligaroRotation(env)
 	local mainSkill = env.player.mainSkill
 	local output = env.player.output
@@ -67,8 +104,8 @@ local function calcMaligaroRotation(env)
 	for _, activeSkill in ipairs(env.player.activeSkillList) do
 		if activeSkill ~= mainSkill and activeSkill.socketGroup and activeSkill.socketGroup.enabled ~= false
 			and activeSkill.activeEffect.grantedEffect.id ~= mainSkill.activeEffect.grantedEffect.id
-			and not activeSkill.skillTypes[SkillType.Triggered]
-			and (activeSkill.skillData.electrifiesImpales or activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ImpaleChance") > 0) then
+			and (not activeSkill.skillTypes[SkillType.Triggered] or activeSkill.skillTypes[SkillType.TriggeredByTrap])
+			and (electrifiesImpales(activeSkill) or activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ImpaleChance") > 0) then
 			local uuid = cacheSkillUUID(activeSkill, env)
 			calcs.buildActiveSkill(env, env.mode, activeSkill, uuid, { [uuid] = true })
 			local cached = GlobalCache.cachedData[env.mode][uuid]
@@ -76,25 +113,33 @@ local function calcMaligaroRotation(env)
 			-- time spent using the skill once: its use time before the cooldown limits Speed
 			local castRate = out and (out.TrapThrowingSpeed or (out.MainHand and out.MainHand.CastRate) or out.CastRate)
 			local useTime = (castRate or 0) > 0 and 1 / castRate or out and (out.Speed or 0) > 0 and 1 / out.Speed or 0
-			if out and activeSkill.skillData.electrifiesImpales and (out.Speed or 0) > 0 then
+			local useRate = out and out.Speed
+			local useDPS = out and out.TotalDPS or 0
+			local trapRate, throwTime = trapThrowRate(env, activeSkill)
+			if out and trapRate then
+				-- a Trap Hits once per throw, as often as its cooldown allows
+				useRate, useTime = trapRate, throwTime
+				useDPS = (out.AverageDamage or 0) * trapRate
+			end
+			if out and electrifiesImpales(activeSkill) and (useRate or 0) > 0 then
 				local electrifier = {
 					name = calcs.getActiveSkillDisplayName(activeSkill),
-					rate = out.Speed,
+					rate = useRate,
 					useTime = useTime,
-					dps = out.TotalDPS or 0,
+					dps = useDPS,
 				}
 				t_insert(electrifiers, electrifier)
 				busy = busy + electrifier.rate * useTime
 				electrifyUsesPerSec = electrifyUsesPerSec + electrifier.rate
 				sourceDPS = sourceDPS + electrifier.dps
-			elseif out and (out.ImpalePerStackDamage or 0) > 0 and (out.Speed or 0) > 0 then
-				local impalesPerHit = cached.ActiveSkill.skillData.impalesPerHit or 1
+			elseif out and (out.ImpalePerStackDamage or 0) > 0 and (useRate or 0) > 0 then
+				local impalesPerHit = cached.ActiveSkill.skillData.impalesPerHit or activeStatSetConstant(cached.ActiveSkill, "inflict_impale_X_times_on_hit") or 1
 				local impalesPerUse = m_min(hitsPerUse * impalesPerHit, maxStacks > 0 and maxStacks or m_huge)
 				local source = {
 					name = calcs.getActiveSkillDisplayName and calcs.getActiveSkillDisplayName(activeSkill) or activeSkill.activeEffect.grantedEffect.name,
-					rate = out.Speed,
+					rate = useRate,
 					useTime = useTime,
-					dps = out.TotalDPS or 0,
+					dps = useDPS,
 					impalesPerUse = impalesPerUse,
 					perImpale = out.ImpalePerStackDamage,
 					spectralChaos = out.ImpaleSpectralChaosPerStack or 0,
@@ -899,8 +944,6 @@ local function doActorMisc(env, actor)
 				modDB:NewMod("Evasion", "MORE", m_floor(baseBlind * effect), "Blind")
 			end
 		end
-		-- The enemy's Chill is applied with the other non-damaging ailments
-		if modDB:Flag(nil, "Chill") and actor ~= env.enemy then
 		-- Stolen Sight (Infiltrator): the reverse of the Blind you inflict, so it scales with the effect of that Blind
 		if modDB:Flag(nil, "StolenSight") then
 			local effect = 1 + enemyDB:Sum("INC", nil, "BlindEffect", "BuffEffectOnSelf") / 100
@@ -921,6 +964,8 @@ local function doActorMisc(env, actor)
 			modDB:NewMod("Evasion", "MORE", m_floor(20 * effect), "Stolen Sight")
 			modDB:NewMod("CritChance", "INC", m_floor(30 * effect), "Stolen Sight")
 		end
+		-- The enemy's Chill is applied with the other non-damaging ailments
+		if modDB:Flag(nil, "Chill") and actor ~= env.enemy then
 			local ailmentData = data.nonDamagingAilment
 			local chillValue = modDB:Override(nil, "ChillVal") or ailmentData.Chill.default
 
@@ -3946,7 +3991,7 @@ function calcs.perform(env, skipEHP)
 
 	calcs.triggers(env, env.player)
 	calcs.offence(env, env.player, env.player.mainSkill)
-	if env.player.mainSkill.activeEffect.grantedEffect.id == "MaligarosExtractionPlayer" then
+	if env.player.mainSkill.activeEffect.grantedEffect.id == "MaligarosPerfectionPlayer" then
 		calcMaligaroRotation(env)
 	end
 

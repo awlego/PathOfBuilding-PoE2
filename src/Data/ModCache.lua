@@ -8140,6 +8140,7 @@ c["Enemies in your Presence are Hindered"]={{[1]={[1]={type="Condition",var="Ene
 c["Enemies in your Presence are Ignited as though dealt 100 Base Fire Damage"]={nil,"Ignited as though dealt 100 Base Fire Damage "}
 c["Enemies in your Presence are Ignited as though dealt 100 Base Fire Damage Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage"]={nil,"Ignited as though dealt 100 Base Fire Damage Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage "}
 c["Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage"]={nil,"Ignited as though dealt 200 Base Fire Damage "}
+c["Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage +50 to maximum Life"]={nil,"Ignited as though dealt 200 Base Fire Damage +50 to maximum Life "}
 c["Enemies in your Presence are Intimidated"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={actor="enemy",type="ActorCondition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="Condition:Intimidated",type="FLAG",value=true}}}},nil}
 c["Enemies in your Presence are Slowed by 20%"]={{[1]={[1]={type="Condition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="ActionSpeed",type="INC",value=-20}}}},nil}
 c["Enemies in your Presence count as being on Low Life"]={{[1]={[1]={type="Condition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="Condition:LowLife",type="FLAG",value=true}}}},nil}
@@ -9053,6 +9054,7 @@ c["Grants Skill: Level 11 Valako's Charge"]={{[1]={flags=0,keywordFlags=0,name="
 c["Grants Skill: Level 11 Volatile Dead"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="VolatileDeadPlayer"}}},nil}
 c["Grants Skill: Level 11 Wildwood's Gifts"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="AncientGiftsPlayer"}}},nil}
 c["Grants Skill: Level 11 Withering Presence"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="WitheringPresencePlayer"}}},nil}
+c["Grants Skill: Level 19 Radiance"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=19,skillId="RadiancePlayer"}}},nil}
 c["Grants Skill: Level 20 Abyssal Pact"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="AbyssalPactPlayer"}}},nil}
 c["Grants Skill: Level 20 Azmerian Swarms"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="AzmerianSwarmPlayer"}}},nil}
 c["Grants Skill: Level 20 Azmerian Wolf"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="SummonAzmerianWolfPlayer"}}},nil}
@@ -9413,6 +9415,7 @@ c["Increases and Reductions to  Cold and Fire Damage in Radius are transformed t
 c["Increases and Reductions to  Cold and Lightning Damage in Radius are transformed to apply to Fire Damage"]={nil,"Increases and Reductions to  Cold and Lightning Damage in Radius are transformed to apply to Fire Damage "}
 c["Increases and Reductions to  Fire and Lightning Damage in Radius are transformed to apply to Cold Damage"]={nil,"Increases and Reductions to  Fire and Lightning Damage in Radius are transformed to apply to Cold Damage "}
 c["Increases and Reductions to Companion Damage also apply to you"]={{[1]={flags=0,keywordFlags=0,name="CompanionDamageAppliesToPlayer",type="FLAG",value=true}},nil}
+c["Increases and Reductions to Light Radius also"]={nil,"Increases and Reductions to Light Radius also "}
 c["Increases and Reductions to Light Radius also apply to Area of Effect at 38% of their value"]={nil,"Increases and Reductions to Light Radius also apply to Area of Effect at 38% of their value "}
 c["Increases and Reductions to Light Radius also apply to Ignite Magnitude"]={{[1]={flags=0,keywordFlags=0,name="LightRadiusAppliesToIgniteMagnitude",type="FLAG",value=true}},nil}
 c["Increases and Reductions to Mana Regeneration Rate also"]={nil,"Increases and Reductions to Mana Regeneration Rate also "}
@@ -10000,10 +10003,10 @@ c["Only affects Passives in Very Small Ring"]={{[1]={flags=0,keywordFlags=0,name
 c["Onslaught"]={{[1]={flags=0,keywordFlags=0,name="Condition:Onslaught",type="FLAG",value=true}},nil}
 c["Opening Blows deal 24% increased Damage"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="OpeningBlow"},flags=4,keywordFlags=0,name="Damage",type="INC",value=24}},nil}
 c["Opening Blows deal 50% increased Damage"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="OpeningBlow"},flags=4,keywordFlags=0,name="Damage",type="INC",value=50}},nil}
+end)();(function()
 c["Opening Blows deal 60% increased Damage"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="OpeningBlow"},flags=4,keywordFlags=0,name="Damage",type="INC",value=60}},nil}
 c["Opening Blows have 30% increased Critical Damage Bonus"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="OpeningBlow"},flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=30}},nil}
 c["Opening Blows have 45% increased Critical Damage Bonus"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="OpeningBlow"},flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=45}},nil}
-end)();(function()
 c["Orb Skills have +1 to Limit"]={{[1]={[1]={skillType=97,type="SkillType"},flags=0,keywordFlags=0,name="AdditionalCooldownUses",type="BASE",value="1"}},nil}
 c["Other Modifiers to Movement Speed except for Sprinting do not apply"]={nil,"Other Modifiers to Movement Speed except for Sprinting do not apply "}
 c["Other Modifiers to Movement Speed except for Sprinting do not apply Increases Movement Speed by 25%, plus 1% per 600 Evasion Rating, up to a maximum of 75%"]={nil,"Other Modifiers to Movement Speed except for Sprinting do not apply Increases Movement Speed by 25%, plus 1% per 600 Evasion Rating, up to a maximum of 75% "}
@@ -11292,9 +11295,7 @@ c["You count as on Low Mana while at 35% of maximum Life or below"]={{[1]={flags
 c["You deal 1% more Damage per 2 total Power of your Undead Minions"]={nil,"You deal 1% more Damage per 2 total Power of your Undead Minions "}
 c["You deal 1% more Damage per 2 total Power of your Undead Minions Undead Minions have 25% less maximum Life"]={nil,"You deal 1% more Damage per 2 total Power of your Undead Minions Undead Minions have 25% less maximum Life "}
 c["You deal no Damage over Time"]={nil,"You deal no Damage over Time "}
-c["You discovered Maligaro's Workshop and stole the Black Venom, granting:"]={nil,"You discovered Maligaro's Workshop and stole the Black Venom, granting: "}
-c["You discovered Maligaro's Workshop and stole the Black Venom, granting: Impales inflicted are Spectral"]={nil,"You discovered Maligaro's Workshop and stole the Black Venom, granting: Impales inflicted are Spectral "}
-c["You discovered Maligaro's Workshop and stole the Black Venom, granting: Impales inflicted are Spectral Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"]={nil,"You discovered Maligaro's Workshop and stole the Black Venom, granting: Impales inflicted are Spectral Chaos area damage dealt when Extracting Impales inflicts Neurotoxin "}
+c["You discovered Maligaro's Workshop and stole the Black Venom, granting:"]={{},nil}
 c["You gain Divinity for 10 seconds on reaching maximum Divine Charges Lose all Divine Charges when you gain Divinity"]={nil,"Divinity  on reaching maximum Divine Charges Lose all Divine Charges when you gain Divinity "}
 c["You gain Onslaught for 20 seconds on using a Vaal Skill"]={{[1]={flags=0,keywordFlags=512,name="Condition:Onslaught",type="FLAG",value=true}},"  on using a  "}
 c["You gain Onslaught for 3 seconds on Culling Strike"]={{[1]={flags=0,keywordFlags=0,name="Condition:Onslaught",type="FLAG",value=true}},"  on Culling Strike "}
@@ -11327,16 +11328,11 @@ c["You have no Lightning Resistance"]={{[1]={flags=0,keywordFlags=0,name="Lightn
 c["You have no Mana"]={{[1]={flags=0,keywordFlags=0,name="Mana",type="OVERRIDE",value=0}},nil}
 c["You have no Mana Regeneration"]={nil,"no Mana Regeneration "}
 c["You have no Spirit"]={{[1]={flags=0,keywordFlags=0,name="Spirit",type="OVERRIDE",value=0}},nil}
-c["You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging:"]={nil,"You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: "}
-c["You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour"]={nil,"You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour "}
-c["You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour"]={nil,"You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour "}
-c["You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation"]={nil,"You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging: +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation "}
+c["You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging:"]={{},nil}
 c["You lose 5% of maximum Energy Shield per second"]={{[1]={flags=0,keywordFlags=0,name="EnergyShieldDegenPercent",type="BASE",value=5}},nil}
 c["You lose all Endurance Charges on reaching maximum Endurance Charges"]={nil,"You lose all Endurance Charges on reaching maximum Endurance Charges "}
 c["You lose all Spirit Charges when taking a Savage Hit"]={nil,"You lose all Spirit Charges when taking a Savage Hit "}
-c["You secretly entered the Lord's Labyrinth, taking its defences for your own:"]={nil,"You secretly entered the Lord's Labyrinth, taking its defences for your own: "}
-c["You secretly entered the Lord's Labyrinth, taking its defences for your own: Trigger Dart Traps when one of your Hazards detonate"]={nil,"You secretly entered the Lord's Labyrinth, taking its defences for your own: Trigger Dart Traps when one of your Hazards detonate "}
-c["You secretly entered the Lord's Labyrinth, taking its defences for your own: Trigger Dart Traps when one of your Hazards detonate Grants Skill: Dart Traps"]={nil,"You secretly entered the Lord's Labyrinth, taking its defences for your own: Trigger Dart Traps when one of your Hazards detonate Grants Skill: Dart Traps "}
+c["You secretly entered the Lord's Labyrinth, taking its defences for your own:"]={{},nil}
 c["You take 10% of damage from Blocked Hits"]={{[1]={flags=0,keywordFlags=0,name="BlockEffect",type="BASE",value=10}},nil}
 c["You take 100% of Elemental damage from Blocked Hits"]={nil,"You take 100% of Elemental damage from Blocked Hits "}
 c["You take 15% of damage from Blocked Hits"]={{[1]={flags=0,keywordFlags=0,name="BlockEffect",type="BASE",value=15}},nil}

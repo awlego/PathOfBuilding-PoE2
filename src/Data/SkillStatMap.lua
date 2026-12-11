@@ -3206,6 +3206,17 @@ return function(mod, flag, skill)
 	mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", varList = { "EnduranceCharge", "FrenzyCharge", "PowerCharge" }, threshold = 1 }),
 },
 -- 1.0 active skills
+-- Assassin's Mark
+["critical_weakness_effect_+%"] = {
+	mod("CriticalWeaknessMagnitude", "MAX", nil),
+},
+["apply_X_critical_weakness_when_your_marks_activate"] = {
+	flag("ApplyCriticalWeakness"),
+},
+-- Maligaro's Extraction: Impales Extracted per use, for the Impale rotation calc (CalcPerform, calcMaligaroRotation)
+["blade_vortex_number_of_extractions_per_use_time"] = {
+	skill("impalesExtractedPerHit", nil),
+},
 ["active_skill_projectile_count_+%_final_while_dual_wielding"] = {
 	mod("ProjectileCount", "MORE", nil, 0, 0, { type = "Condition", var = "DualWielding" }),
 },

@@ -152,12 +152,18 @@ UniqueCullingStrikeThreshold1
 Radiant Grief
 Lace Hood
 Variant: Pre 0.5.0
+Variant: Pre 1.0.0
 Variant: Current
+Implicits: 1
+{variant:3}Grants Skill: Level 19 Radiance
 UniqueLocalIncreasedEvasionRatingPercent1
-UniqueFireResist15
+{variant:3}+(30-50) to maximum Life
+{variant:1,2}UniqueFireResist15[15,25]
+{variant:3}UniqueFireResist15
 UniqueLightRadius10
 {variant:1}UniqueIgniteEnemiesInPresence1[100,100]
 {variant:2}UniqueIgniteEnemiesInPresence1
+{variant:3}UniqueLightRadiusToIgniteMagnitude1
 ]],[[
 Starkonja's Head
 Leatherbound Hood

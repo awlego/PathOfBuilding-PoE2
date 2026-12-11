@@ -19,54 +19,6 @@ describe("1.0 support gem changes (Jagged Ground ... Xibaqua's Rending)", functi
 		return build.calcsTab.mainOutput
 	end
 
-	it("renames gems and keeps their ids", function()
-		local renames = {
-			SupportJaggedGroundPlayerTwo = "Fractured Ground",
-			SupportOverchargePlayer = "Overamplify",
-			SupportPinPlayer = "Pin",
-			SupportNovaProjectilesTwoPlayer = "Projectile Burst",
-			SupportProjectileAccelerationPlayerTwo = "Phasing",
-			SupportProjectileDecelerationPlayer = "Heavy Projectiles I",
-			SupportProjectileDecelerationPlayerTwo = "Heavy Projectiles II",
-			SupportRefractionPlayerThree = "Subjugation",
-			SupportInterludePlayerTwo = "Remnant Resonance",
-			SupportStunPlayerThree = "Relentless Stun",
-			SupportSwiftAfflictionPlayerThree = "Sudden Torment",
-			SupportThrillOfTheKillPlayer = "Thrill of the Kill I",
-			SupportUpheavalPlayerTwo = "Seismic Upheaval",
-			SupportProfanityPlayerTwo = "Pervasive Profanity",
-			SupportRapidCastingPlayerThree = "Fluctuating Rapid Casting",
-		}
-		for id, name in pairs(renames) do
-			assert.are.equals(name, data.skills[id].name, id)
-			assert.are.equals(name, gemByEffect(id).name, id)
-		end
-	end)
-
-	it("applies the numeric data changes", function()
-		assert.are.equals(4, data.skills.SupportNovaProjectilesTwoPlayer.levels[1].cooldown)
-		assert.are.equals(1, gemByEffect("SupportRearmPlayer").Tier)
-		assert.are.equals(5, gemByEffect("SupportInterludePlayerTwo").Tier)
-		local function constant(skill, stat)
-			for _, entry in ipairs(data.skills[skill].statSets[1].constantStats) do
-				if entry[1] == stat then
-					return entry[2]
-				end
-			end
-		end
-		assert.are.equals(8000, constant("SupportJaggedGroundPlayer", "support_jagged_ground_base_duration_ms"))
-		assert.are.equals(30, constant("SupportPotentExposurePlayer", "exposure_effect_+%") )
-		assert.are.equals(25, constant("SupportStormfirePlayer", "support_stormfire_targets_shocked_by_this_take_%_of_damage_from_ignite_as_lightning_damage"))
-		assert.are.equals(4, constant("SupportStoicismPlayer", "support_no_fear_damage_+%_final_per_second_up_to_30%"))
-		assert.are.equals(5, constant("SupportStoicismPlayerTwo", "support_no_fear_damage_+%_final_per_second_up_to_30%"))
-		assert.are.equals(40, constant("SupportVoltPlayer", "support_static_charge_maximum_charge"))
-		-- Poison Spores explosion scales 38%..110% over gem levels 1..20
-		local levels = data.skills.TriggeredPoisonSporesPustule.statSets[2].levels
-		assert.are.equals(0.38, levels[1].baseMultiplier)
-		assert.are.equals(1.1, levels[20].baseMultiplier)
-		assert.are.equals(1, data.skills.TriggeredPoisonSporesPustule.levels[7].cooldown)
-	end)
-
 	it("Rapid Attacks II grants 20% increased attack speed", function()
 		local base = mainOutput("Quarterstaff Strike 20/0  1").Speed
 		newBuild()

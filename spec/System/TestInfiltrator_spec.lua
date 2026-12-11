@@ -1,4 +1,4 @@
--- Infiltrator, the Shadow's ascendancy in the predicted 1.0 tree (spec_1_0.INFILTRATOR, built by build_1_0_tree.py)
+-- Infiltrator, the Shadow's ascendancy in the 1.0 tree
 describe("TestInfiltrator", function()
 	before_each(function()
 		newBuild()
@@ -13,7 +13,8 @@ describe("TestInfiltrator", function()
 
 	local function infiltratorNode(spec, name)
 		for _, node in pairs(spec.nodes) do
-			if node.dn == name and node.ascendancyName == "Infiltrator" then
+			-- the options of Target: Cadigan's Forge all carry its name, so they are found by the skill they grant
+			if node.ascendancyName == "Infiltrator" and ((node.dn == name and not node.isMultipleChoiceOption) or (node.isMultipleChoiceOption and (node.dn == name or node.sd[1] == "Grants Skill: " .. name))) then
 				return node
 			end
 		end
@@ -26,6 +27,16 @@ describe("TestInfiltrator", function()
 		build.buildFlag = true
 		runCallback("OnFrame")
 		return node
+	end
+
+	-- Maligaro's Extraction needs a martial weapon and Traps need a Trap, so the Trap goes in the second weapon set
+	local function equipDaggerAndTrap()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nGlass Shank\nQuality: 0")
+		build.itemsTab:AddDisplayItem()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nSpike Trap\nQuality: 0")
+		local trap = build.itemsTab.displayItem
+		build.itemsTab:AddDisplayItem()
+		build.itemsTab.slots["Weapon 1 Swap"]:SetSelItemId(trap.id)
 	end
 
 	local function hasActiveSkill(name)
@@ -87,10 +98,15 @@ describe("TestInfiltrator", function()
 		local textOnly = {
 			["Trigger Dart Traps when one of your Hazards detonate"] = true,
 			["20% of Damage from Hits is taken from your nearest Shade's Life before you"] = true,
+			["Shades have 20% increased maximum Life"] = true,
 		}
 		-- what a Detonator detonates is the "Detonated by a Detonator?" config
 		local noEffect = {
 			["Non-Persistent Area Fire Skills are Detonators"] = true,
+			-- the flavour line that heads each Target option
+			["You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging:"] = true,
+			["You discovered Maligaro's Workshop and stole the Black Venom, granting:"] = true,
+			["You secretly entered the Lord's Labyrinth, taking its defences for your own:"] = true,
 		}
 		for _, node in pairs(main:LoadTree("1_0").nodes) do
 			if node.ascendancyName == "Infiltrator" then
@@ -117,20 +133,18 @@ describe("TestInfiltrator", function()
 		assert.are.equals(1.2, build.calcsTab.mainEnv.player.modDB:More(nil, "Damage"))
 	end)
 
-	it("grants Maligaro's Extraction at level 1 through Maligaro's Perfection", function()
+	it("grants Maligaro's Extraction through Maligaro's Perfection", function()
 		build.characterLevel = 90
 		build.characterLevelAutoMode = false
 		local spec = selectInfiltrator()
 		alloc(spec, "The Grand Heist")
 		alloc(spec, "Maligaro's Perfection")
 		assert.is_true(hasActiveSkill("Maligaro's Extraction"))
-		-- the other tree-granted skills follow character level
+		-- like the other tree-granted skills it follows character level (the client data gives it normal level requirements)
 		alloc(spec, "Perfect Crime")
 		for _, skill in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
 			local name = skill.activeEffect.grantedEffect.name
-			if name == "Maligaro's Extraction" then
-				assert.are.equals(1, skill.activeEffect.level)
-			elseif name == "Scapegoat" then
+			if name == "Maligaro's Extraction" or name == "Scapegoat" then
 				assert.is_true(skill.activeEffect.level > 1)
 			end
 		end
@@ -142,9 +156,7 @@ describe("TestInfiltrator", function()
 		local spec = selectInfiltrator()
 		alloc(spec, "The Grand Heist")
 		alloc(spec, "Maligaro's Perfection")
-		-- traps need a trap weapon
-		build.itemsTab:CreateDisplayItemFromRaw("New Item\nBladed Trap\nQuality: 0")
-		build.itemsTab:AddDisplayItem()
+		equipDaggerAndTrap()
 		build.skillsTab:PasteSocketGroup("Cluster Trap 20/0  1")
 		runCallback("OnFrame")
 		local trapGroup, maligaroIndex
@@ -174,7 +186,7 @@ describe("TestInfiltrator", function()
 		runCallback("OnFrame")
 		output = build.calcsTab.mainOutput
 		if output.ImpaleRotationExtractedPercent >= 100 then
-			assert.are.near(oneHit * 2, output.ImpaleRotationImpaleDPS, 0.001)
+			assert.are.near(oneHit * 2, output.ImpaleRotationImpaleDPS, oneHit * 0.001)
 		else
 			assert.is_true(output.ImpaleRotationImpaleDPS > oneHit)
 		end
@@ -194,7 +206,7 @@ describe("TestInfiltrator", function()
 		trapGroup.enabled = false
 		build.buildFlag = true
 		runCallback("OnFrame")
-		-- (the Bladed Trap's own Shrapnel Trap stays in it)
+		-- (the Spike Trap's own Shrapnel Trap stays in it)
 		assert.is_true((build.calcsTab.mainOutput.ImpaleRotationSourceDPS or 0) < output.ImpaleRotationSourceDPS)
 	end)
 
@@ -207,8 +219,7 @@ describe("TestInfiltrator", function()
 		alloc(spec, "Target: Maligaro's Workshop")
 		alloc(spec, "The Grand Heist")
 		alloc(spec, "Maligaro's Perfection")
-		build.itemsTab:CreateDisplayItemFromRaw("New Item\nBladed Trap\nQuality: 0")
-		build.itemsTab:AddDisplayItem()
+		equipDaggerAndTrap()
 		build.skillsTab:PasteSocketGroup("Cluster Trap 20/0  1")
 		runCallback("OnFrame")
 		for index, group in ipairs(build.skillsTab.socketGroupList) do
@@ -359,14 +370,18 @@ describe("TestInfiltrator", function()
 		local spec = selectInfiltrator()
 		local body = equipBody("Rarity: RARE\nForge Test\nChain Mail\nQuality: 0\n+200 to Armour\n+109 to Evasion Rating")
 		local armourEvasion = body.armourData.Armour + body.armourData.Evasion
-		local wardBefore = build.calcsTab.mainOutput.Ward or 0
+		-- the path to Target: Cadigan's Forge takes "increased maximum Runic Ward" passives, so this compares the flat amount
+		local function flatWard()
+			return build.calcsTab.mainEnv.player.modDB:Sum("BASE", nil, "Ward")
+		end
+		local wardBefore = flatWard()
 		alloc(spec, "Target: Cadigan's Forge")
-		assert.are.equals(wardBefore + math.floor(armourEvasion / 5), build.calcsTab.mainOutput.Ward)
+		assert.are.equals(wardBefore + math.floor(armourEvasion / 5), flatWard())
 
 		local robe = equipBody("Rarity: RARE\nForge Test\nTattered Robe\nQuality: 0\n+72 to maximum Energy Shield")
 		local energyShield = robe.armourData.EnergyShield
 		assert.is_true(energyShield > 0)
-		assert.are.equals(math.floor(energyShield / 5) * 2, build.calcsTab.mainOutput.Ward)
+		assert.are.equals(wardBefore + math.floor(energyShield / 5) * 2, flatWard())
 	end)
 
 	it("gives Cadigan's Forge's chosen skill no reservation and better Runic Ward cost efficiency", function()

@@ -3371,6 +3371,10 @@ local specialModList = {
 	["deflected hits do not break stealth"] = { },
 	-- Infiltrator (predicted 1.0): The Grand Heist's first option grants the item Maligaro's Perfection, whose granted skill
 	-- stands in for it ("Grants Skill: Level 1 Maligaro's Extraction"; its "Extract an additional Impale on Hit" is not modelled)
+	-- Infiltrator: the flavour line that heads each Target option
+	["you infiltrated the forges of kalguur, and returned with the secrets of runeforging:"] = { },
+	["you discovered maligaro's workshop and stole the black venom, granting:"] = { },
+	["you secretly entered the lord's labyrinth, taking its defences for your own:"] = { },
 	["grants item: maligaro's perfection"] = function() return grantedExtraSkill("maligaro's extraction", 1) end,
 	-- Infiltrator (predicted 1.0): Target: Maligaro's Workshop. Spectral Impales release Chaos instead of Physical damage
 	-- and explode for 60% of the stored damage; that explosion (and any Area Extraction's Chaos) inflicts Neurotoxin.

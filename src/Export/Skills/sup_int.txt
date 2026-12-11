@@ -953,6 +953,10 @@ statMap = {
 	["ignite_effect_+%_final_against_frozen_enemies"] = {
 		mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
 	},
+	-- 1.0: Consumes every remaining use of the Freeze (1 Normal/Magic, 2 Rare, 3 Unique), assumed unconsumed so far
+	["support_frostfire_ignite_effect_+%_final_per_freeze_consumption"] = {
+		mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite, { type = "ActorCondition", actor = "enemy", var = "Frozen" }, { type = "Multiplier", actor = "enemy", var = "FreezeConsumeLimit" }),
+	},
 },
 #mods
 #skillEnd

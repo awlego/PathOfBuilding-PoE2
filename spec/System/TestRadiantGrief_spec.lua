@@ -1,4 +1,4 @@
-describe("Radiant Grief (1.0 preview)", function()
+describe("Radiant Grief (1.0)", function()
 	before_each(function()
 		newBuild()
 	end)
@@ -32,7 +32,7 @@ describe("Radiant Grief (1.0 preview)", function()
 		assert.is_true(build.calcsTab.mainOutput.IgniteDPS > baseDPS)
 	end)
 
-	it("the 1.0 variant grants Radiance, which is listed but not calculated", function()
+	it("the 1.0 variant grants Radiance", function()
 		build.characterLevel = 90
 		build.characterLevelAutoMode = false
 		local raw
@@ -43,7 +43,7 @@ describe("Radiant Grief (1.0 preview)", function()
 		end
 		assert.is_not_nil(raw)
 		local item = new("Item"):Item("Rarity: UNIQUE\n" .. raw)
-		assert.are.equals("1.0 (Preview)", item.variantList[#item.variantList])
+		assert.are.equals("Current", item.variantList[#item.variantList])
 		assert.are.equals(#item.variantList, item.variant)
 		local grants
 		for _, mod in ipairs(item.modList) do
@@ -73,6 +73,6 @@ describe("Radiant Grief (1.0 preview)", function()
 			end
 		end
 		assert.is_not_nil(found)
-		assert.is_truthy(found.disableReason:match("^Preview"))
+		assert.is_nil(found.disableReason)
 	end)
 end)

@@ -38,6 +38,7 @@ local itemTypes = {
 	"sceptre",
 	"sword",
 	"talisman",
+	"traptool",
 	"wand",
 	"body",
 	"gloves",
@@ -681,6 +682,8 @@ data.weaponTypeInfo = {
 	["Two Hand Mace"] = { oneHand = false, melee = true, flag = "Mace" },
 	["Two Hand Sword"] = { oneHand = false, melee = true, flag = "Sword" },
 	["Talisman"] = { oneHand = false, melee = true, flag = "Talisman" },
+	-- 1.0 trap weapons: two-handed attack weapons that are neither melee nor a bow
+	["TrapTool"] = { oneHand = false, melee = false, flag = "TrapTool", label = "Trap" },
 }
 data.unarmedWeaponData = {
 	[0] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 6 }, -- Scion
