@@ -2322,7 +2322,28 @@ function calcs.initEnv(build, mode, override, specEnv)
 					if gemInstance.enabled and (gemInstance.gemData or gemInstance.grantedEffect) then
 						local grantedEffectList = gemInstance.gemData and gemInstance.gemData.grantedEffectList or { gemInstance.grantedEffect }
 						for index, grantedEffect in ipairs(grantedEffectList) do
-							if not grantedEffect.support and not grantedEffect.hideFromSideBar and (not grantedEffect.hasGlobalEffect or gemInstance["enableGlobal"..index]) then
+							-- 1.0 supports can grant one triggered skill for supported Attacks and another for
+							-- supported Spells; only keep the variant that some skill in the group can use
+							local wrongContext = false
+							if grantedEffect.supportContext then
+								local wantType = grantedEffect.supportContext == "attack" and SkillType.Attack or SkillType.Spell
+								local sawActive = false
+								wrongContext = true
+								for _, otherGem in ipairs(group.gemList) do
+									local otherEffect = otherGem ~= gemInstance and otherGem.enabled and otherGem.gemData and otherGem.gemData.grantedEffect
+									if otherEffect and not otherEffect.support then
+										sawActive = true
+										if otherEffect.skillTypes[wantType] then
+											wrongContext = false
+											break
+										end
+									end
+								end
+								if not sawActive then
+									wrongContext = false
+								end
+							end
+							if not wrongContext and not grantedEffect.support and not grantedEffect.hideFromSideBar and (not grantedEffect.hasGlobalEffect or gemInstance["enableGlobal"..index]) then
 								slotHasActiveSkill = true
 								-- Lineage-style support gems (e.g. Hayoxi's Fulmination, Impending Doom)
 								-- have naturalMaxLevel = 1, so their additional granted skills

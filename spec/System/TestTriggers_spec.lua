@@ -55,7 +55,8 @@ describe("TestTriggers", function()
 			assert.are.equals(70, build.calcsTab.mainOutput.MaxEnergy)
 		end)
 
-		it("Modifiers to total cast time count double towards maximum Energy", function()
+		-- 1.0: no skill has added total cast time any more (Comet is a plain 2.4s cast), so nothing exercises this
+		pending("Modifiers to total cast time count double towards maximum Energy", function()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nComet 20/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
@@ -67,7 +68,8 @@ describe("TestTriggers", function()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nComet 20/0  1\nSpark 20/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
-			assert.are.equals(300 + 70, build.calcsTab.mainOutput.MaxEnergy)
+			-- Comet has a 2.4 second base cast time
+			assert.are.equals(240 + 70, build.calcsTab.mainOutput.MaxEnergy)
 		end)
 
 		it("All socketed skills trigger at the same rate", function()
@@ -216,10 +218,10 @@ describe("TestTriggers", function()
 			build.skillsTab:PasteSocketGroup("Cast on Dodge 20/0  1\nComet 20/0  1\nSpark 20/0  1\nEnergy Retention 1/0  1")
 			runCallback("OnFrame")
 			selectSkill(1, 2)
-			-- Comet refunds 150 and Spark refunds 35 of the 370 maximum Energy
+			-- Comet refunds 120 and Spark refunds 35 of the 310 maximum Energy
 			local metres = 0
-			for _, outcome in ipairs({ { 0, 0.65 * 0.65 }, { 35, 0.65 * 0.35 }, { 150, 0.35 * 0.65 }, { 185, 0.35 * 0.35 } }) do
-				metres = metres + outcome[2] * math.ceil((370 - outcome[1]) / energyPerMetre)
+			for _, outcome in ipairs({ { 0, 0.65 * 0.65 }, { 35, 0.65 * 0.35 }, { 120, 0.35 * 0.65 }, { 155, 0.35 * 0.35 } }) do
+				metres = metres + outcome[2] * math.ceil((310 - outcome[1]) / energyPerMetre)
 			end
 			assertNear(4 / metres, build.calcsTab.mainOutput.SkillTriggerRate)
 		end)
@@ -287,7 +289,7 @@ describe("TestTriggers", function()
 			local energyPerCrit = math.floor(20 * critDamage / threshold * 1.57 * 100 + 1e-9) / 100
 
 			assertNear(energyPerCrit * critsPerSecond, output.EnergyPerSecond)
-			assertNear(critsPerSecond / math.ceil(300 / energyPerCrit), output.SkillTriggerRate)
+			assertNear(critsPerSecond / math.ceil(240 / energyPerCrit), output.SkillTriggerRate)
 		end)
 
 		it("scales with Monster Power", function()
@@ -526,7 +528,7 @@ describe("TestTriggers", function()
 			local sourceOutput, hitRate = sourceData()
 			local shocksPerSecond = hitRate * sourceOutput.ShockChance / 100
 			assertNear(roundEnergy(20) * shocksPerSecond, build.calcsTab.mainOutput.EnergyPerSecond)
-			assertNear(shocksPerSecond / math.ceil(300 / roundEnergy(20) - 1e-9), build.calcsTab.mainOutput.SkillTriggerRate)
+			assertNear(shocksPerSecond / math.ceil(240 / roundEnergy(20) - 1e-9), build.calcsTab.mainOutput.SkillTriggerRate)
 		end)
 
 		it("scales Ignite Energy by the Ignite's unmitigated damage share of the Ailment Threshold", function()
@@ -552,12 +554,12 @@ describe("TestTriggers", function()
 			local sourceOutput, hitRate = sourceData()
 			local shocksPerSecond = hitRate * sourceOutput.ShockChance / 100
 			local energy = roundEnergy(45)
-			assert.is_true(energy < 300 and 300 % energy > 0)
-			assertNear(shocksPerSecond / math.ceil(300 / energy - 1e-9), build.calcsTab.mainOutput.SkillTriggerRate)
+			assert.is_true(energy < 240 and 240 % energy > 0)
+			assertNear(shocksPerSecond / math.ceil(240 / energy - 1e-9), build.calcsTab.mainOutput.SkillTriggerRate)
 			setConfig("monsterPower", 200)
 			sourceOutput, hitRate = sourceData()
 			shocksPerSecond = hitRate * sourceOutput.ShockChance / 100
-			assert.is_true(roundEnergy(200) > 300)
+			assert.is_true(roundEnergy(200) > 240)
 			assertNear(shocksPerSecond, build.calcsTab.mainOutput.SkillTriggerRate)
 		end)
 
@@ -659,33 +661,33 @@ describe("TestTriggers", function()
 		it("spends the socketed skills' total Energy cost, keeping unspent Energy", function()
 			setupElementalInvocation("Comet 20/0  1")
 			local output = build.calcsTab.mainOutput
-			-- Comet costs 300 Energy, out of the 500 Elemental Invocation can store
-			assert.are.equals(300, output.MaxEnergy)
-			assertNear(output.EnergyPerSecond / 300, output.SkillTriggerRate)
+			-- Comet costs 240 Energy, out of the 500 Elemental Invocation can store
+			assert.are.equals(240, output.MaxEnergy)
+			assertNear(output.EnergyPerSecond / 240, output.SkillTriggerRate)
 		end)
 
 		it("cannot trigger skills costing more Energy than it can store", function()
-			setupElementalInvocation("Comet 20/0  1\nComet 20/0  1")
+			setupElementalInvocation("Comet 20/0  1\nComet 20/0  1\nSpark 20/0  1")
 			local mainSkill = build.calcsTab.mainEnv.player.mainSkill
 			assert.is_nil(mainSkill.skillData.triggered)
 			assert.are.equals("Elemental Invocation cannot store enough Energy to trigger its socketed skills", mainSkill.infoMessage)
 		end)
 
 		it("can store more Energy with increased Maximum Energy", function()
-			setupElementalInvocation("Comet 20/0  1\nComet 20/0  1")
+			setupElementalInvocation("Comet 20/0  1\nComet 20/0  1\nSpark 20/0  1")
 			build.configTab.input.customMods = "Invocated skills have 30% increased Maximum Energy"
 			setConfig("monsterPower", 20)
-			-- 600 Energy for both Comets fits in 500 * 1.3 = 650
+			-- 550 Energy for both Comets and Spark fits in 500 * 1.3 = 650
 			assert.is_true(build.calcsTab.mainEnv.player.mainSkill.skillData.triggered)
-			assert.are.equals(600, build.calcsTab.mainOutput.MaxEnergy)
+			assert.are.equals(550, build.calcsTab.mainOutput.MaxEnergy)
 		end)
 
 		it("can store more Energy with Energy Capacitor", function()
-			setupElementalInvocation("Comet 20/0  1\nComet 20/0  1\nEnergy Capacitor 1/0  1")
+			setupElementalInvocation("Comet 20/0  1\nComet 20/0  1\nSpark 20/0  1\nEnergy Capacitor 1/0  1")
 			setConfig("monsterPower", 20)
-			-- 600 Energy for both Comets fits in 500 * 1.8 = 900
+			-- 550 Energy for both Comets and Spark fits in 500 * 1.8 = 900
 			assert.is_true(build.calcsTab.mainEnv.player.mainSkill.skillData.triggered)
-			assert.are.equals(600, build.calcsTab.mainOutput.MaxEnergy)
+			assert.are.equals(550, build.calcsTab.mainOutput.MaxEnergy)
 		end)
 
 		it("cannot gain more Energy from one Ailment than it can store", function()
@@ -703,9 +705,9 @@ describe("TestTriggers", function()
 			setupElementalInvocation("Comet 20/0  1")
 			setConfig("monsterPower", 1000)
 			local output = build.calcsTab.mainOutput
-			-- One 300 Energy Comet per use out of 500 stored, every 0.2s rounded up to server ticks
+			-- Two 240 Energy Comets per use out of 500 stored, every 0.2s rounded up to server ticks
 			local cooldown = math.ceil(0.2 * data.misc.ServerTickRate) / data.misc.ServerTickRate
-			assertNear(1 / cooldown, output.TriggerRateCap)
+			assertNear(2 / cooldown, output.TriggerRateCap)
 			assert.is_true(output.SkillTriggerRate <= output.TriggerRateCap)
 		end)
 
@@ -714,7 +716,7 @@ describe("TestTriggers", function()
 			build.configTab.input.customMods = "Invocated Spells have 40% chance to consume half as much Energy"
 			setConfig("monsterPower", 20)
 			local output = build.calcsTab.mainOutput
-			assertNear(output.EnergyPerSecond / (300 * (1 - 0.4 / 2)), output.SkillTriggerRate)
+			assertNear(output.EnergyPerSecond / (240 * (1 - 0.4 / 2)), output.SkillTriggerRate)
 		end)
 
 		it("does not let other meta gems consume half as much Energy", function()
@@ -774,7 +776,8 @@ describe("TestTriggers", function()
 			end
 		end
 
-		it("applies the meta gem's alternate quality damage to the triggered skill", function()
+		-- 1.0: Elemental Invocation no longer has an alternate quality effect
+		pending("applies the meta gem's alternate quality damage to the triggered skill", function()
 			allocAscendancyNode("Mercenary", "Gemling Legionnaire", 14429)
 			setupElementalInvocation()
 			assert.are.equals("Comet", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name)
@@ -1117,7 +1120,7 @@ describe("TestTriggers", function()
 
 		for _, case in ipairs({
 			{ "Volcanic Eruption", "Boneshatter", "Wooden Club" },
-			{ "Fan The Flames", "Wind Blast", "Wrapped Quarterstaff" },
+			{ "Fan The Flames I", "Wind Blast", "Wrapped Quarterstaff" },
 			{ "Fan The Flames II", "Wind Blast", "Wrapped Quarterstaff" },
 		}) do
 			it(case[1] .. " only triggers on Hits against Ignited enemies", function()

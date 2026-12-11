@@ -4339,6 +4339,7 @@ skills["SupportFanTheFlamesPlayer"] = {
 }
 skills["TriggeredFanTheFlamesSpellPlayer"] = {
 	name = "Fan the Flames (Spell)",
+	supportContext = "spell",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
 	description = "Causes a fiery explosion in a cone behind the target.",
@@ -4462,6 +4463,7 @@ skills["TriggeredFanTheFlamesSpellPlayer"] = {
 }
 skills["TriggeredFanTheFlamesPlayer"] = {
 	name = "Fan the Flames (Attack)",
+	supportContext = "attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
 	description = "Causes a fiery explosion in a cone behind the target, dealing Attack damage which is not based on your Weapon.",
@@ -4611,6 +4613,7 @@ skills["SupportFanTheFlamesPlayerTwo"] = {
 }
 skills["TriggeredFanTheFlamesSpellPlayerTwo"] = {
 	name = "Fan the Flames (Spell)",
+	supportContext = "spell",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
 	description = "Causes a fiery explosion in a cone behind the target.",
@@ -4735,6 +4738,7 @@ skills["TriggeredFanTheFlamesSpellPlayerTwo"] = {
 }
 skills["TriggeredFanTheFlamesPlayerTwo"] = {
 	name = "Fan the Flames (Attack)",
+	supportContext = "attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/FanTheFlames.dds",
 	description = "Causes a fiery explosion in a cone behind the target, dealing Attack damage which is not based on your Weapon.",

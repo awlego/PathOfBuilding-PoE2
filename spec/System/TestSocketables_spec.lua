@@ -53,11 +53,11 @@ describe("TestSocketables", function()
 	-- Not all item classes have runes yet
 	it("'Weapon' runes appear in Items tab", slotTypeTest("weapon", "Massive Greathammer"))
 
-	it("'Armour' runes appear in Items tab", slotTypeTest("armour", "Slayer Armour"))
+	it("'Armour' runes appear in Items tab", slotTypeTest("armour", "Overclad Armour"))
 
 	it("'Caster' runes appear in Items tab", slotTypeTest("caster", "Bone Wand"))
 
-	it("'Body Armour' runes appear in Items tab", slotTypeTest("body armour", "Slayer Armour"))
+	it("'Body Armour' runes appear in Items tab", slotTypeTest("body armour", "Overclad Armour"))
 
 	it("'Helmets' runes appear in Items tab", slotTypeTest("helmet", "Kamasan Tiara"))
 

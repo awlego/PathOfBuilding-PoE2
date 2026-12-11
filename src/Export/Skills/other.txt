@@ -512,13 +512,13 @@ statMap = {
 #flags
 #mods
 #set ElementalExpressionFirePlayer
-#flags spell area
+#flags attack area
 #mods
 #set ElementalExpressionColdPlayer
-#flags spell projectile
+#flags attack projectile
 #mods
 #set ElementalExpressionLightningPlayer
-#flags spell chaining
+#flags attack chaining
 #mods
 #skillEnd
 

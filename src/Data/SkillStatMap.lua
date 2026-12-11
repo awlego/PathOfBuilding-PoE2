@@ -336,6 +336,10 @@ return function(mod, flag, skill)
 ["triggered_by_support_fan_the_flames_%"] = {
 	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
 },
+-- 1.0: the support holds the condition, the explosion itself only has skill_triggered_by_support_which_grants_it
+["support_fan_the_flames_trigger_explosion_on_hit_vs_ignited_enemies"] = {
+	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", 100, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
+},
 ["chance_to_trigger_fiery_death_on_ignited_enemy_death_%"] = {
 	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
 },

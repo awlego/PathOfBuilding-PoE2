@@ -1,6 +1,6 @@
 describe("TestItemParse", function()
 	local function raw(s, base)
-		base = base or "Arcane Raiment"
+		base = base or "Enlightened Robe"
 		return "Rarity: Rare\nName\n"..base.."\n"..s
 	end
 
@@ -994,7 +994,7 @@ describe("TestItemParse", function()
 			Sockets: S
 			Rune: Lesser Desert Rune
 			Implicits: 1
-			{enchant}{rune}Gain 6% of Damage as Extra Fire Damage
+			{enchant}{rune}Gain 12% of Damage as Extra Fire Damage
 			200% increased effect of Socketed Runes
 		]])
 		item:BuildAndParseRaw()
@@ -1005,8 +1005,8 @@ describe("TestItemParse", function()
 				damageGainAsFire = damageGainAsFire + mod.value
 			end
 		end
-		assert.are.equals(18, damageGainAsFire)
-		assert.is_not_nil(item:BuildRaw():match("{enchant}{rune}Gain 18%% of Damage as Extra Fire Damage"))
+		assert.are.equals(36, damageGainAsFire)
+		assert.is_not_nil(item:BuildRaw():match("{enchant}{rune}Gain 36%% of Damage as Extra Fire Damage"))
 	end)
 
 	it("applies increased effect of socketed augment items", function()
@@ -1016,7 +1016,7 @@ describe("TestItemParse", function()
 			Sockets: S
 			Rune: Lesser Desert Rune
 			Implicits: 1
-			{enchant}{rune}Gain 6% of Damage as Extra Fire Damage
+			{enchant}{rune}Gain 12% of Damage as Extra Fire Damage
 			100% increased effect of Socketed Augment Items
 		]])
 		item:BuildAndParseRaw()
@@ -1027,8 +1027,8 @@ describe("TestItemParse", function()
 				damageGainAsFire = damageGainAsFire + mod.value
 			end
 		end
-		assert.are.equals(12, damageGainAsFire)
-		assert.is_not_nil(item:BuildRaw():match("{enchant}{rune}Gain 12%% of Damage as Extra Fire Damage"))
+		assert.are.equals(24, damageGainAsFire)
+		assert.is_not_nil(item:BuildRaw():match("{enchant}{rune}Gain 24%% of Damage as Extra Fire Damage"))
 	end)
 
 	it("does not double-scale imported socketed rune text", function()
@@ -1402,7 +1402,7 @@ end)
 
 describe("TestAdvancedItemParse #item", function()
 	local function raw(s, base)
-		base = base or "Arcane Raiment"
+		base = base or "Enlightened Robe"
 		return "Rarity: Rare\nName\n"..base.."\n"..s
 	end
 
@@ -1735,7 +1735,7 @@ describe("TestAdvancedItemParse #item", function()
 			local item = new("Item"):Item([[
 			Rarity: UNIQUE
 			Magnitude Test
-			Arcane Raiment
+			Enlightened Robe
 			Implicits: 1
 			{range:0.5}+(10-20) to maximum Life
 			{disabled}100% increased Implicit Modifier magnitudes

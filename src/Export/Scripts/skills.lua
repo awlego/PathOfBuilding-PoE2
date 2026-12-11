@@ -207,10 +207,15 @@ directiveTable.skill = function(state, args, out)
 			displayName = gemEffect and trueGemNames[gemEffect.Id] or granted.ActiveSkill.DisplayName
 		end
 		skill.displayName = sanitiseText(displayName)
-		if displayName:find("<<support_context_", 1, true) then
+		local supportContext = displayName:match("<<support_context_(%a+)>>")
+		if supportContext then
 			displayName = skill.displayName
 		end
 		out:write('\tname = "', displayName, '",\n')
+		if supportContext then
+			-- the support grants this variant only to supported skills of that kind (attack / spell)
+			out:write('\tsupportContext = "', supportContext, '",\n')
+		end
 		out:write('\thidden = true,\n')
 	end
 	if granted.ActiveSkill and granted.ActiveSkill.Icon then

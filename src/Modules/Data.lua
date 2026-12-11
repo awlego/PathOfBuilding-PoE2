@@ -1062,7 +1062,7 @@ local function setupGem(gem, gemId)
 	if gem.grantedEffect.support and gem.grantedEffectId ~= "SupportBarrage" then
 		baseName = baseName .. " Support"
 	end
-	if not gem.uniqueTriggered then
+	if not gem.uniqueTriggered and not gem.shadowedName then
 		data.gemForBaseName[baseName:lower()] = gemId
 		-- Hybrid gems (e.g. Vaal gems) use the display name of the active skill e.g. Vaal Summon Skeletons of Sorcery
 		if gem.baseTypeName and gem.baseTypeName ~= baseName then
@@ -1127,8 +1127,22 @@ local function setupGem(gem, gemId)
 end
 
 local toAddGems = { }
+-- 1.0 has hidden gems for skills granted by uniques, ascendancies and other skills' triggers that share
+-- the name of a real gem (Bone Shrapnel, Crater, Herald of Ash, Leylines...). The real gem keeps the name
+local gemNameCount = { }
+for _, gem in pairs(data.gems) do
+	gem.name = sanitiseText(gem.name)
+	gemNameCount[gem.name] = (gemNameCount[gem.name] or 0) + 1
+end
 for gemId, gem in pairs(data.gems) do
-    gem.name = sanitiseText(gem.name)
+	if gemNameCount[gem.name] > 1 then
+		local shortId = gemId:match("[^/]+$")
+		if shortId:match("^SkillGemUnique") or shortId:match("^SkillGemAscendancy") or shortId:match("^SkillGemTriggered") or shortId:match("^SkillGemCorpsewade") then
+			gem.shadowedName = true
+		end
+	end
+end
+for gemId, gem in pairs(data.gems) do
     setupGem(gem, gemId)
     local loc, _ = gemId:find('Vaal')
 	if loc and gem.secondaryGrantedEffectId then -- PoE1 Vaal gems; 1.0's "Vaal Standard" banner is not one

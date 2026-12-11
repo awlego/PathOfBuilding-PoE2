@@ -127,6 +127,7 @@ skills["SupportExplosiveGrowthPlayer"] = {
 }
 skills["TriggeredExplosiveGrowthPlayer"] = {
 	name = "Accelerated Growth (Spell)",
+	supportContext = "spell",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ExplosiveGrowthSkillIcon.dds",
 	description = "Spawn a verdant flower that grows and explodes.",
@@ -248,6 +249,7 @@ skills["TriggeredExplosiveGrowthPlayer"] = {
 }
 skills["TriggeredExplosiveGrowthAttackPlayer"] = {
 	name = "Accelerated Growth (Attack)",
+	supportContext = "attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ExplosiveGrowthSkillIcon.dds",
 	description = "Spawn a verdant flower that grows and explodes for Attack damage.",
@@ -1120,19 +1122,15 @@ skills["TriggeredBoneShrapnelPlayer"] = {
 			label = "Bone Shrapnel Explosion",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_bone_shrapnel",
-			statMap = {
-				["support_bone_shrapnel_physical_damage_equal_to_%_monster_life"] = {
-					skill("corpseExplosionLifeMultiplier", nil),
-					div = 100,
-				},
-			},
 			baseFlags = {
+				spell = true,
 				hit = true,
 				area = true,
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
 				skill("corpseExplosionDamageType", "Physical"),
+				skill("corpseExplosionLifeMultiplier", 0.25),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -1534,6 +1532,7 @@ skills["SupportCatalysingElementsPlayer"] = {
 }
 skills["TriggeredCatalysingDischargePlayer"] = {
 	name = "Catalysing Discharge (Spell)",
+	supportContext = "spell",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ElementalDischargeSkillIcon.dds",
 	description = "Triggered when supported skill is boosted by an Elemental Ground Surface to deal damage of the matching Element.",
@@ -1846,6 +1845,7 @@ skills["TriggeredCatalysingDischargePlayer"] = {
 }
 skills["TriggeredCatalysingDischargeAttackPlayer"] = {
 	name = "Catalysing Discharge (Attack)",
+	supportContext = "attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ElementalDischargeSkillIcon.dds",
 	description = "Triggered when supported skill is boosted by an Elemental Ground Surface to deal Attack damage which is not based on your Weapon's damage of the matching Element.",
@@ -2887,6 +2887,7 @@ skills["SupportDeadlyCurrentPlayer"] = {
 }
 skills["TriggeredDeadlyCurrentPlayer"] = {
 	name = "Coursing Current (Spell)",
+	supportContext = "spell",
 	hidden = true,
 	icon = "Art/2DItems/Gems/New/NewSupport/DeadlyCurrentSupportGem.dds",
 	description = "Sends a Chaining Lightning Projectile from the Shocked enemy towards a nearby Drenched enemy, dealing Spell damage.",
@@ -3009,6 +3010,7 @@ skills["TriggeredDeadlyCurrentPlayer"] = {
 }
 skills["TriggeredDeadlyCurrentAttackPlayer"] = {
 	name = "Coursing Current (Attack)",
+	supportContext = "attack",
 	hidden = true,
 	icon = "Art/2DItems/Gems/New/NewSupport/DeadlyCurrentSupportGem.dds",
 	description = "Sends a Chaining Lightning Projectile from the Shocked enemy towards a nearby Drenched enemy, dealing Attack damage.",
@@ -4230,6 +4232,7 @@ skills["SupportShockingRiftPlayer"] = {
 }
 skills["TriggeredShockingRiftPlayer"] = {
 	name = "Shocking Rift (Spell)",
+	supportContext = "spell",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	description = "Pull enemies in and pulse Lightning damage, Hindering enemies Hit. Each pulse increases in damage, with the final pulse dealing additional damage.",
@@ -4427,6 +4430,7 @@ skills["TriggeredShockingRiftPlayer"] = {
 }
 skills["TriggeredShockingRiftAttackPlayer"] = {
 	name = "Shocking Rift (Attack)",
+	supportContext = "attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	description = "Pull enemies in and pulse Lightning damage, Hindering enemies Hit. Each pulse increases in damage, with the final pulse dealing additional damage.",
@@ -7997,8 +8001,7 @@ skills["LivingLightningZapSpell"] = {
 				},
 			},
 			baseFlags = {
-				attack = true,
-				melee = true,
+				spell = true,
 				chaining = true,
 			},
 			baseMods = {
@@ -8551,8 +8554,7 @@ skills["LivingLightningZapSpellTwo"] = {
 				},
 			},
 			baseFlags = {
-				attack = true,
-				melee = true,
+				spell = true,
 				chaining = true,
 			},
 			baseMods = {
@@ -9097,6 +9099,7 @@ skills["SupportExplosiveGrowthPlayerTwo"] = {
 }
 skills["TriggeredExplosiveGrowthPlayerTwo"] = {
 	name = "Accelerated Growth (Spell)",
+	supportContext = "spell",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ExplosiveGrowthSkillIcon.dds",
 	description = "Spawn a verdant flower that grows and explodes.",
@@ -9220,6 +9223,7 @@ skills["TriggeredExplosiveGrowthPlayerTwo"] = {
 }
 skills["TriggeredExplosiveGrowthAttackPlayerTwo"] = {
 	name = "Accelerated Growth (Attack)",
+	supportContext = "attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/ExplosiveGrowthSkillIcon.dds",
 	description = "Spawn a verdant flower that grows and explodes for Attack damage.",
@@ -9368,6 +9372,7 @@ skills["SupportManaFlareTwoPlayer"] = {
 }
 skills["TriggeredManaFlareTwoPlayer"] = {
 	name = "Mana Flare (Spell)",
+	supportContext = "spell",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.UseGlobalStats] = true, },
@@ -9403,6 +9408,7 @@ skills["TriggeredManaFlareTwoPlayer"] = {
 }
 skills["TriggeredManaFlareTwoAttackPlayer"] = {
 	name = "Mana Flare (Attack)",
+	supportContext = "attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.UseGlobalStats] = true, [SkillType.NonWeaponAttack] = true, },
@@ -9469,6 +9475,7 @@ skills["SupportManaFlarePlayer"] = {
 }
 skills["TriggeredManaFlarePlayer"] = {
 	name = "Mana Flare (Spell)",
+	supportContext = "spell",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.UseGlobalStats] = true, },
@@ -9514,6 +9521,7 @@ skills["TriggeredManaFlarePlayer"] = {
 }
 skills["TriggeredManaFlareAttackPlayer"] = {
 	name = "Mana Flare (Attack)",
+	supportContext = "attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.UseGlobalStats] = true, [SkillType.NonWeaponAttack] = true, },
@@ -11556,6 +11564,7 @@ skills["SupportSplinteringIcePlayer"] = {
 }
 skills["TriggeredSupportSplinteringIceIceFragmentSpellPlayer"] = {
 	name = "Ice Fragments (Spell)",
+	supportContext = "spell",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/IceFragmentsSkillIcon.dds",
 	description = "Projectiles which explode to deal Spell Cold Damage in an area after a short delay.",
@@ -11690,6 +11699,7 @@ skills["TriggeredSupportSplinteringIceIceFragmentSpellPlayer"] = {
 }
 skills["TriggeredSupportSplinteringIceIceFragmentAttackPlayer"] = {
 	name = "Ice Fragments (Attack)",
+	supportContext = "attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/IceFragmentsSkillIcon.dds",
 	description = "Projectiles which explode to deal Attack Cold Damage in an area after a short delay.",
@@ -11848,6 +11858,7 @@ skills["SupportStaticShocksPlayer"] = {
 }
 skills["TriggeredStaticShocksPlayer"] = {
 	name = "Static Shocks (Spell)",
+	supportContext = "spell",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/GroundingShocksSupport.dds",
 	description = "Attaches a Static Shock to a target that pulses Lightning damage to the attached target and nearby enemies. Targets can have a maximum of one Static Shock attached to them.",
@@ -11975,6 +11986,7 @@ skills["TriggeredStaticShocksPlayer"] = {
 }
 skills["TriggeredStaticShocksAttackPlayer"] = {
 	name = "Static Shocks (Attack)",
+	supportContext = "attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/Support/GroundingShocksSupport.dds",
 	description = "Attaches a Static Shock to a target that pulses Lightning Attack damage which is not based on your Weapon's damage to the attached target and nearby enemies. Targets can have a maximum of one Static Shock attached to them.",

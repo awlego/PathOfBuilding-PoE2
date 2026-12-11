@@ -1898,6 +1898,7 @@ skills["SupportCloudOfVipersPlayer"] = {
 }
 skills["CloudOfVipersAttackPlayer"] = {
 	name = "Cloud of Vipers (Attack)",
+	supportContext = "attack",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Totemable] = true, [SkillType.Nature] = true, },
@@ -2016,6 +2017,7 @@ skills["CloudOfVipersAttackPlayer"] = {
 }
 skills["CloudOfVipersSpellPlayer"] = {
 	name = "Cloud of Vipers (Spell)",
+	supportContext = "spell",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, [SkillType.Hit] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Totemable] = true, [SkillType.Nature] = true, },
@@ -3820,7 +3822,7 @@ skills["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ice_fragments",
 			statMap = {
-				["support_frozen_spite_%_enemy_maximum_life_dealt_as_cold_damage"] = {
+				["ice_fragments_%_enemy_maximum_life_dealt_as_secondary_cold_damage"] = {
 					skill("corpseExplosionLifeMultiplier", nil),
 					div = 100,
 				},

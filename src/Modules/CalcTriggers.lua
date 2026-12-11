@@ -698,6 +698,7 @@ end
 ---@field rateMult (fun(env: Env, actor: Actor): number?, string?)? Share of the triggers that use the selected effect
 ---@field fromSupport boolean? Only skills supported by the gem that grants the triggered skill can trigger it
 ---@field allowTriggered boolean? Skills that are themselves triggered can trigger it
+---@field onCrit boolean? Triggered by Critical Hits of the source
 ---@field chanceFromMods boolean? Chance to trigger comes from TriggerChance modifiers, such as ones that need an Ignited enemy
 
 -- Whether a skill is supported by a gem instance, such as the support gem that grants a triggered skill
@@ -727,6 +728,10 @@ local function defaultTriggerHandler(env, actor, config)
 	local skill = actor.mainSkill
 	local skillModList, skillCfg, skillData = skill.skillModList, skill.skillCfg, skill.skillData
 	local triggerName = skill.activeEffect.grantedEffect.name
+	if skill.activeEffect.grantedEffect.supportContext then
+		-- "Mana Flare (Spell)" is the Mana Flare support's trigger
+		triggerName = triggerName:gsub(" %(%a+%)$", "")
+	end
 
 	local source, sourceData
 	for _, candidate in ipairs(env.player.activeSkillList) do
@@ -747,6 +752,10 @@ local function defaultTriggerHandler(env, actor, config)
 	end
 	addTriggerSkillMods(skill, source)
 	skillData.triggered = true
+	if config.onCrit then
+		-- 1.0 keeps the trigger condition on the support, the triggered skill only says its support triggers it
+		skillData.triggerOnCrit = true
+	end
 	skillData.triggerOverlapsDuration = config.triggerOverlapsDuration
 	local sourceName = source.activeEffect.grantedEffect.name
 	local trigRate = sourceData.HitSpeed or sourceData.Speed
@@ -981,7 +990,10 @@ local configTable = {
 	["UniqueDuskVigilTriggeredBlazingClusterPlayer"] = { sourceCond = isSpell, triggerOnUse = true, allowTriggered = true },
 	["UniqueEarthboundTriggeredSparkPlayer"] = { assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
 	-- Support gems
-	["TriggeredManaFlarePlayer"] = { fromSupport = true, comparer = critComparer },
+	["TriggeredManaFlarePlayer"] = { fromSupport = true, comparer = critComparer, onCrit = true },
+	["TriggeredManaFlareAttackPlayer"] = { fromSupport = true, comparer = critComparer, onCrit = true },
+	["TriggeredManaFlareTwoPlayer"] = { fromSupport = true, comparer = critComparer, onCrit = true },
+	["TriggeredManaFlareTwoAttackPlayer"] = { fromSupport = true, comparer = critComparer, onCrit = true },
 	-- Impending Doom. Curses you cast yourself trigger it when the Cursed enemy is killed
 	["DoomBlastPlayer"] = { fromSupport = true, triggerOnUse = true, assumingEveryHitKills = true },
 	-- On each enemy Cursed or in the Warcry's area, assuming a single enemy
@@ -998,6 +1010,8 @@ local configTable = {
 	["TriggeredVolcanicEruptionPlayer"] = { fromSupport = true, chanceFromMods = true },
 	["TriggeredFanTheFlamesPlayer"] = { fromSupport = true, chanceFromMods = true, allowTriggered = true },
 	["TriggeredFanTheFlamesPlayerTwo"] = { fromSupport = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredFanTheFlamesSpellPlayer"] = { fromSupport = true, chanceFromMods = true, allowTriggered = true },
+	["TriggeredFanTheFlamesSpellPlayerTwo"] = { fromSupport = true, chanceFromMods = true, allowTriggered = true },
 	["TriggeredBrambleslamPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
 	["TriggeredCraterPlayer"] = { fromSupport = true, triggerOnUse = true, allowTriggered = true },
 }

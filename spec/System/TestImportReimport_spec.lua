@@ -357,7 +357,7 @@ Fireball 20/0  1
 		build.importTab:ImportItemsAndSkills(buildImportPayload({
 			makeImportItem("Crude Bow", "Weapon", "test-import-bow"),
 		}, {
-			makeGemEntry(false, "Mirage Archer", 20, {
+			makeGemEntry(false, "Projected Mirage", 20, {
 				makeGemEntry(false, "Ice Shot", 20),
 			}),
 		}))

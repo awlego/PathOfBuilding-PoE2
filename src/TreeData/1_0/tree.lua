@@ -38162,7 +38162,7 @@ return {
 			orbitIndex=54,
 			skill=4367,
 			stats={
-				[1]="Dodging can expend up to 3 Owl Feathers, granting Primal Bounty 100% more",
+				[1]="Dodging can expend up to 2 Owl Feathers, granting Primal Bounty 100% more",
 				[2]="Empowerment effect per additional Feather expended",
 				[3]="Gain Owl Feathers 50% faster"
 			},
@@ -38472,7 +38472,7 @@ return {
 			},
 			skill=4534,
 			stats={
-				[1]="50% chance to Pierce an Enemy"
+				[1]="+50% Surpassing chance to Pierce a target"
 			},
 			stringId="ranged34_"
 		},
@@ -39919,7 +39919,7 @@ return {
 			orbitIndex=9,
 			skill=5252,
 			stats={
-				[1]="Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within the its radius"
+				[1]="Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within its radius"
 			},
 			stringId="AscendancyDuelist1Style2Choice3Notable2",
 			unlockConstraint={
@@ -39973,7 +39973,7 @@ return {
 			},
 			skill=5284,
 			stats={
-				[1]="10% increased Critical Damage Bonus for each Enemy you've Pinned in the past 8 seconds"
+				[1]="10% increased Critical Damage Bonus for each Enemy you've Pinned in the past 8 seconds, up to 50%"
 			},
 			stringId="physical34"
 		},
@@ -41935,7 +41935,7 @@ return {
 			orbitIndex=6,
 			skill=6505,
 			stats={
-				[1]="15% chance to Pierce an Enemy"
+				[1]="+15% Surpassing chance to Pierce a target"
 			},
 			stringId="ranged47_"
 		},
@@ -91366,7 +91366,7 @@ return {
 			orbitIndex=15,
 			skill=31918,
 			stats={
-				[1]="15% chance to Pierce an Enemy"
+				[1]="+15% Surpassing chance to Pierce a target"
 			},
 			stringId="ranged9"
 		},
@@ -113871,7 +113871,7 @@ return {
 			orbitIndex=2,
 			skill=42781,
 			stats={
-				[1]="15% chance to Pierce an Enemy",
+				[1]="+15% Surpassing chance to Pierce a target",
 				[2]="15% increased Projectile Damage"
 			},
 			stringId="projectiles23"
@@ -131753,7 +131753,7 @@ return {
 			orbitIndex=9,
 			skill=51728,
 			stats={
-				[1]="15% chance to Pierce an Enemy"
+				[1]="+15% Surpassing chance to Pierce a target"
 			},
 			stringId="ranged45"
 		},
@@ -138731,7 +138731,7 @@ return {
 			},
 			skill=55060,
 			stats={
-				[1]="30% chance to Pierce an Enemy",
+				[1]="+30% Surpassing chance to Pierce a target",
 				[2]="Projectiles have 10% chance to Chain an additional time from terrain"
 			},
 			stringId="ranged39"
