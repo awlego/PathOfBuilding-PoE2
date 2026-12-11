@@ -573,6 +573,34 @@ statMap = {
 #skillEnd
 
 #skill HaemorrhagePlayer
+-- "Bleeding targets Hit have their Bleeding Ruptured, causing the Bleeding damage to be dealt more quickly": that much of
+-- the Bleeding's remaining damage is dealt at once. Total Bleeding damage is unchanged, so this is reported, not added to DPS.
+preDotFunc = function(activeSkill, output, breakdown)
+	local rupturePercent = activeSkill.skillData.ruptureBleedingPercentOfPhysicalHit
+	if not rupturePercent then
+		return
+	end
+	local physicalHit = 0
+	local hands = 0
+	for _, hand in ipairs({ output.MainHand, output.OffHand }) do
+		if hand and hand.PhysicalHitAverage then
+			physicalHit = physicalHit + hand.PhysicalHitAverage
+			hands = hands + 1
+		end
+	end
+	physicalHit = hands > 0 and physicalHit / hands or (output.PhysicalHitAverage or 0)
+	if physicalHit <= 0 then
+		return
+	end
+	output.RupturedBleeding = physicalHit * rupturePercent / 100
+	if breakdown then
+		breakdown.RupturedBleeding = {
+			string.format("%.1f ^8(average Physical Hit damage)", physicalHit),
+			string.format("x %d%% ^8(Ruptured per Hit on a Bleeding target)", rupturePercent),
+			string.format("= %.1f ^8(of the Bleeding's remaining damage, dealt at once)", output.RupturedBleeding),
+		}
+	end
+end,
 #set HaemorrhagePlayer
 #flags attack area melee
 #mods

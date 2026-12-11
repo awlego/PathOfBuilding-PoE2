@@ -758,6 +758,20 @@ return function(mod, flag, skill)
 	mod("Speed", "BASE", nil, ModFlag.Attack, 0, { type = "Multiplier", var = "LeapDistanceTravelledPercent" }),
 	div = 100000,
 },
+-- Blood Loss: "All Physical damage over time taken by a target (including Bleeding) is accumulated as Blood Loss"
+["skill_herald_bleeding_enemies_explode_for_%_blood_loss_as_unscalable_physical_damage"] = {
+	skill("bloodLossDamagePercent", nil),
+},
+["sword_dash_%_consumed_blood_loss_to_deal_as_life_loss"] = {
+	skill("bloodLossDamagePercent", nil),
+},
+["sword_dash_consume_%_of_blood_loss"] = {
+	skill("bloodLossConsumedPercent", nil),
+},
+-- Haemorrhage
+["apply_ruptured_bleeding_as_%_of_physical_damage_dealt"] = {
+	skill("ruptureBleedingPercentOfPhysicalHit", nil),
+},
 ["skill_minimum_use_time_ms"] = {
 	skill("minimumUseTime", nil),
 	div = 1000,

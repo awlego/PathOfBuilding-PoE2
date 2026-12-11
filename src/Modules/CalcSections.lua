@@ -709,6 +709,8 @@ return {
 	{ label = "OH DMG Mod.", bgCol = colorCodes.OFFHANDBG, flag = "weapon2Attack", haveOutput = "OffHand.ImpaleModifier", { format = "{3:output:OffHand.ImpaleModifier}", modType = "MORE",
 		{ breakdown = "OffHand.ImpaleModifier" },
 	}, },
+	{ label = "Blood Loss Damage", haveOutput = "BloodLossDamage", { format = "{1:output:BloodLossDamage}", { breakdown = "BloodLossDamage" }, }, },
+	{ label = "Ruptured Bleeding/Hit", haveOutput = "RupturedBleeding", { format = "{1:output:RupturedBleeding}", { breakdown = "RupturedBleeding" }, }, },
 	{ label = "Impale DPS", flag = "notAverage", { format = "{1:output:ImpaleDPS}", { breakdown = "ImpaleDPS" }, }, },
 	{ label = "Overkill Splash", haveOutput = "OverkillSplashDamage", { format = "{1:output:OverkillSplashDamage}", { breakdown = "OverkillSplashDamage" }, { modName = { "OverkillSplashPercent", "OverkillPercentOfHit" } }, }, },
 	{ label = "Impale Splash DPS", haveOutput = "ImpaleExplosionSplashDPS", { format = "{1:output:ImpaleExplosionSplashDPS}", { breakdown = "ImpaleExplosionSplashDPS" }, }, },

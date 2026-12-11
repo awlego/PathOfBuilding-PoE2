@@ -2786,6 +2786,10 @@ local specialModList = {
 		mod("GuardAbsorbLimit", "BASE", 1, { type = "PercentStat", stat = "Ward", percent = 100 }),
 	},
 	["excess life recovery added as guard for %d+ seconds"] = { }, -- not modelled
+	-- Blood Loss is only tracked as the "Enemy's accumulated Blood Loss" option
+	["(%d+)%% of physical damage dealt by your hits causes blood loss"] = { },
+	["(%d+)%% of blood loss on enemies leeched as life on killing blow"] = { },
+	["attacks that consume blood%-soaked deal (%d+) to (%d+) added physical damage per 10 blood loss on you"] = { },
 	-- Wellspring: Mana Flask recovery also recovers Life
 	["(%d+)%% of mana recovery from flasks also applies to life"] = function(num) return { mod("ManaFlaskRecoveryAppliesToLife", "BASE", num) } end,
 	["non%-instant recovery from mana flasks also applies to life"] = { mod("ManaFlaskRecoveryAppliesToLife", "BASE", 100) },

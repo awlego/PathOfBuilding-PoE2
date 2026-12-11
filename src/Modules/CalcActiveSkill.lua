@@ -568,6 +568,11 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		end
 		if skillFlags.attack then
 			skillFlags.bothWeaponAttack = skillFlags.weapon1Attack and skillFlags.weapon2Attack
+			-- Skills that need both hands (Cyclone): two usable weapons, or one Two Handed weapon
+			if skillTypes[SkillType.RequiresBothHands] and not skillFlags.bothWeaponAttack and weapon1Info and weapon1Info.oneHand and not activeSkill.summonSkill then
+				skillFlags.disable = true
+				activeSkill.disableReason = activeSkill.disableReason or "Requires dual wielding or a Two Handed weapon"
+			end
 			-- 1.0: while dual wielding, a triggered attack granted by a weapon (triggered by that weapon's Hits) uses that
 			-- weapon's damage; other triggered attacks alternate weapons like any other attack
 			local srcInstance = activeEffect.srcInstance

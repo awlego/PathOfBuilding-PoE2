@@ -295,6 +295,10 @@ local configSettings = {
 	{ var = "bladestormInSandstorm", type = "check", label = "Are you in a Sandstorm?", ifSkill = "Bladestorm", includeTransfigured = true, apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:BladestormInSandstorm", "FLAG", true, "Config", { type = "SkillName", skillName = "Bladestorm", includeTransfigured = true })
 	end },
+	{ label = "Blood Loss:", ifSkill = { "Rending Dash", "Herald of Blood" } },
+	{ var = "enemyBloodLoss", type = "count", label = "Enemy's accumulated Blood Loss:", ifSkill = { "Rending Dash", "Herald of Blood" }, tooltip = "All Physical damage over time taken by a target (including Bleeding) is accumulated as Blood Loss.\nA target can never have more Blood Loss than the amount of ^xE05030Life^7 it's missing.\nHerald of Blood's explosion deals a percentage of it as unscalable Physical damage,\nand Rending Dash Consumes it to make the target lose ^xE05030Life^7.", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Multiplier:BloodLoss", "BASE", val, "Config")
+	end },
 	{ label = "Blood Boil:", ifSkill = "Blood Boil" },
 	{ var = "bloodBoilsOnEnemy", type = "count", label = "# of Blood Boils on the enemy:", ifSkill = "Blood Boil", tooltip = "Each Blood Boil applied makes the target take a percentage of its Corrupted Blood as Physical Damage\nover 1 second, per Blood Boil on it. Set the enemy's Corrupted Blood with \"Enemy Corrupted Blood\" in the Enemy section.\nDefaults to Blood Boil duration / application interval. The enemy's maximum Life is the base Life for the enemy level.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:BloodBoilsOnEnemy", "BASE", val, "Config", { type = "SkillName", skillName = "Blood Boil" })

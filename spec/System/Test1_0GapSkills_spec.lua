@@ -73,6 +73,41 @@ describe("Official 1.0 notes, round 2: skill and support gaps", function()
 		assert.are.near(2.85, skill.skillModList:More(skill.skillCfg, "Speed"), 0.0001)
 	end)
 
+	it("needs both hands for Cyclone: two Swords or one Two Handed Sword", function()
+		local function disabled()
+			rebuild()
+			local effect = build.calcsTab.mainEnv.player.mainSkill.activeEffect
+			return (effect.statSetCalcs or effect.statSet).skillFlags.disable
+		end
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nShortsword")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Cyclone 20/0  1")
+		assert.is_true(disabled())
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nShortsword")
+		build.itemsTab:AddDisplayItem()
+		assert.is_falsy(disabled())
+	end)
+
+	it("deals a share of the enemy's Blood Loss with Herald of Blood and Rending Dash", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nShortsword")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Rending Dash 20/0  1")
+		assert.is_nil(rebuild().BloodLossDamage)
+		build.configTab.input.enemyBloodLoss = 1000
+		-- "Lose Life equal to 50% of consumed Blood Loss" at level 20, once per use
+		local out = rebuild()
+		assert.are.near(500 * out.Speed, out.BloodLossDamage, 0.001)
+	end)
+
+	it("reports Haemorrhage's Ruptured Bleeding per Hit", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nShortsword")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Haemorrhage 20/0  1")
+		local out = rebuild()
+		assert.is_true(out.MainHand.PhysicalHitAverage > 0)
+		assert.are.near(out.MainHand.PhysicalHitAverage * 2, out.RupturedBleeding, 0.01)
+	end)
+
 	it("gives Companions their own 15 second Revive timer", function()
 		build.skillsTab:PasteSocketGroup("Tamed Companion 20/0  1")
 		local output = rebuild()
