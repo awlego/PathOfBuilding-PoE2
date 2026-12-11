@@ -2229,6 +2229,11 @@ Huge sets the radius to 11.
 			build.configTab.varControls['enemyEvasion']:SetPlaceholder(round(data.monsterEvasionTable[defaultLevel] * (data.bossStats.UberEvasionMean/100)), true)
 		end
 	end },
+	{ var = "enemyType", type = "list", label = "Enemy type:", ifEnemyCond = { "EnemyIsBeast", "EnemyIsUndead", "EnemyIsDemon", "EnemyIsConstruct" }, tooltip = "The type of monster the enemy is.\nUsed by modifiers which only apply against Beasts, Undead, Demons or Constructs.", list = {{val="None",label="None"},{val="Beast",label="Beast"},{val="Undead",label="Undead"},{val="Demon",label="Demon"},{val="Construct",label="Construct"}}, apply = function(val, modList, enemyModList)
+		if val ~= "None" then
+			enemyModList:NewMod("Condition:EnemyIs"..val, "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+		end
+	end },
 	{ var = "deliriousPercentage", type = "list", label = "Delirious Effect:", list = {{val=0,label="None"},{val="20Percent",label="20% Delirious"},{val="40Percent",label="40% Delirious"},{val="60Percent",label="60% Delirious"},{val="80Percent",label="80% Delirious"},{val="100Percent",label="100% Delirious"}}, tooltip = "Delirium scales enemy 'less Damage Taken' as well as enemy 'increased Damage dealt'\nAt 100% effect:\nEnemies Deal 30% Increased Damage\nEnemies take 80% Less Damage", apply = function(val, modList, enemyModList)
 		if val == "20Percent" then
 			enemyModList:NewMod("DamageTaken", "MORE", -16, "20% Delirious")
