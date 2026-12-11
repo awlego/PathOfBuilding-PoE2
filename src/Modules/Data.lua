@@ -282,16 +282,14 @@ data.misc = { -- magic numbers
 	IgnitePercentBase = data.gameConstants["IgniteHitDamagePercentPerMinute"] / 60 / 100,
 	IgniteDurationBase = data.gameConstants["BaseIgniteDuration"],
 	ImpaleStoredDamageBase = data.gameConstants["ImpalePercentage"],
-	-- 1.0 (predicted, Infiltrator Part 1 keyword text): Spectral Impale explosion and Neurotoxin
-	SpectralImpaleExplosionPercent = 60,
+	-- Neurotoxin (client keyword text)
 	NeurotoxinPerThresholdPercent = 1 / 5, -- 1% Neurotoxin per 5% of the target's Ailment Threshold dealt as Chaos damage
 	NeurotoxinImmobiliseDuration = 5,
 	NeurotoxinImmuneDuration = 12,
 	NeurotoxinDecayTime = 8, -- all Neurotoxin is lost after this long without gaining any
 	NeurotoxinChaosDamageTakenInc = 20,
-	-- Electrified Impale (Electrocution Trap): "deal extra Lightning damage" when Extracted. Its size has not been shown;
-	-- this is an estimate from poe2db's Blade Plunge, whose blades from Electrified Impales Gain 50% of damage as Lightning
-	ElectrifiedImpaleLightningPercent = 50,
+	FesteringWoundsMax = 20, -- Poison has 2% more effect on targets per Festering Wound, up to 20
+	FesteringWoundPoisonEffect = 2,
 	TrapTriggerRadiusBase = 10,
 	MineDetonationRadiusBase = 60,
 	MineAuraRadiusBase = 35,

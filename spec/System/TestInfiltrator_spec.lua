@@ -191,13 +191,13 @@ describe("TestInfiltrator", function()
 			assert.is_true(output.ImpaleRotationImpaleDPS > oneHit)
 		end
 
-		-- Electrocution Trap Electrifies the Impales it reaches: extra Lightning when they are Extracted
+		-- Electrocution Trap Electrifies the Impales it reaches: Lightning instead of Physical, and a 40% explosion, when Extracted
 		assert.are.equals(0, output.ImpaleRotationElectrifiedDPS)
 		build.skillsTab:PasteSocketGroup("Electrocution Trap 20/0  1")
 		build.buildFlag = true
 		runCallback("OnFrame")
 		local electrified = build.calcsTab.mainOutput
-		assert.is_true(electrified.ImpaleRotationElectrifiedDPS > 0)
+		assert.is_true(electrified.ImpaleRotationElectrifiedDPS ~= 0)
 		assert.is_true(electrified.ImpaleRotationElectrifiedPercent > 0 and electrified.ImpaleRotationElectrifiedPercent <= 100)
 		assert.is_true(electrified.ImpaleRotationChannelPercent < output.ImpaleRotationChannelPercent)
 		build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList].enabled = false
@@ -268,14 +268,12 @@ describe("TestInfiltrator", function()
 		assert.is_true(output.ImpaleRotationNeurotoxinDPS > 0)
 		assert.are.near(none + output.ImpaleRotationNeurotoxinDPS, output.ImpaleRotationImpaleDPS, 0.001)
 
-		-- Always: 20% increased Chaos damage taken and Immobilised, on the added Chaos only (the explosion is unscalable)
+		-- Always: 20% increased Chaos damage taken and Immobilised, on the added Chaos and the explosion
 		output = setConfig("enemyNeurotoxin", "ALWAYS")
 		local enemyDB = build.calcsTab.mainEnv.enemyDB
 		assert.is_true(enemyDB:Flag(nil, "Condition:Immobilised"))
 		assert.are.equals(20, enemyDB:Sum("INC", nil, "ChaosDamageTaken"))
-		assert.is_true(output.ImpaleRotationImpaleDPS > none * 1.05 and output.ImpaleRotationImpaleDPS < none * 1.2)
-		-- the added Chaos is 1 / 1.6 of an Impale's damage without the bonus, so 20% of it is 12.5% overall
-		assert.are.near(none * (1 + 0.2 / 1.6), output.ImpaleRotationImpaleDPS, none * 0.001)
+		assert.are.near(none * 1.2, output.ImpaleRotationImpaleDPS, none * 0.001)
 	end)
 
 	it("calculates Neurotoxin uptime from the Ailment Threshold", function()

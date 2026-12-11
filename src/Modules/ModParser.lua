@@ -3363,34 +3363,34 @@ local specialModList = {
 	["consecrated ground you create applies (%d+)%% increased damage taken to enemies"] = function(num) return { mod("EnemyModifier", "LIST", { mod = mod("DamageTakenConsecratedGround", "INC", num, { type = "Condition", var = "OnConsecratedGround" }) }) } end,
 	-- Infiltrator: the Stolen Sight buff is applied in CalcPerform, scaled by the effect of the Blind you inflict. A Blinded enemy stands in for "a Blinded enemy is in your Presence"
 	["you have stolen sight while a blinded enemy is in your presence"] = { flag("StolenSight", { type = "ActorCondition", actor = "enemy", var = "Blinded" }) },
-	-- Infiltrator (predicted 1.0): Leave No Trace. Being detonated is the "Detonated by a Detonator?" config
+	-- Infiltrator: Leave No Trace. Being detonated is the "Detonated by a Detonator?" config
 	["non%-persistent area fire skills are detonators"] = { },
 	["skills detonated by detonators deal (%d+)%% more damage"] = function(num) return { mod("Damage", "MORE", num, { type = "Condition", var = "DetonatedByDetonator" }) } end,
-	-- Assassin (predicted 1.0): Prospero's Blade's coins and contracts are loot, and Stealth is the "Are you in Stealth?" config
+	-- Assassin: Prospero's Blade's coins and contracts are loot, and Stealth is the "Are you in Stealth?" config
 	["unlocks: soul contracts"] = { },
 	["unique bosses drop prospero's coins when slain"] = { },
 	["you can equip up to (%d+) prospero's coins"] = { },
 	["deflected hits do not break stealth"] = { },
-	-- Infiltrator (predicted 1.0): The Grand Heist's first option grants the item Maligaro's Perfection, whose granted skill
+	-- Infiltrator: The Grand Heist's first option grants the item Maligaro's Perfection, whose granted skill
 	-- stands in for it ("Grants Skill: Level 1 Maligaro's Extraction"; its "Extract an additional Impale on Hit" is not modelled)
 	-- Infiltrator: the flavour line that heads each Target option
 	["you infiltrated the forges of kalguur, and returned with the secrets of runeforging:"] = { },
 	["you discovered maligaro's workshop and stole the black venom, granting:"] = { },
 	["you secretly entered the lord's labyrinth, taking its defences for your own:"] = { },
 	["grants item: maligaro's perfection"] = function() return grantedExtraSkill("maligaro's extraction", 1) end,
-	-- Infiltrator (predicted 1.0): Target: Maligaro's Workshop. Spectral Impales release Chaos instead of Physical damage
+	-- Infiltrator: Target: Maligaro's Workshop. Spectral Impales release Chaos instead of Physical damage
 	-- and explode for 60% of the stored damage; that explosion (and any Area Extraction's Chaos) inflicts Neurotoxin.
 	-- CalcOffence (impale block) and CalcPerform (calcMaligaroRotation, calcs.neurotoxin) read these flags
 	["impales inflicted are spectral"] = { flag("ImpalesAreSpectral") },
 	["chaos area damage dealt when extracting impales inflicts neurotoxin"] = { flag("ImpaleExtractionInflictsNeurotoxin") },
-	-- Assassin (predicted 1.0): Lethal Venom keeps one non-Necrotic Poison on a target (CalcOffence: its uptime and the
+	-- Assassin: Lethal Venom keeps one non-Necrotic Poison on a target (CalcOffence: its uptime and the
 	-- Necrotic Poisons it leaves behind)
 	["cannot inflict non%-necrotic poison on targets already inflicted with non%-necrotic poison"] = { flag("PoisonSingleInstance") },
 	["non%-necrotic poison you inflict has (%d+)%% chance to be re%-inflicted as necrotic poison after expiring, with an unscalable duration of (%d+) seconds"] = function(num, _, duration) return {
 		mod("PoisonReinflictNecroticChance", "BASE", num),
 		mod("PoisonReinflictNecroticDuration", "MAX", tonumber(duration)),
 	} end,
-	-- Assassin (predicted 1.0): Soul Collector's Killstreak milestones, at the "Killstreak" config. Not modelled: 20 Reaper's
+	-- Assassin: Soul Collector's Killstreak milestones, at the "Killstreak" config. Not modelled: 20 Reaper's
 	-- Touch (60, see "gain 1 reaper's touch" below), Haunted (150) and the 50% increased Opening Blow Threshold (800); the Opening Blow
 	-- config decides which Hits are Opening Blows.
 	["gain 1 killstreak per power of slain enemies"] = function()
@@ -3411,9 +3411,9 @@ local specialModList = {
 			mod("CullPercent", "INC", 100, unique, at(1000)),
 		}
 	end,
-	-- Assassin (predicted 1.0): Elusive Shade; Stealth is the "Are you in Stealth?" config
+	-- Assassin: Elusive Shade; Stealth is the "Are you in Stealth?" config
 	["deflect all hits while in stealth"] = { flag("AllHitsDeflected", { type = "Condition", var = "Stealth" }) },
-	-- Assassin (predicted 1.0): Dark Fortune. Each Shadowcloak takes 1 off the Physical Damage of a Hit before mitigation (the
+	-- Assassin: Dark Fortune. Each Shadowcloak takes 1 off the Physical Damage of a Hit before mitigation (the
 	-- "# of Shadowcloak" config; a Hit uses up as many as it had Damage mitigated). Darkness itself is not modelled.
 	["darkness remnants you create also grant (%d+) shadowcloak"] = { mod("PhysicalDamageTakenWhenHit", "BASE", -1, { type = "Multiplier", var = "Shadowcloak" }) },
 	["you have consecrated ground around you while stationary"] = { flag("Condition:OnConsecratedGround", { type = "Condition", var = "Stationary" }) },

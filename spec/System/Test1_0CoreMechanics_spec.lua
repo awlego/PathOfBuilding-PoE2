@@ -124,6 +124,17 @@ describe("1.0 core mechanics", function()
 		assert.are.equals(0, modDB:Sum("BASE", conditional, "AncestralBoostMoreDamage"))
 	end)
 
+	it("gives Poison 2% more effect per Festering Wound, up to 20", function()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+		build.configTab.input.customMods = "10% chance to Impale Enemies on Hit"
+		local _, env = rebuild()
+		local cfg = { keywordFlags = KeywordFlag.Poison }
+		local before = env.player.modDB:More(cfg, "AilmentMagnitude")
+		build.configTab.input.multiplierFesteringWounds = 30
+		_, env = rebuild()
+		assert.are.near(before * 1.4, env.player.modDB:More(cfg, "AilmentMagnitude"), 0.0001)
+	end)
+
 	it("caps the use speed of skills with a Minimum Use Time", function()
 		equip("Plated Mace")
 		build.skillsTab:PasteSocketGroup("Leap Slam 20/0  1")

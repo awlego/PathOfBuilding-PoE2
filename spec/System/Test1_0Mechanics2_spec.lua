@@ -74,7 +74,7 @@ describe("1.0 mechanics, second pass", function()
 		assert.is_truthy(env.multipliersUsed["NearbyEnemies"])
 		build.configTab.input.multiplierNearbyEnemies = 3
 		output = rebuild()
-		-- half of the Impale damage is the explosion; two enemies besides the target take it
-		assert.are.near(output.ImpaleDPS * 0.5 * 2, output.ImpaleExplosionSplashDPS, 0.01)
+		-- the Poison eruption is 20% of the stored damage: a sixth of the Impale damage; two enemies besides the target take it
+		assert.are.near(output.ImpaleDPS * 0.2 / 1.2 * 2, output.ImpaleExplosionSplashDPS, 0.01)
 	end)
 end)

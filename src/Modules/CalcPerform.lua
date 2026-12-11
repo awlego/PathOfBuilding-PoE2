@@ -38,15 +38,15 @@ local function getCachedOutputValue(env, activeSkill, ...)
 	return unpack(tempValues)
 end
 
--- Two-button Impale rotation for Maligaro's Extraction (Infiltrator, predicted 1.0). Every other enabled skill that can
+-- Two-button Impale rotation for Maligaro's Extraction (Infiltrator). Every other enabled skill that can
 -- Impale is used whenever it is ready (its own rate, normally its cooldown), and Maligaro's Extraction is Channelled for
 -- the rest of the time, Extracting those Impales. Hits that can Impale cannot remove Impale (1.0), so the Impales a source
 -- skill inflicts only release their stored damage when Extracted here. Works per second rather than per cycle, so sources
 -- with different cooldowns combine. Writes output.ImpaleRotationDPS and its parts; the Blades fired on release are not
 -- included (their damage is unknown).
 -- Skills that Electrify Impales (Electrocution Trap) are used in the rotation too: each use Electrifies the Impales from one
--- use of the Impaling skills, so min(1, Electrifying uses / Impaling uses) of the Impales deal extra Lightning when
--- Extracted. The Electrocute they also inflict is not modelled.
+-- use of the Impaling skills, so min(1, Electrifying uses / Impaling uses) of the Impales add Lightning instead of Physical
+-- and explode for 40% of their stored damage when Extracted. The Electrocute that explosion can inflict is not modelled.
 -- Value of a constant stat on the stat set an active skill is using
 local function activeStatSetConstant(activeSkill, statName)
 	local statSet = activeSkill.activeEffect.statSet
@@ -171,17 +171,17 @@ local function calcMaligaroRotation(env)
 	local extractedFraction = impalesPerSec > 0 and m_min(1, extractCapacity / impalesPerSec) or 0
 	-- Target: Maligaro's Workshop: the Chaos area damage of Extracting Spectral Impales (the explosion, and the Chaos added to
 	-- this Area Extraction's Hits) inflicts Neurotoxin. With the "Average uptime" config its 20% increased Chaos damage
-	-- taken is weighted by uptime on the added Chaos (the explosion is unscalable); "Always" is already in the enemy's mods
+	-- taken is weighted by uptime on the Spectral Impales' Chaos; "Always" is already in the enemy's mods
 	local neurotoxinBonus = 0
 	if env.modDB:Flag(nil, "ImpaleExtractionInflictsNeurotoxin") and spectralExplosionPerSec > 0 then
 		local areaChaos = mainSkill.skillTypes[SkillType.Area] and spectralChaosPerSec or 0
 		calcs.neurotoxin(env, output, breakdown, (spectralExplosionPerSec + areaChaos) * extractedFraction)
 		if (env.configInput.enemyNeurotoxin or "AVERAGE") == "AVERAGE" then
 			local takenInc = env.enemyDB:Sum("INC", nil, "DamageTaken", "ChaosDamageTaken")
-			neurotoxinBonus = spectralChaosPerSec * extractedFraction * data.misc.NeurotoxinChaosDamageTakenInc * output.NeurotoxinUptime / 100 / m_max(100 + takenInc, 1)
+			neurotoxinBonus = (spectralChaosPerSec + spectralExplosionPerSec) * extractedFraction * data.misc.NeurotoxinChaosDamageTakenInc * output.NeurotoxinUptime / 100 / m_max(100 + takenInc, 1)
 		end
 	end
-	-- Electrified Impales: extra Lightning on the share of Impales an Electrifying skill reaches before they are Extracted
+	-- Electrified Impales: the difference Electrifying makes, on the share of Impales an Electrifying skill reaches before they are Extracted
 	local electrifiedFraction = impaleUsesPerSec > 0 and m_min(1, electrifyUsesPerSec / impaleUsesPerSec) or 0
 	local electrifiedBonus = electrifiedPerSec * electrifiedFraction * extractedFraction
 	output.ImpaleRotationElectrifiedDPS = electrifiedBonus
@@ -208,8 +208,8 @@ local function calcMaligaroRotation(env)
 		if neurotoxinBonus > 0 then
 			t_insert(lines, s_format("    + %.1f ^8(Neurotoxin: 20%% increased Chaos damage taken x %.1f%% uptime, on the Spectral Impales' Chaos)", neurotoxinBonus, output.NeurotoxinUptime))
 		end
-		if electrifiedBonus > 0 then
-			t_insert(lines, s_format("    + %.1f ^8(Electrified: %d%% of stored damage as Lightning on %.1f%% of Impales, estimate)", electrifiedBonus, data.misc.ElectrifiedImpaleLightningPercent, electrifiedFraction * 100))
+		if electrifiedBonus ~= 0 then
+			t_insert(lines, s_format("    %s %.1f ^8(Electrified: Lightning instead of Physical and a %d%% explosion, on %.1f%% of Impales)", electrifiedBonus < 0 and "-" or "+", math.abs(electrifiedBonus), data.gameConstants["ElectrifiedImpaleAoEDamagePercentage"] * 100, electrifiedFraction * 100))
 		end
 		t_insert(lines, s_format("+ %.1f ^8(Maligaro's Extraction DPS)", output.TotalDPS or 0))
 		t_insert(lines, s_format("    x %.1f%% ^8(time spent Channelling)", channelFraction * 100))
@@ -3032,7 +3032,7 @@ function calcs.perform(env, skipEHP)
 		end
 		if activeSkill.skillModList:Flag(nil, "ApplyCriticalWeakness") then
 			modDB:NewMod("ApplyCriticalWeakness", "FLAG", true)
-			-- Assassin's Mark (predicted 1.0): "Inflict 10 Critical Weakness with 42% increased Magnitude"
+			-- Assassin's Mark: "Inflict 10 Critical Weakness with 42% increased Magnitude"
 			local magnitude = activeSkill.skillModList:Max(nil, "CriticalWeaknessMagnitude")
 			if magnitude then
 				modDB:NewMod("CriticalWeaknessMagnitude", "MAX", magnitude, activeSkill.activeEffect.grantedEffect.name)

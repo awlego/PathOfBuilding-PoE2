@@ -736,7 +736,7 @@ end
 ---@param env Env
 ---@param actor Actor
 ---@param activeSkill ActiveSkill
--- Neurotoxin (predicted 1.0, from Infiltrator's Target: Maligaro's Workshop): Chaos damage from certain Hits builds 1%
+-- Neurotoxin (from Infiltrator's Target: Maligaro's Workshop): Chaos damage from certain Hits builds 1%
 -- Neurotoxin per 5% of the target's Ailment Threshold dealt. At 100% the target is Immobilised for 5 seconds and takes
 -- 20% increased Chaos damage, then is immune for 12 seconds, so the uptime is 5 / (time to build + 5 + 12). Accumulated
 -- Neurotoxin is lost after 8 seconds without gaining any, which a steady rate of gain never reaches. Writes the
@@ -5863,7 +5863,7 @@ function calcs.offence(env, actor, activeSkill)
 				maxStacks = m_max(maxStacks, 1)
 				globalOutput[ailment .. "StacksMax"] = maxStacks
 			end
-			-- Lethal Venom (Assassin, predicted 1.0): "Cannot inflict non-Necrotic Poison on targets already inflicted with
+			-- Lethal Venom (Assassin): "Cannot inflict non-Necrotic Poison on targets already inflicted with
 			-- non-Necrotic Poison", so a target has one such Poison, and Hits while it lasts inflict none. Inflicting s Poisons per
 			-- Poison duration at random times (a loss system with one place), the target is Poisoned s / (1 + s) of the time,
 			-- and each Poison is one roll, not the strongest of several.
@@ -6539,9 +6539,9 @@ function calcs.offence(env, actor, activeSkill)
 			local impaleStoredDamage = baseStoredDamage * storedExpectedDamageModifier
 			local impaleHitDamageMod = impaleStoredDamage * impaleStacks  -- Source: https://www.reddit.com/r/pathofexile/comments/chgqqt/impale_and_armor_interaction/
 
-			-- Spectral Impales (Infiltrator's Target: Maligaro's Workshop, predicted 1.0) add Chaos damage instead of Physical
-			-- when Extracted, so enemy Chaos Resistance applies in place of Armour and Physical Damage Reduction, and they
-			-- also explode for unscalable Chaos damage equal to 60% of the stored damage
+			-- Spectral Impales (Infiltrator's Target: Maligaro's Workshop) add Chaos damage instead of Physical when Extracted,
+			-- so enemy Chaos Resistance applies in place of Armour and Physical Damage Reduction, and they also explode for
+			-- unscalable Chaos damage equal to 60% of the stored damage
 			local spectral = skillModList:Flag(cfg, "ImpalesAreSpectral")
 			local impaleDamageType = spectral and "Chaos" or "Physical"
 			local enemyArmour = m_max(calcLib.val(enemyDB, "Armour"), 0)
@@ -6565,12 +6565,14 @@ function calcs.offence(env, actor, activeSkill)
 				impaleRemoveFraction = (output.ImpaleChance > 0 and 0 or (1 - critChance)) + (output.ImpaleChanceOnCrit > 0 and 0 or critChance)
 			end
 			local impaleDMGModifier = impaleHitDamageMod * (1 - impaleResist / 100) * impaleChance * impaleTaken * impaleRemoveFraction
-			-- 1.0: removing Impale from a Poisoned target explodes for the stored damage again, not affected by damage modifiers
+			-- Extracting Impale from a Poisoned target makes the Poison erupt for unscalable Physical damage equal to 20% of the
+			-- stored damage, and a Spectral Impale explodes for 60% of it. Unscalable: your damage modifiers do not apply, the
+			-- enemy's mitigation and damage taken modifiers do
 			local impaleExplosionModifier = 0
-			local poisonExplosion = enemyDB:Flag(nil, "Condition:Poisoned") and 1 or 0
-			local spectralExplosion = spectral and data.misc.SpectralImpaleExplosionPercent / 100 or 0
+			local poisonExplosion = enemyDB:Flag(nil, "Condition:Poisoned") and data.gameConstants["PoisonImpaleAoEDamagePercentage"] or 0
+			local spectralExplosion = spectral and data.gameConstants["SpectralImpaleAoEDamagePercentage"] or 0
 			if poisonExplosion + spectralExplosion > 0 then
-				impaleExplosionModifier = impaleHitDamageMod * (1 - impaleResist / 100) * impaleChance * impaleRemoveFraction * (poisonExplosion + spectralExplosion)
+				impaleExplosionModifier = impaleHitDamageMod * (1 - impaleResist / 100) * impaleChance * impaleTaken * impaleRemoveFraction * (poisonExplosion + spectralExplosion)
 				impaleDMGModifier = impaleDMGModifier + impaleExplosionModifier
 				-- the explosion also hits other targets within 1.5 metres: read from the "# of nearby Enemies" config
 				-- (this mod only exists so that config is shown)
@@ -6597,17 +6599,19 @@ function calcs.offence(env, actor, activeSkill)
 				end
 			end
 			local singleBase = impaleStoredDamage * (1 - singleResist / 100) * impaleChance
-			output.ImpalePerStackModifier = singleBase * (impaleTaken + poisonExplosion + spectralExplosion)
+			output.ImpalePerStackModifier = singleBase * impaleTaken * (1 + poisonExplosion + spectralExplosion)
 			-- Chaos released by one Spectral Impale: the Chaos added to the Extracting Hit, and the explosion. Both are
 			-- Chaos damage dealt when Extracting, so they build Neurotoxin (the added Chaos only for an Area Extraction)
 			output.ImpaleSpectralChaosPerStackModifier = spectral and singleBase * impaleTaken or 0
-			output.ImpaleSpectralExplosionPerStackModifier = singleBase * spectralExplosion
-			-- Extra Lightning damage released by one Impale if it is Electrified (Electrocution Trap) before being Extracted: a
-			-- share of the stored damage, against enemy Lightning resistance (used by calcMaligaroRotation)
+			output.ImpaleSpectralExplosionPerStackModifier = singleBase * impaleTaken * spectralExplosion
+			-- Electrified Impales (Electrocution Trap) add unscalable Lightning damage instead of Physical when Extracted and
+			-- explode for unscalable Lightning damage equal to 40% of the stored damage. This is the difference Electrifying
+			-- one Impale makes to what it releases (used by calcMaligaroRotation); the Poison eruption is unchanged
 			local lightningTaken = (1 + enemyDB:Sum("INC", impaleTakenCfg, "DamageTaken", "LightningDamageTaken") / 100)
 				* enemyDB:More(impaleTakenCfg, "DamageTaken", "LightningDamageTaken")
-			output.ImpaleElectrifiedPerStackModifier = impaleStoredDamage * impaleChance * data.misc.ElectrifiedImpaleLightningPercent / 100
-				* (1 - calcResistForType("Lightning", cfg) / 100) * lightningTaken
+			local electrifiedRelease = impaleStoredDamage * impaleChance * (1 - calcResistForType("Lightning", cfg) / 100) * lightningTaken
+				* (1 + data.gameConstants["ElectrifiedImpaleAoEDamagePercentage"])
+			output.ImpaleElectrifiedPerStackModifier = electrifiedRelease - singleBase * impaleTaken * (1 + spectralExplosion)
 
 			if breakdown then
 				breakdown.ImpaleStoredDamage = {}
@@ -6631,9 +6635,9 @@ function calcs.offence(env, actor, activeSkill)
 					t_insert(breakdown.ImpaleModifier, s_format("x %.2f ^8(portion of Hits that can remove Impale; Hits that can Impale cannot)", impaleRemoveFraction))
 				end
 				if impaleExplosionModifier ~= 0 then
-					local explosionLabel = poisonExplosion > 0 and spectralExplosion > 0 and "explosions: Spectral Impale (60%%) and Impale removed from a Poisoned target"
+					local explosionLabel = poisonExplosion > 0 and spectralExplosion > 0 and "explosions: Spectral Impale (60%%) and Poison eruption (20%%)"
 						or spectralExplosion > 0 and "Spectral Impale explosion, unscalable, 60%% of stored damage"
-						or "explosion on removing Impale from a Poisoned target"
+						or "Poison erupts on Extracting from a Poisoned target, unscalable, 20%% of stored damage"
 					t_insert(breakdown.ImpaleModifier, s_format("+ %.3f ^8(" .. explosionLabel .. ")", impaleExplosionModifier))
 				end
 				t_insert(breakdown.ImpaleModifier, s_format("= %.3f ^8(impale damage multiplier)", impaleDMGModifier))
