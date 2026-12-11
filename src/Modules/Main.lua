@@ -115,6 +115,7 @@ function main:Init()
 	self.showFlavourText = true
 	self.showAnimations = true
 	self.showAllItemAffixes = true
+	self.showHiddenTreeNodes = false
 	self.disableScrollControlInteraction = false
 	self.errorReadingSettings = false
 
@@ -716,6 +717,9 @@ function main:LoadSettings(ignoreBuild)
 				if node.attrib.showAllItemAffixes then
 					self.showAllItemAffixes = node.attrib.showAllItemAffixes == "true"
 				end
+				if node.attrib.showHiddenTreeNodes then
+					self.showHiddenTreeNodes = node.attrib.showHiddenTreeNodes == "true"
+				end
 				if node.attrib.disableScrollControlInteraction then
 					self.disableScrollControlInteraction = node.attrib.disableScrollControlInteraction == "true"
 				end
@@ -854,6 +858,7 @@ function main:SaveSettings()
 		showFlavourText = tostring(self.showFlavourText),
 		showAnimations = tostring(self.showAnimations),
 		showAllItemAffixes = tostring(self.showAllItemAffixes),
+		showHiddenTreeNodes = tostring(self.showHiddenTreeNodes or false),
 		disableScrollControlInteraction = tostring(self.disableScrollControlInteraction),
 		dpiScaleOverridePercent = tostring(self.dpiScaleOverridePercent)
 	} })
@@ -939,6 +944,7 @@ function main:OpenOptionsPopup(savedState)
 		showFlavourText = self.showFlavourText,
 		showAnimations = self.showAnimations,
 		showAllItemAffixes = self.showAllItemAffixes,
+		showHiddenTreeNodes = self.showHiddenTreeNodes,
 		disableScrollControlInteraction = self.disableScrollControlInteraction,
 		dpiScaleOverridePercent = self.dpiScaleOverridePercent
 	}
@@ -1114,6 +1120,12 @@ function main:OpenOptionsPopup(savedState)
 	controls.showAllItemAffixes.tooltipText = "Display all item affix slots as a stacked list instead of hiding them in dropdowns."
 
 	nextRow()
+	controls.showHiddenTreeNodes = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 20 }, "^7Show hidden passive tree nodes:", function(state)
+		self.showHiddenTreeNodes = state
+	end)
+	controls.showHiddenTreeNodes.tooltipText = "Always draw the passives the game hides until something unlocks them,\nsuch as the Oracle's extra nodes. They still cannot be allocated without the unlock."
+
+	nextRow()
 	controls.disableScrollControlInteraction = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 20 }, "^7Disable control scroll interaction:", function(state)
 		self.disableScrollControlInteraction = state
 	end)
@@ -1234,6 +1246,7 @@ function main:OpenOptionsPopup(savedState)
 	controls.showFlavourText.state = self.showFlavourText
 	controls.showAnimations.state = self.showAnimations
 	controls.showAllItemAffixes.state = self.showAllItemAffixes
+	controls.showHiddenTreeNodes.state = self.showHiddenTreeNodes
 	controls.disableScrollControlInteraction.state = self.disableScrollControlInteraction
 
 	-- Adjust height in case of two-column layout
@@ -1296,6 +1309,7 @@ function main:OpenOptionsPopup(savedState)
 		self.showFlavourText = savedState.showFlavourText
 		self.showAnimations = savedState.showAnimations
 		self.showAllItemAffixes = savedState.showAllItemAffixes
+		self.showHiddenTreeNodes = savedState.showHiddenTreeNodes
 		self.disableScrollControlInteraction = savedState.disableScrollControlInteraction
 		self.dpiScaleOverridePercent = savedState.dpiScaleOverridePercent
 		SetDPIScaleOverridePercent(self.dpiScaleOverridePercent)

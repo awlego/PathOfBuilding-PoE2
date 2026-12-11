@@ -1693,7 +1693,15 @@ function calcs.offence(env, actor, activeSkill)
 			skillModList:NewMod("Damage", "MORE", 100, "Far Shot", bor(ModFlag.Attack, ModFlag.Projectile), { type = "DistanceRamp", ramp = {{10, -0.2}, {25, 0}, {70, 0.6}} })
 		end
 		if skillModList:Flag(skillCfg, "NoAdditionalProjectiles") then
-			output.ProjectileCount = 1
+			-- The skill's own projectile count is not a modifier and still applies (Tornado Shot's Tornado fires 3)
+			local ownCount = 0
+			local ownSource = activeSkill.activeEffect.grantedEffect.modSource
+			for _, value in ipairs(skillModList:Tabulate("BASE", skillCfg, "ProjectileCount")) do
+				if value.mod.source == ownSource or value.mod.source == "Base" then
+					ownCount = ownCount + value.value
+				end
+			end
+			output.ProjectileCount = m_max(ownCount, 1)
 		else
 			local projBase = skillModList:Sum("BASE", skillCfg, "ProjectileCount") + 2 * skillModList:Sum("BASE", skillCfg, "TwoAdditionalProjectilesChance") / 100 + skillModList:Sum("BASE", skillCfg, "SurpassingProjectileChance") / 100
 			local projMore = calcLib.mod(skillModList, skillCfg, "ProjectileCount")

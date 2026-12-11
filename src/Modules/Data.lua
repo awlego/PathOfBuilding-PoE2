@@ -1319,6 +1319,16 @@ function data.getItemBaseDistinction(base, others)
 	end
 end
 
+-- 1.0 splits Shields into the Tower Shield, Crest Shield, Targe and Buckler item classes. All of them still count as
+-- Shields, so type stays "Shield" and the class is only a label. The classes follow the defence types of the bases
+-- (checked against ItemClass of every shield base in the 1.0 client)
+local shieldClassBySubType = { ["Armour"] = "Tower Shield", ["Armour/Energy Shield"] = "Crest Shield", ["Armour/Evasion"] = "Targe", ["Evasion"] = "Buckler" }
+for _, base in pairs(data.itemBases) do
+	if base.type == "Shield" then
+		base.itemClass = shieldClassBySubType[base.subType]
+	end
+end
+
 -- Build lists of item bases, separated by type
 data.itemBaseLists = { }
 for name, list in pairs(data.itemBasesByName) do

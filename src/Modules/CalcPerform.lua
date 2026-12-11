@@ -1278,6 +1278,21 @@ function calcs.actionSpeedMod(actor)
     else
         actionSpeedSum = modDB:Sum("INC", nil, "ActionSpeed")
         tempChainsSum =  modDB:Sum("INC", nil, "TemporalChainsActionSpeed")
+        -- "Slowing Potency of Debuffs on You" scales the slowing part. Chill's slow is already scaled where it is applied
+        local slowPotency = m_max(calcLib.mod(modDB, nil, "SlowEffectOnSelf"), 0)
+        if slowPotency ~= 1 then
+            local positive, chill = 0, 0
+            for _, value in ipairs(modDB:Tabulate("INC", nil, "ActionSpeed")) do
+                if value.value > 0 then
+                    positive = positive + value.value
+                elseif value.mod.source == "Chill" or value.mod.source == "Chill Stacks" then
+                    chill = chill + value.value
+                end
+            end
+            local tempPositive = modDB:SumPositiveValues("INC", nil, "TemporalChainsActionSpeed")
+            actionSpeedSum = positive + chill + (actionSpeedSum - positive - chill) * slowPotency
+            tempChainsSum = tempPositive + (tempChainsSum - tempPositive) * slowPotency
+        end
     end
 
     local actionSpeedMod = 1 + (m_max(-data.misc.TemporalChainsEffectCap, tempChainsSum) + actionSpeedSum) / 100
@@ -2232,7 +2247,7 @@ function calcs.perform(env, skipEHP)
 
 	local effectInc = modDB:Sum("INC", {actor = "player"}, "CharmEffect")
 	local effectIncMagic = modDB:Sum("INC", {actor = "player"}, "MagicCharmEffect")
-	local charmLimit = m_min(modDB:Override(nil, "CharmLimit") or modDB:Sum("BASE", nil, "CharmLimit"), 3)
+	local charmLimit = m_min(modDB:Override(nil, "CharmLimit") or modDB:Sum("BASE", nil, "CharmLimit"), 6) -- 1.0: up to 6 Charm Slots (was 3)
 
 	-- charm breakdown
 	if breakdown then

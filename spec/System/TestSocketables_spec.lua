@@ -10,8 +10,12 @@ describe("TestSocketables", function()
 		local modRunes = LoadModule("../src/Data/ModRunes")
 		local names = { }
 		local baseType, specificType = item:GetSocketedAugmentTypes()
+		-- no longer obtainable in 1.0, so only offered on items that already have them
+		local unobtainable = { ["Lesser Vision Rune"] = true, ["Vision Rune"] = true, ["Greater Vision Rune"] = true, ["Perfect Vision Rune"] = true, ["Legacy of Kingsguard"] = true }
 		for name, rune in pairs(modRunes) do
-			if rune[baseType] or rune[specificType] then
+			if unobtainable[name] then
+				-- skip
+			elseif rune[baseType] or rune[specificType] then
 				names[name] = true
 			else
 				for soulCoreType in pairs(item.socketedSoulCoreTypes) do

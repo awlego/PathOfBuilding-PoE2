@@ -29,7 +29,7 @@ local socketDropList = {
 	{ label = colorCodes.SCION.."S", color = "W" }
 }
 
-local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Ring 3","Belt", "Charm 1", "Charm 2", "Charm 3", "Flask 1", "Flask 2", "Arm 1", "Arm 2", "Leg 1", "Leg 2" }
+local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Ring 3","Belt", "Charm 1", "Charm 2", "Charm 3", "Charm 4", "Charm 5", "Charm 6", "Flask 1", "Flask 2", "Arm 1", "Arm 2", "Leg 1", "Leg 2" }
 
 local characterRuneSlotList = {
 	{ "Helmet Rune #1", "helmet", "Helmet Rune 1" },
@@ -40,6 +40,9 @@ local characterRuneSlotList = {
 }
 
 local runeModLines
+-- Runes the 1.0 patch notes took out of the game: "Vision Runes can no longer be obtained" and Legacy of Kingsguard is
+-- disabled. The client still carries them, so they are only offered on an item that already has one
+local unobtainableRunes = { ["Lesser Vision Rune"] = true, ["Vision Rune"] = true, ["Greater Vision Rune"] = true, ["Perfect Vision Rune"] = true, ["Legacy of Kingsguard"] = true }
 
 local catalystQualityFormat = {
 	"^x7F7F7FQuality (Life Modifiers): "..colorCodes.MAGIC.."+%d%% (augmented)",
@@ -245,6 +248,13 @@ function ItemsTabClass:ItemsTab(build)
 		elseif slotName == "Ring 3" then
 			slot.shown = function()
 				return self.build.calcsTab.mainEnv.modDB:Flag(nil, "AdditionalRingSlot")
+			end
+		elseif slotName:match("^Charm [4-6]$") then
+			-- 1.0 raised the maximum Charm Slots to 6; show the extra slots once the belt grants them (or they hold a charm)
+			local charmIndex = tonumber(slotName:match("%d"))
+			slot.shown = function()
+				local itemSetSlot = self.activeItemSet[slotName]
+				return (itemSetSlot and itemSetSlot.selItemId ~= 0) or self.build.calcsTab.mainEnv.modDB:Sum("BASE", nil, "CharmLimit") >= charmIndex
 			end
 		end
 		if slotName == "Weapon 1" or slotName == "Weapon 2" or slotName == "Helmet" or slotName == "Gloves" or slotName == "Body Armour" or slotName == "Boots" or slotName == "Belt" or slotName == "Ring 1" or slotName == "Ring 2" or slotName == "Ring 3" then
@@ -2304,10 +2314,17 @@ function ItemsTabClass:GetValidRunesForItem(item)
 	local soulCoreTypes = item.socketedSoulCoreTypes
 	local uniqueItem = item.rarity == "UNIQUE" or item.rarity == "RELIC"
 	local jewellery = item.type == "Ring" or item.type == "Amulet" or item.type == "Belt"
+	local socketed = { }
+	for _, name in ipairs(item.runes or { }) do
+		socketed[name] = true
+	end
 	for _, rune in ipairs(runeModLines) do
-		if rune.slot == "None" then
+		if unobtainableRunes[rune.name] and not socketed[rune.name] then
+			-- no longer obtainable; kept for items that have it
+		elseif rune.slot == "None" then
 			t_insert(runes, rune)
-		elseif (rune.slot == baseType or rune.slot == specificType or (rune.type == "SoulCore" and soulCoreTypes[rune.slot])) and (not socketedItemType or rune.type == socketedItemType) and (not uniqueItem or rune.canSocketInUniqueItems) and (not jewellery or rune.canSocketInJewellery) then
+		elseif (rune.slot == baseType or rune.slot == specificType or (rune.type == "SoulCore" and soulCoreTypes[rune.slot])) and (not socketedItemType or rune.type == socketedItemType) and (not uniqueItem or rune.canSocketInUniqueItems) and (not jewellery or rune.canSocketInJewellery)
+			and not (uniqueItem and item.title and rune.name == "Legacy of " .. item.title) then -- a Legacy rune cannot go back into its own unique
 			local addedRune = addedRunes[rune.name]
 			if not addedRune then
 				addedRune = copyTable(rune, true)
@@ -3992,7 +4009,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 	end
 
 	-- Combine base type with origin if available
-	local typeStr = base.weapon and self.build.data.weaponTypeInfo[base.type].label or base.type
+	local typeStr = base.weapon and self.build.data.weaponTypeInfo[base.type].label or base.itemClass or base.type
 	if itemOrigin then
 		typeStr = itemOrigin .. " " .. typeStr
 		if itemOrigin == "Vaal" then
