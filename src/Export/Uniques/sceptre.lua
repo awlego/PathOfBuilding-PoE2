@@ -46,6 +46,8 @@ UniqueBaseLifeRegenToAllies1
 Guiding Palm of the Eye
 Shrine Sceptre
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
 Base Implicits: false
 Implicits: 1
 Grants Skill: Level (1-20) Purity of Ice
@@ -55,10 +57,13 @@ UniqueBaseLifeRegenToAllies1
 UniqueIntelligence42
 UniqueLightRadius9
 UniqueColdShrine1
+{variant:2}UniqueLocalIncreasedSpiritPercent10
 ]],[[
 Guiding Palm of the Heart
 Shrine Sceptre
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
 Base Implicits: false
 Implicits: 1
 Grants Skill: Level (1-20) Purity of Fire
@@ -68,10 +73,13 @@ UniqueBaseLifeRegenToAllies1
 UniqueStrength43
 UniqueLightRadius9
 UniqueFireShrine1
+{variant:2}UniqueLocalIncreasedSpiritPercent10
 ]],[[
 Guiding Palm of the Mind
 Shrine Sceptre
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
 Base Implicits: false
 Implicits: 1
 Grants Skill: Level (1-20) Purity of Lightning
@@ -81,10 +89,13 @@ UniqueBaseLifeRegenToAllies1
 UniqueDexterity44
 UniqueLightRadius9
 UniqueLightningShrine1
+{variant:2}UniqueLocalIncreasedSpiritPercent10
 ]],[[
 Palm of the Dreamer
 Shrine Sceptre
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
 Base Implicits: false
 Implicits: 1
 Grants Skill: Level (1-20) Impurity
@@ -94,10 +105,13 @@ UniqueLightRadius20
 SkillEffectDurationUnique__4
 UniqueDamageGainedAsChaos1
 UniqueChaosShrine1
+{variant:2}UniqueLocalIncreasedSpiritPercent9
 ]],[[
 Sacred Flame
 Shrine Sceptre
 Source: Drops from unique{Arbiter of Ash} in normal{The Burning Monolith}
+Variant: Pre 1.0.0
+Variant: Current
 Base Implicits: false
 Implicits: 1
 Grants Skill: Level (1-20) Purity of Fire
@@ -105,6 +119,7 @@ UniqueDamageGainedAsFire1
 UniqueNearbyAlliesDamageAsFire1
 UniqueNearbyAlliesPercentLifeRegeneration1
 UniqueEnemiesInPresenceLowestResistance1
+{variant:2}UniqueLocalIncreasedSpiritPercent10
 ]],[[
 Sylvan's Effigy
 Stoic Sceptre

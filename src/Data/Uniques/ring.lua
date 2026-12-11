@@ -370,15 +370,18 @@ Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence
 Venopuncture
 Iron Ring
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
 Requires Level 36
 Implicits: 1
 {tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
 {tags:physical,attack}Adds (5-7) to (9-13) Physical Damage to Attacks
 {tags:attribute}+(20-30) to Strength
-(10-20)% chance to inflict Bleeding
+{variant:1}(10-20)% chance to inflict Bleeding
 {tags:physical,attack}(15-25)% increased Magnitude of Bleeding you inflict
 {tags:cold}All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you
 {tags:cold}All Damage from Hits against Bleeding targets Contributes to Chill Magnitude
+{variant:2}Bleeding Enemies you Kill with Hits Shatter
 ]],[[
 Ventor's Gamble
 Gold Ring

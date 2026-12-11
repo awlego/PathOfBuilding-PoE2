@@ -1271,15 +1271,29 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				local rangedLine = itemLib.applyRange(line, 1, catalystScalar, modLine.corruptedRange)
 				local modList, extra = modLib.parseMod(rangedLine)
 				if (not modList or extra) and self.rawLines[l+1] then
-					-- Try to combine it with the next line
-					local nextLine = self.rawLines[l+1]:gsub("%b{}", ""):gsub(" ?%(%l+%)","")
-					local combLine = line.." "..nextLine
-					rangedLine = itemLib.applyRange(combLine, 1, catalystScalar, modLine.corruptedRange)
-					modList, extra = modLib.parseMod(rangedLine, true)
-					if modList and not extra then
-						line = line.."\n"..nextLine
-						l = l + 1
-					else
+					-- Try to combine it with the next line, then with the next two lines ("Alternating every 5 seconds:" and its two effects)
+					local combLine, combText = line, line
+					local firstRangedLine
+					for count = 1, 2 do
+						local nextRawLine = self.rawLines[l + count]
+						if not nextRawLine then
+							break
+						end
+						local nextLine = nextRawLine:gsub("%b{}", ""):gsub(" ?%(%l+%)","")
+						combLine = combLine.." "..nextLine
+						combText = combText.."\n"..nextLine
+						rangedLine = itemLib.applyRange(combLine, 1, catalystScalar, modLine.corruptedRange)
+						firstRangedLine = firstRangedLine or rangedLine
+						modList, extra = modLib.parseMod(rangedLine, true)
+						if modList and not extra then
+							line = combText
+							l = l + count
+							firstRangedLine = nil
+							break
+						end
+					end
+					if firstRangedLine then
+						rangedLine = firstRangedLine
 						modList, extra = modLib.parseMod(rangedLine)
 					end
 				end

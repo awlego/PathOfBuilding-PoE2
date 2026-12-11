@@ -40,10 +40,14 @@ UniqueChanceToNotConsumeCorpse1
 ]],[[
 Lifesprig
 Attuned Wand
+Variant: Pre 1.0.0
+Variant: Current
 UniqueIncreasedMana1
 UniqueGlobalSpellGemsLevel1
 UniqueIncreasedCastSpeed1
-UniqueLeechLifeOnSpellCast1
+{variant:1}UniqueLeechLifeOnSpellCast1
+{variant:2}UniqueLifeRegenOnSpellCast1
+{variant:2}UniqueOvergrowPlantAfterSpendingMana1
 ]],[[
 Liminal Coil
 Twisted Wand

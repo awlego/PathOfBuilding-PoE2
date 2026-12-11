@@ -64,23 +64,29 @@ Share Charges with Allies in your Presence
 Empire's Grasp
 Titan Mitts
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
 (150-200)% increased Armour
 +(20-30) to Strength
 Gain (30-50) Life per enemy killed
-(10-20)% increased Global Physical Damage
+{variant:1}(10-20)% increased Global Physical Damage
 Knockback direction is reversed
+{variant:2}Inflict Sundered Armour on Knocking back enemies with
+{variant:2}Fully Broken Armour
 ]],[[
 Treefingers
 Riveted Mitts
 Variant: Pre 0.1.1
 Variant: Pre 0.4.0
+Variant: Pre 1.0.0
 Variant: Current
 (30-60)% increased Armour
 {variant:1}Adds (3-5) to (6-8) Physical Damage to Attacks
-{variant:2,3}Adds (6-10) to (12-16) Physical Damage to Attacks
-{variant:2,3}5% reduced Attack Speed
-{variant:3}+(15-20) to Strength
-{variant:2,3}(20-30)% increased Stun Buildup
+{variant:2,3,4}Adds (6-10) to (12-16) Physical Damage to Attacks
+{variant:2,3,4}5% reduced Attack Speed
+{variant:3,4}+(15-20) to Strength
+{variant:2,3,4}(20-30)% increased Stun Buildup
+{variant:4}Ignore Strength Requirements of main hand Weapon
 Giant's Blood
 ]],
 -- Gloves: Evasion
@@ -110,11 +116,16 @@ Raven-Touched
 ]],[[
 Idle Hands
 Sectioned Bracers
+Variant: Pre 1.0.0
+Variant: Current
+Implicits: 1
+{variant:2}Grants Skill: Level (1-20) Idle Hands
 (40-60)% increased Evasion Rating
 +(60-100) to Accuracy Rating
 +(15-25) to Intelligence
-25% increased Attack Speed while on Full Mana
+{variant:1}25% increased Attack Speed while on Full Mana
 You count as on Full Mana while at 90% of maximum Mana or above
+{variant:2}12% increased Skill Speed while on Full Mana
 ]],[[
 Maligaro's Virtuosity
 Fine Bracers
@@ -156,14 +167,17 @@ Targets can be affected by +1 of your Poisons at the same time
 Candlemaker
 Sombre Gloves
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Candlemaker's Incinerate
 (50-80)% increased Energy Shield
-{variant:2}(30-50)% increased Fire Damage
-{variant:2}(10-20)% reduced Cold Damage
+{variant:2,3}(30-50)% increased Fire Damage
+{variant:2,3}(10-20)% reduced Cold Damage
 {variant:1}+(15-30)% to Fire Resistance
-{variant:2}+(20-40)% to Fire Resistance
+{variant:2,3}+(20-40)% to Fire Resistance
 {variant:1}-(30-15)% to Cold Resistance
-{variant:2}-(20-10)% to Cold Resistance
+{variant:2,3}-(20-10)% to Cold Resistance
 Flammability Magnitude is doubled
 ]],[[
 Demon Stitcher
@@ -176,11 +190,13 @@ Sacrifice (5-15)% of maximum Life to gain that much Energy Shield when you Cast 
 Doedre's Tenure
 Stitched Gloves
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
-{variant:2}+(20-30) to maximum Energy Shield
+{variant:2,3}+(20-30) to maximum Energy Shield
 100% increased Spell Damage
-(15-25)% reduced Cast Speed
+{variant:1,2}(15-25)% reduced Cast Speed
 +(10-15) to Intelligence
+{variant:3}Spells have +0.1 seconds to Total Cast Time
 ]],[[
 Essentia Sanguis
 Furtive Wraps
@@ -210,12 +226,16 @@ Your Hits can Penetrate Elemental Resistances down to a minimum of -50%
 Nightscale
 Pauascale Gloves
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
+Implicits: 1
+{variant:2}Grants Skill: Level (1-20) Siren's Scales
 (60-100)% increased Energy Shield
 (30-40)% increased Critical Hit Chance
 +(10-20) to Intelligence
 +(20-30)% to Cold Resistance
 100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently
-Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently
+{variant:1}Cannot Regenerate Mana if you haven't dealt a Critical Hit Recently
 ]],[[
 Painter's Servant
 Torn Gloves
@@ -235,10 +255,17 @@ Variant: Current
 [[
 Aerisvane's Wings
 Burnished Gauntlets
+Variant: Pre 1.0.0
+Variant: Current
 (80-120)% increased Armour and Evasion
 (8-14)% increased Attack Speed
-+(20-30) to Intelligence
-Decimating Strike
+{variant:1}+(20-30) to Intelligence
+{variant:2}Gain Deflection Rating equal to 100% of Missing Armour
+{variant:2}(80-100)% increased Armour Break Duration
+{variant:2}Break your Armour equal to 1% of Physical Damage you deal with Hits
+{variant:1}Decimating Strike
+{variant:2}You have Divine Strikes while your Armour is Fully Broken
+{variant:2}Hits against you Break Armour equal to (40-60)% of Physical Damage
 ]],[[
 Aurseize
 Layered Gauntlets
@@ -259,11 +286,13 @@ No Inherent loss of Rage
 Deathblow
 Doubled Gauntlets
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 (100-150)% increased Armour and Evasion
-{variant:2}(5-10)% increased Attack Speed
+{variant:2,3}(5-10)% increased Attack Speed
 Gain (20-30) Life per enemy killed
 Gain (20-30) Mana per enemy killed
+{variant:3}Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies
 Culling Strike
 ]],[[
 Jarngreipr
@@ -291,12 +320,17 @@ League: Dawn of the Hunt
 Blueflame Bracers
 Goldcast Cuffs
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Frostflame
 {variant:2}+20 to maximum Energy Shield
+{variant:3}(120-160)% increased Armour and Energy Shield
 100% of Fire Damage Converted to Cold Damage
 +(10-20) to Intelligence
 +(20-30)% to Fire Resistance
 +(20-30)% to Cold Resistance
+{variant:3}Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes
 ]],[[
 Gravebind
 Rope Cuffs
@@ -356,12 +390,15 @@ Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
 Adds 1 to 10 Lightning Damage to Attacks per 20 Intelligence
 ]],[[
 Killjoy
-Linen Wraps
+{variant:1,2}Linen Wraps
+{variant:3}Buckled Wraps
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 (70-100)% increased Evasion and Energy Shield
 +(60-90) to maximum Life
-{variant:2}(20-30)% increased Critical Damage Bonus
+{variant:2,3}(20-30)% increased Critical Damage Bonus
+{variant:3}Gain (25-35) Life per enemy killed
 Flasks do not recover Life
 On-Kill Effects happen twice
 ]],[[

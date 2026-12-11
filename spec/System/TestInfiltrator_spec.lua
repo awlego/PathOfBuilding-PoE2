@@ -97,11 +97,12 @@ describe("TestInfiltrator", function()
 	it("parses every line except the mechanics PoB has no model for", function()
 		local textOnly = {
 			["Trigger Dart Traps when one of your Hazards detonate"] = true,
-			["20% of Damage from Hits is taken from your nearest Shade's Life before you"] = true,
-			["Shades have 20% increased maximum Life"] = true,
 		}
 		-- what a Detonator detonates is the "Detonated by a Detonator?" config
 		local noEffect = {
+			-- Shades are only modelled as Echoes of your Ambushes
+			["20% of Damage from Hits is taken from your nearest Shade's Life before you"] = true,
+			["Shades have 20% increased maximum Life"] = true,
 			["Non-Persistent Area Fire Skills are Detonators"] = true,
 			-- the flavour line that heads each Target option
 			["You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging:"] = true,

@@ -80,12 +80,15 @@ UniqueTakeNoExtraDamageFromCriticalStrikes1
 Edyrn's Tusks
 Iron Cuirass
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent19
 {variant:1}UniqueGlobalChanceToBleed1[10,10]
 {variant:2}UniqueGlobalChanceToBleed1
-UniqueSlowPotency1
+{variant:1,2}UniqueSlowPotency1
 UniqueAttackerTakesDamage3
+{variant:3}UniqueCannotBeStunnedWhileSprinting1
+{variant:3}UniqueSpiritOfTheBoar1
 ]],[[
 Geofri's Sanctuary
 Revered Vestments
@@ -138,14 +141,17 @@ UniqueLifeGainedOnEnduranceChargeConsumed1
 Titanrot Cataphract
 Maraketh Cuirass
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 {variant:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent12[200,300]
-{variant:2}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent12
+{variant:2,3}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent12
 {variant:1}UniquePercentageStrength2[10,20]
-{variant:2}UniquePercentageStrength2
+{variant:2,3}UniquePercentageStrength2
 UniquePercentageDexterity2
 UniquePercentageIntelligence2
 UniqueNoLifeRegeneration1
+{variant:3}UniqueGrantsStoneWard1
+{variant:3}UniqueCannotBeLightStunned2
 ]],[[
 Wandering Reliquary
 Steel Plate
@@ -162,13 +168,15 @@ UniquePhysicalDamagePreventedRecoup1
 Ashrend
 Pathfinder Coat
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 UniqueIncreasedLife16
-{variant:2}UniqueStrength31
+{variant:2,3}UniqueStrength31
 {variant:1}UniqueFireResist8[20,30]
-{variant:2}UniqueFireResist8
+{variant:2,3}UniqueFireResist8
 UniqueCannotBeIgnited1
 UniquePhysicalAttackDamageTaken1
+{variant:3}UniqueGrantsSkillFlameOaksworn1
 ]],[[
 The Auspex
 Exquisite Vest
@@ -185,31 +193,43 @@ Briskwrap
 Rhoahide Coat
 Variant: Pre 0.1.1
 Variant: Pre 0.3.0
+Variant: Pre 1.0.0
 Variant: Current
-{variant:2,3}UniqueLocalIncreasedEvasionRatingPercent22
-UniqueFlaskLifeRecoveryRate2
-UniqueFlaskManaRecoveryRate1
+{variant:2,3,4}UniqueLocalIncreasedEvasionRatingPercent22
+{variant:1,2,3}UniqueFlaskLifeRecoveryRate2
+{variant:1,2,3}UniqueFlaskManaRecoveryRate1
 UniqueDexterity11
 UniqueColdResist10
-{variant:3}UniqueEvasionAppliesToDeflection1
+{variant:3,4}UniqueEvasionAppliesToDeflection1
+{variant:4}UniqueConsumeNearbyCorpse1
+{variant:4}UniqueFrenzyChargeOnCorpseConsume1
+{variant:4}UniqueLifeFlaskChargeOnCorpseConsume1
+{variant:4}UniqueManaFlaskChargeOnCorpseConsume1
 ]],[[
 Bristleboar
 Leather Vest
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 {variant:1}UniqueLocalIncreasedEvasionRatingPercent5[40,80]
-{variant:2}UniqueLocalIncreasedEvasionRatingPercent5
+{variant:2,3}UniqueLocalIncreasedEvasionRatingPercent5
 UniqueIncreasedLife4
 {variant:2}UniqueLifeRegeneration15
 {variant:1}UniqueGainRageWhenHit1[3,3]
-{variant:2}UniqueGainRageWhenHit1
+{variant:2,3}UniqueGainRageWhenHit1
 UniqueGainRageWhenCrit1
+{variant:3}UniqueLifeRegenPerRage1
+{variant:3}UniqueMaximumRage2
 ]],[[
 Dustbloom
 Studded Vest
+Variant: Pre 1.0.0
+Variant: Current
 UniqueLocalIncreasedEvasionRatingPercent9
 UniqueColdResist11
 UniqueFragileRegrowth1
+{variant:2}UniqueLifeandManaRegenerationRate1
+{variant:2}UniqueRecoupSpeed1
 ]],[[
 Foxshade
 Quilted Vest
@@ -239,14 +259,16 @@ Quatl's Molt
 Serpentscale Coat
 Variant: Pre 0.1.1
 Variant: Pre 0.3.0
+Variant: Pre 1.0.0
 Variant: Current
-{variant:2,3}UniqueLocalIncreasedEvasionRatingPercent23
+{variant:2,3,4}UniqueLocalIncreasedEvasionRatingPercent23
 {variant:1}UniqueIncreasedLife1[30,50]
-{variant:2,3}UniqueIncreasedLife1
+{variant:2,3,4}UniqueIncreasedLife1
 UniqueChaosResist8
 UniqueLifeRegeneration1
 UniqueCannotBePoisoned1
-{variant:3}UniqueEvasionAppliesToDeflection2
+{variant:3,4}UniqueEvasionAppliesToDeflection2
+{variant:4}UniqueGrantsSerpentBearer1
 ]],[[
 Queen of the Forest
 Smuggler Coat
@@ -440,12 +462,14 @@ UniqueChanceToAvoidDeath1
 Belly of the Beast
 Explorer Armour
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 UniqueLocalIncreasedArmourAndEvasion16
 UniqueIncreasedLife31
 UniqueStunThreshold11
 UniqueInstantLifeFlaskRecovery1
-{variant:2}UniqueAttackerTakesDamage6
+{variant:2,3}UniqueAttackerTakesDamage6
+{variant:3}UniqueLifeFlasksOvercapLife2
 ]],[[
 Coat of Red
 Chain Mail
@@ -468,27 +492,37 @@ UniqueEnemiesInPresenceNoElementalResist1
 ]],[[
 Doryani's Prototype
 Scale Mail
+Variant: Pre 1.0.0
+Variant: Current
 UniqueLocalIncreasedArmourAndEvasion13
 UniqueIncreasedLife29
 UniqueArmourAppliesToLightningDamage1
 UniqueNearbyEnemyLightningResistanceEqual1
 UniqueLightningResistNoReduction1
+{variant:2}UniqueLightningResist30
 ]],[[
 The Fallen Formation
 Lamellar Mail
 Source: No longer obtainable
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
 UniqueLocalIncreasedArmourAndEvasion29
 UniqueStrength20
 UniqueDexterity37
 UniqueLifeRegeneration19
+{variant:2}UniqueEnduringLegacySkill1
+{variant:2}UniqueIncreasedSpirit16
+{variant:2}UniqueFallenFormationArmourAndEvasionAura1
 ]],[[
 Irongrasp
-Vagabond Armour
+{variant:1,2}Vagabond Armour
+{variant:3}Knight Armour
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 UniqueLocalIncreasedArmourAndEvasion9
-{variant:2}UniqueStrength32
+{variant:2,3}UniqueStrength32
 UniqueStunThreshold9
 UniqueIronGrip1
 UniqueIronWill1
@@ -535,12 +569,18 @@ Variant: Current
 UniqueEnemiesInPresenceIntimidate1
 ]],[[
 Pragmatism
-Explorer Armour
+{variant:1}Explorer Armour
+{variant:2}Maji Platemail
 Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
+Variant: Pre 1.0.0
+Variant: Current
 UniqueLocalIncreasedArmourAndEvasion22
 UniqueAllResistances15
 UniqueChaosResist19
-UniqueCharmsNoCharges1
+{variant:1}UniqueCharmsNoCharges1
+{variant:2}UniqueGlobalAdditionalCharm2
+{variant:2}UniqueCannotUseCharms1
+{variant:2}UniqueWildwoodEmpowerment1
 ]],[[
 The Sunken Vessel
 Knight Armour
@@ -611,10 +651,15 @@ UniqueFireResist9
 ]],[[
 Icetomb
 Mail Vestments
+Variant: Pre 1.0.0
+Variant: Current
 UniqueStrength10
 UniqueIntelligence9
 UniqueColdResist7
-UniqueFreezeDamageMaximumMana1
+{variant:1}UniqueFreezeDamageMaximumMana1
+{variant:2}UniqueArcticTombSkill1
+{variant:2}UniqueLocalIncreasedArmourAndEnergyShield31
+{variant:2}UniqueIncreasedMana55
 ]],[[
 The Mutable Star
 Cleric Vestments
@@ -662,12 +707,13 @@ UniqueRunicBindingOnSpellHit1
 ]],[[
 Voll's Protector
 {variant:1}Ironclad Vestments
-{variant:2}Plated Vestments
+{variant:2,3}Plated Vestments
 Variant: Pre 0.1.1
 Variant: Pre 0.4.0
 Variant: Current
 {variant:1}UniqueLocalIncreasedArmourAndEnergyShield9[100,150]
 {variant:2}UniqueLocalIncreasedArmourAndEnergyShield9
+{variant:3}UniqueLocalIncreasedArmourAndEnergyShield33
 UniqueMaximumManaIncrease4
 {variant:2,3}UniqueChaosResist24
 UniquePowerChargeOnCritChance1
@@ -686,10 +732,14 @@ UniqueGainManaAsExtraArmour1
 [[
 Apron of Emiran
 Hermit Garb
+Variant: Pre 1.0.0
+Variant: Current
 UniqueLocalIncreasedEvasionAndEnergyShield6
 UniqueDexterity12
 UniqueReducedBleedDuration1
 UniqueBleedsAlwaysAggravated1
+{variant:2}UniqueGrantsGuillotineDrop1
+{variant:2}UniqueIncreasedLife63
 ]],[[
 Cospri's Will
 Assassin Garb
@@ -704,12 +754,14 @@ UniqueWitherNeverExpires1
 The Dancing Mirage
 Wayfarer Jacket
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 {variant:1}UniqueLocalIncreasedEvasionAndEnergyShield3[60,100]
-{variant:2}UniqueLocalIncreasedEvasionAndEnergyShield3
+{variant:2,3}UniqueLocalIncreasedEvasionAndEnergyShield3
 UniqueLightningResist3
 UniqueReducedDamageIfNotHitRecently1
 UniqueIncreasedEvasionIfHitRecently1
+{variant:3}UniqueGrantsSkillDancingMirages1
 ]],[[
 Forgotten Warden
 Primal Markings
@@ -724,23 +776,30 @@ UniqueDamageFromDeflectedHitsTakenFromCompanion1
 Gloomform
 Waxed Jacket
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 UniqueLocalIncreasedEvasionRatingPercent4
 UniqueDexterity7
-{variant:2}UniqueFireResist29
+{variant:2,3}UniqueFireResist29
 UniqueLightRadius2
-UniqueSmokeCloudWhenStationary1
+{variant:1,2}UniqueSmokeCloudWhenStationary1
+{variant:3}UniqueGrantsShadowIllusion1
+{variant:3}UniqueBlindEnemiesInPresence2
+{variant:3}UniqueDoubleEvasionWhileSprinting1
 ]],[[
 Redflare Conduit
 Anchorite Garb
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 UniqueIncreasedMana16
 {variant:1}UniqueLightningResist12[20,30]
-{variant:2}UniqueLightningResist12
+{variant:2,3}UniqueLightningResist12
 UniquePowerChargeOnHit1
 UniqueLosePowerChargesOnMaxCharges1
 UniqueShockOnMaxPowerCharges1
+{variant:3}UniqueLocalIncreasedEvasionAndEnergyShield21
+{variant:3}UniqueMaximumPowerCharges2
 ]],[[
 Sierran Inheritance
 Marabout Garb
@@ -756,14 +815,24 @@ UniqueColdResist27
 UniqueReverseChill1
 ]],[[
 Zerphi's Serape
-Scalper's Jacket
+{variant:1}Scalper's Jacket
+{variant:2}Reckoner Jacket
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
+Base Implicits: false
+Implicits: 1
+{variant:2}BodyArmourImplictTailwindOnStealth1
 UniqueLocalIncreasedEvasionAndEnergyShield9
-UniqueIncreasedMana21
-UniqueReducedLocalAttributeRequirements3
-UniqueLifeRegenerationRate2
-UniqueManaRegeneration31
+{variant:1}UniqueIncreasedMana21
+{variant:1}UniqueReducedLocalAttributeRequirements3
+{variant:1}UniqueLifeRegenerationRate2
+{variant:1}UniqueManaRegeneration31
 UniqueHasSoulEater1
+{variant:2}UniqueLifeLossPercentWhileSoulEater1
+{variant:2}UniqueLifeRegenOverflowLife1
+{variant:2}UniqueZerphisSerapeFinalLifeRegen1
+{variant:2}UniqueLifeRegenRatePerSoulEater1
 ]],
 -- Body: Armour/Evasion/Energy Shield
 [[
@@ -855,11 +924,14 @@ Sockets: J J J J J J
 [[
 The Wanderer
 Leather Vest
+Variant: Pre 1.0.0
+Variant: Current
 UniqueAilmentThreshold3
 UniqueExperienceIncrease2
 UniqueExperiencePerLevel1
 UniqueNoMovementPenaltyFromArmor1
 UniqueNoItemRarity1
+{variant:2}UniqueWayfarer1
 ]],[[
 The Leviathan
 Chieftain Cuirass

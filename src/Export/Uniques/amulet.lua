@@ -35,13 +35,15 @@ Carnage Heart
 Amber Amulet
 Variant: Pre 0.4.0
 Variant: Pre 0.5.0
+Variant: Pre 1.0.0
 Variant: Current
 UniqueMaximumLifeIncrease3
 UniqueAllAttributes4
 UniqueAllResistances6
 {variant:1}UniqueLifeLeechAmount1[100,100]
 {variant:2,3}UniqueLifeLeechAmount1
-{variant:3}IncreasedDamageWhileLeechingUnique__3
+{variant:3,4}IncreasedDamageWhileLeechingUnique__3
+{variant:4}UniqueLifeLeech3
 ]],[[
 Choir of the Storm
 Jade Amulet
@@ -70,12 +72,16 @@ UniqueManaRegeneration13
 The Everlasting Gaze
 Azure Amulet
 Variant: Pre 0.2.0
+Variant: Pre 1.0.0
 Variant: Current
 {variant:1}UniqueIncreasedMana32[50,50]
-{variant:2}UniqueIncreasedMana32
+{variant:2,3}UniqueIncreasedMana32
 UniqueManaRegeneration22
 {variant:1}UniqueGainManaAsExtraEnergyShield1[20,30]
-{variant:2}UniqueGainManaAsExtraEnergyShield1
+{variant:2,3}UniqueGainManaAsExtraEnergyShield1
+{variant:3}UniqueGrantsBlessingOfLunaris1
+{variant:3}UniqueLifeRegeneration25
+{variant:3}UniqueZealotsOath2
 ]],[[
 Eventide Petals
 Veridical Chain
@@ -117,10 +123,13 @@ UniquePresenceRadius1
 Hinekora's Sight
 Stellar Amulet
 League: Rise of the Abyssal
-ForesightUnique__1
+Variant: Pre 1.0.0
+Variant: Current
+{variant:1}ForesightUnique__1
 UniqueIncreasedAccuracy13
 UniqueIncreasedEvasionRating5
 BlindImmunityUnique__1
+{variant:2}InevitableAttackCriticalHitsUnique__1
 ]],[[
 Idol of Uldurn
 Crimson Amulet
@@ -134,11 +143,14 @@ UniqueBaseLimit1
 ]],[[
 Igniferis
 Crimson Amulet
+Variant: Pre 1.0.0
+Variant: Current
 UniqueFireResist23
 UniqueManaRegeneration24
 UniqueLightRadius14
 UniqueLifeRegenerationNotApplied1
 UniqueRecoverLifeBasedOnRegen1
+{variant:2}UniqueGrantsWarmthSkill1
 ]],[[
 Immaculate Adherence
 Solar Amulet
@@ -152,20 +164,26 @@ UniqueSkillAndLifeCostsConvertedToDivinity1
 ]],[[
 Ligurium Talisman
 Lapis Amulet
+Variant: Pre 1.0.0
+Variant: Current
 UniqueIncreasedEnergyShield3
 UniqueIncreasedSpirit6
 UniqueIntelligence30
 UniqueEnergyShieldRegenerationFromLife1
+{variant:2}UniqueGrantsSkillLiguriumSelfSacrifice1
 ]],[[
 The Pandemonius
 Lapis Amulet
 Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
 Variant: Pre 0.4.0
+Variant: Pre 1.0.0
 Variant: Current
 {variant:1}UniqueColdResist21[20,30]
-{variant:2}UniqueColdResist21
+{variant:2,3}UniqueColdResist21
 UniqueColdResistancePenetration1
 UniqueOnHitBlindChilledEnemies1
+{variant:3}UniqueGrantsHeartOfIce1
+{variant:3}UniqueFrozenInvertRes1
 ]],[[
 Revered Resin
 Amber Amulet
@@ -175,10 +193,13 @@ UniqueLifeFlaskChargeGeneration2
 ]],[[
 Rondel of Fragility
 Lunar Amulet
+Variant: Pre 1.0.0
+Variant: Current
 UniqueIncreasedSkillSpeed4
 UniqueCriticalStrikeChance10
 UniqueAllResistances11
 UniqueAllDamage2
+{variant:2}UniqueGrantsEmpoweredMedallion1
 ]],[[
 Serpent's Egg
 Gold Amulet
@@ -190,16 +211,24 @@ UniqueAdditionalChargeGeneration1
 Stone of Lazhwar
 Lapis Amulet
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
 UniqueIncreasedMana3
 UniqueIncreasedCastSpeed3
-UniqueBlockPercentWithFocus1
+{variant:1}UniqueBlockPercentWithFocus1
+{variant:2}UniqueDomhanAberration5
+{variant:2}UniqueBlockPerMaximumMana1
+{variant:2}UniqueManaPercentOnBlock1
 ]],[[
 Surefooted Sigil
 Jade Amulet
+Variant: Pre 1.0.0
+Variant: Current
 UniqueIncreasedLife36
 UniqueDexterity28
 UniqueDodgeRollDistance1
 UniqueEvasionRatingDodgeRoll1
+{variant:2}UniqueGainAgilityOnLanding1
 ]],[[
 Strugglescream
 Stellar Amulet
@@ -223,14 +252,17 @@ Xoph's Blood
 Amber Amulet
 Variant: Pre 0.3.0
 Variant: Pre 0.4.0
+Variant: Pre 1.0.0
 Variant: Current
 Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
 UniqueMaximumLifeIncrease7
 {variant:1,2}UniqueFireResist25[30,40]
-{variant:3}UniqueFireResist25
+{variant:3,4}UniqueFireResist25
 {variant:1}UniqueEnemiesInPresenceFireExposure1[1,1]
 {variant:2}UniqueEnemiesInPresenceFireExposure1[-10,-10]
-{variant:3}UniqueEnemiesInPresenceFireExposure1
+{variant:3,4}UniqueEnemiesInPresenceFireExposure1
+{variant:4}UniqueAllDamageTakenAsFire1
+{variant:4}UniqueAvatarOfFire1
 ]],[[
 Yoke of Suffering
 Bloodstone Amulet

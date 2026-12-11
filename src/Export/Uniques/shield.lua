@@ -49,8 +49,9 @@ UniqueDoubleAccuracyRating1
 {variant:2,3}UniquePoisonOnBlock1
 ]],[[
 Nightfall
-Fortress Tower Shield
+Glacial Fortress
 League: Runes of Aldur
+UniqueSoaringMidnightSkill1
 UniqueStrengthRequirements5
 UniqueLocalBlockChance15
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent31
@@ -61,14 +62,16 @@ UniqueLightningDamageTakenAsCold1
 Redblade Banner
 Heraldric Tower Shield
 Variant: Pre 0.3.0
+Variant: Pre 1.0.0
 Variant: Current
 League: Dawn of the Hunt
 {variant:1}UniqueLocalBlockChance14[20,30]
-{variant:2}UniqueLocalBlockChance14
+{variant:2,3}UniqueLocalBlockChance14
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent27
 UniqueStrength34
 UniqueStunThreshold18
 UniqueEnemiesInPresenceMonsterPowerDoubled1
+{variant:3}UniqueShieldRedbladeFerocity1
 ]],[[
 The Surrender
 {variant:1}Stone Tower Shield
@@ -128,13 +131,15 @@ UniqueStunThreshold8
 Bloodbarrier
 Iron Buckler
 Variant: Pre 0.3.0
+Variant: Pre 1.0.0
 Variant: Current
 League: Dawn of the Hunt
 {variant:1}UniqueLocalBlockChance11[20,30]
-{variant:2}UniqueLocalBlockChance11
+{variant:2,3}UniqueLocalBlockChance11
 UniqueChaosResist31
 UniqueLifeRegeneration21
 UniqueApplyCorruptedBloodOnBlock1
+{variant:3}UniqueParryDealsPercentOfCorruptedBloodDamage1
 ]],[[
 Calgyra's Arc
 Ornate Buckler
@@ -309,14 +314,16 @@ UniqueLocalIncreasedArmourAndEnergyShield16
 Oaksworn
 Variant: Pre 0.2.0
 Variant: Pre 0.3.0
+Variant: Pre 1.0.0
 Variant: Current
 Sigil Crest Shield
 {variant:1,2}UniqueLocalBlockChance5[40,60]
-{variant:3}UniqueLocalBlockChance5
+{variant:3,4}UniqueLocalBlockChance5
 UniqueLocalIncreasedArmourAndEnergyShield10
 {variant:1}UniqueIncreasedSpirit2
 UniqueChaosResist10
-{variant:2,3}UniqueLifeRegenerationRate1
+{variant:2,3,4}UniqueLifeRegenerationRate1
+{variant:4}UniqueGrantsSkillFlameOaksworn1
 ]],[[
 Prism Guardian
 Sectarian Crest Shield

@@ -84,11 +84,14 @@ Take no Extra Damage from Critical Hits
 Edyrn's Tusks
 Iron Cuirass
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 (120-160)% increased Armour
 {variant:1}10% chance to inflict Bleeding
 {variant:2}50% chance to inflict Bleeding
-50% reduced Slowing Potency of Debuffs on You
+{variant:1,2}50% reduced Slowing Potency of Debuffs on You
+{variant:3}Cannot be Heavy Stunned while Sprinting
+{variant:3}Possessed by Spirit Of The Boar
 (15-20) to (25-30) Physical Thorns damage
 ]],[[
 Geofri's Sanctuary
@@ -146,14 +149,18 @@ Recover 5% of maximum Life for each Endurance Charge consumed
 Titanrot Cataphract
 Maraketh Cuirass
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Stone Ward
 {variant:1}(200-300)% increased Armour
-{variant:2}(400-500)% increased Armour
+{variant:2,3}(400-500)% increased Armour
 {variant:1}(10-20)% increased Strength
-{variant:2}(15-30)% increased Strength
+{variant:2,3}(15-30)% increased Strength
 10% reduced Dexterity
 10% reduced Intelligence
 You have no Life Regeneration
+{variant:3}Cannot be Light Stunned
 ]],[[
 Wandering Reliquary
 Steel Plate
@@ -170,11 +177,14 @@ Variant: Current
 Ashrend
 Pathfinder Coat
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Oaksworn Flame
 +(40-60) to maximum Life
-{variant:2}+(10-20) to Strength
+{variant:2,3}+(10-20) to Strength
 {variant:1}+(20-30)% to Fire Resistance
-{variant:2}+(30-40)% to Fire Resistance
+{variant:2,3}+(30-40)% to Fire Resistance
 Cannot be Ignited
 -10 Physical Damage taken from Attack Hits
 ]],[[
@@ -195,32 +205,44 @@ Briskwrap
 Rhoahide Coat
 Variant: Pre 0.1.1
 Variant: Pre 0.3.0
+Variant: Pre 1.0.0
 Variant: Current
-{variant:2,3}(60-100)% increased Evasion Rating
-(40-60)% increased Flask Life Recovery rate
-(40-60)% increased Flask Mana Recovery rate
+{variant:2,3,4}(60-100)% increased Evasion Rating
+{variant:1,2,3}(40-60)% increased Flask Life Recovery rate
+{variant:1,2,3}(40-60)% increased Flask Mana Recovery rate
 +(20-30) to Dexterity
 +(20-30)% to Cold Resistance
-{variant:3}Gain Deflection Rating equal to (20-30)% of Evasion Rating
+{variant:3,4}Gain Deflection Rating equal to (20-30)% of Evasion Rating
+{variant:4}Consume a Corpse in your Presence every 3 seconds
+{variant:4}25% chance to gain a Frenzy Charge when you Consume a Corpse
+{variant:4}Gain (1-3) Life Flask Charges when you Consume a Corpse
+{variant:4}Gain (1-3) Mana Flask Charges when you Consume a Corpse
 ]],[[
 Bristleboar
 Leather Vest
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 {variant:1}(40-80)% increased Evasion Rating
-{variant:2}50% reduced Evasion Rating
+{variant:2,3}50% reduced Evasion Rating
 +(40-60) to maximum Life
 {variant:2}(3-5) Life Regeneration per second
+{variant:3}Every Rage also grants 1 Life Regeneration per second
 {variant:1}Gain 3 Rage when Hit by an Enemy
-{variant:2}Gain 5 Rage when Hit by an Enemy
+{variant:2,3}Gain 5 Rage when Hit by an Enemy
 Gain 30 Rage when Critically Hit by an Enemy
+{variant:3}+(15-20) to Maximum Rage
 ]],[[
 Dustbloom
 Studded Vest
+Variant: Pre 1.0.0
+Variant: Current
 (100-150)% increased Evasion Rating
 +(20-30)% to Cold Resistance
 Maximum 10 Fragile Regrowth
 Gain 1 Fragile Regrowth each second
+{variant:2}(10-50)% increased Life and Mana Regeneration Rate
+{variant:2}(10-50)% increased speed of Recoup Effects
 ]],[[
 Foxshade
 Quilted Vest
@@ -252,12 +274,15 @@ Quatl's Molt
 Serpentscale Coat
 Variant: Pre 0.1.1
 Variant: Pre 0.3.0
+Variant: Pre 1.0.0
 Variant: Current
-{variant:2,3}(60-80)% increased Evasion Rating
+Implicits: 1
+{variant:4}Grants Skill: Level (1-20) Serpent Bearer
+{variant:2,3,4}(60-80)% increased Evasion Rating
 {variant:1}+(30-50) to maximum Life
-{variant:2,3}+(60-80) to maximum Life
+{variant:2,3,4}+(60-80) to maximum Life
 +(17-31)% to Chaos Resistance
-{variant:3}Gain Deflection Rating equal to (40-60)% of Evasion Rating
+{variant:3,4}Gain Deflection Rating equal to (40-60)% of Evasion Rating
 (10-20) Life Regeneration per second
 Cannot be Poisoned
 ]],[[
@@ -466,12 +491,14 @@ Variant: Current
 Belly of the Beast
 Explorer Armour
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 (100-150)% increased Armour and Evasion
 +(100-150) to maximum Life
 +(100-150) to Stun Threshold
+{variant:3}Life Recovery from Flasks can Overflow Maximum Life
 Life Recovery from Flasks is instant
-{variant:2}(25-30) to (35-40) Physical Thorns damage
+{variant:2,3}(25-30) to (35-40) Physical Thorns damage
 ]],[[
 Coat of Red
 Chain Mail
@@ -496,8 +523,11 @@ Enemies in your Presence have no Elemental Resistances
 ]],[[
 Doryani's Prototype
 Scale Mail
+Variant: Pre 1.0.0
+Variant: Current
 (50-100)% increased Armour and Evasion
 +(60-80) to maximum Life
+{variant:2}-(40-20)% to Lightning Resistance
 +100% of Armour also applies to Lightning Damage
 Enemies in your Presence have Lightning Resistance equal to yours
 Lightning Resistance does not affect Lightning damage taken
@@ -506,19 +536,27 @@ The Fallen Formation
 Lamellar Mail
 Source: No longer obtainable
 League: Dawn of the Hunt
-Implicits: 1
+Variant: Pre 1.0.0
+Variant: Current
+Implicits: 2
+{variant:2}Grants Skill: Level (1-20) Enduring Legacy
 (15-20)% increased Cooldown Recovery Rate
 (90-125)% increased Armour and Evasion
+{variant:2}+60 to Spirit
 +(20-30) to Strength
 +(20-30) to Dexterity
 (8-12) Life Regeneration per second
+{variant:2}Allies in your Presence gain (15-25)% of the total Armour on your equipped Armour Items
+{variant:2}Allies in your Presence gain (15-25)% of the total Evasion on your equipped Armour Items
 ]],[[
 Irongrasp
-Vagabond Armour
+{variant:1,2}Vagabond Armour
+{variant:3}Knight Armour
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 (100-150)% increased Armour and Evasion
-{variant:2}+100 to Strength
+{variant:2,3}+100 to Strength
 +(100-150) to Stun Threshold
 Iron Grip
 Iron Will
@@ -566,13 +604,18 @@ Variant: Current
 Enemies in your Presence are Intimidated
 ]],[[
 Pragmatism
-Explorer Armour
+{variant:1}Explorer Armour
+{variant:2}Maji Platemail
 Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
-Requires Level 52
+Variant: Pre 1.0.0
+Variant: Current
 (200-260)% increased Armour and Evasion
 +(10-20)% to all Elemental Resistances
 +17% to Chaos Resistance
-Charms use no Charges
+{variant:2}+(1-3) Charm Slot
+{variant:2}Charms cannot be Used
+{variant:1}Charms use no Charges
+{variant:2}Grants Wildwood Empowerment Bonuses based on your Charms
 ]],[[
 The Sunken Vessel
 Knight Armour
@@ -649,10 +692,16 @@ Implicits: 1
 ]],[[
 Icetomb
 Mail Vestments
+Variant: Pre 1.0.0
+Variant: Current
+Implicits: 1
+{variant:2}Grants Skill: Level (1-20) Arctic Tomb
+{variant:2}(120-160)% increased Armour and Energy Shield
+{variant:2}+(60-100) to maximum Mana
 +(20-30) to Strength
 +(20-30) to Intelligence
 +75% to Cold Resistance
-Gain Cold Thorns Damage equal to (10-18)% of your maximum Mana
+{variant:1}Gain Cold Thorns Damage equal to (10-18)% of your maximum Mana
 ]],[[
 The Mutable Star
 Cleric Vestments
@@ -705,12 +754,13 @@ Lose all Runic Bindings when you Shapeshift to gain that much Unbound Potential
 ]],[[
 Voll's Protector
 {variant:1}Ironclad Vestments
-{variant:2}Plated Vestments
+{variant:2,3}Plated Vestments
 Variant: Pre 0.1.1
 Variant: Pre 0.4.0
 Variant: Current
 {variant:1}(100-150)% increased Armour and Energy Shield
 {variant:2}(150-200)% increased Armour and Energy Shield
+{variant:3}(150-200)% increased Armour and Energy Shield
 25% reduced maximum Mana
 {variant:2,3}+(13-17)% to Chaos Resistance
 25% chance to gain a Power Charge on Critical Hit
@@ -730,7 +780,12 @@ Gain (30-50)% of Maximum Mana as Armour
 [[
 Apron of Emiran
 Hermit Garb
+Variant: Pre 1.0.0
+Variant: Current
+Implicits: 1
+{variant:2}Grants Skill: Level (1-20) Guillotine
 (100-150)% increased Evasion and Energy Shield
+{variant:2}+(50-60) to maximum Life
 +(10-20) to Dexterity
 (40-60)% reduced Duration of Bleeding on You
 Bleeding you inflict is Aggravated
@@ -749,9 +804,12 @@ Withered you inflict has infinite Duration
 The Dancing Mirage
 Wayfarer Jacket
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Dancing Mirages
 {variant:1}(60-100)% increased Evasion and Energy Shield
-{variant:2}(150-200)% increased Evasion and Energy Shield
+{variant:2,3}(150-200)% increased Evasion and Energy Shield
 +(20-30)% to Lightning Resistance
 20% less Damage taken if you have not been Hit Recently
 100% increased Evasion Rating if you have been Hit Recently
@@ -770,20 +828,28 @@ Companions have (30-50)% increased maximum Life
 Gloomform
 Waxed Jacket
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Shadow Illusion
 (100-150)% increased Evasion and Energy Shield
 +(10-20) to Dexterity
-{variant:2}+(10-20)% to Fire Resistance
+{variant:2,3}+(10-20)% to Fire Resistance
 20% reduced Light Radius
-You have a Smoke Cloud around you while stationary
+{variant:3}Evasion Rating is doubled while Sprinting
+{variant:3}Enemies in your Presence are Blinded
+{variant:1,2}You have a Smoke Cloud around you while stationary
 ]],[[
 Redflare Conduit
 Anchorite Garb
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
+{variant:3}(80-100)% increased Evasion and Energy Shield
 +(50-70) to maximum Mana
 {variant:1}+(20-30)% to Lightning Resistance
-{variant:2}+(20-30)% to Lightning Resistance
+{variant:2,3}+(20-30)% to Lightning Resistance
+{variant:3}+3 to Maximum Power Charges
 20% chance to gain a Power Charge on Hit
 Lose all Power Charges on reaching maximum Power Charges
 Shocks you when you reach maximum Power Charges
@@ -802,13 +868,22 @@ Variant: Current
 The Effect of Chill on you is reversed
 ]],[[
 Zerphi's Serape
-Scalper's Jacket
+{variant:1}Scalper's Jacket
+{variant:2}Reckoner Jacket
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
+Implicits: 1
+{variant:2}Gain 1 Tailwind when you enter Stealth
 (210-270)% increased Evasion and Energy Shield
-+(40-60) to maximum Mana
-50% increased Attribute Requirements
-(-30-30)% reduced Life Regeneration rate
-(-30-30)% reduced Mana Regeneration Rate
+{variant:1}+(40-60) to maximum Mana
+{variant:1}50% increased Attribute Requirements
+{variant:1}(-30-30)% reduced Life Regeneration rate
+{variant:1}(-30-30)% reduced Mana Regeneration Rate
+{variant:2}Lose 1% of maximum Life per second while you have a Soul
+{variant:2}Life Regeneration can Overflow Maximum Life
+{variant:2}(0-50)% less Life Regeneration Rate
+{variant:2}(2-4)% increased Life Regeneration rate per Soul
 Soul Eater
 ]],
 -- Body: Armour/Evasion/Energy Shield
@@ -901,11 +976,14 @@ Sockets: J J J J J J
 [[
 The Wanderer
 Leather Vest
+Variant: Pre 1.0.0
+Variant: Current
 +(100-150) to Ailment Threshold
 20% increased Experience gain
 1% reduced Experience gained per 5 Player levels
 Ignore all Movement Penalties from Armour
 You cannot increase the Rarity of Items found
+{variant:2}Wayfarer
 ]],[[
 The Leviathan
 Chieftain Cuirass

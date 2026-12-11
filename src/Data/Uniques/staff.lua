@@ -194,14 +194,17 @@ Implicits: 1
 The Sentry
 Gothic Quarterstaff
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
-{variant:2}No Physical Damage
+{variant:2,3}No Physical Damage
 {variant:1}Adds (8-12) to (16-20) Fire Damage
-{variant:2}Adds (25-32) to (40-50) Fire Damage
+{variant:2,3}Adds (25-32) to (40-50) Fire Damage
 {variant:2}+(30-50) to Accuracy Rating
 +(20-30)% to Fire Resistance
 100% increased Flammability Magnitude
 30% increased Light Radius
+{variant:3}Ignites you inflict deal Damage 10% faster per Ignite you
+{variant:3}have inflicted Recently, up to a maximum of 200%
 ]],[[
 The Unborn Lich
 Ravenous Staff

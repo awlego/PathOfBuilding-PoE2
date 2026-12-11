@@ -62,24 +62,29 @@ UniqueShareChargesWithAllies1
 Empire's Grasp
 Titan Mitts
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent30
 UniqueStrength41
 UniqueLifeGainedFromEnemyDeath11
-UniqueIncreasedPhysicalDamagePercent1
+{variant:1}UniqueIncreasedPhysicalDamagePercent1
 UniqueEnemyKnockbackDirectionReversed1
+{variant:2}UniqueSunderOnKnockback1
 ]],[[
 Treefingers
 Riveted Mitts
 Variant: Pre 0.1.1
 Variant: Pre 0.4.0
+Variant: Pre 1.0.0
 Variant: Current
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent5
 {variant:1}UniqueAddedPhysicalDamage4[3,5][6,8]
-{variant:2,3}UniqueAddedPhysicalDamage4
-{variant:2,3}UniqueIncreasedAttackSpeed7
-{variant:3}UniqueStrength47
-{variant:2,3}UniqueStunDamageIncrease2
+{variant:2,3,4}UniqueAddedPhysicalDamage4
+{variant:2,3,4}UniqueIncreasedAttackSpeed7
+{variant:3,4}UniqueStrength47
+{variant:2,3,4}UniqueStunDamageIncrease2
 UniqueGiantsBlood1
+{variant:4}UniqueIgnoreRequirementsOfMainHandWeapon1
 ]],
 -- Gloves: Evasion
 [[
@@ -106,11 +111,15 @@ UniqueCanBeInstilled
 ]],[[
 Idle Hands
 Sectioned Bracers
+Variant: Pre 1.0.0
+Variant: Current
 UniqueLocalIncreasedEvasionRatingPercent7
 UniqueIncreasedAccuracy4
 UniqueIntelligence19
-UniqueIncreasedAttackSpeedFullMana1
+{variant:1}UniqueIncreasedAttackSpeedFullMana1
 UniqueFullManaThreshold1
+{variant:2}UniqueGrantsIdleHands1
+{variant:2}UniqueIncreasedSkillSpeedFullMana1
 ]],[[
 Maligaro's Virtuosity
 Fine Bracers
@@ -152,15 +161,17 @@ UniquePoisonStackCount1
 Candlemaker
 Sombre Gloves
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 UniqueLocalIncreasedEnergyShieldPercent2
-{variant:2}UniqueFireDamagePercent2
-{variant:2}UniqueColdDamagePercent2
+{variant:2,3}UniqueFireDamagePercent2
+{variant:2,3}UniqueColdDamagePercent2
 {variant:1}UniqueFireResist2[15,30]
-{variant:2}UniqueFireResist2
+{variant:2,3}UniqueFireResist2
 {variant:1}UniqueColdResist1[-30,-15]
-{variant:2}UniqueColdResist1
+{variant:2,3}UniqueColdResist1
 UniqueDoubleIgniteChance1
+{variant:3}UniqueGrantsCandlemakersIncinerate1
 ]],[[
 Demon Stitcher
 Intricate Gloves
@@ -172,11 +183,13 @@ UniqueSacrificeLifeToGainEnergyShield1
 Doedre's Tenure
 Stitched Gloves
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
-{variant:2}UniqueLocalIncreasedEnergyShield10
+{variant:2,3}UniqueLocalIncreasedEnergyShield10
 UniqueSpellDamage1
-UniqueIncreasedCastSpeed6
+{variant:1,2}UniqueIncreasedCastSpeed6
 UniqueIntelligence18
+{variant:3}UniqueTotalCastTime1
 ]],[[
 Essentia Sanguis
 Furtive Wraps
@@ -206,12 +219,15 @@ UniqueElementalPenetrationBelowZero1
 Nightscale
 Pauascale Gloves
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
 UniqueLocalIncreasedEnergyShieldPercent20
 UniqueCriticalStrikeChance14
 UniqueIntelligence10
 UniqueColdResist30
 UniqueManaRegenerationRateIfCritRecently1
-UniqueNoManaRegenIfNotCritRecently1
+{variant:1}UniqueNoManaRegenIfNotCritRecently1
+{variant:2}UniqueGrantsSirensScalesSkill1
 ]],[[
 Painter's Servant
 Torn Gloves
@@ -231,10 +247,17 @@ UniqueElementalDamageConvertToLightning1
 [[
 Aerisvane's Wings
 Burnished Gauntlets
+Variant: Pre 1.0.0
+Variant: Current
 UniqueLocalIncreasedArmourAndEvasion15
 UniqueIncreasedAttackSpeed4
-UniqueIntelligence22
-UniqueDecimatingStrike1
+{variant:1}UniqueIntelligence22
+{variant:1}UniqueDecimatingStrike1
+{variant:2}UniqueGainDeflectionFromMissingArmour1
+{variant:2}UniqueArmourBreakDuration1
+{variant:2}UniqueBreakOwnArmourFromPhysicalDamageDealt1
+{variant:2}UniqueDivineStrikesWhileArmourFullyBroken1
+{variant:2}UniqueHitsAgainstYouBreakArmourFromPhysicalDamage1
 ]],[[
 Aurseize
 Layered Gauntlets
@@ -255,12 +278,14 @@ UniqueNonherentRageLoss1
 Deathblow
 Doubled Gauntlets
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 UniqueLocalIncreasedArmourAndEvasion7
-{variant:2}UniqueIncreasedAttackSpeed8
+{variant:2,3}UniqueIncreasedAttackSpeed8
 UniqueLifeGainedFromEnemyDeath4
 UniqueManaGainedFromEnemyDeath5
 UniqueCullingStrike1
+{variant:3}UniqueReapersTouchOnKill1
 ]],[[
 Jarngreipr
 Ringmail Gauntlets
@@ -287,12 +312,16 @@ UniqueFireDamageConvertToLightning1
 Blueflame Bracers
 Goldcast Cuffs
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 {variant:2}UniqueLocalIncreasedEnergyShield11
 UniqueIntelligence12
 UniqueFireResist7
 UniqueColdResist9
 UniqueFireDamageConvertToCold1
+{variant:3}UniqueGrantsFrostflame1
+{variant:3}UniqueLocalIncreasedArmourAndEnergyShield31
+{variant:3}UniqueColdDamageIgnites1
 ]],[[
 Gravebind
 Rope Cuffs
@@ -348,14 +377,17 @@ UniqueIntelligence31
 UniqueLightningDamageToAttacksPerIntelligence1
 ]],[[
 Killjoy
-Linen Wraps
+{variant:1,2}Linen Wraps
+{variant:3}Buckled Wraps
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 UniqueLocalIncreasedEvasionAndEnergyShield2
 UniqueIncreasedLife6
-{variant:2}UniqueCriticalMultiplier3
+{variant:2,3}UniqueCriticalMultiplier3
 UniqueLifeFlaskNoRecovery1
 UniqueDoubleOnKillEffects1
+{variant:3}UniqueLifeGainedFromEnemyDeath12
 ]],[[
 Plaguefinger
 Gauze Wraps

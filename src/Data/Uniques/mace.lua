@@ -68,14 +68,20 @@ Grants Skill: Level (1-20) Thundergod's Wrath
 {variant:2}+(2-4) to Level of all Lightning Skills
 ]],[[
 Nebuloch
-Brigand Mace
+{variant:1}Brigand Mace
+{variant:2}Execratus Hammer
 League: Dawn of the Hunt
-Implicits: 1
-Breaks (15-25) Armour on Hit
+Variant: Pre 1.0.0
+Variant: Current
+Implicits: 2
+{variant:1}Breaks (15-25) Armour on Hit
+{variant:2}Gain 1 Reckoning when Hit by an Enemy
 Adds (39-48) to (69-79) Physical Damage
 +(20-30)% to Critical Damage Bonus
 Adds (25-36) to (44-55) Chaos damage
-Damaging Attacks which do not already consume Endurance Charges consume an Endurance Charges if able to Critically Hit
+{variant:2}(40-75)% increased Critical Hit Chance
+{variant:1}Damaging Attacks which do not already consume Endurance Charges consume an Endurance Charges if able to Critically Hit
+{variant:2}Damaging Attacks which do not already consume Endurance Charges consume an Endurance Charges if able to Gain 150% of damage as Chaos damage
 Take 100 Chaos damage per second per Endurance Charge
 ]],[[
 Olrovasara
@@ -259,11 +265,16 @@ Skills which Empower an Attack have (10-20)% chance to not count that Attack
 Tidebreaker
 Pointed Maul
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
+Implicits: 1
+{variant:2}Grants Skill: Level (1-20) Anchor Drop
 (140-180)% increased Physical Damage
 +(2-3) to Level of all Melee Skills
 +(20-30) to Intelligence
 Causes (150-200)% increased Stun Buildup
 All Damage from Hits with this Weapon Contributes to Chill Magnitude
+{variant:2}Trigger Anchor Drop Skill when you Heavy Stun Rare and Unique Enemies
 ]],[[
 Twisted Empyrean
 Aberrant Sledge

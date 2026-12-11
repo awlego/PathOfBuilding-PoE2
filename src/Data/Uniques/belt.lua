@@ -30,15 +30,24 @@ Mana Flasks used while on Low Mana apply Recovery Instantly
 Byrnabas
 Wide Belt
 Variant: Pre 0.1.1
-Variant: Current
-Implicits: 2
+Variant: Pre 1.0.0
+Variant: Lightning
+Variant: Cold
+Implicits: 4
+{variant:3}Grants Skill: Level (1-20) Storm Caster
+{variant:4}Grants Skill: Level (1-20) Storm Caster
 Has (1-3) Charm Slot
 (20-30)% increased Flask Charges gained
 +(40-60) to maximum Mana
+{variant:4}+(30-40)% to Cold Resistance
 {variant:1}+(20-30)% to Lightning Resistance
 {variant:2}+(30-40)% to Lightning Resistance
+{variant:3}+(30-40)% to Lightning Resistance
 (7-12) Life Regeneration per second
-Cannot be Shocked
+{variant:4}Cannot be Chilled
+{variant:1,2}Cannot be Shocked
+{variant:3}Cannot be Shocked
+{variant:3,4}Storm Skills have +1 to Limit
 ]],[[
 Cat O' Nine Tails
 Utility Belt
@@ -54,13 +63,18 @@ Gain Physical Thorns damage equal to 8% - 12% of maximum Life
 ]],[[
 Coward's Legacy
 Mail Belt
+Variant: Pre 1.0.0
+Variant: Current
 Implicits: 2
 (10-15)% reduced Flask Charges used
 Has (1-3) Charm Slot
+{variant:2}5% increased Movement Speed
 -(20-10) to Strength
 +(20-30) to Dexterity
 (30-40)% increased Life and Mana Recovery from Flasks
-You are considered on Low Life while at 75% of maximum Life or below instead
+{variant:1}You are considered on Low Life while at 75% of maximum Life or below instead
+{variant:2}You are Cursed with Despair
+{variant:2}You count as on Low Life
 ]],[[
 Darkness Enthroned
 Fine Belt
@@ -152,16 +166,19 @@ Has (1-3) Charm Slot
 Keelhaul
 Linen Belt
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
-Implicits: 2
+Implicits: 3
+{variant:3}Grants Skill: Level (1-20) Geyser
 Has (1-3) Charm Slot
 (30-40)% increased Mana Recovery from Flasks
 50% reduced Flask Life Recovery rate
 50% reduced Flask Mana Recovery rate
 {variant:1}Life Flasks gain (0-0.25) charges per Second
-{variant:2}Life Flasks gain (1-2) charges per Second
+{variant:2,3}Life Flasks gain (1-2) charges per Second
 {variant:1}Mana Flasks gain (0-0.25) charges per Second
-{variant:2}Mana Flasks gain (1-2) charges per Second
+{variant:2,3}Mana Flasks gain (1-2) charges per Second
+{variant:3}Trigger Geyser Skill when you use a Flask
 ]],[[
 Mageblood
 Utility Belt
@@ -209,6 +226,9 @@ All Mage's Legacies have (25-50)% increased effect per duplicate Mage's Legacy y
 ]],[[
 Meginord's Girdle
 Rawhide Belt
+Variant: Pre 1.0.0
+Variant: Current
+Requires Level 40
 Implicits: 2
 Has (1-3) Charm Slot
 (30-40)% increased Life Recovery from Flasks
@@ -216,15 +236,23 @@ Has (1-3) Charm Slot
 +(30-45)% to Cold Resistance
 50% increased Flask Charges used
 100% increased Flask Charges gained
+{variant:2}Gain (5-30) Rage when any Life Flask effect ends if you have at least 200 Strength
+{variant:2}Skills which require Glory generate 10 Glory every
+{variant:2}second if you have used a Life Flask Recently
 ]],[[
 Midnight Braid
-Rawhide Belt
-Implicits: 2
+{variant:1}Rawhide Belt
+{variant:2}Linen Belt
+Variant: Pre 1.0.0
+Variant: Current
+Implicits: 3
 Has (1-3) Charm Slot
-(30-40)% increased Life Recovery from Flasks
+{variant:1}(30-40)% increased Life Recovery from Flasks
+{variant:2}(30-40)% increased Mana Recovery from Flasks
 +(30-50) to maximum Mana
 +(10-15)% to all Elemental Resistances
 50% of Damage taken Recouped as Mana
+{variant:2}Gain Arcane Surge when you use a Mana Flask
 ]],[[
 Ryslatha's Coil
 Ornate Belt
@@ -259,16 +287,21 @@ Excess Life Recovery from Leech is applied to Energy Shield
 Umbilicus Immortalis
 Linen Belt
 League: Rise of the Abyssal
+Variant: Pre 1.0.0
+Variant: Current
 Requires Level 24
 Implicits: 2
 Has (1-3) Charm Slot
 (30-40)% increased Mana Recovery from Flasks
-(30-40)% reduced Flask Effect Duration
+{variant:1}(30-40)% reduced Flask Effect Duration
 +(20-30) to Intelligence
 Minions have (20-30)% increased maximum Life
 Your Life Flask also applies to your Minions
-Minions cannot Die while affected by a Life Flask
-(20-30)% increased Flask Charges gained
+{variant:1}Minions cannot Die while affected by a Life Flask
+{variant:1}(20-30)% increased Flask Charges gained
+{variant:2}Life Flasks gain 0.5 charges per Second
+{variant:2}Undead Minions cannot be killed
+{variant:2}Undead Minions deal 5% less damage per 5% of maximum Life they have missing
 ]],[[
 Waistgate
 Heavy Belt

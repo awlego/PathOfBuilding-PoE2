@@ -2753,25 +2753,35 @@ local specialModList = {
 	-- 1.0 unique item changes (patch notes "Unique Item Changes"; see Data/Uniques, the "1.0 (Preview)" variants)
 	["withered you inflict also increases fire hit damage taken by enemies"] = { flag("WitherAffectsFireHits") },
 	["withered you inflict also increases chaos hit damage taken"] = { flag("WitherAffectsChaosHits") },
-	["%+([%d%.]+) to total spell cast time"] = function(num) return { mod("TotalCastTime", "BASE", tonumber(num), nil, ModFlag.Spell) } end,
+	["spells have %+([%d%.]+) seconds to total cast time"] = function(num) return { mod("TotalCastTime", "BASE", num, nil, ModFlag.Spell) } end, -- Doedre's Tenure
 	["(%d+)%% increased critical hit chance for hazards"] = function(num) return { mod("CritChance", "INC", num, { type = "SkillType", skillType = SkillType.Hazard }) } end,
 	["(%d+)%% increased critical damage bonus for hazards"] = function(num) return { mod("CritMultiplier", "INC", num, { type = "SkillType", skillType = SkillType.Hazard }) } end,
 	["%+(%d+) to stun threshold and ailment threshold"] = function(num) return { mod("StunThreshold", "BASE", num), mod("AilmentThreshold", "BASE", num) } end,
 	-- Valour (The Knight-errant): 1 per metre moved, so the stack count is a Configuration input
-	["valour replaces rage, and each point grants (%d+)%% more armour and evasion, up to a maximum of (%d+)%% more"] = function(num, _, limit) return {
-		mod("Armour", "MORE", num, { type = "Multiplier", var = "Valour", limit = tonumber(limit), limitTotal = true }),
-		mod("Evasion", "MORE", num, { type = "Multiplier", var = "Valour", limit = tonumber(limit), limitTotal = true }),
+	-- Valour grants 1% more Armour and Evasion per Valour, up to 40 Valour
+	["gain %d+ valour for every metre travelled"] = {
+		mod("Armour", "MORE", 1, { type = "Multiplier", var = "Valour", limit = 40, limitTotal = true }),
+		mod("Evasion", "MORE", 1, { type = "Multiplier", var = "Valour", limit = 40, limitTotal = true }),
+	},
+	-- Runic Influx (Keeper of the Arc): 40% less Damage taken from Hits ramping down to 10% over 10 seconds and back, while
+	-- less Damage taken over time ramps from 10% to 40% and back; modelled as the average of the two
+	["runic influx"] = { mod("DamageTakenWhenHit", "MORE", -25), mod("DamageTaken", "MORE", -25, nil, ModFlag.Dot) },
+	-- Effects that swap every few seconds are each modelled at half their value
+	["alternating every %d+ seconds: (%d+)%% increased armour (%d+)%% increased evasion rating"] = function(num, _, num2) return {
+		mod("Armour", "INC", num / 2),
+		mod("Evasion", "INC", tonumber(num2) / 2),
 	} end,
-	-- Runic Surge (Keeper of the Arc) ramps the reduction between two values and back; modelled as the average of the two
-	["take (%d+)%% less damage from hits, gradually decreasing to (%d+)%% over a duration before increasing back to %d+%%"] = function(high, _, low) return { mod("DamageTakenWhenHit", "MORE", -(tonumber(high) + tonumber(low)) / 2) } end,
-	["take (%d+)%% less damage over time, gradually increasing to (%d+)%% over %d+ seconds before decreasing again"] = function(low, _, high) return { mod("DamageTaken", "MORE", -(tonumber(high) + tonumber(low)) / 2, nil, ModFlag.Dot) } end,
+	["alternating every %d+ seconds: take (%d+)%% less damage from hits take (%d+)%% less damage over time"] = function(num, _, num2) return {
+		mod("DamageTakenWhenHit", "MORE", -num / 2),
+		mod("DamageTaken", "MORE", -tonumber(num2) / 2, nil, ModFlag.Dot),
+	} end,
 	-- Biting Gale (Kingsguard rework)
 	["while you have an endurance charge, all hits against you are deflected"] = { flag("AllHitsDeflected", { type = "StatThreshold", stat = "EnduranceCharges", threshold = 1 }) },
 	["you are always considered to be on low life"] = { flag("Condition:LowLife") },
 	["you have blood magic"] = { flag("CostLifeInsteadOfMana") },
 	["attacks gain added physical damage equal to (%d+)%% of their life cost"] = function(num) return { mod("AttackLifeCostAsAddedPhysical", "BASE", num) } end,
 	["([%d%.]+)%% of physical attack damage against ignited enemies leeched as life"] = function(num) return { mod("PhysicalDamageLifeLeech", "BASE", num, nil, ModFlag.Attack, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) } end,
-	["ignites you inflict deal damage (%d+)%% faster for each ignite you've inflicted recently, up to a maximum of (%d+)%% faster"] = function(num, _, limit) return {
+	["ignites you inflict deal damage (%d+)%% faster per ignite you have inflicted recently, up to a maximum of (%d+)%%"] = function(num, _, limit) return { -- The Sentry
 		mod("IgniteFaster", "INC", num, { type = "Multiplier", var = "IgniteInflictedRecently", limit = tonumber(limit), limitTotal = true }),
 	} end,
 	-- Display-only: no calculation models these yet
@@ -2779,6 +2789,73 @@ local specialModList = {
 	["inflict sundered armour on knocking back enemies with fully broken armour"] = { flag("Condition:CanInflictSunderedArmour") },
 	["bleeding enemies you kill with hits shatter"] = { },
 	-- Olroth's Resolve: Guard from Runic Ward, as a % of current Runic Ward (no Guard pool for it yet)
+	-- Stone of Lazhwar: "per 10% of maximum Mana you have" is taken at full Mana
+	["%+(%d+)%% to block chance per 10%% of maximum mana you have"] = function(num) return { mod("BlockChance", "BASE", num * 10) } end,
+	-- Zerphi's Serape: Souls are the Soul Eater stacks
+	["lose (%d+)%% of maximum life per second while you have a soul"] = function(num) return { mod("LifeDegenPercent", "BASE", num, { type = "MultiplierThreshold", var = "SoulEater", threshold = 1 }) } end,
+	["(%d+)%% increased life regeneration rate per soul"] = function(num) return { mod("LifeRegen", "INC", num, { type = "Multiplier", var = "SoulEater" }) } end,
+	["charms cannot be used"] = { },
+	["grants wildwood empowerment bonuses based on your charms"] = { },
+	["skills which leap into the air grant agility when you land"] = { },
+	["undead minions cannot be killed"] = { },
+	["undead minions deal %d+%% less damage per %d+%% of maximum life they have missing"] = { },
+	["life regeneration can overflow maximum life"] = { },
+	["life recovery from flasks can overflow maximum life"] = { },
+	-- Olroth's Resolve (1.0): Guard of (lose x gain)% of current Runic Ward, taken as the maximum
+	["lose (%d+)%% of current runic ward when effect ends to gain (%d+)%% of that amount as guard for %d+ seconds"] = function(lose, _, gain) return {
+		mod("GuardAbsorbRate", "BASE", 100),
+		mod("GuardAbsorbLimit", "BASE", 1, { type = "PercentStat", stat = "Ward", percent = tonumber(lose) * tonumber(gain) / 100 }),
+	} end,
+	["gain arcane surge when you use a mana flask"] = { flag("Condition:ArcaneSurge", { type = "Condition", var = "UsingManaFlask" }) }, -- Midnight Braid
+	["%d+%% reduced maximum divinity per corrupted item equipped"] = { },
+	["hits with this weapon always ignite targets that are on full life"] = { mod("EnemyIgniteChance", "BASE", 100, { type = "Condition", var = "{Hand}Attack" }, { type = "ActorCondition", actor = "enemy", var = "FullLife" }) },
+	["(%d+)%% increased experience gain"] = { }, -- Display-only
+	["(%d+)%% reduced experience gained per (%d+) player levels"] = { }, -- Display-only
+	["you cannot increase the rarity of items found"] = { }, -- Display-only
+	["enemies in your presence gain (%d+)%% of their physical damage as extra fire damage"] = { }, -- Display-only
+	["(%d+)%% of fire damage prevented recouped as life"] = { }, -- Display-only; only physical damage recoup is modelled
+	["use a random charm when you deflect a hit"] = { },
+	-- Embrace the Night: Nightguard is the 0.5 Darkness pool; the reservation lines are not modelled in EHP
+	["base maximum nightguard is (%d+)"] = function(num) return { flag("PlayerHasDarkness"), mod("Darkness", "BASE", num) } end,
+	["nightguard reservation lasts for (%d+) seconds"] = { },
+	["you can use grenade skills with any main hand martial weapon"] = { flag("GrenadesWithAnyMartialWeapon") },
+	["grenade skills require consuming (%d+) mana flask charges"] = { },
+	["your companions use your life flasks when reaching low life"] = { },
+	["modifiers which add a percentage of maximum energy shield to your stun or ailment threshold add a percentage of maximum mana to your stun or ailment threshold instead"] = { }, -- not modelled
+	["deal (%d+)%% more damage for (%d+) seconds when you are hit by an enemy when on low life"] = function(num) return { mod("Damage", "MORE", num, { type = "Condition", var = "HitOnLowLifePast8Seconds" }) } end,
+	-- 1.0 unique reworks, client wording
+	["hits treat frozen enemy monster elemental resistance values as inverted"] = { mod("HitsInvertEleResChance", "CHANCE", 1, { type = "ActorCondition", actor = "enemy", var = "Frozen" }) }, -- The Pandemonius
+	["cold damage from hits also contributes to flammability and ignite magnitudes"] = { flag("ColdCanIgnite") }, -- Blueflame Bracers
+	["ignore strength requirements of main hand weapon"] = { flag("IgnoreMainHandWeaponStrRequirement") }, -- Treefingers
+	-- Executioner (Myris Uxor): 100% increased Culling Strike Threshold and 100% increased Damage with Hits against Enemies on Low Life
+	["you have executioner"] = {
+		mod("CullPercent", "INC", 100),
+		mod("Damage", "INC", 100, nil, ModFlag.Hit, { type = "ActorCondition", actor = "enemy", var = "LowLife" }),
+	},
+	-- Wayfarer (The Wanderer): +5 to Armour and Evasion Rating and +1% to Elemental Resistances per Waypoint Discovered
+	["wayfarer"] = {
+		mod("Armour", "BASE", 5, { type = "Multiplier", var = "WaypointDiscovered" }),
+		mod("Evasion", "BASE", 5, { type = "Multiplier", var = "WaypointDiscovered" }),
+		mod("ElementalResist", "BASE", 1, { type = "Multiplier", var = "WaypointDiscovered" }),
+	},
+	-- Packleader (Alpha's Howl): Companions gain 6% more Damage for each Melee Attack you've used in the past 8 seconds, up to 30%
+	["packleader"] = {
+		flag("Condition:HavePackleader"),
+		mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", 6, { type = "Multiplier", var = "MeleeAttacksUsedPast8Seconds", actor = "parent", limit = 30, limitTotal = true }) }, { type = "SkillType", skillType = SkillType.CreatesCompanion }),
+	},
+	-- Redblade Ferocity (Redblade Banner): Shield Skills always Critically Hit
+	["gain redblade ferocity for %d+ seconds when your warcry counts at least %d+ power"] = {
+		mod("CritChance", "OVERRIDE", 100, { type = "Condition", var = "RedbladeFerocity" }, { type = "SkillType", skillType = SkillType.ShieldSkill }),
+	},
+	["gain (%d+) rage per second while sprinting"] = { flag("Condition:CanGainRage") },
+	["lose (%d+)%% of your maximum mana when you block"] = { },
+	["trigger geyser skill when you use a flask"] = { },
+	["consume a corpse in your presence every (%d+) seconds"] = { },
+	["flammability cannot be inflicted on you"] = { },
+	["skills which leap into the air trigger thunderous impact when you land"] = { },
+	["(%d+)%% chance when you spawn a remnant for it to be a power charge remnant instead"] = { },
+	["gain (%d+) reckoning when hit by an enemy"] = { }, -- Reckoning only changes Strike splash area
+	["trigger anchor drop skill when you heavy stun rare and unique enemies"] = { },
 	-- Olroth's Resolve: Guard equal to current Runic Ward (taken as the maximum). It lasts 10 seconds after the Effect ends;
 	-- flask lines apply while the flask is active, which stands in for that window
 	["gain guard equal to current runic ward for %d+ seconds when effect ends"] = {
@@ -2801,11 +2878,9 @@ local specialModList = {
 	["(%d+)%% of damage from hits is taken from your nearest shade's life before you"] = { },
 	["(%d+)%% chance to gain a power charge when your shades die"] = { },
 	["enemies within (%d+) metres of your shades are haunted"] = { },
-	["gain (%d+) glory per second during life flask effect"] = function(num) return { mod("GloryPerSecond", "BASE", num, { type = "Condition", var = "UsingLifeFlask" }) } end, -- Meginord's Girdle; Glory is not tracked
-	["gain %d+ rage when a life flask ends if you have at least (%d+) strength"] = function(num) return { flag("Condition:CanGainRage", { type = "StatThreshold", stat = "Str", threshold = num }) } end, -- Meginord's Girdle
+	["skills which require glory generate (%d+) glory every second if you have used a life flask recently"] = { }, -- Meginord's Girdle; Glory is not tracked
+	["gain %d+ rage when any life flask effect ends if you have at least (%d+) strength"] = function(num) return { flag("Condition:CanGainRage", { type = "StatThreshold", stat = "Str", threshold = num }) } end, -- Meginord's Girdle
 	["wind skills have %d+%% chance to count as being empowered by %a+ ground"] = { },
-	["you gain %d+ valour per metre you move"] = { },
-	["alternating every %d+ seconds:"] = { },
 	["runic surge:"] = { },
 	["lose %d+ endurance charge when you take damage from a deflected hit"] = { },
 	["gain %d+ explosive rhythm every %d+ times you use a grenade skill"] = { },
@@ -3929,7 +4004,7 @@ local specialModList = {
 	} end,
 	-- 1.0 unique gap-fill (package p13/uniqgap), official notes
 	["freezes enemies that are on full life"] = { mod("EnemyFreezeChance", "BASE", 100, { type = "Condition", var = "{Hand}Attack" }, { type = "ActorCondition", actor = "enemy", var = "FullLife" }) }, -- Winter's Bite
-	["attack critical hits are inevitable"] = { flag("InevitableCriticalHits", nil, ModFlag.Attack) }, -- Hinekora's Sight
+	["inevitable attack critical hits"] = { flag("InevitableCriticalHits", nil, ModFlag.Attack) }, -- Hinekora's Sight
 	-- Aerisvane's Wings: "missing Armour" is the Armour your own Armour Break removes ("% of your Armour Broken" config)
 	["gain deflection rating equal to (%d+)%% of missing armour"] = function(num) return { mod("MissingArmourGainAsDeflection", "BASE", num) } end,
 	["break your armour equal to (%d+)%% of physical damage you deal with hits"] = { flag("CanBreakOwnArmour") },
@@ -4168,6 +4243,14 @@ local specialModList = {
 		flag("Condition:HaveNebulochCrit"),
 		mod("CritChance", "OVERRIDE", 1, nil, ModFlag.Hit, { type = "Multiplier", var = "NebulochCritUptime", limit = 100 }, { type = "SkillType", skillType = SkillType.Attack }),
 	},
+	["damaging attacks which do not already consume endurance charges consume an endurance charges if able to critically hit"] = {
+		flag("Condition:HaveNebulochCrit"),
+		mod("CritChance", "OVERRIDE", 1, nil, ModFlag.Hit, { type = "Multiplier", var = "NebulochCritUptime", limit = 100 }, { type = "SkillType", skillType = SkillType.Attack }),
+	},
+	["damaging attacks which do not already consume endurance charges consume an endurance charges if able to gain (%d+)%% of damage as chaos damage"] = function(num) return {
+		flag("Condition:HaveNebulochCrit"),
+		mod("DamageGainAsChaos", "BASE", num / 100, nil, ModFlag.Hit, { type = "Multiplier", var = "NebulochCritUptime", limit = 100 }, { type = "SkillType", skillType = SkillType.Attack }),
+	} end,
 	["hits have (%d+)%% increased critical hit chance against you"] = function(num) return { mod("EnemyCritChance", "INC", num) } end,
 	["hits have (%d+)%% reduced critical hit chance against you"] = function(num) return { mod("EnemyCritChance", "INC", -num) } end,
 	["stuns from critical hits have (%d+)%% increased duration"] = function(num) return { mod("EnemyStunDurationOnCrit", "INC", num) } end,

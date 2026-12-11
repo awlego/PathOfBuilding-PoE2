@@ -937,7 +937,7 @@ Huge sets the radius to 11.
 	{ var = "overrideEnduranceCharges", type = "count", label = "# of Endurance Charges (if not maximum):", ifOption = "useEnduranceCharges", apply = function(val, modList, enemyModList)
 		modList:NewMod("EnduranceCharges", "OVERRIDE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "nebulochCritUptime", type = "countAllowZero", label = "Nebuloch Crit Uptime %:", ifFlag = "Condition:HaveNebulochCrit", defaultPlaceholderState = 100, tooltip = "Nebuloch's \"Attacks consume an Endurance Charge to Critically Hit\".\nPercentage of Attacks for which an Endurance Charge is available to be consumed.\nDefaults to 100% (always available); set to 0 to disable. While active, replaces normal Crit Chance with this value for Attacks made with Nebuloch.", apply = function(val, modList, enemyModList)
+	{ var = "nebulochCritUptime", type = "countAllowZero", label = "Nebuloch Charge Uptime %:", ifFlag = "Condition:HaveNebulochCrit", defaultPlaceholderState = 100, tooltip = "Nebuloch: Attacks consume an Endurance Charge to Critically Hit, or (since 1.0) to gain Damage as Chaos Damage.\nPercentage of Attacks for which an Endurance Charge is available to be consumed.\nDefaults to 100% (always available); set to 0 to disable.\nThe older version replaces normal Crit Chance with this value for Attacks; the 1.0 version scales the Chaos Damage gained by it.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:NebulochCritUptime", "BASE", m_max(m_min(val, 100), 0), "Config")
 	end },
 	{ var = "conditionArchonOfUndeath", type = "check", label = "Do you gain Archon of Undeath?", ifFlag = "CanGainArchonOfUndeath", tooltip = "Archon of Undeath is an Archon Buff:\n\t25% more Damage for Undead Minions\n\tUndead Minions have 100% increased Cooldown Recovery Rate for Command Skills\n\tTemporary Minion Skills have 100% more Limit of Minions summoned\nScaled by increased effect of Archon Buffs on you, and also applies your \"Archon Buffs also grant\" modifiers.\nIt lasts 10 seconds (modified by Archon Buff duration), followed by a 20 second recovery period.\nThe buff is averaged over its uptime: duration / (duration + recovery period + expected time to regain it).\n\"While affected by an Archon Buff\" modifiers only apply at 100% uptime.", apply = function(val, modList, enemyModList)
@@ -1123,6 +1123,15 @@ Huge sets the radius to 11.
 	end },
 	{ var = "multiplierRage", type = "count", label = "^xFF9922Rage:", ifPlayerFlag = "Condition:CanGainRage", tooltip = "Base Maximum ^xFF9922Rage ^7is 30, and inherently grants 1% More Attack Damage per 1 ^xFF9922Rage^7\nYou lose 5 ^xFF9922Rage ^7every second if you have not been Hit or gained ^xFF9922Rage ^7in the last 4 seconds.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:RageStack", "BASE", val, "Config", { type = "IgnoreCond" }, { type = "Condition", var = "Combat" }, { type = "Condition", var = "CanGainRage" })
+	end },
+	{ var = "multiplierWaypointDiscovered", type = "count", label = "# of Waypoints Discovered:", ifMult = "WaypointDiscovered", tooltip = "Wayfarer grants Armour, Evasion Rating and Elemental Resistances per Waypoint Discovered", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:WaypointDiscovered", "BASE", val, "Config")
+	end },
+	{ var = "multiplierMeleeAttacksUsedPast8Seconds", type = "count", label = "# of Melee Attacks used in the past 8s:", ifFlag = "Condition:HavePackleader", tooltip = "Packleader: Companions gain 6% more Damage for each Melee Attack you've used in the past 8 seconds, up to 30%", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:MeleeAttacksUsedPast8Seconds", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionRedbladeFerocity", type = "check", label = "Do you have Redblade Ferocity?", ifCond = "RedbladeFerocity", tooltip = "Redblade Ferocity makes your Shield Skills always Critically Hit for 8 seconds.\nIt is gained when your Warcry counts at least 20 Power", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:RedbladeFerocity", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "multiplierValour", type = "count", label = "Valour:", ifMult = "Valour", tooltip = "1 Valour is gained per metre moved.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:Valour", "BASE", val, "Config", { type = "IgnoreCond" })
@@ -1496,6 +1505,9 @@ Huge sets the radius to 11.
 		modList:NewMod("Multiplier:BuriedBladeInPresence", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
 
+	{ var = "conditionHitOnLowLifePast8Seconds", type = "check", label = "Hit by an Enemy on Low Life in the past 8s?", ifCond = "HitOnLowLifePast8Seconds", tooltip = "Pain Attunement: you deal more Damage for 8 seconds after an Enemy Hits you while you are on Low ^xE05030Life", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:HitOnLowLifePast8Seconds", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionBeenHitRecently", type = "check", label = "Have you been Hit Recently?", ifCond = "BeenHitRecently", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:BeenHitRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },

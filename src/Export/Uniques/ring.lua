@@ -302,12 +302,15 @@ UniqueHitDamageAgainstEnemiesInPresence1
 Venopuncture
 Iron Ring
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
 UniqueAddedPhysicalDamage7
 UniqueStrength20
 UniqueChilledWhileBleeding1
 UniqueNonChilledEnemiesBleedAndChill1
-UniqueGlobalChanceToBleed2
+{variant:1}UniqueGlobalChanceToBleed2
 UniqueBleedEffect1
+{variant:2}UniqueShatterChilledEnemies1
 ]],[[
 Ventor's Gamble
 Gold Ring

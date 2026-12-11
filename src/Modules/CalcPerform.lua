@@ -2370,6 +2370,7 @@ function calcs.perform(env, skipEHP)
 		end
 		local ignoreAttrReq = modDB:Flag(nil, "IgnoreAttributeRequirements")
 		local strengthSatisfiesMeleeFlag = modDB:Flag(nil, "StrengthSatisfiesMeleeWeaponsAndSkills")
+		local ignoreMainHandStrReq = modDB:Flag(nil, "IgnoreMainHandWeaponStrRequirement") -- Treefingers
 		for _, attr in ipairs(attrTable) do
 			local breakdownAttr = attr
 			if breakdown then
@@ -2390,6 +2391,9 @@ function calcs.perform(env, skipEHP)
 					if reqSource.source == "Item" then
 						if reqSource.sourceItem.base.weapon then
 							req = m_floor(reqSource[attr] * reqMultWeapon)
+							if attr == "Str" and ignoreMainHandStrReq and reqSource.sourceSlot == "Weapon 1" then
+								req = 0
+							end
 						else
 							req = m_floor(reqSource[attr] * reqMultItem)
 						end

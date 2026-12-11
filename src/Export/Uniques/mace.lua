@@ -64,13 +64,22 @@ UniqueLocalIncreasedAttackSpeed19
 {variant:2}UniqueGlobalLightningGemLevel2
 ]],[[
 Nebuloch
-Brigand Mace
+{variant:1}Brigand Mace
+{variant:2}Execratus Hammer
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
+Base Implicits: false
+Implicits: 2
+{variant:1}Breaks (15-25) Armour on Hit
+{variant:2}Gain 1 Reckoning when Hit by an Enemy
 UniqueLocalAddedPhysicalDamage17
 UniqueLocalCriticalMultiplier2
 UniqueLocalChaosDamage1
-UniqueConsumeEnduranceChargeAlwaysCrit1
+{variant:1}UniqueConsumeEnduranceChargeAlwaysCrit1
 UniqueChaosDamagePerEnduranceCharge1
+{variant:2}UniqueLocalCriticalStrikeChance20
+{variant:2}UniqueConsumeEnduranceChargeChaosDamage1
 ]],[[
 Olrovasara
 Torment Club
@@ -239,11 +248,14 @@ UniqueAddedThornsPerRune
 Tidebreaker
 Pointed Maul
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
 UniqueLocalIncreasedPhysicalDamagePercent13
 UniqueGlobalIncreaseMeleeSkillGemLevel1
 UniqueIntelligence39
 UniqueLocalStunDamageIncrease2
 UniqueLocalAllDamageCanChill1
+{variant:2}UniqueGrantsTriggerAnchorDrop1
 ]],[[
 Twisted Empyrean
 Aberrant Sledge

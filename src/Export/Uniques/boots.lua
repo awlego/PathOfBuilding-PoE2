@@ -17,13 +17,18 @@ UniqueCannotBeLightStunnedByDeflectedHits1
 Birth of Fury
 Stone Greaves
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 {variant:1}UniqueMovementVelocity20[15,15]
-{variant:2}UniqueMovementVelocity20
+{variant:2,3}UniqueMovementVelocity20
 UniqueIncreasedLife34
 {variant:1}UniqueFireResist21[10,20]
-{variant:2}UniqueFireResist21
-UniqueBurningGroundWhileMovingMaximumLife1
+{variant:2,3}UniqueFireResist21
+{variant:1,2}UniqueBurningGroundWhileMovingMaximumLife1
+{variant:3}UniqueGrantsFlamewalker1
+{variant:3}UniqueLocalIncreasedPhysicalDamageReductionRating7
+{variant:3}UniqueArmourAppliesToFireDamage2
+{variant:3}UniqueCannotGainFlammability1
 ]],[[
 Corpsewade
 Iron Greaves
@@ -35,24 +40,31 @@ UniqueTriggerDecomposeOnStep1
 The Infinite Pursuit
 Bronze Greaves
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 UniqueMovementVelocity9
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent16
 UniqueIncreasedLife23
-UniqueAilmentChanceRecieved1
+{variant:1,2}UniqueAilmentChanceRecieved1
 {variant:1}UniqueMovementVelocityWithAilment1[20,20]
 {variant:2}UniqueMovementVelocityWithAilment1
+{variant:3}UniqueGrantsBonespearFieldSkill1
+{variant:3}UniqueHazardCriticalStrikeChance1
+{variant:3}UniqueHazardCriticalDamage1
 ]],[[
 Legionstride
 Rough Greaves
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 {variant:1}UniqueLocalIncreasedPhysicalDamageReductionRatingPercent4
-{variant:2}UniqueLocalIncreasedPhysicalDamageReductionRating4
+{variant:2,3}UniqueLocalIncreasedPhysicalDamageReductionRating4
 {variant:1}UniqueStunThreshold5[30,50]
-{variant:2}UniqueStunThreshold5
+{variant:2,3}UniqueStunThreshold5
 UniqueRangedAttackDamageTaken1
 UniqueBlockPercent1
+{variant:3}UniqueSprintSpeed1
+{variant:3}UniqueBlockChanceWhileSprinting1
 ]],[[
 Trampletoe
 Trimmed Greaves
@@ -99,13 +111,16 @@ Thunderstep
 Studded Boots
 Source: No longer obtainable
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 {variant:1}UniqueMovementVelocity2[10,15]
-{variant:2}UniqueMovementVelocity2
+{variant:2,3}UniqueMovementVelocity2
 UniqueLocalIncreasedEvasionRatingPercent3
 UniqueMaximumLightningResist1
 {variant:1}UniqueLightningResist6[25,35]
-{variant:2}UniqueLightningResist6
+{variant:2,3}UniqueLightningResist6
+{variant:3}UniqueThunderousImpact1
+{variant:3}UniqueTriggerThunderousImpactOnLeap1
 ]],
 -- Boots: Energy Shield
 [[
@@ -143,13 +158,15 @@ UniqueNoSlowPotency1
 Windscream
 Feathered Sandals
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 {variant:1}UniqueMovementVelocity14[10,15]
-{variant:2}UniqueMovementVelocity14
+{variant:2,3}UniqueMovementVelocity14
 UniqueLocalIncreasedEnergyShieldPercent15
 UniqueIntelligence23
-{variant:2}UniqueCurseCastSpeed1
+{variant:2,3}UniqueCurseCastSpeed1
 UniqueCurseNoActivationDelay1
+{variant:3}UniqueKeystoneWhispersOfDoom1
 ]],[[
 Wondertrap
 Silk Slippers
@@ -179,21 +196,28 @@ UniqueMaximumFrenzyCharges1
 The Knight-errant
 Mail Sabatons
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 UniqueMovementVelocity1
 UniqueLocalIncreasedArmourAndEvasion3
-UniqueStunThreshold2
+{variant:1,2}UniqueStunThreshold2
 {variant:2}UniqueAilmentThreshold1
-UniqueIronReflexes1
+{variant:1,2}UniqueIronReflexes1
+{variant:3}UniqueGainValourPerMetreTravelled1
+{variant:3}UniqueAlternatingArmourAndEvasion1
+{variant:3}UniqueStunAndAilmentThreshold1
 ]],[[
 Obern's Bastion
 Stacked Sabatons
+Variant: Pre 1.0.0
+Variant: Current
 UniqueLocalIncreasedArmourAndEvasion18
 UniqueLifeRegeneration8
 UniqueStunRecovery1
 UniqueReducedChillDuration1
 UniqueReducedFreezeDuration1
 UniqueReducedShockDuration1
+{variant:2}UniqueGrantsBastionOfLight1
 ]],[[
 Shankgonne
 Covered Sabatons
@@ -230,12 +254,18 @@ UniqueShockedGroundWhileMoving1
 -- Boots: Evasion/Energy Shield
 [[
 Beetlebite
-Velour Shoes
+{variant:1}Velour Shoes
+{variant:2}Threaded Shoes
 Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
+Variant: Pre 1.0.0
+Variant: Current
 UniqueMovementVelocity21
 UniqueLocalIncreasedEvasionAndEnergyShield13
 UniqueAggravateBleedOnPresence1
-UniqueThornsDamageIncrease1
+{variant:1}UniqueThornsDamageIncrease1
+{variant:2}UniqueGrantsBeetleSwarmSkill1
+{variant:2}UniqueAddedPhysicalDamage10
+{variant:2}UniqueKnockbackBleedingEnemiesChance1
 ]],[[
 Ghostmarch
 Threaded Shoes
@@ -251,14 +281,17 @@ Powertread
 Hunting Shoes
 Variant: Pre 0.1.1
 Variant: Pre 0.4.0
+Variant: Pre 1.0.0
 Variant: Current
 {variant:1,2}UniqueMovementVelocity17[10,15]
-{variant:3}UniqueMovementVelocity17
+{variant:3,4}UniqueMovementVelocity17
 UniqueLocalIncreasedEvasionAndEnergyShield11
 UniqueIntelligence26
 UniqueMaximumPowerCharges1
 {variant:1}UniqueCriticalMultiplierPerPowerCharge1[8,8]
 {variant:2,3}UniqueCriticalMultiplierPerPowerCharge1
+{variant:4}UniqueGrantsPowerLeylines1
+{variant:4}UniquePowerChargeRemnantChance1
 ]],
 -- Boots: Armour/Evasion/Energy Shield
 [[

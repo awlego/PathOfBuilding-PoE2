@@ -17,13 +17,19 @@ Cannot be Light Stunned by Deflected Hits
 Birth of Fury
 Stone Greaves
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Flamewalker
 {variant:1}15% increased Movement Speed
-{variant:2}20% increased Movement Speed
+{variant:2,3}20% increased Movement Speed
+{variant:3}+(40-60) to Armour
 +(40-60) to maximum Life
 {variant:1}+(10-20)% to Fire Resistance
-{variant:2}+(20-30)% to Fire Resistance
-Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to 10% of your maximum Life
+{variant:2,3}+(20-30)% to Fire Resistance
+{variant:1,2}Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to 10% of your maximum Life
+{variant:3}+25% of Armour also applies to Fire Damage
+{variant:3}Flammability cannot be inflicted on you
 ]],[[
 Corpsewade
 Iron Greaves
@@ -37,24 +43,32 @@ Trigger Decompose every 1.2 metres travelled
 The Infinite Pursuit
 Bronze Greaves
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Bonespear Field
 15% increased Movement Speed
 (100-150)% increased Armour
 +(80-100) to maximum Life
-(80-100)% increased Chance to be afflicted by Ailments when Hit
+{variant:1,2}(80-100)% increased Chance to be afflicted by Ailments when Hit
+{variant:3}(10-20)% increased Hazard Critical Hit Chance
+{variant:3}50% increased Hazard Critical Damage Bonus
 {variant:1}20% increased Movement Speed while affected by an Ailment
 {variant:2}25% increased Movement Speed while affected by an Ailment
 ]],[[
 Legionstride
 Rough Greaves
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
-{variant:2}+(50-70) to Armour
+{variant:2,3}+(50-70) to Armour
 {variant:1}(50-80)% increased Armour
 {variant:1}+(30-50) to Stun Threshold
-{variant:2}+(50-70) to Stun Threshold
+{variant:2,3}+(50-70) to Stun Threshold
 +10% to Block chance
 -10 Physical damage taken from Projectile Attacks
+{variant:3}100% increased Block chance while Sprinting
+{variant:3}20% increased Movement Speed while Sprinting
 ]],[[
 Trampletoe
 Trimmed Greaves
@@ -101,13 +115,17 @@ Thunderstep
 Studded Boots
 Source: No longer obtainable
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
+Implicits: 1
+{variant:3}Grants Skill: Level (1-20) Thunderous Impact
 {variant:1}(10-15)% increased Movement Speed
-{variant:2}(15-25)% increased Movement Speed
+{variant:2,3}(15-25)% increased Movement Speed
 (80-100)% increased Evasion Rating
 +(3-5)% to Maximum Lightning Resistance
 {variant:1}+(25-35)% to Lightning Resistance
-{variant:2}+(30-50)% to Lightning Resistance
+{variant:2,3}+(30-50)% to Lightning Resistance
+{variant:3}Skills which leap into the air Trigger Thunderous Impact when you land
 ]],
 -- Boots: Energy Shield
 [[
@@ -145,13 +163,15 @@ Your speed is unaffected by Slows
 Windscream
 Feathered Sandals
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 {variant:1}(10-15)% increased Movement Speed
-{variant:2}(15-20)% increased Movement Speed
+{variant:2,3}(15-20)% increased Movement Speed
 (50-100)% increased Energy Shield
 +(10-20) to Intelligence
-{variant:2}Curse Skills have (10-20)% increased Cast Speed
+{variant:2,3}Curse Skills have (10-20)% increased Cast Speed
 Curses have no Activation Delay
+{variant:3}Whispers of Doom
 ]],[[
 Wondertrap
 Silk Slippers
@@ -181,15 +201,25 @@ Braced Sabatons
 The Knight-errant
 Mail Sabatons
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 10% increased Movement Speed
 (30-50)% increased Armour and Evasion
-+(30-50) to Stun Threshold
+{variant:1,2}+(30-50) to Stun Threshold
 {variant:2}+(30-50) to Ailment Threshold
-Iron Reflexes
+{variant:3}Gain 1 Valour for every metre travelled
+{variant:3}Alternating every 5 seconds:
+{variant:3}100% increased Armour
+{variant:3}100% increased Evasion Rating
+{variant:3}+(30-50) to Stun and Ailment Threshold
+{variant:1,2}Iron Reflexes
 ]],[[
 Obern's Bastion
 Stacked Sabatons
+Variant: Pre 1.0.0
+Variant: Current
+Implicits: 1
+{variant:2}Grants Skill: Level (1-20) Bastion of Light
 (150-200)% increased Armour and Evasion
 (20-25) Life Regeneration per second
 200% increased Stun Recovery
@@ -233,12 +263,19 @@ Drop Shocked Ground while moving, lasting 8 seconds
 -- Boots: Evasion/Energy Shield
 [[
 Beetlebite
-Velour Shoes
+{variant:1}Velour Shoes
+{variant:2}Threaded Shoes
 Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
+Variant: Pre 1.0.0
+Variant: Current
+Implicits: 1
+{variant:2}Grants Skill: Level (1-20) Beetle Swarm
 (15-20)% increased Movement Speed
 (60-120)% increased Evasion and Energy Shield
+{variant:2}Adds (5-7) to (10-14) Physical Damage to Attacks
 Aggravate Bleeding on Enemies when they Enter your Presence
-100% increased Thorns damage
+{variant:2}50% chance to Knock Back Bleeding Enemies with Hits
+{variant:1}100% increased Thorns damage
 ]],[[
 Ghostmarch
 Threaded Shoes
@@ -254,14 +291,19 @@ Powertread
 Hunting Shoes
 Variant: Pre 0.1.1
 Variant: Pre 0.4.0
+Variant: Pre 1.0.0
 Variant: Current
+Implicits: 1
+{variant:4}Grants Skill: Level (1-20) Power Leylines
 {variant:1,2}(10-15)% increased Movement Speed
-{variant:3}(15-20)% increased Movement Speed
+{variant:3,4}(15-20)% increased Movement Speed
 (60-80)% increased Evasion and Energy Shield
 +(10-20) to Intelligence
 +1 to Maximum Power Charges
 {variant:1}8% increased Critical Damage Bonus per Power Charge
 {variant:2,3}12% increased Critical Damage Bonus per Power Charge
+{variant:4}20% chance when you spawn a Remnant for it to
+{variant:4}be a Power Charge Remnant instead
 ]],
 -- Boots: Armour/Evasion/Energy Shield
 [[

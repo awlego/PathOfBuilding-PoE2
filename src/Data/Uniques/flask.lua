@@ -18,6 +18,7 @@ Ultimate Life Flask
 Source: Drops from unique{Olroth, Origin of the Fall}
 Version: Pre 0.4.0
 Version: Pre 0.5.0
+Version: Pre 1.0.0
 Version: Current
 {version:1,2}Instant Recovery
 (100-150)% increased Charges per use
@@ -25,6 +26,8 @@ Version: Current
 {version:3}Gain Guard equal to Current Runic Ward for 10 seconds when Effect ends
 {version:1}Excess Life Recovery added as Guard for 10 seconds
 {version:2}Excess Life Recovery added as Guard for 20 seconds
+{version:4}Lose 50% of current Runic Ward when Effect ends to gain
+{version:4}200% of that amount as Guard for 10 seconds
 ]],[[
 Opportunity
 Ultimate Life Flask

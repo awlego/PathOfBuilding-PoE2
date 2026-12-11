@@ -14,20 +14,29 @@ Wrapped Greathelm
 Blood Price
 Fierce Greathelm
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
 (80-100)% increased Armour
-(10-15) Life Regeneration per second
-+(100-150) to Stun Threshold
-(30-60)% increased Presence Area of Effect
+{variant:2}+(180-220) to maximum Life
+{variant:1}(10-15) Life Regeneration per second
+{variant:1}+(100-150) to Stun Threshold
+{variant:1}(30-60)% increased Presence Area of Effect
+{variant:2}Attacks gain added Physical damage equal to (15-20)% of their Life Cost
 Enemies in your Presence have at least 10% of Life Reserved
+{variant:2}Blood Magic
 ]],[[
 Corona of the Red Sun
 Warrior Greathelm
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
-+(100-150) to Accuracy Rating
+{variant:1,2}+(100-150) to Accuracy Rating
+{variant:3}(40-60)% increased Armour
 +(60-80) to maximum Life
-{variant:2}+(20-25)% to Fire Resistance
+{variant:2,3}+(20-25)% to Fire Resistance
 25% increased Light Radius
+{variant:3}Leech (5-15)% of Physical Attack Damage as Life against Ignited Enemies
+{variant:3}Life Leech recovers based on your Fire damage as well as Physical damage
 Leeching Life from your Hits causes Allies in your Presence to
 also Leech the same amount of Life
 ]],[[
@@ -44,11 +53,13 @@ Warcry Skills have (20-30)% increased Area of Effect
 Ezomyte Peak
 Soldier Greathelm
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 (50-100)% increased Armour
 {variant:1}+(30-50) to maximum Life
-{variant:2}+(50-80) to maximum Life
-{variant:2}(3-6) Life Regeneration per second
+{variant:2,3}+(50-80) to maximum Life
+{variant:2,3}(3-6) Life Regeneration per second
+{variant:3}+(100-160) to Stun Threshold
 (15-25)% increased Area of Effect
 Unwavering Stance
 ]],[[
@@ -80,10 +91,15 @@ Every Rage also grants 1% increased Stun Threshold
 [[
 Alpha's Howl
 Plumed Cap
+Variant: Pre 1.0.0
+Variant: Current
+Implicits: 1
+{variant:2}Grants Skill: Level (1-20) Werewolf Pack
 (80-100)% increased Evasion Rating
 +60 to Spirit
 +(50-75)% to Cold Resistance
 Presence Radius is doubled
+{variant:2}Packleader
 ]],[[
 The Black Insignia
 Corsair Cap
@@ -145,10 +161,13 @@ Variant: Current
 ]],[[
 Myris Uxor
 Covert Hood
+Variant: Pre 1.0.0
+Variant: Current
 (40-60)% increased Evasion Rating
 +(100-150) to Accuracy Rating
 +(40-60) to maximum Mana
-100% increased Culling Strike Threshold
+{variant:1}100% increased Culling Strike Threshold
+{variant:2}You have Executioner
 ]],[[
 Radiant Grief
 Lace Hood
@@ -448,13 +467,15 @@ Spiritbone Crown
 Source: Drops from unique{Olroth, Origin of the Fall}
 Variant: Pre 0.4.0
 Variant: Pre 0.5.0
+Variant: Pre 1.0.0
 Variant: Current
 Requires Level 62
 {variant:1}(100-150)% increased Armour and Energy Shield
 {variant:2}(150-250)% increased Armour and Energy Shield
-{variant:3}(240-340)% increased Armour and Energy Shield
+{variant:3,4}(240-340)% increased Armour and Energy Shield
 (15-25) Life Regeneration per second
 (15-25)% increased Mana Regeneration Rate
+{variant:4}Runic Influx
 {variant:1}Alternating every 5 seconds:
 {variant:1}Take 30% less Damage from Hits
 {variant:1}Take 30% less Damage over time

@@ -57,10 +57,11 @@ Accuracy Rating is Doubled
 {variant:2,3}Blocking Damage Poisons the Enemy as though dealing 200 Base Chaos Damage
 ]],[[
 Nightfall
-Fortress Tower Shield
+Glacial Fortress
 League: Runes of Aldur
-Implicits: 1
+Implicits: 2
 Grants Skill: Raise Shield
+Grants Skill: Level (1-20) Soaring Midnight
 +150 Strength Requirement
 (10-20)% increased Block chance
 (350-450)% increased Armour
@@ -71,16 +72,18 @@ Grants Skill: Raise Shield
 Redblade Banner
 Heraldric Tower Shield
 Variant: Pre 0.3.0
+Variant: Pre 1.0.0
 Variant: Current
 League: Dawn of the Hunt
 Implicits: 1
 Grants Skill: Raise Shield
 {variant:1}(20-30)% increased Block chance
-{variant:2}(20-30)% increased Block chance
+{variant:2,3}(20-30)% increased Block chance
 (80-120)% increased Armour
 +(20-30) to Strength
 +(100-150) to Stun Threshold
 Enemies in your Presence have double Power
+{variant:3}Gain Redblade Ferocity for 8 seconds when your Warcry counts at least 20 Power
 ]],[[
 The Surrender
 {variant:1}Stone Tower Shield
@@ -152,15 +155,17 @@ Grants Skill: Raise Shield
 Bloodbarrier
 Iron Buckler
 Variant: Pre 0.3.0
+Variant: Pre 1.0.0
 Variant: Current
 League: Dawn of the Hunt
 Implicits: 1
 Grants Skill: Parry
 {variant:1}(20-30)% increased Block chance
-{variant:2}(10-15)% increased Block chance
+{variant:2,3}(10-15)% increased Block chance
 +(13-17)% to Chaos Resistance
 (5-10) Life Regeneration per second
 Inflict Corrupted Blood equal to 200% of your maximum Life when you Block
+{variant:3}Deal Physical damage equal to 5% of target's Corrupted Blood when inflicting Parried
 ]],[[
 Calgyra's Arc
 Ornate Buckler
@@ -389,16 +394,18 @@ Grants Skill: Raise Shield
 Oaksworn
 Variant: Pre 0.2.0
 Variant: Pre 0.3.0
+Variant: Pre 1.0.0
 Variant: Current
 Sigil Crest Shield
-Implicits: 1
+Implicits: 2
 Grants Skill: Raise Shield
+{variant:4}Grants Skill: Level (1-20) Oaksworn Flame
 {variant:1,2}(40-60)% increased Block chance
-{variant:3}(20-30)% increased Block chance
+{variant:3,4}(20-30)% increased Block chance
 (80-120)% increased Armour and Energy Shield
 {variant:1}+50 to Spirit
 +(17-23)% to Chaos Resistance
-{variant:2,3}50% increased Life Regeneration rate
+{variant:2,3,4}50% increased Life Regeneration rate
 ]],[[
 Prism Guardian
 Sectarian Crest Shield

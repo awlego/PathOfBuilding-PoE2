@@ -163,14 +163,16 @@ UniqueWeaponDamagePerStrength1
 The Sentry
 Gothic Quarterstaff
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
-{variant:2}UniqueLocalNoWeaponPhysicalDamage3
+{variant:2,3}UniqueLocalNoWeaponPhysicalDamage3
 {variant:1}UniqueLocalAddedFireDamage3[8,12][16,20]
-{variant:2}UniqueLocalAddedFireDamage3
+{variant:2,3}UniqueLocalAddedFireDamage3
 {variant:2}UniqueLocalIncreasedAccuracy6
 UniqueFireResist13
 UniqueIgniteChanceIncrease2
 UniqueLightRadius8
+{variant:3}UniqueIgnitesFasterBurnPerRecentIgnite1
 ]],[[
 The Unborn Lich
 Ravenous Staff

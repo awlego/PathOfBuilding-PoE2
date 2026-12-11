@@ -14,21 +14,30 @@ UniquePercentageIntelligence1
 Blood Price
 Fierce Greathelm
 League: Dawn of the Hunt
+Variant: Pre 1.0.0
+Variant: Current
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent26
 UniqueEnemiesInPresenceReservesLife1
-UniqueLifeRegeneration18
-UniqueStunThreshold17
-UniquePresenceRadius3
+{variant:1}UniqueLifeRegeneration18
+{variant:1}UniqueStunThreshold17
+{variant:1}UniquePresenceRadius3
+{variant:2}UniqueIncreasedLife61
+{variant:2}UniqueAttacksGainAddedPhysicalFromPercentLifeCosts1
+{variant:2}UniqueBloodMagic2
 ]],[[
 Corona of the Red Sun
 Warrior Greathelm
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
-UniqueIncreasedAccuracy5
+{variant:1,2}UniqueIncreasedAccuracy5
 UniqueIncreasedLife27
-{variant:2}UniqueFireResist28
+{variant:2,3}UniqueFireResist28
 UniqueLightRadius11
 UniqueLifeLeechToAllies1
+{variant:3}UniqueIncreasedPhysicalDamageReductionRatingPercent3
+{variant:3}UniqueLifeLeechPhysicalAgainstIgnitedEnemies1
+{variant:3}UniqueLifeLeechAlsoBasedOnFireDamage1
 ]],[[
 Deidbell
 Elite Greathelm
@@ -43,13 +52,15 @@ UniqueWarcryAreaOfEffect1
 Ezomyte Peak
 Soldier Greathelm
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent7
 {variant:1}UniqueIncreasedLife11[30,50]
-{variant:2}UniqueIncreasedLife11
-{variant:2}UniqueLifeRegeneration13
+{variant:2,3}UniqueIncreasedLife11
+{variant:2,3}UniqueLifeRegeneration13
 UniqueAreaOfEffect1
 UniqueUnwaveringStance1
+{variant:3}UniqueStunThreshold21
 ]],[[
 Horns of Bynden
 Rusted Greathelm
@@ -79,10 +90,14 @@ UniqueIncreasedStunThresholdPerRage1
 [[
 Alpha's Howl
 Plumed Cap
+Variant: Pre 1.0.0
+Variant: Current
 UniqueLocalIncreasedEvasionRatingPercent18
 UniqueIncreasedSpirit4
 UniqueColdResist16
 UniqueDoublePresenceRadius1
+{variant:2}UniqueWerewolfPackSkill1
+{variant:2}UniquePackleader1
 ]],[[
 The Black Insignia
 Corsair Cap
@@ -144,10 +159,13 @@ UniqueManaRegeneration4
 ]],[[
 Myris Uxor
 Covert Hood
+Variant: Pre 1.0.0
+Variant: Current
 UniqueLocalIncreasedEvasionRatingPercent14
 UniqueIncreasedAccuracy6
 UniqueIncreasedMana18
-UniqueCullingStrikeThreshold1
+{variant:1}UniqueCullingStrikeThreshold1
+{variant:2}UniqueHasExecutioner1
 ]],[[
 Radiant Grief
 Lace Hood
@@ -445,14 +463,16 @@ Spiritbone Crown
 Source: Drops from unique{Olroth, Origin of the Fall}
 Variant: Pre 0.4.0
 Variant: Pre 0.5.0
+Variant: Pre 1.0.0
 Variant: Current
 {variant:1}UniqueLocalIncreasedArmourAndEnergyShield17[100,150]
 {variant:2}UniqueLocalIncreasedArmourAndEnergyShield17[150,250]
-{variant:3}UniqueLocalIncreasedArmourAndEnergyShield17
+{variant:3,4}UniqueLocalIncreasedArmourAndEnergyShield17
 UniqueLifeRegeneration10
 UniqueManaRegeneration26
 {variant:1}UniqueAlternatingDamageTaken1[-30,-30]
 {variant:2,3}UniqueAlternatingDamageTaken1
+{variant:4}UniqueKeeperAlternatingDamageTaken1
 ]],[[
 Vestige of Darkness
 Tenebrous Crown

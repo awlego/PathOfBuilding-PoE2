@@ -24,12 +24,17 @@ UniqueInstantManaFlaskOnLowMana1
 Byrnabas
 Wide Belt
 Variant: Pre 0.1.1
-Variant: Current
+Variant: Pre 1.0.0
+Variant: Lightning
+Variant: Cold
 UniqueIncreasedMana9
 {variant:1}UniqueLightningResist7[20,30]
 {variant:2}UniqueLightningResist7
 UniqueLifeRegeneration2
-UniqueCannotBeShocked1
+{variant:1,2}UniqueCannotBeShocked1
+{variant:3}UniqueByrnabasLightningVariation1
+{variant:4}UniqueByrnabasColdVariation1
+{variant:3,4}UniqueStormLimit1
 ]],[[
 Cat O' Nine Tails
 Utility Belt
@@ -42,10 +47,15 @@ UniqueGainPercentLifeAsThorns1
 ]],[[
 Coward's Legacy
 Mail Belt
+Variant: Pre 1.0.0
+Variant: Current
 UniqueStrength4
 UniqueDexterity3
 UniqueBeltFlaskRecoveryRate1
-UniqueLowLifeThreshold1
+{variant:1}UniqueLowLifeThreshold1
+{variant:2}UniqueMovementVelocity30
+{variant:2}UniqueCursedByDespair1
+{variant:2}UniqueAlwaysLowLife1
 ]],[[
 Darkness Enthroned
 Fine Belt
@@ -120,13 +130,15 @@ Variant: Current
 Keelhaul
 Linen Belt
 Variant: Pre 0.1.1
+Variant: Pre 1.0.0
 Variant: Current
 UniqueFlaskLifeRecoveryRate4
 UniqueFlaskManaRecoveryRate2
 {variant:1}UniqueLifeFlaskChargeGeneration1[0,15]
-{variant:2}UniqueLifeFlaskChargeGeneration1
+{variant:2,3}UniqueLifeFlaskChargeGeneration1
 {variant:1}UniqueManaFlaskChargeGeneration1[0,15]
-{variant:2}UniqueManaFlaskChargeGeneration1
+{variant:2,3}UniqueManaFlaskChargeGeneration1
+{variant:3}UniqueGrantsTriggeredGeyserSkill1
 ]],[[
 Mageblood
 Utility Belt
@@ -171,16 +183,29 @@ UniqueIncreasedMagesLegacyEffectPerDuplicateMagesLegacy
 ]],[[
 Meginord's Girdle
 Rawhide Belt
+Variant: Pre 1.0.0
+Variant: Current
 UniqueStrength6
 UniqueColdResist12
 UniqueReducedFlaskChargesUsed2
 UniqueIncreasedFlaskChargesGained1
+{variant:2}UniqueGenerateGloryIfLifeFlaskUsed1
+{variant:2}UniqueGenerateRageOnLifeFlaskEndedIfEnoughStrength1
 ]],[[
 Midnight Braid
-Rawhide Belt
+{variant:1}Rawhide Belt
+{variant:2}Linen Belt
+Variant: Pre 1.0.0
+Variant: Current
+Base Implicits: false
+Implicits: 3
+Has (1-3) Charm Slot
+{variant:1}(30-40)% increased Life Recovery from Flasks
+{variant:2}(30-40)% increased Mana Recovery from Flasks
 UniqueIncreasedMana19
 UniqueAllResistances9
 UniqueDamageTakenGoesToMana1
+{variant:2}UniqueArcaneSurgeOnManaFlask1
 ]],[[
 Ryslatha's Coil
 Ornate Belt
@@ -206,12 +231,17 @@ UniqueLifeLeechExcessToEnergyShield1
 Umbilicus Immortalis
 Linen Belt
 League: Rise of the Abyssal
-UniqueBeltFlaskDuration1
+Variant: Pre 1.0.0
+Variant: Current
+{variant:1}UniqueBeltFlaskDuration1
 UniqueIntelligence36
 UniqueMinionLife6
 UniqueLifeFlasksApplyToMinions1
-MinionsCannotDieWhileAffectedByYourLifeFlasks1
-UniqueIncreasedFlaskChargesGained4
+{variant:1}MinionsCannotDieWhileAffectedByYourLifeFlasks1
+{variant:1}UniqueIncreasedFlaskChargesGained4
+{variant:2}UniqueLifeFlaskChargeGeneration3
+{variant:2}UniqueUndeadMinionsCannotDie1
+{variant:2}UniqueUndeadMinionsLessDamagePerMissingLife1
 ]],[[
 Waistgate
 Heavy Belt
