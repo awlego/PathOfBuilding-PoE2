@@ -2865,6 +2865,9 @@ return function(mod, flag, skill)
 ["warcry_grant_damage_+%_to_exerted_attacks"] = {
 	mod("ExertIncrease", "INC", nil, ModFlag.Attack, 0)
 },
+["active_skill_aftershock_damage_+%_final"] = {
+	mod("AftershockDamage", "MORE", nil)
+},
 ["slam_aftershock_chance_%"] = {
 	mod("AftershockChance", "BASE", nil)
 },

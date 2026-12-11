@@ -1495,6 +1495,16 @@ function calcs.offence(env, actor, activeSkill)
 		modDB:NewMod("DPS", "MORE", detonateTwice, "Grenade Activate Twice")
 	end
 
+	-- Aftershocks repeat the Slam's damage in the same area; chance over 100% gives further Aftershocks
+	if activeSkill.skillTypes[SkillType.Slam] and activeSkill.activeEffect.statSet.label ~= "Aftershock" then
+		local aftershockChance = skillModList:Sum("BASE", skillCfg, "AftershockChance")
+		if aftershockChance > 0 then
+			output.AftershockChance = aftershockChance
+			output.AftershockDamageMult = calcLib.mod(skillModList, skillCfg, "AftershockDamage")
+			skillModList:NewMod("DPS", "MORE", aftershockChance * output.AftershockDamageMult, "Aftershocks")
+		end
+	end
+
 	-- Dual wield DPS multiplier
 	if skillFlags.bothWeaponAttack and skillData.doubleHitsWhenDualWielding then
 		skillModList:NewMod("DPS", "MORE", 100, "Hits with both weapons")
