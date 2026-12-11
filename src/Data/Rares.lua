@@ -177,14 +177,14 @@ Prefix: IncreasedLife6
 -- Body Armour
 [[
 Armour Chest
-Soldier Cuirass
+Conqueror Plate
 Crafted: true
 Prefix: LocalIncreasedPhysicalDamageReductionRating5
 Prefix: LocalIncreasedPhysicalDamageReductionRatingPercent5
 Prefix: IncreasedLife9
 ]],[[
 Armour Chest
-Runeforged Soldier Cuirass
+Runeforged Conqueror Plate
 Crafted: true
 Prefix: LocalIncreasedPhysicalDamageReductionRating5
 Prefix: LocalIncreasedPhysicalDamageReductionRatingPercent5

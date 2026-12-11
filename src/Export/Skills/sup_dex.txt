@@ -4,6 +4,16 @@
 --
 return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
+#skill SupportSwiftAfflictionPlayerThree
+#set SupportSwiftAfflictionPlayerThree
+statMap = {
+	["support_swift_affliction_non_ailment_damage_over_time_+%_final_if_duration_below_1_second"] = {
+		mod("Damage", "MORE", nil, ModFlag.Dot, 0, { type = "StatThreshold", stat = "Duration", threshold = 1, upper = true }),
+	},
+},
+#mods
+#skillEnd
+
 #skill SupportAdhesiveGrenadesPlayer
 #set SupportAdhesiveGrenadesPlayer
 statMap = {
@@ -21,6 +31,11 @@ statMap = {
 		mod("Damage", "MORE", nil),
 	},
 },
+#mods
+#skillEnd
+
+#skill SupportAdhesiveGrenadesPlayerThree
+#set SupportAdhesiveGrenadesPlayerThree
 #mods
 #skillEnd
 
@@ -77,16 +92,8 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportAmmoConservationPlayerThree
-#set SupportAmmoConservationPlayerThree
-statMap = {
-	["crossbow_attack_%_chance_to_not_consume_ammo"] = {
-		mod("ChanceToNotConsumeAmmo", "BASE", nil),
-	},
-	["support_ammo_conservation_crossbow_reload_speed_+%_final"] = {
-		mod("ReloadSpeed", "MORE", nil),
-	},
-},
+#skill SupportOverchargeTwoPlayer
+#set SupportOverchargeTwoPlayer
 #mods
 #skillEnd
 
@@ -113,8 +120,27 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportBlindPlayer
-#set SupportBlindPlayer
+#skill SupportProjectileAccelerationPlayerThree
+#set SupportProjectileAccelerationPlayerThree
+statMap = {
+	["support_faster_projectiles_projectile_speed_+%_final"] = {
+		mod("ProjectileSpeed", "MORE", nil),
+	},
+},
+#mods
+#skillEnd
+
+#skill SupportBladeEruptionPlayer
+#set SupportBladeEruptionPlayer
+#mods
+#skillEnd
+
+#skill TriggeredBladePillarOnHitPlayer
+#set TriggeredBladePillarOnHitPlayer
+#flags attack melee duration
+#mods
+#set TriggeredBladePillarZapPlayer
+#flags attack melee duration
 #mods
 #skillEnd
 
@@ -136,13 +162,33 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportBountyPlayer
-#set SupportBountyPlayer
+#skill SupportBloodCoatingPlayer
+#set SupportBloodCoatingPlayer
 #mods
 #skillEnd
 
 #skill SupportBountyPlayerTwo
 #set SupportBountyPlayerTwo
+#mods
+#skillEnd
+
+#skill SupportBountyPlayer
+#set SupportBountyPlayer
+#mods
+#skillEnd
+
+#skill SupportDazedBreakPlayer
+#set SupportDazedBreakPlayer
+#mods
+#skillEnd
+
+#skill SupportNovaProjectilesTwoPlayer
+#set SupportNovaProjectilesTwoPlayer
+statMap = {
+	["support_nova_projectiles_damage_+%_final"] = {
+		mod("Damage", "MORE", nil),
+	},
+},
 #mods
 #skillEnd
 
@@ -203,6 +249,23 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportChainReactionPlayer
+#set SupportChainReactionPlayer
+#mods
+#skillEnd
+
+#skill SupportChargeInhibitionPlayer
+#set SupportChargeInhibitionPlayer
+statMap = {
+	["support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "FrenzyCharge", threshold = 1 }),
+		mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "PowerCharge", threshold = 1 }),
+		mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "EnduranceCharge", threshold = 1 }),
+	},
+},
+#mods
+#skillEnd
+
 #skill SupportChargeProfusionPlayer
 #set SupportChargeProfusionPlayer
 #mods
@@ -251,6 +314,11 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportWideStancePlayer
+#set SupportWideStancePlayer
+#mods
+#skillEnd
+
 #skill SupportCloseCombatPlayer
 #set SupportCloseCombatPlayer
 statMap = {
@@ -268,6 +336,23 @@ statMap = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "DistanceRamp", ramp = {{10,1},{35,0}} }),
 	},
 },
+#mods
+#skillEnd
+
+#skill SupportCloudOfVipersPlayer
+#set SupportCloudOfVipersPlayer
+#mods
+#skillEnd
+
+#skill CloudOfVipersAttackPlayer
+#set CloudOfVipersAttackPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill CloudOfVipersSpellPlayer
+#set CloudOfVipersSpellPlayer
+#flags spell area duration
 #mods
 #skillEnd
 
@@ -294,6 +379,11 @@ statMap = {
 		mod("EnemyElectrocuteBuildup", "MORE", nil, 0, 0, { type = "Condition", var = "Electrocuted" }),
 	},
 },
+#mods
+#skillEnd
+
+#skill SupportConcealPlayer
+#set SupportConcealPlayer
 #mods
 #skillEnd
 
@@ -347,8 +437,18 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportDarkTorturePlayer
+#set SupportDarkTorturePlayer
+#mods
+#skillEnd
+
 #skill SupportDazePlayer
 #set SupportDazePlayer
+#mods
+#skillEnd
+
+#skill SupportDazzlePlayer
+#set SupportDazzlePlayer
 #mods
 #skillEnd
 
@@ -388,6 +488,11 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportDeatheaterPlayer
+#set SupportDeatheaterPlayer
+#mods
+#skillEnd
+
 #skill SupportDelayedGratificationPlayer
 #set SupportDelayedGratificationPlayer
 #mods
@@ -416,6 +521,22 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportDismemberPlayer
+#set SupportDismemberPlayer
+#mods
+#skillEnd
+
+#skill TriggeredSupportDismemberPlayer
+#set TriggeredSupportDismemberPlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
+#skill SupportDismemberPlayerTwo
+#set SupportDismemberPlayerTwo
+#mods
+#skillEnd
+
 #skill SupportPietysMercyPlayer
 #set SupportPietysMercyPlayer
 statMap = {
@@ -428,6 +549,11 @@ statMap = {
 
 #skill SupportDurabilityPlayer
 #set SupportDurabilityPlayer
+#mods
+#skillEnd
+
+#skill SupportDurabilityTwoPlayer
+#set SupportDurabilityTwoPlayer
 #mods
 #skillEnd
 
@@ -469,6 +595,27 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportExcisionPlayer
+#set SupportExcisionPlayer
+#mods
+#skillEnd
+
+#skill SupportExcoriatePlayer
+#set SupportExcoriatePlayer
+#mods
+#skillEnd
+
+#skill SupportExplosiveRetreatPlayer
+#set SupportExplosiveRetreatPlayer
+#mods
+#skillEnd
+
+#skill TriggeredExplosiveRetreatPlayer
+#set TriggeredExplosiveRetreatPlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
 #skill SupportFerocityPlayer
 #set SupportFerocityPlayer
 statMap = {
@@ -478,6 +625,11 @@ statMap = {
 		mod("TotemPlacementSpeed", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "RemovableFrenzyCharge", threshold = 1, scalar = "ConsumedFrenzyChargeEffect" }, { type = "Condition", var = "CannotConsumeCharges", neg = true }),
 	},
 },
+#mods
+#skillEnd
+
+#skill SupportFlowPlayer
+#set SupportFlowPlayer
 #mods
 #skillEnd
 
@@ -491,8 +643,23 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportRapidAttacksPlayerThree
+#set SupportRapidAttacksPlayerThree
+statMap = {
+	["support_faster_attacks_damage_+%_final"] = {
+		mod("Damage", "MORE", nil, ModFlag.Attack),
+	},
+},
+#mods
+#skillEnd
+
 #skill SupportFrenziedRipostePlayer
 #set SupportFrenziedRipostePlayer
+#mods
+#skillEnd
+
+#skill SupportFrenzyOnDismemberPlayer
+#set SupportFrenzyOnDismemberPlayer
 #mods
 #skillEnd
 
@@ -515,11 +682,41 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportGalvanisingBladesPlayer
+#set SupportGalvanisingBladesPlayer
+#mods
+#skillEnd
+
+#skill SupportGalvanisingBladesPlayerTwo
+#set SupportGalvanisingBladesPlayerTwo
+#mods
+#skillEnd
+
 #skill SupportGarukhansResolvePlayer
 #set SupportGarukhansResolvePlayer
 statMap = {
 	["maximum_critical_strike_chance_is_%_from_support_garukhans_resolve"] = {
 		mod("CritChanceCap", "OVERRIDE", nil),
+	},
+},
+#mods
+#skillEnd
+
+#skill SupportProjectileDecelerationPlayer
+#set SupportProjectileDecelerationPlayer
+statMap = {
+	["support_slower_projectiles_projectile_speed_+%_final"] = {
+		mod("ProjectileSpeed", "MORE", nil),
+	},
+},
+#mods
+#skillEnd
+
+#skill SupportProjectileDecelerationPlayerTwo
+#set SupportProjectileDecelerationPlayerTwo
+statMap = {
+	["support_slower_projectiles_projectile_speed_+%_final"] = {
+		mod("ProjectileSpeed", "MORE", nil),
 	},
 },
 #mods
@@ -560,20 +757,51 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportHobblePlayer
+#set SupportHobblePlayer
+#mods
+#skillEnd
+
+#skill SupportHyrrisDrawPlayer
+#set SupportHyrrisDrawPlayer
+#mods
+#skillEnd
+
 #skill SupportImpalePlayer
 #set SupportImpalePlayer
 #mods
 #skillEnd
 
-#skill SupportChargeInhibitionPlayer
-#set SupportChargeInhibitionPlayer
-statMap = {
-	["support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "FrenzyCharge", threshold = 1 }),
-		mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "PowerCharge", threshold = 1 }),
-		mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "EnduranceCharge", threshold = 1 }),
-	},
-},
+#skill SupportImpalingBladePlayer
+#set SupportImpalingBladePlayer
+#mods
+#skillEnd
+
+#skill TriggeredImpalingBladePlayer
+#set TriggeredImpalingBladePlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill SupportImpalingBladePlayerTwo
+#set SupportImpalingBladePlayerTwo
+#mods
+#skillEnd
+
+#skill TriggeredImpalingBladePlayerTwo
+#set TriggeredImpalingBladePlayerTwo
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill SupportImpalingBladePlayerThree
+#set SupportImpalingBladePlayerThree
+#mods
+#skillEnd
+
+#skill TriggeredImpalingBladePlayerThree
+#set TriggeredImpalingBladePlayerThree
+#flags attack area melee
 #mods
 #skillEnd
 
@@ -597,6 +825,11 @@ statMap = {
 		mod("EnemyShockChance", "MORE", nil),
 	},
 },
+#mods
+#skillEnd
+
+#skill SupportLeveragePlayer
+#set SupportLeveragePlayer
 #mods
 #skillEnd
 
@@ -626,8 +859,8 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportLightningPenetrationPlayer
-#set SupportLightningPenetrationPlayer
+#skill SupportLightningInhibitionPlayer
+#set SupportLightningInhibitionPlayer
 #mods
 #skillEnd
 
@@ -668,6 +901,19 @@ statMap = {
 
 #skill SupportManaFlaskPlayer
 #set SupportManaFlaskPlayer
+#mods
+#skillEnd
+
+#skill SupportAmmoConservationPlayerThree
+#set SupportAmmoConservationPlayerThree
+statMap = {
+	["crossbow_attack_%_chance_to_not_consume_ammo"] = {
+		mod("ChanceToNotConsumeAmmo", "BASE", nil),
+	},
+	["support_ammo_conservation_crossbow_reload_speed_+%_final"] = {
+		mod("ReloadSpeed", "MORE", nil),
+	},
+},
 #mods
 #skillEnd
 
@@ -716,6 +962,11 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportMultiTrapPlayer
+#set SupportMultiTrapPlayer
+#mods
+#skillEnd
+
 #skill SupportEmpoweredCullPlayer
 legacy = true
 #set SupportEmpoweredCullPlayer
@@ -742,13 +993,8 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportNovaProjectilesTwoPlayer
-#set SupportNovaProjectilesTwoPlayer
-statMap = {
-	["support_nova_projectiles_damage_+%_final"] = {
-		mod("Damage", "MORE", nil),
-	},
-},
+#skill SupportOutmaneuverPlayer
+#set SupportOutmaneuverPlayer
 #mods
 #skillEnd
 
@@ -772,8 +1018,24 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportIncreaseLimitPlayerThree
+#set SupportIncreaseLimitPlayerThree
+#mods
+#skillEnd
+
 #skill SupportOverchargePlayer
 #set SupportOverchargePlayer
+#mods
+#skillEnd
+
+#skill SupportOverchannelPlayer
+#set SupportOverchannelPlayer
+#mods
+#skillEnd
+
+#skill TriggeredOverchannelPlayer
+#set TriggeredOverchannelPlayer
+#flags
 #mods
 #skillEnd
 
@@ -813,6 +1075,16 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportProjectileAccelerationPlayerTwo
+#set SupportProjectileAccelerationPlayerTwo
+statMap = {
+	["support_faster_projectiles_projectile_speed_+%_final"] = {
+		mod("ProjectileSpeed", "MORE", nil),
+	},
+},
+#mods
+#skillEnd
+
 #skill SupportPiercePlayer
 #set SupportPiercePlayer
 #mods
@@ -833,11 +1105,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportPinPlayer
-#set SupportPinPlayer
-#mods
-#skillEnd
-
 #skill SupportPinPlayerTwo
 #set SupportPinPlayerTwo
 #mods
@@ -845,6 +1112,11 @@ statMap = {
 
 #skill SupportPinPlayerThree
 #set SupportPinPlayerThree
+#mods
+#skillEnd
+
+#skill SupportPinPlayer
+#set SupportPinPlayer
 #mods
 #skillEnd
 
@@ -868,17 +1140,14 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportPoisonSpores
-#set SupportPoisonSpores
+#skill SupportPoisonSporesPlayer
+#set SupportPoisonSporesPlayer
 #mods
 #skillEnd
 
-#skill TriggeredPoisonSporesPustule
-#set TriggeredPoisonSporesPustule
-#flags
-#mods
-#set TriggeredPoisonSporesExplosion
-#flags attack area
+#skill TriggeredPoisonSporesPustulePlayer
+#set TriggeredPoisonSporesPustulePlayer
+#flags attack area duration
 #mods
 #skillEnd
 
@@ -911,46 +1180,6 @@ statMap = {
 #set SupportProjectileAccelerationPlayer
 statMap = {
 	["support_faster_projectiles_projectile_speed_+%_final"] = {
-		mod("ProjectileSpeed", "MORE", nil),
-	},
-},
-#mods
-#skillEnd
-
-#skill SupportProjectileAccelerationPlayerTwo
-#set SupportProjectileAccelerationPlayerTwo
-statMap = {
-	["support_faster_projectiles_projectile_speed_+%_final"] = {
-		mod("ProjectileSpeed", "MORE", nil),
-	},
-},
-#mods
-#skillEnd
-
-#skill SupportProjectileAccelerationPlayerThree
-#set SupportProjectileAccelerationPlayerThree
-statMap = {
-	["support_faster_projectiles_projectile_speed_+%_final"] = {
-		mod("ProjectileSpeed", "MORE", nil),
-	},
-},
-#mods
-#skillEnd
-
-#skill SupportProjectileDecelerationPlayer
-#set SupportProjectileDecelerationPlayer
-statMap = {
-	["support_slower_projectiles_projectile_speed_+%_final"] = {
-		mod("ProjectileSpeed", "MORE", nil),
-	},
-},
-#mods
-#skillEnd
-
-#skill SupportProjectileDecelerationPlayerTwo
-#set SupportProjectileDecelerationPlayerTwo
-statMap = {
-	["support_slower_projectiles_projectile_speed_+%_final"] = {
 		mod("ProjectileSpeed", "MORE", nil),
 	},
 },
@@ -1001,6 +1230,11 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportQuenchPlayer
+#set SupportQuenchPlayer
+#mods
+#skillEnd
+
 #skill SupportRakiatasFlowPlayer
 #set SupportRakiatasFlowPlayer
 #mods
@@ -1013,16 +1247,6 @@ statMap = {
 
 #skill SupportRapidAttacksPlayerTwo
 #set SupportRapidAttacksPlayerTwo
-#mods
-#skillEnd
-
-#skill SupportRapidAttacksPlayerThree
-#set SupportRapidAttacksPlayerThree
-statMap = {
-	["support_faster_attacks_damage_+%_final"] = {
-		mod("Damage", "MORE", nil, ModFlag.Attack),
-	},
-},
 #mods
 #skillEnd
 
@@ -1090,6 +1314,11 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportRicochetPlayerThree
+#set SupportRicochetPlayerThree
+#mods
+#skillEnd
+
 #skill SupportRigwaldsFerocityPlayer
 #set SupportRigwaldsFerocityPlayer
 statMap = {
@@ -1114,6 +1343,16 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportSandCoatedPlayer
+#set SupportSandCoatedPlayer
+#mods
+#skillEnd
+
+#skill SupportSandstormPlayer
+#set SupportSandstormPlayer
+#mods
+#skillEnd
+
 #skill SupportSecondWindPlayer
 #set SupportSecondWindPlayer
 #mods
@@ -1126,6 +1365,16 @@ statMap = {
 
 #skill SupportSecondWindPlayerThree
 #set SupportSecondWindPlayerThree
+#mods
+#skillEnd
+
+#skill SupportSharpenedBladesPlayer
+#set SupportSharpenedBladesPlayer
+#mods
+#skillEnd
+
+#skill SupportParryArmourBreakPlayer
+#set SupportParryArmourBreakPlayer
 #mods
 #skillEnd
 
@@ -1144,6 +1393,16 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportSevirasHungerPlayer
+#set SupportSevirasHungerPlayer
+#mods
+#skillEnd
+
+#skill SupportSittingDuckPlayer
+#set SupportSittingDuckPlayer
+#mods
+#skillEnd
+
 #skill SupportSlowPotencyPlayer
 #set SupportSlowPotencyPlayer
 #mods
@@ -1151,6 +1410,16 @@ statMap = {
 
 #skill SupportManaOnCullPlayer
 #set SupportManaOnCullPlayer
+#mods
+#skillEnd
+
+#skill SupportSpectralStaggershotPlayer
+#set SupportSpectralStaggershotPlayer
+#mods
+#skillEnd
+
+#skill SupportSpectralTwinshotPlayer
+#set SupportSpectralTwinshotPlayer
 #mods
 #skillEnd
 
@@ -1183,6 +1452,11 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportBlindPlayer
+#set SupportBlindPlayer
+#mods
+#skillEnd
+
 #skill SupportSwiftAfflictionPlayer
 #set SupportSwiftAfflictionPlayer
 statMap = {
@@ -1198,16 +1472,6 @@ statMap = {
 statMap = {
 	["support_rapid_decay_damage_over_time_+%_final"] = {
 		mod("Damage", "MORE", nil, ModFlag.Dot),
-	},
-},
-#mods
-#skillEnd
-
-#skill SupportSwiftAfflictionPlayerThree
-#set SupportSwiftAfflictionPlayerThree
-statMap = {
-	["support_swift_affliction_non_ailment_damage_over_time_+%_final_if_duration_below_1_second"] = {
-		mod("Damage", "MORE", nil, ModFlag.Dot, 0, { type = "StatThreshold", stat = "Duration", threshold = 1, upper = true }),
 	},
 },
 #mods
@@ -1233,6 +1497,11 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportTumultPlayer
+#set SupportTumultPlayer
+#mods
+#skillEnd
+
 #skill SupportUnerringPowerPlayer
 #set SupportUnerringPowerPlayer
 statMap = {
@@ -1251,6 +1520,16 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportVampirismPlayer
+#set SupportVampirismPlayer
+#mods
+#skillEnd
+
+#skill SupportViridisLeadPlayer
+#set SupportViridisLeadPlayer
+#mods
+#skillEnd
+
 #skill SupportVoltPlayer
 #set SupportVoltPlayer
 #mods
@@ -1263,6 +1542,11 @@ statMap = {
 		mod("SelfFreezeDuration", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Warm Blooded" }),
 	},
 },
+#mods
+#skillEnd
+
+#skill SupportWindBladesPlayer
+#set SupportWindBladesPlayer
 #mods
 #skillEnd
 

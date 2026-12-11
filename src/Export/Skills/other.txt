@@ -5,10 +5,9 @@
 --
 return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
-#from tree
-#skill TriggeredAbyssalApparitionPlayer
-#set TriggeredAbyssalApparitionPlayer
-#flags
+#skill TriggeredAcceleratedGrowthOnDrenchPlayer
+#set TriggeredAcceleratedGrowthOnDrenchPlayer
+#flags spell area
 #mods
 #skillEnd
 
@@ -17,7 +16,10 @@ return function(skills, mod, flag, skill)
 #set AcidicConcoctionPlayer
 #flags attack projectile area
 #mods
-#set AcidicConcoctionPoisonBurstPlayer
+#set AcidicConcoctionCloudPlayer
+#flags attack area duration
+#mods
+#set AcidicConcoctionCloudExplosionPlayer
 #flags attack area
 statMap = {
 	["poisonous_concoction_area_of_effect_+%_final_per_active_poison_consumed"] = {
@@ -100,11 +102,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill ArbitersReachWardPlayer
-#set ArbitersReachPlayer
-#mods
-#skillEnd
-
 #from tree
 #skill ArchonOfChayulaPlayer
 #set ArchonOfChayulaPlayer
@@ -116,6 +113,24 @@ statMap = {
 #skill ArchonOfChayulaTornadoPlayer
 #set ArchonOfChayulaTornadoPlayer
 #flags attack duration area
+#mods
+#skillEnd
+
+#skill ArcticTombPlayer
+#set ArcticTombPlayer
+#flags spell
+#mods
+#skillEnd
+
+#skill TriggeredArcticTombPlayer
+#set TriggeredArcticTombPlayer
+#flags spell area
+#mods
+#skillEnd
+
+#skill AssassinsMarkPlayer
+#set AssassinsMarkPlayer
+#flags duration
 #mods
 #skillEnd
 
@@ -151,6 +166,18 @@ statMap = {
 #mods
 #skillEnd
 
+#skill BatwingBrumePlayer
+#set BatwingBrumePlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill BeetleSwarmPlayer
+#set BeetleSwarmPlayer
+#flags duration minion
+#mods
+#skillEnd
+
 #skill BitterDeadPlayer
 #set BitterDeadPlayer
 #flags
@@ -162,6 +189,12 @@ statMap = {
 #flags spell area
 #mods
 #set BitterDeadRuneAuraPlayer
+#flags spell area
+#mods
+#skillEnd
+
+#skill BlazingGlarePlayer
+#set BlazingGlarePlayer
 #flags spell area
 #mods
 #skillEnd
@@ -180,6 +213,57 @@ statMap = {
 #mods
 #skillEnd
 
+#skill TriggeredBloodNovaFromLifeFlaskPlayer
+#set TriggeredBloodNovaFromLifeFlaskPlayer
+#flags attack area duration
+#mods
+#set TriggeredBloodNovaGroundFromLifeFlaskPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill LeechBearerPlayer
+#set LeechBearerPlayer
+#flags
+#mods
+#skillEnd
+
+#skill LeechBearerActivePlayer
+#set LeechBearerActivePlayer
+#flags area duration
+#mods
+#skillEnd
+
+#skill BloodSacrificePlayer
+#set BloodSacrificePlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill TriggeredBloodMoonCrystalPlayer
+#set TriggeredBloodMoonCrystalPlayer
+#flags spell projectile area
+#mods
+#skillEnd
+
+#skill BloodstalkerPlayer
+#set BloodstalkerPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill BloodstalkerProjectilePlayer
+#set BloodstalkerProjectilePlayer
+#flags attack projectile
+#mods
+#skillEnd
+
+#skill TriggeredBoneShrapnelOnPinPlayer
+#set TriggeredBoneShrapnelOnPinPlayer
+#flags spell area
+#mods
+#skillEnd
+
 #from item
 #skill MeleeBowPlayer
 #set MeleeBowPlayer
@@ -187,22 +271,15 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportBreachlordsAmalgam
-#set SupportBreachlordsAmalgam
+#skill BunkerbusterPlayer
+#set BunkerbusterPlayer
+#flags spell area
 #mods
 #skillEnd
 
-#skill SupportBreachlordsRift
-#set SupportBreachlordsRift
-statMap = {
-	["fully_broken_armour_and_sundered_armour_you_inflict_also_applies_to_cold_and_lightning_damage"] = {
-		flag("ArmourBreakColdDamageTaken", { type = "GlobalEffect", effectType = "Buff", effectName = "Breachlords Rift" }),
-		flag("ArmourBreakLightningDamageTaken", { type = "GlobalEffect", effectType = "Buff", effectName = "Breachlords Rift" }),
-	},
-	["support_break_%_armour_on_freeze_or_electrocute"] = {
-		flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "Breachlords Rift" }, { type = "ActorCondition", actor = "enemy", varList = { "Frozen", "Electrocuted" } }),
-	},
-},
+#skill TriggeredBuriedBladeFromFrenzyChargePlayer
+#set TriggeredBuriedBladeFromFrenzyChargePlayer
+#flags attack melee duration
 #mods
 #skillEnd
 
@@ -210,6 +287,12 @@ statMap = {
 #skill ExplodingPoisonToadPlayer
 #set ExplodingPoisonToadPlayer
 #flags area nonWeaponAttack
+#mods
+#skillEnd
+
+#skill CadigansMasterworkPlayer
+#set CadigansMasterworkPlayer
+#flags
 #mods
 #skillEnd
 
@@ -239,15 +322,40 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportCathasBrilliance
-#set SupportCathasBrilliance
-#mods
-#skillEnd
-
 #from item
 #skill ChaosSpearTriggerChaosSurgePlayer
 #set ChaosSpearTriggerChaosSurgePlayer
 #flags attack area
+#mods
+#skillEnd
+
+#skill ChargedflameReservationPlayer
+#set ChargedflameReservationPlayer
+#flags
+#mods
+#skillEnd
+
+#skill TriggeredChargedflamePlayer
+#set TriggeredChargedflameLightningHitPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill ChayulasGraspPlayer
+#set ChayulasGraspPlayer
+#flags spell area duration
+#mods
+#set ChayulasGraspPlacedPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill AscendancyConductiveRunesPlayer
+#set AscendancyConductiveRunesPlayer
+#flags attack area duration
+#mods
+#set AscendancyConductiveRunesExplosionPlayer
+#flags attack area duration
 #mods
 #skillEnd
 
@@ -257,6 +365,36 @@ statMap = {
 #mods
 #set ConductiveRunesExplosionPlayer
 #flags nonWeaponAttack
+#mods
+#skillEnd
+
+#skill TrapConduitBeamPlayer
+#set TrapConduitBeamPlayer
+#flags attack area chaining
+#mods
+#skillEnd
+
+#skill CovenantOfBeidatPlayer
+#set CovenantOfBeidatPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill CovenantOfGhorrPlayer
+#set CovenantOfGhorrPlayer
+#flags spell area duration minion
+#mods
+#skillEnd
+
+#skill CovenantOfKtashPlayer
+#set CovenantOfKtashPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill TriggeredCraterFromEnduranceChargePlayer
+#set TriggeredCraterFromEnduranceChargePlayer
+#flags attack area melee duration
 #mods
 #skillEnd
 
@@ -284,8 +422,33 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportConcussiveRunesPlayer
-#set SupportConcussiveRunesPlayer
+#skill CurtainCallPlayer
+#set CurtainCallPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill MeleeDaggerDaggerPlayer
+#set MeleeDaggerDaggerPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill MeleeDaggerPlayer
+#set MeleeDaggerPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill DancingMiragesPlayer
+#set DancingMiragesPlayer
+#flags spell
+#mods
+#skillEnd
+
+#skill ReleaseDartsPlayer
+#set ReleaseDartsPlayer
+#flags attack projectile
 #mods
 #skillEnd
 
@@ -316,6 +479,30 @@ statMap = {
 #set DetonateLivingExplodePlayer
 #flags area hit
 #baseMod skill("explodeCorpse", true)
+#mods
+#skillEnd
+
+#skill DominatePlayer
+#set DominatePlayer
+#flags spell area duration minion
+#mods
+#skillEnd
+
+#skill SummonDominatedSpectrePlayer
+#set SummonDominatedSpectrePlayer
+#flags duration minion
+#mods
+#skillEnd
+
+#skill ChayulaCloneBodySwapPlayer
+#set ChayulaCloneBodySwapPlayer
+#flags spell area
+#mods
+#skillEnd
+
+#skill TriggeredElementalDischargeOnConsumeIgnitePlayer
+#set TriggeredElementalDischargeOnConsumeIgnitePlayer
+#flags spell area
 #mods
 #skillEnd
 
@@ -395,8 +582,14 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportEshsProwess
-#set SupportEshsProwess
+#skill EnduringLegacyReservationPlayer
+#set EnduringLegacyReservationPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportEnduringLegacyReservationPlayer
+#set SupportEnduringLegacyReservationPlayer
 #mods
 #skillEnd
 
@@ -437,6 +630,23 @@ statMap = {
 #mods
 #skillEnd
 
+#skill CulturalBannerEzomytePlayer
+#set CulturalBannerEzomytePlayer
+#flags area
+#mods
+#skillEnd
+
+#skill SupportCulturalBannerEzomytePlayer
+#set SupportCulturalBannerEzomytePlayer
+#mods
+#skillEnd
+
+#skill BloodHarvestReservationPlayer
+#set BloodHarvestReservationPlayer
+#flags duration
+#mods
+#skillEnd
+
 #from tree
 #skill MetaCastFireSpellOnHitPlayer
 #set MetaCastFireSpellOnHitPlayer
@@ -451,14 +661,27 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportFistOfKalguurPlayer
-#set SupportFistOfKalguurPlayer
+#skill FlamewalkerPlayer
+#set FlamewalkerPlayer
+#flags area
 #mods
 #skillEnd
 
-#skill TriggeredFistOfKalguurPlayer
-#set TriggeredFistOfKalguurPlayer
-#flags
+#skill TriggeredFleshChunksOnKillPlayer
+#set TriggeredFleshChunksOnKillPlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
+#skill AscendancyFragmentsOfThePastPlayer
+#set AscendancyFragmentsOfThePastPlayer
+#flags attack projectile area duration
+#mods
+#skillEnd
+
+#skill AscendancyFragmentsOfThePastFragmentPlayer
+#set AscendancyFragmentsOfThePastFragmentPlayer
+#flags attack projectile area
 #mods
 #skillEnd
 
@@ -483,6 +706,18 @@ statMap = {
 #mods
 #skillEnd
 
+#skill FrostflameReservationPlayer
+#set FrostfireReservationPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill TriggeredFrostflamePlayer
+#set TriggeredFrostfireColdHitPlayer
+#flags spell
+#mods
+#skillEnd
+
 #from tree
 #skill FulminatingConcoctionPlayer
 #set FulminatingConcoctionPlayer
@@ -494,16 +729,6 @@ statMap = {
 #skill FuturePastPlayer
 #set FuturePastPlayer
 #flags
-#mods
-#skillEnd
-
-#from item
-#skill GelidPalmPlayer
-#set GelidPalmPlayer
-#flags
-#mods
-#set GelidPalmBoltPlayer
-#flags attack area unarmed
 #mods
 #skillEnd
 
@@ -523,35 +748,45 @@ statMap = {
 #mods
 #skillEnd
 
-#from item
-#skill HarbingerOfMadnessPlayer
-#set HarbingerOfMadnessPlayer
-#flags area hit
-statMap = {
-	["harbinger_of_madness_damage_+%_final_per_power_of_source_enemy"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "EnemyPower"}),
-	},
-},
+#skill UniqueHeraldOfAshPlayer
+#set UniqueHeraldOfAshPlayer
+#flags attack area
+#mods
+#set UniqueHeraldOfAshOnKillPlayer
+#flags attack area
 #mods
 #skillEnd
 
-#from item
-#skill UniqueAtziriHeraldPlayer
-#set UniqueAtziriHeraldPlayer
-#flags
+#skill HeraldOfChayulaPlayer
+#set HeraldOfChayulaPlayer
+#flags attack area
 #mods
-#set UniqueAtziriHeraldExplosionPlayer
-#flags hit
-#mods
-#skillEnd
-
-#skill SupportHerDeclarationPlayer
-#set SupportHerDeclarationPlayer
+#set HeraldOfChayulaExplosionPlayer
+#flags attack area
 #mods
 #skillEnd
 
-#skill SupportHealingRunesPlayer
-#set SupportHealingRunesPlayer
+#skill HeraldOfChayulaActivePlayer
+#set HeraldOfChayulaActivePlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill UniqueHeraldOfIcePlayer
+#set UniqueHeraldOfIcePlayer
+#flags attack area
+#mods
+#set UniqueHeraldOfIceOnKillPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill UniqueHeraldOfThunderPlayer
+#set UniqueHeraldOfThunderPlayer
+#flags attack area
+#mods
+#set UniqueHeraldOfThunderOnKillPlayer
+#flags attack area
 #mods
 #skillEnd
 
@@ -604,6 +839,36 @@ statMap = {
 #mods
 #skillEnd
 
+#skill HonourboundBladeEmpowermentPlayer
+#set HonourboundBladeEmpowermentPlayer
+#flags
+#mods
+#skillEnd
+
+#skill HonourboundBladeShockwavePlayer
+#set HonourboundBladeShockwavePlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill TriggeredIceFragmentsOnHitPlayer
+#set TriggeredIceFragmentsOnHitPlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
+#skill IdleHandsPlayer
+#set IdleHandsPlayer
+#flags
+#mods
+#skillEnd
+
+#skill TriggeredImpalingBladeOnStunPlayer
+#set TriggeredImpalingBladeOnStunPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
 #from tree
 #skill InevitableAgonyPlayer
 #set InevitableAgonyPlayer
@@ -612,10 +877,72 @@ statMap = {
 #mods
 #skillEnd
 
+#skill InfernalStepPlayer
+#set InfernalStepPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
 #from tree
 #skill IntoTheBreachPlayer
 #set IntoTheBreachPlayer
 #flags
+#mods
+#skillEnd
+
+#skill IntoTheShadowsPlayer
+#set IntoTheShadowsPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill IzarosPrototypePlayer
+#set IzarosPrototypePlayer
+#flags duration totem
+#mods
+#skillEnd
+
+#skill IzarosPrototypePulsePlayer
+#set IzarosPrototypePulsePlayer
+#flags area
+#mods
+#skillEnd
+
+#skill CulturalBannerKalguurPlayer
+#set CulturalBannerKalguurPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill CulturalBannerKalguurRunePlayer
+#set CulturalBannerKalguurRunePlayer
+#flags attack area duration
+#mods
+#set CulturalBannerKalguurRuneExplosionPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill CulturalBannerKaruiPlayer
+#set CulturalBannerKaruiPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill CulturalBannerKaruiStonePlayer
+#set CulturalBannerKaruiStonePlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill ChayulaClonePlayer
+#set ChayulaClonePlayer
+#flags minion
+#mods
+#skillEnd
+
+#skill ChayulaCloneSupport
+#set ChayulaCloneSupport
 #mods
 #skillEnd
 
@@ -649,6 +976,18 @@ statMap = {
 #mods
 #skillEnd
 
+#skill KineticOverloadPlayer
+#set KineticOverloadPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill AscendancyLeylinesPlayer
+#set AscendancyLeylinesPlayer
+#flags area
+#mods
+#skillEnd
+
 #skill LeylinesPlayer
 #set LeylinesPlayer
 statMap = {
@@ -663,10 +1002,49 @@ statMap = {
 #mods
 #skillEnd
 
+#skill MountedChargePlayer
+#set MountedChargePlayer
+#flags attack area melee duration
+#mods
+#set MountedChargeExplosionPlayer
+#flags attack area melee duration
+#mods
+#set MountedChargeBannerAuraPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
 #from tree
 #skill LifeRemnantsPlayer
 #set LifeRemnantsPlayer
 #flags
+#mods
+#skillEnd
+
+#skill LightlessStalkerPlayer
+#set LightlessStalkerPlayer
+#flags duration minion
+#mods
+#skillEnd
+
+#skill LightlessStalkerEyeSummonPlayer
+#set LightlessStalkerPhantasmalEyeSummonPlayer
+#flags spell duration minion
+#mods
+#skillEnd
+
+#skill GravenStakesAmmoPlayer
+#set GravenStakesAmmoPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill GravenStakesPlayer
+#set GravenStakesPlayer
+#flags attack projectile area
+#mods
+#set GravenStakesExplosionPlayer
+#flags attack projectile area
 #mods
 #skillEnd
 
@@ -691,6 +1069,15 @@ statMap = {
 #mods
 #skillEnd
 
+#skill MaligarosPerfectionPlayer
+#set MaligarosPerfectionExtractionPlayer
+#flags attack projectile area
+#mods
+#set MaligarosPerfectionProjectilePlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
 #from tree
 #minionList ManifestWeapon
 #skill ManifestWeaponPlayer
@@ -712,6 +1099,18 @@ statMap = {
 #mods
 #skillEnd
 
+#skill CulturalBannerMarakethPlayer
+#set CulturalBannerMarakethPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill CulturalBannerMarakethWhirlwindPlayer
+#set CulturalBannerMarakethWhirlwindPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
 #from item
 #skill BearMaulPlayer
 #set BearMaulPlayer
@@ -723,11 +1122,6 @@ statMap = {
 #skill MeditatePlayer
 #set MeditatePlayer
 #flags
-#mods
-#skillEnd
-
-#skill SupportMedvedsFelling
-#set SupportMedvedsFelling
 #mods
 #skillEnd
 
@@ -794,28 +1188,15 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportMorrigansInsight
-grantsThornsDamage = true,
-#set SupportMorrigansRefuge
-statMap = {
-	["support_morrigans_refuge_damage_+%_final_vs_frozen_enemies"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
-	},
-},
+#skill TriggeredMoonbeamFromPowerChargePlayer
+#set TriggeredMoonbeamFromPowerChargePlayer
+#flags attack area
 #mods
 #skillEnd
 
-#skill TriggeredMorrigansInsightPlayer
-#set TriggeredMorrigansInsightPlayer
-#flags duration
-statMap = {
-	["morrigan_ward_thorns_minimum_base_cold_damage"] = {
-		mod("ColdMin", "BASE", nil, ModFlag.Thorns, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Nature's Exchange"}),
-	},
-	["morrigan_ward_thorns_maximum_base_cold_damage"] = {
-		mod("ColdMax", "BASE", nil, ModFlag.Thorns, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Nature's Exchange"}),
-	},
-},
+#skill TriggeredMountainsWakePlayer
+#set TriggeredMountainsWakePlayer
+#flags attack area
 #mods
 #skillEnd
 
@@ -834,27 +1215,15 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportOlrothsConvictionPlayer
-#set SupportOlrothsConvictionPlayer
+#skill OakswornFlamePlayer
+#set OakswornFlamePlayer
+#flags area
 #mods
 #skillEnd
 
-#skill SupportOlrothsHubrisPlayer
-#set SupportOlrothsHubrisPlayer
-#flags
-statMap = {
-	["base_ward_cost_+_%_of_maximum_ward"] = {
-		mod("WardCostBase", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Ward", percent = 1 }),
-	},
-	["added_physical_damage_%_ward_cost"] = {
-		mod("PhysicalMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "WardCost", percent = 1 }),
-		mod("PhysicalMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "WardCost", percent = 1 }),
-	},
-	["added_cold_damage_%_ward_cost"] = {
-		mod("ColdMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "WardCost", percent = 1 }),
-		mod("ColdMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "WardCost", percent = 1 }),
-	},
-},
+#skill ParryDaggerPlayer
+#set ParryDaggerPlayer
+#flags attack area melee duration
 #mods
 #skillEnd
 
@@ -873,6 +1242,39 @@ statMap = {
 	},
 },
 #baseMod skill("debuff", true)
+#mods
+#skillEnd
+
+#skill ParrySwordPlayer
+#set ParrySwordPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill ParrySwordTwoHandPlayer
+#set ParrySwordTwoHandPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill PerfectDrawPlayer
+#set PerfectDrawPlayer
+#flags attack area melee
+#mods
+#set PerfectDrawSlashPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill PerfectSquallPlayer
+#set PerfectSquallPlayer
+#flags attack projectile area duration
+#mods
+#set PerfectSquallLargePlayer
+#flags attack projectile area duration
+#mods
+#set PerfectSquallSmallPlayer
+#flags attack projectile area duration
 #mods
 #skillEnd
 
@@ -898,6 +1300,18 @@ statMap = {
 #mods
 #skillEnd
 
+#skill TriggeredToxicPustuleOnPoisonPlayer
+#set TriggeredToxicPustuleOnPoisonPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill PowerLeylinesPlayer
+#set PowerLeylinesPlayer
+#flags area
+#mods
+#skillEnd
+
 #skill PoweredByVerisiumPlayer
 #set PoweredByVerisiumPlayer
 #flags
@@ -911,11 +1325,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportPrototypeSeventeenPlayer
-#set SupportPrototypeSeventeenPlayer
-#mods
-#skillEnd
-
 #noGem
 #skill MeleeUnarmedPlayer
 #set MeleeUnarmedPlayer
@@ -923,10 +1332,28 @@ statMap = {
 #mods
 #skillEnd
 
+#skill PyromanticPactPlayer
+#set PyromanticPactPlayer
+#flags
+#mods
+#skillEnd
+
 #from item
 #skill MeleeQuarterstaffPlayer
 #set MeleeQuarterstaffPlayer
 #flags attack melee area
+#mods
+#skillEnd
+
+#skill QueensProcessionReservationPlayer
+#set QueensProcessionReservationPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill RadiancePlayer
+#set RadiancePlayer
+#flags area
 #mods
 #skillEnd
 
@@ -953,6 +1380,21 @@ statMap = {
 #set RefutationPlayer
 #flags duration
 #baseMod skill("debuff", true)
+#mods
+#skillEnd
+
+#skill ReleaseToxinsPlayer
+#set ReleaseToxinsPlayer
+#flags attack area duration
+#mods
+#set ReleaseToxinsGasExplosionPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill AscendancyMetaRemnantsOfKalguurPlayer
+#set AscendancyMetaRemnantsOfKalguurPlayer
+#flags
 #mods
 #skillEnd
 
@@ -1007,37 +1449,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportRuneforgedBladesPlayer
-#set SupportRuneforgedBladesPlayer
-#mods
-#skillEnd
-
-#skill TriggeredRuneforgedBladesPlayer
-#set TriggeredRuneforgedBladesPlayer
-#flags
-#mods
-#skillEnd
-
-#skill SupportRunicExtractionPlayer
-#set SupportRunicExtractionPlayer
-#mods
-#skillEnd
-
-#skill SupportRunicInfusionPlayer
-#set SupportRunicInfusionPlayer
-#flags
-statMap = {
-	["base_ward_cost_+_%_of_maximum_ward"] = {
-		mod("WardCostBase", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Ward", percent = 1 }),
-	},
-	["added_physical_damage_%_ward_cost"] = {
-		mod("PhysicalMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "WardCost", percent = 1 }),
-		mod("PhysicalMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "WardCost", percent = 1 }),
-	},
-},
-#mods
-#skillEnd
-
 #skill RunicReprievePlayer
 #set RunicReprievePlayer
 #flags
@@ -1071,31 +1482,51 @@ statMap = {
 #mods
 #skillEnd
 
-#from item
-#skill SanguineRevelryPlayer
-#set SanguineRevelryPlayer
-#flags
-statMap = {
-	["sanguine_revelry_rage_gain_per_pickup"] = {
-		flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Sanguine Revelry" }),
-	},
-},
+#skill BlinkSandPlayer
+#set BlinkSandPlayer
+#flags spell
 #mods
 #skillEnd
 
-#skill SupportScouringFlamePlayer
-#set SupportScouringFlamePlayer
+#skill ScapegoatPlayer
+#set ScapegoatPlayer
 #flags
-statMap = {
-	["support_scouring_flame_ignite_effect_+%_final"] = {
-		mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
-	},
-},
 #mods
 #skillEnd
 
-#skill SupportSeraphsHeartPlayer
-#set SupportSeraphsHeartPlayer
+#skill CreateShadeScapegoatPlayer
+#set CreateShadeScapegoatPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill SelfSacrificePlayer
+#set SelfSacrificePlayer
+#flags
+#mods
+#skillEnd
+
+#skill ShadowIllusionPlayer
+#set ShadowIllusionPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill ShadowIllusionSpawnPlayer
+#set ShadowIllusionSpawnPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill ExplodeShadowIllusionPlayer
+#set ExplodeShadowIllusionPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill ShadowstepPlayer
+#set ShadowstepPlayer
+#flags spell duration
 #mods
 #skillEnd
 
@@ -1103,6 +1534,18 @@ statMap = {
 #skill ShatteringConcoctionPlayer
 #set ShatteringConcoctionPlayer
 #flags attack projectile duration area
+#mods
+#skillEnd
+
+#skill ShrapnelTrapThrowPlayer
+#set ShrapnelTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill ShrapnelTrapPlayer
+#set ShrapnelTrapPlayer
+#flags attack area
 #mods
 #skillEnd
 
@@ -1126,19 +1569,54 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SiegeOfSandsPlayer
+#set SiegeOfSandsPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill CloneSiegeOfSandsDashPlayer
+#set CloneSiegeOfSandsDashPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill SiegeOfTimePlayer
+#set SiegeOfTimePlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill CloneSiegeOfTimeDashPlayer
+#set CloneSiegeOfTimeDashPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill SiegeOfTimePlayerTimeFreeze
+#set SiegeOfTimePlayerTimeFreeze
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill SirensScalesPlayer
+#set SirensScalesPlayer
+#flags
+#mods
+#skillEnd
+
+#skill TriggeredSkitteringStoneOnSlamPlayer
+#set TriggeredSkitteringStoneOnSlamPlayer
+#flags duration
+#mods
+#skillEnd
+
 #skill SkyfallPlayer
 #set SkyfallPlayer
 #flags spell area duration
 #mods
 #set SkyfallInfusedPlayer
 #flags spell area duration
-#mods
-#skillEnd
-
-#from item
-#skill SmashToSmithereensPlayer
-#set SmashToSmithereensPlayer
-#flags attack area
 #mods
 #skillEnd
 
@@ -1206,6 +1684,18 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SummonSpiritOfNgamahuPlayer
+#set SummonSpiritOfNgamahuPlayer
+#flags spell duration
+#mods
+#skillEnd
+
+#skill SpiritOfNgamahuSpell
+#set SpiritOfNgamahuSpell
+#flags spell area duration
+#mods
+#skillEnd
+
 #from item
 #skill StarbornOnslaughtPlayer
 #set StarbornOnslaughtPlayer
@@ -1216,24 +1706,62 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportStyrnsFerocity
-#set SupportStyrnsFerocity
-statMap = {
-	["support_knights_ferocity_crush_on_hit_ms"] = {
-		mod("MinionModifier", "LIST", { mod = mod("Damage", "INC", nil, 0, 0, { type = "PerStat", stat = "Str", actor = "parent" }) }),
-		flag("Condition:Crushed", { type = "GlobalEffect", effectType = "Debuff" })
-	},
-},
+#skill StoneWardPlayer
+#set StoneWardPlayer
+#flags
 #mods
 #skillEnd
 
-#skill SupportStyrnsMountain
-#set SupportStyrnsMountain
-statMap = {
-	["knights_legacy_non_active_blocking_melee_skill_damage_+%_final_to_grant_if_active_blocked_with_supported_skills_recently"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Styrn's Mountain" }, { type = "SkillType", skillType = SkillType.ActiveBlock, neg = true }, { type = "Condition", var = "BlockedRecently" }),
-	},
-},
+#skill StoneWardActivePlayer
+#set StoneWardActivePlayer
+#flags
+#mods
+#skillEnd
+
+#skill ByrnabasTornadoColdPlayer
+#set ByrnabasTornadoColdPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill ByrnabasColdPlayer
+#set ByrnabasColdPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill ByrnabasTornadoLightningPlayer
+#set ByrnabasTornadoLightningPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
+#skill ByrnabasLightningPlayer
+#set ByrnabasLightningPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill StormhuntPlayer
+#set StormhuntPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill StormshroudPlayer
+#set StormshroudPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill DemonMagusPlayer
+#set DemonMagusPlayer
+#flags minion
+#mods
+#skillEnd
+
+#skill SupportDemonMagusPlayer
+#set SupportDemonMagusPlayer
 #mods
 #skillEnd
 
@@ -1242,6 +1770,23 @@ statMap = {
 #skill SummonInfernalHoundPlayer
 #set SummonInfernalHoundPlayer
 #flags spell minion duration
+#mods
+#skillEnd
+
+#skill CommandInfernalHoundPlayer
+#set CommandInfernalHoundPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SquireCompanionPlayer
+#set SquireCompanionPlayer
+#flags minion
+#mods
+#skillEnd
+
+#skill SquireCompanionSupport
+#set SquireCompanionSupport
 #mods
 #skillEnd
 
@@ -1262,16 +1807,96 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportTangMazusThuriblePlayer
-#set SupportTangMazusThuriblePlayer
-statMap = {
-	["companion_evasion_rating_+_per_10_summoner_evasion_rating"] = {
-		mod("MinionModifier", "LIST", { mod = mod("Evasion", "BASE", nil, 0, 0, { type = "PerStat", stat = "Evasion", actor = "parent", div = 10 }) }),
-	},
-	["companion_deflection_rating_+_per_10_summoner_deflection_rating"] = {
-		mod("MinionModifier", "LIST", { mod = mod("DeflectionRating", "BASE", nil, 0, 0, { type = "PerStat", stat = "DeflectionRating", actor = "parent", div = 10 }) }),
-	},
-},
+#skill CommandDeathFromAbovePlayer
+#set CommandDeathFromAbovePlayer
+#flags
+#mods
+#skillEnd
+
+#skill SuspendInTimePlayer
+#set SuspendInTimePlayer
+#flags area duration
+#mods
+#skillEnd
+
+#skill Melee1HSwordPlayer
+#set Melee1HSwordPlayer
+#flags attack area melee duration
+#mods
+#set MeleeReadiedSlashPlayer
+#flags attack area melee duration
+#mods
+#set MeleeReadiedSlashBloodPlayer
+#flags attack area melee duration
+#mods
+#set MeleeReadiedSlashSandPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill Melee2HSwordPlayer
+#set Melee2HSwordPlayer
+#flags attack area melee duration
+#mods
+#set MeleeReadiedSlashPlayer
+#flags attack area melee duration
+#mods
+#set MeleeReadiedSlashBloodPlayer
+#flags attack area melee duration
+#mods
+#set MeleeReadiedSlashSandPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill MeleeSwordShieldPlayer
+#set Melee1HSwordPlayer
+#flags attack area melee duration
+#mods
+#set MeleeReadiedSlashPlayer
+#flags attack area melee duration
+#mods
+#set MeleeReadiedSlashBloodPlayer
+#flags attack area melee duration
+#mods
+#set MeleeReadiedSlashSandPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill MeleeSwordSwordPlayer
+#set MeleeSwordSwordPlayer
+#flags attack area melee duration
+#mods
+#set MeleeReadiedSlashPlayer
+#flags attack area melee duration
+#mods
+#set MeleeReadiedSlashBloodPlayer
+#flags attack area melee duration
+#mods
+#set MeleeReadiedSlashSandPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill TasaliosChargePlayer
+#set TasaliosChargePlayer
+#flags attack area
+#mods
+#set TasaliosChargePlayerImplosion
+#flags attack area
+#mods
+#set TasaliosChargePlayerExplosion
+#flags attack area
+#mods
+#skillEnd
+
+#skill TearThroughRealityPlayer
+#set TearThroughRealityPlayer
+#flags attack area melee duration
+#mods
+#set TearThroughRealityFakeIgnitePlayer
+#flags attack area melee duration
 #mods
 #skillEnd
 
@@ -1338,25 +1963,9 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportTrickstersShardPlayer
-#set SupportTrickstersShardPlayer
-#mods
-#skillEnd
-
-#skill TriggeredFracturedSelfPlayer
-#set TriggeredFracturedSelfPlayer
-#flags
-#mods
-#skillEnd
-
 #skill TriskelionCascadePlayer
 #set TriskelionCascadePlayer
 #flags
-#mods
-#skillEnd
-
-#skill SupportTulsAvalanche
-#set SupportTulsAvalanche
 #mods
 #skillEnd
 
@@ -1367,48 +1976,15 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportUhtredsConstellation
-#set SupportUhtredsConstellation
+#skill CulturalBannerVaalPlayer
+#set CulturalBannerVaalPlayer
+#flags duration
 #mods
 #skillEnd
 
-#skill SupportUhtredsRitePlayer
-#set SupportUhtredsRitePlayer
-statMap = {
-	["support_uhtreds_chalice_damage_+%_final_during_life_flask"] = {
-		mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "UsingLifeFlask" }),
-	},
-	["base_mana_cost_efficiency_+%_during_mana_flask"] = {
-		mod("ManaCostEfficiency", "INC", nil, 0, 0, { type = "Condition", var = "UsingManaFlask" }),
-	},
-},
-#mods
-#skillEnd
-
-#from tree
-#skill VirtuousBarrierPlayer
-#set VirtuousBarrierPlayer
-#flags
-statMap = {
-	["gem_barrier_red_grants_maximum_life_+%"] = {
-		mod("Life", "INC", nil, 0, 0, { type = "Multiplier", var = "StrengthMoteSkillCount" }, { type = "GlobalEffect", effectType = "Buff" }),
-	},
-	["gem_barrier_blue_grants_life_regeneration_rate_+%"] = {
-		mod("LifeRegen", "INC", nil, 0, 0, { type = "Multiplier", var = "IntelligenceMoteSkillCount" }, { type = "GlobalEffect", effectType = "Buff" }),
-	},
-	["gem_barrier_blue_grants_mana_regeneration_rate_+%"] = {
-		mod("ManaRegen", "INC", nil, 0, 0, { type = "Multiplier", var = "IntelligenceMoteSkillCount" }, { type = "GlobalEffect", effectType = "Buff" }),
-	},
-	["gem_barrier_green_grants_evasion_rating_+%"] = {
-		mod("Evasion", "INC", nil, 0, 0, { type = "Multiplier", var = "DexterityMoteSkillCount" }, { type = "GlobalEffect", effectType = "Buff" }),
-	},
-	["gem_barrier_green_grants_physical_damage_reduction_rating_+%"] = {
-		mod("Armour", "INC", nil, 0, 0, { type = "Multiplier", var = "DexterityMoteSkillCount" }, { type = "GlobalEffect", effectType = "Buff" }),
-	},
-	["gem_barrier_green_grants_energy_shield_delay_-%"] = {
-		mod("EnergyShield", "INC", nil, 0, 0, { type = "Multiplier", var = "DexterityMoteSkillCount" }, { type = "GlobalEffect", effectType = "Buff" }),
-	},
-},
+#skill CulturalBannerVaalBloodPoolPlayer
+#set CulturalBannerVaalBloodPoolPlayer
+#flags spell area duration
 #mods
 #skillEnd
 
@@ -1445,6 +2021,12 @@ statMap = {
 #mods
 #skillEnd
 
+#skill ExplodeVoidIllusionPlayer
+#set ExplodeVoidIllusionPlayer
+#flags attack area
+#mods
+#skillEnd
+
 #skill VoltaicBarrierPlayer
 #set VoltaicBarrierPlayer
 #flags attack
@@ -1454,6 +2036,296 @@ statMap = {
 #skill VoltaicBarrierTriggeredChainLightningPlayer
 #set VoltaicBarrierTriggeredChainLightningPlayer
 #flags attack area duration
+#mods
+#skillEnd
+
+#minionList Wardbound
+#skill WardboundMinionsPlayer
+#set WardboundMinionsPlayer
+#flags minion duration
+#mods
+#skillEnd
+
+#skill WarmthPlayer
+#set WarmthPlayer
+#flags
+#mods
+#skillEnd
+
+#from tree
+#minionList BearCompanion
+#skill WildProtectorPlayer
+#set WildProtectorPlayer
+#flags minion
+#mods
+#skillEnd
+
+#from item
+#skill AncientGiftsPlayer
+#set AncientGiftsPlayer
+#flags
+#mods
+#skillEnd
+
+#skill UniqueWitheringPresencePlayer
+#set UniqueWitheringPresencePlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill ArbitersReachWardPlayer
+#set ArbitersReachPlayer
+#mods
+#skillEnd
+
+#skill SupportBreachlordsAmalgam
+#set SupportBreachlordsAmalgam
+#mods
+#skillEnd
+
+#skill SupportBreachlordsRift
+#set SupportBreachlordsRift
+statMap = {
+	["fully_broken_armour_and_sundered_armour_you_inflict_also_applies_to_cold_and_lightning_damage"] = {
+		flag("ArmourBreakColdDamageTaken", { type = "GlobalEffect", effectType = "Buff", effectName = "Breachlords Rift" }),
+		flag("ArmourBreakLightningDamageTaken", { type = "GlobalEffect", effectType = "Buff", effectName = "Breachlords Rift" }),
+	},
+	["support_break_%_armour_on_freeze_or_electrocute"] = {
+		flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "Breachlords Rift" }, { type = "ActorCondition", actor = "enemy", varList = { "Frozen", "Electrocuted" } }),
+	},
+},
+#mods
+#skillEnd
+
+#skill SupportCathasBrilliance
+#set SupportCathasBrilliance
+#mods
+#skillEnd
+
+#skill SupportConcussiveRunesPlayer
+#set SupportConcussiveRunesPlayer
+#mods
+#skillEnd
+
+#skill ConcussiveRunesPlayer
+#set ConcussiveRunesPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill SupportEshsProwess
+#set SupportEshsProwess
+#mods
+#skillEnd
+
+#skill SupportFistOfKalguurPlayer
+#set SupportFistOfKalguurPlayer
+#mods
+#skillEnd
+
+#skill TriggeredFistOfKalguurPlayer
+#set TriggeredFistOfKalguurPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportHealingRunesPlayer
+#set SupportHealingRunesPlayer
+#mods
+#skillEnd
+
+#skill SupportHerDeclarationPlayer
+#set SupportHerDeclarationPlayer
+#mods
+#skillEnd
+
+#skill SupportMedvedsFelling
+#set SupportMedvedsFelling
+#mods
+#skillEnd
+
+#skill SupportMorrigansInsight
+grantsThornsDamage = true,
+#set SupportMorrigansRefuge
+statMap = {
+	["support_morrigans_refuge_damage_+%_final_vs_frozen_enemies"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
+	},
+},
+#mods
+#skillEnd
+
+#skill TriggeredMorrigansInsightPlayer
+#set TriggeredMorrigansInsightPlayer
+#flags duration
+statMap = {
+	["morrigan_ward_thorns_minimum_base_cold_damage"] = {
+		mod("ColdMin", "BASE", nil, ModFlag.Thorns, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Nature's Exchange"}),
+	},
+	["morrigan_ward_thorns_maximum_base_cold_damage"] = {
+		mod("ColdMax", "BASE", nil, ModFlag.Thorns, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Nature's Exchange"}),
+	},
+},
+#mods
+#skillEnd
+
+#skill SupportOlrothsConvictionPlayer
+#set SupportOlrothsConvictionPlayer
+#mods
+#skillEnd
+
+#skill SupportOlrothsHubrisPlayer
+#set SupportOlrothsHubrisPlayer
+#flags
+statMap = {
+	["base_ward_cost_+_%_of_maximum_ward"] = {
+		mod("WardCostBase", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Ward", percent = 1 }),
+	},
+	["added_physical_damage_%_ward_cost"] = {
+		mod("PhysicalMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "WardCost", percent = 1 }),
+		mod("PhysicalMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "WardCost", percent = 1 }),
+	},
+	["added_cold_damage_%_ward_cost"] = {
+		mod("ColdMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "WardCost", percent = 1 }),
+		mod("ColdMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "WardCost", percent = 1 }),
+	},
+},
+#mods
+#skillEnd
+
+#skill SupportPrototypeSeventeenPlayer
+#set SupportPrototypeSeventeenPlayer
+#mods
+#skillEnd
+
+#skill SupportRuneforgedBladesPlayer
+#set SupportRuneforgedBladesPlayer
+#mods
+#skillEnd
+
+#skill TriggeredRuneforgedBladesPlayer
+#set TriggeredRuneforgedBladesPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportRunicExtractionPlayer
+#set SupportRunicExtractionPlayer
+#mods
+#skillEnd
+
+#skill SupportRunicInfusionPlayer
+#set SupportRunicInfusionPlayer
+#flags
+statMap = {
+	["base_ward_cost_+_%_of_maximum_ward"] = {
+		mod("WardCostBase", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Ward", percent = 1 }),
+	},
+	["added_physical_damage_%_ward_cost"] = {
+		mod("PhysicalMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "WardCost", percent = 1 }),
+		mod("PhysicalMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "WardCost", percent = 1 }),
+	},
+},
+#mods
+#skillEnd
+
+#skill SupportScouringFlamePlayer
+#set SupportScouringFlamePlayer
+#flags
+statMap = {
+	["support_scouring_flame_ignite_effect_+%_final"] = {
+		mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
+	},
+},
+#mods
+#skillEnd
+
+#skill SupportSeraphsHeartPlayer
+#set SupportSeraphsHeartPlayer
+#mods
+#skillEnd
+
+#skill SupportSoleraisSpitePlayer
+#set SupportSoleraisSpitePlayer
+#mods
+#skillEnd
+
+#skill SoleraisSpiteOrbPlayer
+#set SoleraisSpiteOrbPlayer
+#flags area duration
+#mods
+#skillEnd
+
+#skill SupportKnightsAnthem
+#set SupportKnightsAnthem
+#mods
+#skillEnd
+
+#skill SupportStyrnsFerocity
+#set SupportStyrnsFerocity
+statMap = {
+	["support_knights_ferocity_crush_on_hit_ms"] = {
+		mod("MinionModifier", "LIST", { mod = mod("Damage", "INC", nil, 0, 0, { type = "PerStat", stat = "Str", actor = "parent" }) }),
+		flag("Condition:Crushed", { type = "GlobalEffect", effectType = "Debuff" })
+	},
+},
+#mods
+#skillEnd
+
+#skill SupportStyrnsMountain
+#set SupportStyrnsMountain
+statMap = {
+	["knights_legacy_non_active_blocking_melee_skill_damage_+%_final_to_grant_if_active_blocked_with_supported_skills_recently"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Styrn's Mountain" }, { type = "SkillType", skillType = SkillType.ActiveBlock, neg = true }, { type = "Condition", var = "BlockedRecently" }),
+	},
+},
+#mods
+#skillEnd
+
+#skill SupportTangMazusThuriblePlayer
+#set SupportTangMazusThuriblePlayer
+statMap = {
+	["companion_evasion_rating_+_per_10_summoner_evasion_rating"] = {
+		mod("MinionModifier", "LIST", { mod = mod("Evasion", "BASE", nil, 0, 0, { type = "PerStat", stat = "Evasion", actor = "parent", div = 10 }) }),
+	},
+	["companion_deflection_rating_+_per_10_summoner_deflection_rating"] = {
+		mod("MinionModifier", "LIST", { mod = mod("DeflectionRating", "BASE", nil, 0, 0, { type = "PerStat", stat = "DeflectionRating", actor = "parent", div = 10 }) }),
+	},
+},
+#mods
+#skillEnd
+
+#skill SupportTrickstersShardPlayer
+#set SupportTrickstersShardPlayer
+#mods
+#skillEnd
+
+#skill TriggeredFracturedSelfPlayer
+#set TriggeredFracturedSelfPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportTulsAvalanche
+#set SupportTulsAvalanche
+#mods
+#skillEnd
+
+#skill SupportUhtredsConstellation
+#set SupportUhtredsConstellation
+#mods
+#skillEnd
+
+#skill SupportUhtredsRitePlayer
+#set SupportUhtredsRitePlayer
+statMap = {
+	["support_uhtreds_chalice_damage_+%_final_during_life_flask"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "UsingLifeFlask" }),
+	},
+	["base_mana_cost_efficiency_+%_during_mana_flask"] = {
+		mod("ManaCostEfficiency", "INC", nil, 0, 0, { type = "Condition", var = "UsingManaFlask" }),
+	},
+},
 #mods
 #skillEnd
 
@@ -1472,25 +2344,88 @@ statMap = {
 #mods
 #skillEnd
 
-#minionList Wardbound
-#skill WardboundMinionsPlayer
-#set WardboundMinionsPlayer
-#flags minion duration
-#mods
-#skillEnd
-
 #from tree
-#minionList BearCompanion
-#skill WildProtectorPlayer
-#set WildProtectorPlayer
-#flags minion
+#skill TriggeredAbyssalApparitionPlayer
+#set TriggeredAbyssalApparitionPlayer
+#flags
 #mods
 #skillEnd
 
 #from item
-#skill AncientGiftsPlayer
-#set AncientGiftsPlayer
+#skill GelidPalmPlayer
+#set GelidPalmPlayer
 #flags
+#mods
+#set GelidPalmBoltPlayer
+#flags attack area unarmed
+#mods
+#skillEnd
+
+#from item
+#skill HarbingerOfMadnessPlayer
+#set HarbingerOfMadnessPlayer
+#flags area hit
+statMap = {
+	["harbinger_of_madness_damage_+%_final_per_power_of_source_enemy"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "EnemyPower"}),
+	},
+},
+#mods
+#skillEnd
+
+#from item
+#skill UniqueAtziriHeraldPlayer
+#set UniqueAtziriHeraldPlayer
+#flags
+#mods
+#set UniqueAtziriHeraldExplosionPlayer
+#flags hit
+#mods
+#skillEnd
+
+#from item
+#skill SanguineRevelryPlayer
+#set SanguineRevelryPlayer
+#flags
+statMap = {
+	["sanguine_revelry_rage_gain_per_pickup"] = {
+		flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Sanguine Revelry" }),
+	},
+},
+#mods
+#skillEnd
+
+#from item
+#skill SmashToSmithereensPlayer
+#set SmashToSmithereensPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#from tree
+#skill VirtuousBarrierPlayer
+#set VirtuousBarrierPlayer
+#flags
+statMap = {
+	["gem_barrier_red_grants_maximum_life_+%"] = {
+		mod("Life", "INC", nil, 0, 0, { type = "Multiplier", var = "StrengthMoteSkillCount" }, { type = "GlobalEffect", effectType = "Buff" }),
+	},
+	["gem_barrier_blue_grants_life_regeneration_rate_+%"] = {
+		mod("LifeRegen", "INC", nil, 0, 0, { type = "Multiplier", var = "IntelligenceMoteSkillCount" }, { type = "GlobalEffect", effectType = "Buff" }),
+	},
+	["gem_barrier_blue_grants_mana_regeneration_rate_+%"] = {
+		mod("ManaRegen", "INC", nil, 0, 0, { type = "Multiplier", var = "IntelligenceMoteSkillCount" }, { type = "GlobalEffect", effectType = "Buff" }),
+	},
+	["gem_barrier_green_grants_evasion_rating_+%"] = {
+		mod("Evasion", "INC", nil, 0, 0, { type = "Multiplier", var = "DexterityMoteSkillCount" }, { type = "GlobalEffect", effectType = "Buff" }),
+	},
+	["gem_barrier_green_grants_physical_damage_reduction_rating_+%"] = {
+		mod("Armour", "INC", nil, 0, 0, { type = "Multiplier", var = "DexterityMoteSkillCount" }, { type = "GlobalEffect", effectType = "Buff" }),
+	},
+	["gem_barrier_green_grants_energy_shield_delay_-%"] = {
+		mod("EnergyShield", "INC", nil, 0, 0, { type = "Multiplier", var = "DexterityMoteSkillCount" }, { type = "GlobalEffect", effectType = "Buff" }),
+	},
+},
 #mods
 #skillEnd
 
@@ -1534,7 +2469,7 @@ skills["EnemyExplode"] = {
 	name = "On Kill Monster Explosion",
 	hidden = true,
 	color = 4,
-	skillTypes = { [SkillType.Damage] = true, [SkillType.Area] = true, },
+	skillTypes = { [SkillType.Hit] = true, [SkillType.Area] = true, },
 	castTime = 0,
 	levels = {
 		[1] = { damageEffectiveness = 0, baseMultiplier = 1, levelRequirement = 1, }
@@ -1667,7 +2602,7 @@ skills["ThornsPlayer"] = {
 	name = "Thorns",
 	hidden = true,
 	fromItem = true,
-	skillTypes = { [SkillType.Damage] = true },
+	skillTypes = { [SkillType.Hit] = true },
 	cannotBeSupported = true,
 	qualityStats = {},
 	levels = {

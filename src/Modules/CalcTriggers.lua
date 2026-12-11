@@ -102,7 +102,7 @@ end
 
 ---@param skill ActiveSkill
 local function canHit(skill)
-	return skill.skillTypes[SkillType.Attack] or skill.skillTypes[SkillType.Damage]
+	return skill.skillTypes[SkillType.Attack] or skill.skillTypes[SkillType.Hit]
 end
 
 ---@param output Output

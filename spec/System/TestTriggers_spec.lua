@@ -229,7 +229,7 @@ describe("TestTriggers", function()
 			assert.is_nil(extra)
 			assert.are.equals("EnergyRefundChance", mods[1].name)
 			assert.are.equals(7, mods[1].value)
-			assert.are.equals(SkillType.Triggers, mods[1][1].skillType)
+			assert.are.equals(SkillType.TriggersOtherSkill, mods[1][1].skillType)
 
 			build.configTab.input.customMods = "25% chance for Trigger skills to refund half of Energy Spent"
 			build.configTab:BuildModList()

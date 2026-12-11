@@ -119,7 +119,8 @@ end
 
 local function matchLimit(lang, val)
 	for _, desc in ipairs(lang) do
-		local match = true
+		-- gem_quality lines describe the stat on a gem's quality line only (1.0 lists them first)
+		local match = not desc.gem_quality
 		for i, limit in ipairs(desc.limit) do
 			if limit[1] == "!" then
 				if val[i].min == limit[2] then

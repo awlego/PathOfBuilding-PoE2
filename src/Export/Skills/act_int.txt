@@ -5,6 +5,12 @@
 --
 return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
+#skill AbyssalPactPlayer
+#set AbyssalPactPlayer
+#flags spell area minion
+#mods
+#skillEnd
+
 #skill ArcPlayer
 #set ArcPlayer
 #flags spell chaining projectile
@@ -46,6 +52,18 @@ statMap = {
 #mods
 #skillEnd
 
+#skill ArohonguiBloodMoonPlayer
+#set ArohonguiBloodMoonPlayer
+#flags spell projectile area duration
+#mods
+#skillEnd
+
+#skill ArohonguiBloodMoonFragmentsPlayer
+#set ArohonguiBloodMoonIceFragmentsPlayer
+#flags spell projectile area
+#mods
+#skillEnd
+
 #skill BallLightningPlayer
 #set BallLightningPlayer
 #flags spell area projectile
@@ -73,6 +91,33 @@ statMap = {
 #skill SupportBarrierInvocationPlayer
 #set SupportBarrierInvocationPlayer
 #flags
+#mods
+#skillEnd
+
+#skill BladeVortexPlayer
+#set BladeVortexPlayer
+#flags attack area duration
+#mods
+#set BladeVortexStormPlayer
+#flags attack area duration
+#mods
+#set BladeVortexDisplayOnlyDoNotEdit
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill BladeOfNightPlayer
+#set BladeOfNightPlayer
+#flags attack area melee
+#mods
+#set BladeOfNightStealthPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill EngulfedInDarknessPlayer
+#set EngulfedInDarknessPlayer
+#flags attack area duration
 #mods
 #skillEnd
 
@@ -162,6 +207,24 @@ statMap = {
 #mods
 #skillEnd
 
+#skill FlameEffigyPlayer
+#set FlameEffigyPlayer
+#flags duration totem
+#mods
+#skillEnd
+
+#skill FlameEffigyProjectilePlayer
+#set FlameEffigyProjectilePlayer
+#flags spell projectile area
+#mods
+#skillEnd
+
+#skill CandlemakersIncineratePlayer
+#set CandlemakersIncineratePlayer
+#flags spell area duration
+#mods
+#skillEnd
+
 #skill MetaCastOnCritPlayer
 #set MetaCastOnCritPlayer
 #flags
@@ -176,6 +239,17 @@ statMap = {
 #skill SupportMetaCastOnCritPlayer
 #set SupportMetaCastOnCritPlayer
 #flags
+#mods
+#skillEnd
+
+#skill MetaCastOnDeathPlayer
+#set MetaCastOnDeathPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportMetaCastOnDeathPlayer
+#set SupportMetaCastOnDeathPlayer
 #mods
 #skillEnd
 
@@ -269,6 +343,33 @@ statMap = {
 #mods
 #skillEnd
 
+#skill CloakOfDarknessPlayer
+#set CloakOfDarknessPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ClusterTrapThrowPlayer
+#set ClusterTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill ClusterTrapPlayer
+#set ClusterTrapPlayer
+#flags attack projectile area
+#mods
+#set ClusterTrapBombletPlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
+#skill CobraLashPlayer
+#set CobraLashPlayer
+#flags attack projectile
+#mods
+#skillEnd
+
 #skill CoilingBoltsPlayer
 #set CoilingBoltsPlayer
 #flags spell projectile
@@ -295,11 +396,41 @@ statMap = {
 #mods
 #skillEnd
 
+#skill ConcussiveTrapThrowPlayer
+#set ConcussiveTrapThrowPlayer
+#flags attack duration
+#mods
+#skillEnd
+
+#skill ConcussiveTrapPlayer
+#set ConcussiveTrapPlayer
+#flags attack area duration
+#mods
+#set ConcussiveTrapFrozenExplosionPlayer
+#flags attack area duration
+#mods
+#set ConcussiveTrapFireExplosionPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill ConductivityPlayer
+#set ConductivityPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
 #skill ContagionPlayer
 #set ContagionPlayer
 #flags area duration spell
 #baseMod skill("debuff", true)
 #baseMod mod("Multiplier:ChaosDebuff", "BASE", 1, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Contagion" })
+#mods
+#skillEnd
+
+#skill ContingencyPlanPlayer
+#set ContingencyPlanPlayer
+#flags duration
 #mods
 #skillEnd
 
@@ -315,13 +446,9 @@ statMap = {
 #mods
 #skillEnd
 
-#from item
-#skill CracklingPalmPlayer
-#set CracklingPalmPlayer
-#flags
-#mods
-#set CracklingPalmBoltPlayer
-#flags attack unarmed area
+#skill CrushingEarthPlayer
+#set CrushingEarthPlayer
+#flags spell projectile area duration
 #mods
 #skillEnd
 
@@ -353,6 +480,17 @@ statMap = {
 #mods
 #skillEnd
 
+#skill DeadRingerPlayer
+#set DeadRingerPlayer
+#flags minion
+#mods
+#skillEnd
+
+#skill SupportDeadRingerPlayer
+#set SupportDeadRingerPlayer
+#mods
+#skillEnd
+
 #from item
 #skill CorpseCloudPlayer
 #set CorpseCloudPlayer
@@ -368,25 +506,6 @@ statMap = {
 },
 #mods
 #set CorpseCloudExplosionPlayer
-#flags spell area
-#mods
-#skillEnd
-
-#from item
-#skill CorpsewadeCorpseCloudPlayer
-#set CorpsewadeCorpseCloudPlayer
-#flags area duration
-#baseMod mod("PoisonChance", "BASE", 100)
-#baseMod skill("explodeCorpse", true)
-#baseMod skill("corpseExplosionDamageType", "Chaos")
-statMap = {
-	["corpse_explosion_monster_life_permillage_chaos"] = {
-		skill("corpseExplosionLifeMultiplier", nil),
-		div = 1000,
-	},
-},
-#mods
-#set CorpsewadeCorpseCloudExplosionPlayer
 #flags spell area
 #mods
 #skillEnd
@@ -418,6 +537,30 @@ statMap = {
 		mod("EnergyShieldTotal", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura" }),
 	},
 },
+#mods
+#skillEnd
+
+#skill DuplicityPlayer
+#set DuplicityPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill EclipsePlayer
+#set EclipsePlayer
+#flags spell
+#mods
+#skillEnd
+
+#skill ElectrocutionTrapThrowPlayer
+#set ElectrocutionTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill ElectrocutionTrapPlayer
+#set ElectrocutionTrapPlayer
+#flags attack area
 #mods
 #skillEnd
 
@@ -507,6 +650,15 @@ statMap = {
 #mods
 #skillEnd
 
+#skill EtherealKnivesPlayer
+#set EtherealKnivesPlayer
+#flags attack projectile
+#mods
+#set EtherealKnivesStealthPlayer
+#flags attack projectile
+#mods
+#skillEnd
+
 #from item
 #skill ExsanguinatePlayer
 #set ExsanguinatePlayer
@@ -554,6 +706,18 @@ statMap = {
 #skill FeastOfFleshPlayer
 #set FeastOfFleshPlayer
 #flags
+#mods
+#skillEnd
+
+#skill FireTrapThrowPlayer
+#set FireTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill FireTrapPlayer
+#set FireTrapPlayer
+#flags attack area
 #mods
 #skillEnd
 
@@ -667,6 +831,12 @@ statMap = {
 #mods
 #skillEnd
 
+#skill FlammabilityPlayer
+#set FlammabilityPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
 #skill FlickerStrikePlayer
 preDamageFunc = function(activeSkill, output, breakdown)
 	local strikesPerCharge = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
@@ -710,6 +880,27 @@ statMap = {
 #skill FreezingShardsPlayer
 #set FreezingShardsPlayer
 #flags spell projectile
+#mods
+#skillEnd
+
+#skill FreezingTrapThrowPlayer
+#set FreezingTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill FreezingTrapPlayer
+#set FreezingTrapPlayer
+#flags attack area
+#mods
+#set FreezingTrapSecondaryPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill IceFragmentsFreezingTrapPlayer
+#set IceFragmentsFreezingTrapPlayer
+#flags attack projectile area
 #mods
 #skillEnd
 
@@ -770,6 +961,15 @@ statMap = {
 #mods
 #skillEnd
 
+#skill FungalTerrainPlayer
+#set FungalTerrainPlayer
+#flags spell area duration
+#mods
+#set FungalTerrainMushroomPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
 #from item
 #skill GalvanicFieldBuffPlayer
 #set GalvanicFieldBuffPlayer
@@ -810,6 +1010,12 @@ end,
 #mods
 #skillEnd
 
+#skill GeyserPlayer
+#set GeyserPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
 #skill GhostDancePlayer
 #set GhostDancePlayer
 #flags duration
@@ -830,6 +1036,12 @@ statMap = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }, { type = "ActorCondition", actor = "enemy", var = "Unique" })
 	},
 },
+#mods
+#skillEnd
+
+#skill GrimBargainPlayer
+#set GrimBargainPlayer
+#flags
 #mods
 #skillEnd
 
@@ -931,6 +1143,12 @@ statMap = {
 #mods
 #skillEnd
 
+#skill HypothermiaPlayer
+#set HypothermiaPlayer
+#flags spell area duration
+#mods
+#skillEnd
+
 #skill IceNovaPlayer
 #set IceNovaPlayer
 #flags spell area
@@ -1011,6 +1229,12 @@ statMap = {
 #mods
 #skillEnd
 
+#skill JaggedEdgePlayer
+#set JaggedEdgePlayer
+#flags duration
+#mods
+#skillEnd
+
 #skill KillingPalmPlayer
 #set KillingPalmPlayer
 #flags attack area melee
@@ -1079,6 +1303,12 @@ statMap = {
 #mods
 #skillEnd
 
+#skill EternalManaTempestPlayer
+#set EternalManaTempestPlayer
+#flags spell
+#mods
+#skillEnd
+
 #from item
 #skill ManaDrainPlayer
 #set ManaDrainPlayer
@@ -1117,6 +1347,30 @@ statMap = {
 #mods
 #skillEnd
 
+#skill NightmarePlayer
+#set NightmarePlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill NightmareStrikePlayer
+#set NightmareStrikePlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill NullTrapThrowPlayer
+#set NullTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill NullTrapPlayer
+#set NullTrapPlayer
+#flags attack area
+#mods
+#skillEnd
+
 #skill OrbOfStormsPlayer
 #set OrbOfStormsPlayer
 #flags spell chaining
@@ -1136,6 +1390,33 @@ statMap = {
 },
 #baseMod skill("buffMinions", true)
 #baseMod skill("buffNotPlayer", true)
+#mods
+#skillEnd
+
+#skill PestilentVolleyPlayer
+#set PestilentVolleyPlayer
+#flags attack projectile area duration
+#mods
+#set PestilentVolleyGasDegenPlayer
+#flags attack projectile area duration
+#mods
+#set PestilentVolleyGasExplosionPlayer
+#flags attack projectile area duration
+#mods
+#skillEnd
+
+#skill PoisonTrapThrowPlayer
+#set PoisonTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill PoisonTrapPlayer
+#set PoisonTrapPlayer
+#flags attack area duration
+#mods
+#set PoisonTrapGasExplosionPlayer
+#flags attack area duration
 #mods
 #skillEnd
 
@@ -1196,6 +1477,12 @@ statMap = {
 #mods
 #skillEnd
 
+#skill RaiseHuskPlayer
+#set RaiseHuskPlayer
+#flags duration minion
+#mods
+#skillEnd
+
 #minionList RaisedZombie
 #skill RaiseZombiePlayer
 #set RaiseZombiePlayer
@@ -1243,6 +1530,48 @@ statMap = {
 #mods
 #skillEnd
 
+#skill ScrapCollectorPlayer
+#set ScrapCollectorPlayer
+#flags
+#mods
+#skillEnd
+
+#skill ShadowAssaultPlayer
+#set ShadowAssaultPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill ShadowAssaultShadeStabPlayer
+#set ShadowAssaultShadeStabPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill ShadowExtractionPlayer
+#set ShadowExtractionPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill ShadowExtractionBackstabPlayer
+#set ShadowExtractionBackstabPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill ShardOfWinterPlayer
+#set ShardOfWinterPlayer
+#flags spell projectile area duration
+#mods
+#skillEnd
+
+#skill ShardOfWinterFragmentsPlayer
+#set ShardOfWinterIceFragmentsPlayer
+#flags spell projectile area
+#mods
+#skillEnd
+
 #skill ShatteringPalmPlayer
 #set ShatteringPalmPlayer
 #flags attack area melee
@@ -1252,6 +1581,12 @@ statMap = {
 #skill ShatteringPalmExplosionPlayer
 #set ShatteringPalmExplosionPlayer
 #flags attack area
+#mods
+#skillEnd
+
+#skill ShroudPlayer
+#set ShroudPlayer
+#flags attack area melee duration
 #mods
 #skillEnd
 
@@ -1292,10 +1627,22 @@ statMap = {
 #mods
 #skillEnd
 
+#skill CommandSkeletalArsonistPlayer
+#set CommandSkeletalArsonistPlayer
+#flags
+#mods
+#skillEnd
+
 #minionList RaisedSkeletonBrute
 #skill SummonSkeletalBrutesPlayer
 #set SummonSkeletalBrutesPlayer
 #flags spell minion duration
+#mods
+#skillEnd
+
+#skill CommandSkeletalBrutesPlayer
+#set CommandSkeletalBrutesPlayer
+#flags
 #mods
 #skillEnd
 
@@ -1310,6 +1657,12 @@ statMap = {
 #skill SummonSkeletalFrostMagesPlayer
 #set SummonSkeletalFrostMagesPlayer
 #flags spell minion duration
+#mods
+#skillEnd
+
+#skill CommandSkeletalFrostMagePlayer
+#set CommandSkeletalFrostMagePlayer
+#flags
 #mods
 #skillEnd
 
@@ -1328,6 +1681,12 @@ statMap = {
 #mods
 #skillEnd
 
+#skill CommandSkeletalReaversPlayer
+#set CommandSkeletalReaversPlayer
+#flags
+#mods
+#skillEnd
+
 #minionList RaisedSkeletonSniper
 #skill SummonSkeletalSnipersPlayer
 #set SummonSkeletalSnipersPlayer
@@ -1335,10 +1694,22 @@ statMap = {
 #mods
 #skillEnd
 
+#skill CommandSkeletalSniperPlayer
+#set CommandSkeletalSniperPlayer
+#flags
+#mods
+#skillEnd
+
 #minionList RaisedSkeletonStormMage
 #skill SummonSkeletalStormMagesPlayer
 #set SummonSkeletalStormMagesPlayer
 #flags spell minion duration
+#mods
+#skillEnd
+
+#skill CommandSkeletalStormMagePlayer
+#set CommandSkeletalStormMagePlayer
+#flags
 #mods
 #skillEnd
 
@@ -1379,6 +1750,12 @@ statMap = {
 #mods
 #set SolarOrbAuraPlayer
 #flags spell area fakeHit
+#mods
+#skillEnd
+
+#skill SoulExtractionPlayer
+#set SoulExtractionPlayer
+#flags spell area duration
 #mods
 #skillEnd
 
@@ -1519,6 +1896,12 @@ statMap = {
 #mods
 #skillEnd
 
+#skill TransiencePlayer
+#set TransiencePlayer
+#flags
+#mods
+#skillEnd
+
 #skill TrinityPlayer
 #set TrinityPlayer
 #flags buff duration
@@ -1559,11 +1942,38 @@ statMap = {
 #mods
 #skillEnd
 
+#skill AbyssalLivingBomb
+#set AbyssalLivingBomb
+#flags spell area duration
+#mods
+#skillEnd
+
 #skill VaultingImpactPlayer
 #set VaultingImpactPlayer
 #flags attack area melee
 #mods
 #set VaultingImpactDazedPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill ViperStrikePlayer
+#set ViperStrikePlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill TriggeredViperStrikeNovaPlayer
+#set TriggeredViperStrikeNovaPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill VipersBitePlayer
+#set VipersBitePlayer
+#flags attack area melee
+#mods
+#set VipersBiteSerpentPlayer
 #flags attack area melee
 #mods
 #skillEnd
@@ -1603,6 +2013,17 @@ statMap = {
 #mods
 #skillEnd
 
+#skill WeaverTrapThrowPlayer
+#set WeaverTrapThrowPlayer
+#flags attack
+#mods
+#skillEnd
+
+#skill SupportWeaverTrapPlayer
+#set SupportWeaverTrapPlayer
+#mods
+#skillEnd
+
 #skill WhirlingAssaultPlayer
 #set WhirlingAssaultPlayer
 #flags attack area melee
@@ -1611,6 +2032,18 @@ statMap = {
 		mod("AreaOfEffect", "MORE", nil),
 	},
 },
+#mods
+#skillEnd
+
+#skill WhirlingBladesPlayer
+#set WhirlingBladesPlayer
+#flags attack projectile
+#mods
+#skillEnd
+
+#skill WhispersOfTheDamnedPlayer
+#set WhispersOfTheDamnedPlayer
+#flags area duration warcry
 #mods
 #skillEnd
 
@@ -1625,14 +2058,6 @@ statMap = {
 #mods
 #skillEnd
 
-#from item
-#skill WitherPlayer
-#set WitherPlayer
-#flags spell area duration
-#baseMod flag("Condition:CanWither")
-#mods
-#skillEnd
-
 #skill WitheringPresencePlayer
 #set WitheringPresencePlayer
 #flags duration
@@ -1641,6 +2066,43 @@ statMap = {
 		flag("Condition:CanWither"),
 	},
 },
+#mods
+#skillEnd
+
+#from item
+#skill CracklingPalmPlayer
+#set CracklingPalmPlayer
+#flags
+#mods
+#set CracklingPalmBoltPlayer
+#flags attack unarmed area
+#mods
+#skillEnd
+
+#from item
+#skill CorpsewadeCorpseCloudPlayer
+#set CorpsewadeCorpseCloudPlayer
+#flags area duration
+#baseMod mod("PoisonChance", "BASE", 100)
+#baseMod skill("explodeCorpse", true)
+#baseMod skill("corpseExplosionDamageType", "Chaos")
+statMap = {
+	["corpse_explosion_monster_life_permillage_chaos"] = {
+		skill("corpseExplosionLifeMultiplier", nil),
+		div = 1000,
+	},
+},
+#mods
+#set CorpsewadeCorpseCloudExplosionPlayer
+#flags spell area
+#mods
+#skillEnd
+
+#from item
+#skill WitherPlayer
+#set WitherPlayer
+#flags spell area duration
+#baseMod flag("Condition:CanWither")
 #mods
 #skillEnd
 end

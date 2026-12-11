@@ -85,6 +85,15 @@ statMap = {
 #mods
 #skillEnd
 
+#skill BonespearFieldPlayer
+#set BonespearFieldPlayer
+#flags attack area melee duration
+#mods
+#set BonespearFieldHazardPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
 #skill CombatFrenzyPlayer
 #set CombatFrenzyPlayer
 #flags buff
@@ -159,6 +168,21 @@ statMap = {
 		-- Display only
 	},
 },
+#mods
+#skillEnd
+
+#skill ElementalSiphonPlayer
+#set ElementalSiphonPlayer
+#flags attack melee duration
+#mods
+#set ElementalSiphonColdPlayer
+#flags attack melee duration
+#mods
+#set ElementalSiphonFirePlayer
+#flags attack melee duration
+#mods
+#set ElementalSiphonLightningPlayer
+#flags attack melee duration
 #mods
 #skillEnd
 
@@ -332,38 +356,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill MetaMirageArcherPlayer
-#set MetaMirageArcherPlayer
-#flags
-#mods
-#skillEnd
-
-#skill SupportMirageArcherPlayer
-#set SupportMirageArcherPlayer
-statMap = {
-	["support_lingering_mirage_damage_+%_final"] = {
-		mod("Damage", "MORE", nil),
-	},
-},
-#mods
-#skillEnd
-
-#skill MirageArcherSpawnPlayer
-#set MirageArcherSpawnPlayer
-#flags
-#mods
-#skillEnd
-
-#from item
-#skill PhantasmalArrowPlayer
-#set PhantasmalArrowPlayer
-#flags attack projectile duration
-#mods
-#set PhantasmalArrowExplosionPlayer
-#flags attack projectile area duration
-#mods
-#skillEnd
-
 #skill PlagueBearerPlayer
 #set PlagueBearerPlayer
 #flags
@@ -407,6 +399,28 @@ statMap = {
 #mods
 #set PrimalStrikesFinalPlayer
 #flags attack melee area
+#mods
+#skillEnd
+
+#skill MetaMirageArcherPlayer
+#set MetaMirageArcherPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportMirageArcherPlayer
+#set SupportMirageArcherPlayer
+statMap = {
+	["support_lingering_mirage_damage_+%_final"] = {
+		mod("Damage", "MORE", nil),
+	},
+},
+#mods
+#skillEnd
+
+#skill MirageArcherSpawnPlayer
+#set MirageArcherSpawnPlayer
+#flags
 #mods
 #skillEnd
 
@@ -462,10 +476,15 @@ statMap = {
 #mods
 #skillEnd
 
-#from item
-#skill ShatteringSpitePlayer
-#set ShatteringSpitePlayer
-#flags attack area
+#skill SerpentBearerPlayer
+#set SerpentBearerPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SerpentBearerNovaPlayer
+#set SerpentBearerNovaPlayer
+#flags area
 #mods
 #skillEnd
 
@@ -631,7 +650,10 @@ statMap = {
 #set ToxicDomainPlayer
 #flags
 #mods
-#set ToxicDomainPustuleExplosion
+#skillEnd
+
+#skill ToxicDomainPustulePlayer
+#set ToxicDomainPustulePlayer
 #flags attack area duration
 #mods
 #skillEnd
@@ -783,6 +805,23 @@ statMap = {
 #mods
 #set WindSerpentsFurySnakePlayer
 #flags attack area melee
+#mods
+#skillEnd
+
+#from item
+#skill PhantasmalArrowPlayer
+#set PhantasmalArrowPlayer
+#flags attack projectile duration
+#mods
+#set PhantasmalArrowExplosionPlayer
+#flags attack projectile area duration
+#mods
+#skillEnd
+
+#from item
+#skill ShatteringSpitePlayer
+#set ShatteringSpitePlayer
+#flags attack area
 #mods
 #skillEnd
 end

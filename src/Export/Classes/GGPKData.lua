@@ -384,6 +384,8 @@ function GGPKClass:GetNeededFiles()
 	local otFiles = {
 		"^Metadata/Monsters/(?:[\\w-]+/)*[\\w-]+\\.ot$",
 		"^Metadata/Characters/(?:[\\w-]+/)*[\\w-]+\\.ot$",
+		-- every item type file, so a base inheriting from a new abstract type needs no change to itFiles below
+		"^Metadata/Items/(?:[\\w-]+/)*[\\w-]+\\.it$",
 	}
 	local itFiles = {
 		"Metadata/Items/Equipment.it",

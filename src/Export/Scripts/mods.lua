@@ -12,7 +12,7 @@ local Domains = {
 	UniqueJewel = 22,
 	Veiled = 28,
 	-- not actually present on the table, but still referenced by mods
-	IncursionLimb = 37,
+	IncursionLimb = 39, -- 37 before 1.0
 }
 
 local GenTypes = {
