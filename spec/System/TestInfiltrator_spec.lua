@@ -179,6 +179,17 @@ describe("TestInfiltrator", function()
 			assert.is_true(output.ImpaleRotationImpaleDPS > oneHit)
 		end
 
+		-- Electrocution Trap Electrifies the Impales it reaches: extra Lightning when they are Extracted
+		assert.are.equals(0, output.ImpaleRotationElectrifiedDPS)
+		build.skillsTab:PasteSocketGroup("Electrocution Trap 20/0  1")
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local electrified = build.calcsTab.mainOutput
+		assert.is_true(electrified.ImpaleRotationElectrifiedDPS > 0)
+		assert.is_true(electrified.ImpaleRotationElectrifiedPercent > 0 and electrified.ImpaleRotationElectrifiedPercent <= 100)
+		assert.is_true(electrified.ImpaleRotationChannelPercent < output.ImpaleRotationChannelPercent)
+		build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList].enabled = false
+
 		-- a disabled group is left out of the rotation
 		trapGroup.enabled = false
 		build.buildFlag = true
