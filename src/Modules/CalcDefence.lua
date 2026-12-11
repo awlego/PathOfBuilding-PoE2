@@ -1570,7 +1570,10 @@ function calcs.defence(env, actor)
 			local notDeflect = 1 - output.DeflectChance / 100
 			output.DeflectChance = (1 - notDeflect * notDeflect) * 100
 		end
-		output.DeflectEffect = m_min(m_max(data.misc.DeflectEffect + modDB:Sum("BASE", nil, "DeflectEffect"), 0), 100)
+		if modDB:Flag(nil, "AllHitsDeflected") then -- Biting Gale (1.0)
+			output.DeflectChance = 100
+		end
+		output.DeflectEffect = m_min(m_max((data.misc.DeflectEffect + modDB:Sum("BASE", nil, "DeflectEffect")) * (1 + modDB:Sum("INC", nil, "DeflectEffect") / 100), 0), 100)
 		if breakdown then
 			breakdown.DeflectChance = {
 				s_format("Enemy level: %d ^8(%s the Configuration tab)", env.enemyLevel, env.configInput.enemyLevel and "overridden from" or "can be overridden in"),
