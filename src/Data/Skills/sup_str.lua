@@ -8647,6 +8647,12 @@ skills["SupportRipPlayer"] = {
 			label = "Rip",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				-- each collected Blood Remnant grants the buff for 8 seconds; set the number collected in Configuration
+				["rip_support_life_regeneration_rate_+%"] = {
+					mod("LifeRegen", "INC", nil, 0, 0, { type = "Multiplier", var = "RipBloodRemnantBuff", limit = 10 }, { type = "GlobalEffect", effectType = "Buff", effectName = "Rip", unscalable = true }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {

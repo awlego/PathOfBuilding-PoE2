@@ -9921,8 +9921,11 @@ skills["SupportMysticismPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_spell_damage_spirit_cost_spell_damage_+%_on_full_energy_shield"] = {
-					mod("Damage", "INC", nil, ModFlag.Spell, 0, { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism I" }),
+				["you_have_mysticism_while_on_full_energy_shield"] = {
+					flag("Condition:Mysticism", { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism" }),
+				},
+				["skill_mysticism_effect_+%"] = {
+					mod("MysticismEffect", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism", unscalable = true }),
 				},
 			},
 			baseFlags = {
@@ -9957,8 +9960,11 @@ skills["SupportMysticismPlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_spell_damage_spirit_cost_spell_damage_+%_on_full_energy_shield"] = {
-					mod("Damage", "INC", nil, ModFlag.Spell, 0, { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism II" }),
+				["you_have_mysticism_while_on_full_energy_shield"] = {
+					flag("Condition:Mysticism", { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism" }),
+				},
+				["skill_mysticism_effect_+%"] = {
+					mod("MysticismEffect", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism", unscalable = true }),
 				},
 			},
 			baseFlags = {

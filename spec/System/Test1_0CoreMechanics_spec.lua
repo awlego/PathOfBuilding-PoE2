@@ -135,6 +135,98 @@ describe("1.0 core mechanics", function()
 		assert.are.near(before * 1.4, env.player.modDB:More(cfg, "AilmentMagnitude"), 0.0001)
 	end)
 
+	it("scales Volt with the Voltaic Charge expended", function()
+		equip("Shortbow")
+		build.skillsTab:PasteSocketGroup("Lightning Arrow 20/0  1\nVolt 1/0  1")
+		local _, env = rebuild()
+		local skill = env.player.mainSkill
+		-- 40 Charge at most: 10% of Damage gained as Lightning per 10 Charge, 1 Chain per 40 Charge
+		assert.are.equals(40, skill.skillModList:Sum("BASE", skill.skillCfg, "DamageGainAsLightning"))
+		local chains = skill.skillModList:Sum("BASE", skill.skillCfg, "ChainCountMax")
+		build.configTab.input.voltVoltaicCharge = 20
+		_, env = rebuild()
+		skill = env.player.mainSkill
+		assert.are.equals(20, skill.skillModList:Sum("BASE", skill.skillCfg, "DamageGainAsLightning"))
+		assert.are.equals(chains - 1, skill.skillModList:Sum("BASE", skill.skillCfg, "ChainCountMax"))
+	end)
+
+	it("deals less damage with Spectral Projectiles", function()
+		local function more()
+			local _, env = rebuild()
+			local skill = env.player.mainSkill
+			return skill.skillModList:More(skill.skillCfg, "Damage")
+		end
+		equip("Shortbow")
+		build.skillsTab:PasteSocketGroup("Lightning Arrow 20/0  1")
+		local plain = more()
+		newBuild()
+		equip("Shortbow")
+		build.skillsTab:PasteSocketGroup("Lightning Arrow 20/0  1\nSpectral Volley 1/0  1")
+		assert.are.near(plain, more(), 0.0001)
+		build.configTab.input.spectralVolleySpectralProjectiles = true
+		assert.are.near(plain * 0.8, more(), 0.0001)
+		-- Spectral Twinshot deals 30% less with every Projectile
+		newBuild()
+		equip("Shortbow")
+		build.skillsTab:PasteSocketGroup("Lightning Arrow 20/0  1\nSpectral Twinshot 1/0  1")
+		assert.are.near(plain * 0.7, more(), 0.0001)
+		build.configTab.input.spectralVolleySpectralProjectiles = true
+		assert.are.near(plain * 0.7, more(), 0.0001)
+	end)
+
+	it("grants Life Regeneration rate per Blood Remnant collected with Rip", function()
+		equip("Plated Mace")
+		build.skillsTab:PasteSocketGroup("Armour Breaker 20/0  1\nRip 1/0  1")
+		local _, env = rebuild()
+		local before = env.player.modDB:Sum("INC", nil, "LifeRegen")
+		build.configTab.input.ripBloodRemnantBuffs = 3
+		_, env = rebuild()
+		assert.are.equals(before + 30, env.player.modDB:Sum("INC", nil, "LifeRegen"))
+		build.configTab.input.ripBloodRemnantBuffs = 30
+		_, env = rebuild()
+		assert.are.equals(before + 100, env.player.modDB:Sum("INC", nil, "LifeRegen"))
+	end)
+
+	it("makes an Easy Target take increased Projectile Attack Hit damage", function()
+		equip("Plated Mace")
+		build.skillsTab:PasteSocketGroup("Armour Breaker 20/0  1\nPunch Through 1/0  1")
+		local projectileAttack = { flags = bit.bor(ModFlag.Attack, ModFlag.Projectile, ModFlag.Hit) }
+		local _, env = rebuild()
+		assert.are.equals(0, env.enemyDB:Sum("INC", projectileAttack, "DamageTaken"))
+		build.configTab.input.conditionEnemyEasyTarget = true
+		_, env = rebuild()
+		assert.are.equals(15, env.enemyDB:Sum("INC", projectileAttack, "DamageTaken"))
+		assert.are.equals(0, env.enemyDB:Sum("INC", { flags = bit.bor(ModFlag.Attack, ModFlag.Melee, ModFlag.Hit) }, "DamageTaken"))
+	end)
+
+	it("makes enemies Pinned with Sitting Duck take increased Physical damage", function()
+		equip("Plated Mace")
+		build.skillsTab:PasteSocketGroup("Armour Breaker 20/0  1\nSitting Duck 1/0  1")
+		local _, env = rebuild()
+		assert.are.equals(0, env.enemyDB:Sum("INC", nil, "PhysicalDamageTaken"))
+		build.configTab.input.conditionEnemyPinned = true
+		_, env = rebuild()
+		assert.are.equals(20, env.enemyDB:Sum("INC", nil, "PhysicalDamageTaken"))
+	end)
+
+	it("grants Mysticism on full Energy Shield: more Spell damage and Mana costs Converted to Energy Shield costs", function()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+		build.skillsTab:PasteSocketGroup("Arctic Armour 20/0  1\nMysticism II 1/0  1")
+		build.mainSocketGroup = 1
+		local output, env = rebuild()
+		local spell = { flags = ModFlag.Spell }
+		local moreBefore = env.player.modDB:More(spell, "Damage")
+		local manaCost = output.ManaCost
+		assert.is_true(manaCost > 0)
+		assert.are.equals(0, output.ESCost or 0)
+		build.configTab.input.conditionFullEnergyShield = true
+		output, env = rebuild()
+		-- 15% more Spell Damage with 35% increased effect, rounded down
+		assert.are.near(moreBefore * 1.2, env.player.modDB:More(spell, "Damage"), 0.0001)
+		assert.are.equals(0, output.ManaCost)
+		assert.are.equals(manaCost, output.ESCost)
+	end)
+
 	it("caps the use speed of skills with a Minimum Use Time", function()
 		equip("Plated Mace")
 		build.skillsTab:PasteSocketGroup("Leap Slam 20/0  1")

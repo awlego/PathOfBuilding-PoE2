@@ -916,6 +916,12 @@ local function doActorMisc(env, actor)
 		if easyTarget and easyTarget > 0 and enemyDB:Flag(nil, "Condition:EasyTarget") then
 			enemyDB:NewMod("DamageTaken", "INC", easyTarget, "Easy Target", bit.bor(ModFlag.Attack, ModFlag.Projectile, ModFlag.Hit))
 		end
+		-- Mysticism: 15% more Spell Damage, and Spells have Mana costs Converted to Energy Shield costs
+		if modDB:Flag(nil, "Condition:Mysticism") then
+			local effect = 1 + modDB:Sum("INC", nil, "MysticismEffect") / 100
+			modDB:NewMod("Damage", "MORE", m_floor(data.gameConstants["MysticismBuffMoreSpellDamage"] * effect), "Mysticism", ModFlag.Spell)
+			modDB:NewMod("ManaCostsConvertedToEnergyShield", "FLAG", true, "Mysticism", { type = "SkillType", skillType = SkillType.Spell })
+		end
 		if modDB:Flag(nil, "Condition:CanInflictIncision") then
 			local effect = 10 * (1 + modDB:Sum("INC", nil, "IncisionEffect") / 100)
 			enemyDB:NewMod("SelfBleedChance", "BASE", effect, "Incision", { type = "Multiplier", var = "IncisionStack", limit = 10 } )

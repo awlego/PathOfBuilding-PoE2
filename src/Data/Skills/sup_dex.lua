@@ -6619,6 +6619,11 @@ skills["SupportPunchThroughPlayer"] = {
 			label = "Punch Through",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["apply_attack_projectile_weakness_%_on_knockback"] = {
+					mod("EasyTargetMagnitude", "MAX", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Easy Target", unscalable = true }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -7635,6 +7640,11 @@ skills["SupportSittingDuckPlayer"] = {
 			label = "Sitting Duck",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["pinned_enemies_have_physical_damage_taken_+%"] = {
+					mod("PhysicalDamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Sitting Duck" }, { type = "Condition", var = "Pinned" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -8283,6 +8293,18 @@ skills["SupportVoltPlayer"] = {
 			label = "Volt",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				-- Voltaic Charge is expended on use; Configuration can lower it from the maximum
+				["support_static_charge_maximum_charge"] = {
+					mod("Multiplier:VoltaicCharge", "BASE", nil),
+				},
+				["support_static_charge_%_damage_gained_as_lightning_per_10_charge"] = {
+					mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "Multiplier", var = "VoltaicCharge", div = 10 }),
+				},
+				["support_static_charge_X_chains_per_40_charge"] = {
+					mod("ChainCountMax", "BASE", nil, 0, 0, { type = "Multiplier", var = "VoltaicCharge", div = 40 }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {

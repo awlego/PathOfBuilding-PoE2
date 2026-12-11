@@ -798,26 +798,22 @@ local configSettings = {
 	end },
 	-- 1.0 calc mechanics (official 1.0 notes, package mech)
 	{ label = "Ancestral Jade Hulk:", ifSkill = "Ancestral Spirits" },
-	{ var = "ancestralJadeHulkWarcry", type = "check", label = "Buffed by the Jade Hulk's Warcry?", ifSkill = "Ancestral Spirits", tooltip = "The Ancestral Jade Hulk's Warcry grants allies 25% Surpassing chance for Slams to cause Aftershocks.", apply = function(val, modList, enemyModList)
+	{ var = "ancestralJadeHulkWarcry", type = "check", label = "Buffed by the Jade Hulk's Warcry?", ifSkill = "Ancestral Spirits", tooltip = "The Ancestral Jade Hulk's Warcry buffs allies for 20 seconds, granting 25% Surpassing chance for Slams to cause an Aftershock (value from the official 1.0 patch notes).", apply = function(val, modList, enemyModList)
 		modList:NewMod("AftershockChance", "BASE", 25, "Ancestral Jade Hulk", { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "Combat" })
 	end },
 	{ label = "Volt:", ifSkill = "Volt" },
 	{ var = "voltVoltaicCharge", type = "count", label = "Voltaic Charge expended (if not max):", ifSkill = "Volt", tooltip = "Volt grants 4 Voltaic Charge per metre travelled, up to 40.\nEach 10 Charge expended gives 10% of Damage as extra Lightning Damage, and each 40 gives the skill +1 Chain.\nLeave empty to assume the maximum.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:VoltaicCharge", "OVERRIDE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ label = "Spectral Volley:", ifSkill = "Spectral Volley" },
-	{ var = "spectralVolleySpectralProjectiles", type = "check", label = "Hits from Spectral Projectiles?", ifSkill = "Spectral Volley", tooltip = "Supported Skills deal 20% less Damage when fired from Spectral Projectiles.\nThe Skill's own Projectiles deal full Damage.", apply = function(val, modList, enemyModList)
+	{ label = "Spectral Projectiles:", ifSkill = { "Spectral Volley", "Spectral Staggershot", "Spectral Twinshot" } },
+	{ var = "spectralVolleySpectralProjectiles", type = "check", label = "Hits from Spectral Projectiles?", ifSkill = { "Spectral Volley", "Spectral Staggershot", "Spectral Twinshot" }, tooltip = "Supported Skills deal less Damage when fired from Spectral Projectiles:\n20% less with Spectral Volley, 30% less with Spectral Staggershot.\nSpectral Twinshot deals 30% less Damage with all its Projectiles.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:SpectralProjectiles", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ label = "Rip:", ifSkill = "Rip" },
 	{ var = "ripBloodRemnantBuffs", type = "count", label = "# of collected Blood Remnant buffs:", ifSkill = "Rip", tooltip = "Each Blood Remnant collected gives 10% increased Life Regeneration rate for 8 seconds, up to a maximum of 100%.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:RipBloodRemnantBuff", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "conditionEnemyDecaying", type = "check", label = "Is the enemy affected by Decay?", ifSkill = { "Soul Extraction", "Soul Rend", "Contagion", "Essence Drain", "Profane Ritual", "Decaying Hex" }, tooltip = "Decay is a Debuff inflicted by Chaos skills such as Contagion, Essence Drain, Profane Ritual and Decaying Hex.\nSoul Extraction and Soul Rend remove Decay from the enemy to deal massively increased Damage.", apply = function(val, modList, enemyModList)
-		modList:NewMod("Condition:EnemyDecaying", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
-		enemyModList:NewMod("Condition:Decaying", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
-	end },
-	{ var = "conditionEnemyEasyTarget", type = "check", label = "Is the enemy an Easy Target?", ifSkill = { "Punch Through", "Sitting Duck" }, tooltip = "Easy Target makes the next Projectile Attack Hit the enemy takes deal increased Damage equal to its magnitude.\nPunch Through applies it at 15%. Sitting Duck's magnitude is not known.", apply = function(val, modList, enemyModList)
+	{ var = "conditionEnemyEasyTarget", type = "check", label = "Is the enemy an Easy Target?", ifSkill = "Punch Through", tooltip = "Easy Target is a Debuff which causes the next Projectile Attack Hit against the enemy to deal increased Damage, at which point it is consumed.\nPunch Through applies it when Knocking Back the enemy.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:EasyTarget", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
 	{ label = "Wind Dancer:", ifSkill = "Wind Dancer" },
