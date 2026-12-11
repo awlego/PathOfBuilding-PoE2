@@ -6069,6 +6069,20 @@ function calcs.offence(env, actor, activeSkill)
 				output[ailment .. "DPS"] = ailmentDPSCapped
 
 				if ailment == "Ignite" then
+					-- Molten Blast: "Ignite inflicted also Breaks Armour equal to 50% of Ignite Damage", over the Ignite's duration
+					local igniteArmourBreak = skillModList:Sum("BASE", cfg, "IgniteDamageAsArmourBreak")
+					if igniteArmourBreak > 0 then
+						globalOutput.IgniteArmourBreakPerSecond = ailmentDPSCapped * igniteArmourBreak / 100
+						globalOutput.IgniteArmourBreakTotal = globalOutput.IgniteArmourBreakPerSecond * (globalOutput.IgniteDuration or 0)
+						if globalBreakdown then
+							globalBreakdown.IgniteArmourBreakPerSecond = {
+								s_format("%.1f ^8(ignite damage per second)", ailmentDPSCapped),
+								s_format("x %d%% ^8(of ignite damage dealt as armour break)", igniteArmourBreak),
+								s_format("= %.1f ^8armour broken per second", globalOutput.IgniteArmourBreakPerSecond),
+								s_format("%.1f ^8over the %.2fs ignite duration", globalOutput.IgniteArmourBreakTotal, globalOutput.IgniteDuration or 0),
+							}
+						end
+					end
 					local groundMult = m_max(skillModList:Max(nil, "IgniteDpsAsBurningGround") or 0, enemyDB:Max(nil, "IgniteDpsAsBurningGround") or 0)
 					if groundMult > 0 then
 						local groundDPSUncapped = baseVal * effectMod * rateMod * effMult * groundMult / 100

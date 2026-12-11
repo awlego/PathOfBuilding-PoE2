@@ -748,6 +748,9 @@ return function(mod, flag, skill)
 ["support_spectral_arrows_damage_+%_final_with_non_spectral_projectiles"] = {
 	mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "SpectralProjectiles", neg = true }),
 },
+["armour_break_for_%_of_ignite_damage_over_ignite_duration"] = {
+	mod("IgniteDamageAsArmourBreak", "BASE", nil),
+},
 ["skill_minimum_use_time_ms"] = {
 	skill("minimumUseTime", nil),
 	div = 1000,
