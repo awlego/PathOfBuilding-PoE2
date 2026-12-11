@@ -3331,6 +3331,11 @@ function calcs.offence(env, actor, activeSkill)
 				output.Speed = output.Speed * totemActionSpeed
 				output.CastRate = output.Speed
 			end
+			if skillData.minimumUseTime and skillData.minimumUseTime > 0 then
+				-- "Minimum Use Time is X seconds": the skill cannot be used faster than this
+				output.Speed = m_min(output.Speed, 1 / skillData.minimumUseTime)
+				output.CastRate = output.Speed
+			end
 			if globalOutput.Cooldown then
 				output.Cooldown = globalOutput.Cooldown
 				-- A Channelled skill keeps hitting at its own speed, the cooldown only starts when the channel ends
@@ -4062,9 +4067,12 @@ function calcs.offence(env, actor, activeSkill)
 			end
 
 			globalOutput.AncestralCallCooldown = skillModList:Sum("BASE", cfg, "AncestralCallCooldown") or 0
-			-- If Ancestral Call & Active Skill is NOT a Vaal Skill & NOT used by mirage or other & NOT a Channel Skill
-			if globalOutput.AncestralCallCooldown ~= 0 and not activeSkill.skillTypes[SkillType.Vaal] and not activeSkill.skillTypes[SkillType.OtherThingUsesSkill] and not activeSkill.skillTypes[SkillType.Channel] then
+			-- If Ancestral Call & Active Skill is NOT a Vaal Skill & NOT used by mirage or other
+			if globalOutput.AncestralCallCooldown ~= 0 and not activeSkill.skillTypes[SkillType.Vaal] and not activeSkill.skillTypes[SkillType.OtherThingUsesSkill] then
 				calcAncestralBoost(output, "Ancestral Call", ancestrallyBoostedMoreDamageMulti)
+			elseif skillModList:Flag(cfg, "MaxBoostedUptimeRatio") and activeSkill.skillTypes[SkillType.Strike] and ancestrallyBoostedMoreDamageMulti > 0 then
+				-- Strike that is always Ancestrally Boosted (Ancestral Call III, a boosted Final Strike): its two Echoes always hit
+				calcAncestralBoost(output, "Ancestral Call", ancestrallyBoostedMoreDamageMulti, 100)
 			else
 				output.AncestralCallDamageEffect = 1
 			end
@@ -4650,12 +4658,18 @@ function calcs.offence(env, actor, activeSkill)
 
 					if (damageTypeHitMin ~= 0 or damageTypeHitMax ~= 0) and env.mode_effective then
 						-- Apply enemy resistances and damage taken modifiers
+						local hitsKeepCorruptedBlood = (skillModList:Sum("BASE", cfg, "CorruptedBloodOnHit") > 0 or skillModList:Flag(cfg, "HitsCannotRemoveCorruptedBlood"))
+							and (1 + enemyDB:Sum("BASE", nil, "Multiplier:CorruptedBloodDamageTaken") / 100) or nil
 						local resist = 0
 						local pen = 0
 						local minPen = 0
 						local sourceRes = damageType
 						local takenInc = enemyDB:Sum("INC", cfg, "DamageTaken", damageType.."DamageTaken")
 						local takenMore = enemyDB:More(cfg, "DamageTaken", damageType.."DamageTaken")
+						if hitsKeepCorruptedBlood then
+							-- Hits that inflict Corrupted Blood cannot also remove it, so they cause no additional Life Loss
+							takenMore = takenMore / hitsKeepCorruptedBlood
+						end
 
 						if damageType == "Physical" then
 							local enemyArmourMin = 0
@@ -6773,6 +6787,10 @@ function calcs.offence(env, actor, activeSkill)
 		local baseVal
 		if canDeal[damageType] then
 			baseVal = skillData[damageType.."Dot"] or 0
+			if damageType == "Chaos" and skillData.ChaosDotVsDecay then
+				-- extra damage per second while the skill is removing Decay from the target
+				baseVal = baseVal + skillData.ChaosDotVsDecay
+			end
 		else
 			baseVal = 0
 		end

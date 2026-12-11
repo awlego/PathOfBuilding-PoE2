@@ -8150,7 +8150,7 @@ c["Enemies in your Presence have +1% to Fire Resistance"]={{[1]={flags=0,keyword
 c["Enemies in your Presence have -10% to Fire Resistance"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={actor="enemy",type="ActorCondition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="FireResist",type="BASE",value=-10}}}},nil}
 c["Enemies in your Presence have -25% to Fire Resistance"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={actor="enemy",type="ActorCondition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="FireResist",type="BASE",value=-25}}}},nil}
 c["Enemies in your Presence have 75% reduced Life Regeneration rate"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={actor="enemy",type="ActorCondition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="LifeRegen",type="INC",value=-75}}}},nil}
-c["Enemies in your Presence have Exposure"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={actor="enemy",type="ActorCondition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="FireExposure",type="BASE",value=20}}},[2]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={actor="enemy",type="ActorCondition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="ColdExposure",type="BASE",value=20}}},[3]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={actor="enemy",type="ActorCondition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="LightningExposure",type="BASE",value=20}}}},nil}
+c["Enemies in your Presence have Exposure"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={actor="enemy",type="ActorCondition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="FireExposure",type="BASE",value=30}}},[2]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={actor="enemy",type="ActorCondition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="ColdExposure",type="BASE",value=30}}},[3]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={actor="enemy",type="ActorCondition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="LightningExposure",type="BASE",value=30}}}},nil}
 c["Enemies in your Presence have Lightning Resistance equal to yours"]={{[1]={[1]={type="Condition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="EnemyLightningResistEqualToYours",type="FLAG",value=true}},nil}
 c["Enemies in your Presence have additional Power equal to their Gruelling Madness"]={nil,"additional Power equal to their Gruelling Madness "}
 c["Enemies in your Presence have at least 10% of Life Reserved"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={actor="enemy",type="ActorCondition",var="EnemyInPresence"},flags=0,keywordFlags=0,name="LifeReservationPercent",type="BASE",value=10}}}},nil}
@@ -9270,8 +9270,8 @@ c["Hits Break 30% increased Armour on targets with Ailments"]={{[1]={[1]={actor=
 c["Hits Break 50% increased Armour on targets with Ailments"]={{[1]={[1]={actor="enemy",type="ActorCondition",varList={[1]="Frozen",[2]="Chilled",[3]="Shocked",[4]="Electrocuted",[5]="Ignited",[6]="Poisoned",[7]="Bleeding"}},flags=0,keywordFlags=0,name="ArmourBreakPerHit",type="INC",value=50}},nil}
 c["Hits Daze enemies that are on full life"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Condition",var="FullLife"},flags=0,keywordFlags=0,name="Condition:Dazed",type="FLAG",value=true}}}},nil}
 c["Hits Impale Frozen Enemies 5 times"]={nil,"Hits Impale Frozen Enemies 5 times "}
-c["Hits Inflict Corrupted Blood equal to 15% of Damage"]={nil,"Hits Inflict Corrupted Blood equal to 15% of Damage "}
-c["Hits Inflict Corrupted Blood equal to 25% of Damage"]={nil,"Hits Inflict Corrupted Blood equal to 25% of Damage "}
+c["Hits Inflict Corrupted Blood equal to 15% of Damage"]={{[1]={flags=0,keywordFlags=0,name="CorruptedBloodOnHit",type="BASE",value=15}},nil}
+c["Hits Inflict Corrupted Blood equal to 25% of Damage"]={{[1]={flags=0,keywordFlags=0,name="CorruptedBloodOnHit",type="BASE",value=25}},nil}
 c["Hits against you Break Armour equal to 50% of Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="CanBreakOwnArmour",type="FLAG",value=true}},nil}
 c["Hits against you have 12% reduced Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-12}}}},nil}
 c["Hits against you have 15% reduced Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-15}}}},nil}
@@ -9446,7 +9446,7 @@ c["Inflict Elemental Exposure to enemies 3 metres in front of you"]={nil,"Inflic
 c["Inflict Elemental Exposure to enemies 3 metres in front of you for 4 seconds, every 0.25 seconds while Raised"]={nil,"Inflict Elemental Exposure to enemies 3 metres in front of you for 4 seconds, every 0.25 seconds while Raised "}
 c["Inflict Fire Exposure on Shocking an Enemy"]={{[1]={flags=0,keywordFlags=0,name="FireExposureChance",type="BASE",value=100}},nil}
 c["Inflict Lightning Exposure on Critical Hit"]={{[1]={flags=0,keywordFlags=0,name="LightningExposureChance",type="BASE",value=100}},nil}
-c["Inflict Sundered Armour on Knocking back enemies with Fully Broken Armour"]={nil,"Inflict Sundered Armour on Knocking back enemies with Fully Broken Armour "}
+c["Inflict Sundered Armour on Knocking back enemies with Fully Broken Armour"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanInflictSunderedArmour",type="FLAG",value=true}},nil}
 c["Inflicts Bleeding on Hit"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},flags=0,keywordFlags=0,name="BleedChance",type="BASE",value=100}},nil}
 c["Inflicts Elemental Exposure when this Weapon Fully Breaks Armour"]={nil,"Inflicts Elemental Exposure when this Weapon Fully Breaks Armour "}
 c["Inflicts Molten Gold on Hit if you have Heavy Stunned a target in the past 10 seconds"]={nil,"Inflicts Molten Gold on Hit if you have Heavy Stunned a target in the past 10 seconds "}
@@ -11185,8 +11185,7 @@ c["With at least 40 Strength in Radius, Ground Slam has a 50% increased angle"]=
 c["Withered also causes enemies to deal 1% reduced Damage"]={{[1]={flags=0,keywordFlags=0,name="WitherEnemyDamageReduction",type="BASE",value=1}},nil}
 c["Withered does not expire on Enemies Ignited by you"]={nil,"Withered does not expire on Enemies Ignited by you "}
 c["Withered does not expire on Enemies Ignited by you 25% chance to Intimidate Enemies for 4 seconds on Hit"]={nil,"Withered does not expire on Enemies Ignited by you 25% chance to Intimidate Enemies for 4 seconds on Hit "}
-c["Withered you inflict also increases Chaos Hit Damage Taken"]={nil,"Withered you inflict also increases Chaos Hit Damage Taken "}
-c["Withered you inflict also increases Chaos Hit Damage Taken You deal no Damage over Time"]={nil,"Withered you inflict also increases Chaos Hit Damage Taken You deal no Damage over Time "}
+c["Withered you inflict also increases Chaos Hit Damage Taken"]={{[1]={flags=0,keywordFlags=0,name="WitherAffectsChaosHits",type="FLAG",value=true}},nil}
 c["Withered you inflict also increases Fire Hit Damage Taken"]={nil,"Withered you inflict also increases Fire Hit Damage Taken "}
 c["Withered you inflict also increases Fire Hit Damage Taken Withered does not expire on Enemies Ignited by you"]={nil,"Withered you inflict also increases Fire Hit Damage Taken Withered does not expire on Enemies Ignited by you "}
 c["Withered you inflict has infinite Duration"]={nil,"Withered you inflict has infinite Duration "}

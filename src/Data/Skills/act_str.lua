@@ -24556,6 +24556,12 @@ skills["SunderPlayer"] = {
 			label = "Wave",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "new_sunder_statset_0",
+			statMap = {
+				["sunder_armor_break_extra_magnitude"] = {
+					mod("SunderedArmourMagnitude", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Sundered Armour" }),
+					flag("Condition:CanInflictSunderedArmour", { type = "GlobalEffect", effectType = "Buff", effectName = "Sundered Armour" }),
+				},
+			},
 			baseFlags = {
 				attack = true,
 				area = true,

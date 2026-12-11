@@ -1,0 +1,134 @@
+-- 1.0 core mechanics, checked against the client's keyword text and skill data
+describe("1.0 core mechanics", function()
+	before_each(function()
+		newBuild()
+	end)
+
+	local function rebuild()
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		return build.calcsTab.mainOutput, build.calcsTab.mainEnv
+	end
+
+	local function equip(base)
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\n" .. base)
+		build.itemsTab:AddDisplayItem()
+	end
+
+	it("makes Sundered Armour an additional increase to Physical Hit damage taken on Fully Broken Armour", function()
+		equip("Plated Mace")
+		build.skillsTab:PasteSocketGroup("Sunder 20/0  1")
+		build.configTab.input.conditionEnemyArmourBroken = true
+		local _, env = rebuild()
+		local cfg = { flags = ModFlag.Hit }
+		assert.are.equals(25, env.enemyDB:Sum("INC", cfg, "PhysicalDamageTaken"))
+		-- Sundered Armour needs Fully Broken Armour
+		build.configTab.input.conditionEnemyArmourBroken = false
+		build.configTab.input.conditionEnemySunderedArmour = true
+		_, env = rebuild()
+		assert.are.equals(0, env.enemyDB:Sum("INC", cfg, "PhysicalDamageTaken"))
+		build.configTab.input.conditionEnemyArmourBroken = true
+		_, env = rebuild()
+		assert.are.equals(50, env.enemyDB:Sum("INC", cfg, "PhysicalDamageTaken"))
+		-- modifiers to Fully Broken Armour also apply to Sundered Armour
+		build.configTab.input.customMods = "50% increased effect of Fully Broken Armour"
+		_, env = rebuild()
+		assert.are.equals(75, env.enemyDB:Sum("INC", cfg, "PhysicalDamageTaken"))
+	end)
+
+	it("makes Withered increase Damage over Time taken, and Chaos Hit damage with Withering Disintegration", function()
+		build.skillsTab:PasteSocketGroup("Essence Drain 20/0  1\nWithering Touch 1/0  1")
+		build.configTab.input.multiplierWitheredStackCount = 10
+		local _, env = rebuild()
+		assert.is_true(env.enemyDB:Sum("INC", nil, "DamageTakenOverTime") >= 50)
+		assert.are.equals(0, env.enemyDB:Sum("INC", { flags = ModFlag.Hit }, "ChaosDamageTaken"))
+		build.configTab.input.customMods = "Withered you inflict also increases Chaos Hit Damage Taken"
+		_, env = rebuild()
+		assert.is_true(env.enemyDB:Sum("INC", { flags = ModFlag.Hit }, "ChaosDamageTaken") >= 50)
+	end)
+
+	it("lowers Resistances by 30% with default Exposure, less on Rare and Unique enemies", function()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+		build.configTab.input.enemyIsBoss = "None"
+		build.configTab.input.customMods = "Nearby Enemies have Fire Exposure"
+		local _, env = rebuild()
+		assert.are.equals(-30, env.enemyDB:Sum("BASE", nil, "FireResist"))
+		build.configTab.input.conditionEnemyRareOrUnique = true
+		_, env = rebuild()
+		assert.are.equals(-21, env.enemyDB:Sum("BASE", nil, "FireResist"))
+		build.configTab.input.enemyIsBoss = "Boss"
+		local _, bossEnv = rebuild()
+		build.configTab.input.customMods = ""
+		_, env = rebuild()
+		assert.are.equals(-15, bossEnv.enemyDB:Sum("BASE", nil, "FireResist") - env.enemyDB:Sum("BASE", nil, "FireResist"))
+	end)
+
+	it("doubles Life loss while the enemy has Corrupted Blood, except for Hits that inflict it", function()
+		equip("Plated Mace")
+		build.skillsTab:PasteSocketGroup("Rolling Slam 20/0  1")
+		build.configTab.input.enemyIsBoss = "None"
+		local base = rebuild().TotalDPS
+		build.configTab.input.enemyCorruptedBloodPercent = 50
+		assert.is_true(math.abs(rebuild().TotalDPS / base - 2) < 0.001)
+		build.configTab.input.enemyCorruptedBloodPercent = 20
+		assert.is_true(math.abs(rebuild().TotalDPS / base - 1.25) < 0.001)
+		-- capped at half the enemy's maximum Life
+		build.configTab.input.enemyCorruptedBloodPercent = 90
+		assert.is_true(math.abs(rebuild().TotalDPS / base - 2) < 0.001)
+		-- Hits that inflict Corrupted Blood cannot also remove it
+		build.configTab.input.customMods = "Hits Inflict Corrupted Blood equal to 25% of Damage"
+		assert.is_true(math.abs(rebuild().TotalDPS / base - 1) < 0.001)
+	end)
+
+	it("adds Soul Rend's extra damage over time while it removes Decay from the enemy", function()
+		build.skillsTab:PasteSocketGroup("Soulrend 20/0  1")
+		build.skillsTab.socketGroupList[1].gemList[1].statSet = { SoulrendPlayer = 2 }
+		build.configTab.input.enemyIsBoss = "None"
+		local output = rebuild()
+		local base = output.ChaosDot
+		assert.is_true(base > 0)
+		build.configTab.input.conditionEnemyDecaying = true
+		output = rebuild()
+		-- level 20: 6064 per minute, +60639 per minute against a target with Decay
+		assert.is_true(math.abs(output.ChaosDot / base - (6064 + 60639) / 6064) < 0.01)
+	end)
+
+	it("Echoes Ancestrally Boosted Strikes twice at 50% less damage", function()
+		equip("Plated Mace")
+		build.skillsTab:PasteSocketGroup("Armour Breaker 20/0  1")
+		build.configTab.input.enemyIsBoss = "None"
+		local base = rebuild().TotalDPS
+		build.skillsTab.socketGroupList = { }
+		build.skillsTab:PasteSocketGroup("Armour Breaker 20/0  1\nAhuana's Aid 1/0  1")
+		local output = rebuild()
+		-- always boosted: two Echoes add 100% of the Strike's damage, and the support has 50% less damage
+		assert.are.equals(100, output.AncestralCallUptimeRatio)
+		assert.is_true(math.abs(output.TotalDPS / base - 1) < 0.01)
+	end)
+
+	it("gives other Ancestrally Boosted skills 30% more damage and 25% increased area", function()
+		local modDB = build.calcsTab.mainEnv.modDB
+		local slam = { skillTypes = { [SkillType.Slam] = true } }
+		local strike = { skillTypes = { [SkillType.Strike] = true } }
+		local conditional = { skillTypes = { [SkillType.Strike] = true, [SkillType.HasUsageCondition] = true } }
+		build.configTab.input.customMods = "Slam Skills you use yourself are Ancestrally Boosted"
+		rebuild()
+		modDB = build.calcsTab.mainEnv.modDB
+		modDB.conditions["AncestrallyBoosted"] = true
+		assert.are.equals(30, modDB:Sum("BASE", slam, "AncestralBoostMoreDamage"))
+		assert.are.equals(25, modDB:Sum("INC", slam, "AncestralBoostAreaOfEffect"))
+		assert.are.equals(100, modDB:Sum("BASE", strike, "AncestralBoostMoreDamage"))
+		assert.are.equals(0, modDB:Sum("INC", strike, "AncestralBoostAreaOfEffect"))
+		-- skills with a usage condition cannot be Echoed
+		assert.are.equals(0, modDB:Sum("BASE", conditional, "AncestralBoostMoreDamage"))
+	end)
+
+	it("caps the use speed of skills with a Minimum Use Time", function()
+		equip("Plated Mace")
+		build.skillsTab:PasteSocketGroup("Leap Slam 20/0  1")
+		build.configTab.input.customMods = "1000% increased Attack Speed"
+		local output = rebuild()
+		assert.is_true(output.Speed <= 1 / 0.65 + 0.001)
+	end)
+end)

@@ -112,6 +112,22 @@ return function(mod, flag, skill)
 	skill("FireDot", nil),
 	div = 60,
 },
+-- Corrupted Blood: Hits that inflict it cannot also remove it
+["inflict_%_of_damage_as_corrupted_blood_on_hit"] = {
+	mod("CorruptedBloodOnHit", "BASE", nil),
+},
+["hits_cannot_consume_corrupted_blood"] = {
+	flag("HitsCannotRemoveCorruptedBlood"),
+},
+-- Decay: skills that remove Decay from the target deal extra Chaos damage over time while it has any
+["base_chaos_damage_to_deal_per_minute_if_target_has_decay"] = {
+	skill("ChaosDotVsDecay", nil, { type = "ActorCondition", actor = "enemy", var = "Decaying" }),
+	div = 60,
+},
+["base_decay_to_consume_per_minute"] = {
+	skill("decayConsumedPerSecond", nil),
+	div = 60,
+},
 ["base_chaos_damage_to_deal_per_minute"] = {
 	skill("ChaosDot", nil),
 	div = 60,
@@ -724,6 +740,10 @@ return function(mod, flag, skill)
 },
 ["additional_weapon_base_attack_time_ms"] = {
 	mod("Speed", "BASE", nil, ModFlag.Attack),
+	div = 1000,
+},
+["skill_minimum_use_time_ms"] = {
+	skill("minimumUseTime", nil),
 	div = 1000,
 },
 ["warcry_speed_+%"] = {

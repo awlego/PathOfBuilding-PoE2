@@ -1361,6 +1361,12 @@ statMap = {
 #skill SunderPlayer
 #set SunderPlayer
 #flags attack area melee
+statMap = {
+	["sunder_armor_break_extra_magnitude"] = {
+		mod("SunderedArmourMagnitude", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Sundered Armour" }),
+		flag("Condition:CanInflictSunderedArmour", { type = "GlobalEffect", effectType = "Buff", effectName = "Sundered Armour" }),
+	},
+},
 #mods
 #set SunderShockwavePlayer
 #flags attack area

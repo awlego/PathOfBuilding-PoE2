@@ -898,6 +898,9 @@ local function doActorMisc(env, actor)
 			modDB:NewMod("Condition:CanWither", "FLAG", true, "Config")
 			local effect = modDB:Max(nil, "WitherEffectStack")
 			enemyDB:NewMod("DamageTakenOverTime", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
+			if modDB:Flag(nil, "WitherAffectsChaosHits") then -- Withering Disintegration
+				enemyDB:NewMod("ChaosDamageTaken", "INC", effect, "Withered", ModFlag.Hit, 0, { type = "Multiplier", var = "WitheredStack", limit = 10 } )
+			end
 			if modDB:Flag(nil, "WitherAffectsFireHits") then -- Blackflame (1.0)
 				enemyDB:NewMod("FireDamageTaken", "INC", effect, "Withered", ModFlag.Hit, 0, { type = "Multiplier", var = "WitheredStack", limit = 10 } )
 			end
@@ -916,20 +919,30 @@ local function doActorMisc(env, actor)
 			modDB:NewMod("DamageTakenOverTime", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
 		end
 		if enemyDB:Flag(nil, "Condition:ArmourFullyBroken") then
-			local effect = 25 * (1 + modDB:Sum("INC", nil, "FullyBrokenArmourEffect") / 100)
-			if modDB:Flag(nil, "FullyBrokenArmourIncreasesAllDamageFromHits") then
-				enemyDB:NewMod("DamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
-			else
-				enemyDB:NewMod("PhysicalDamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
-				if modDB:Flag(nil, "ArmourBreakColdDamageTaken") then
-					enemyDB:NewMod("ColdDamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
+			local brokenArmourMod = 1 + modDB:Sum("INC", nil, "FullyBrokenArmourEffect") / 100
+			local function applyBrokenArmour(base, source)
+				local effect = base * brokenArmourMod
+				if modDB:Flag(nil, "FullyBrokenArmourIncreasesAllDamageFromHits") then
+					enemyDB:NewMod("DamageTaken", "INC", effect, source, ModFlag.Hit)
+				else
+					enemyDB:NewMod("PhysicalDamageTaken", "INC", effect, source, ModFlag.Hit)
+					if modDB:Flag(nil, "ArmourBreakColdDamageTaken") then
+						enemyDB:NewMod("ColdDamageTaken", "INC", effect, source, ModFlag.Hit)
+					end
+					if modDB:Flag(nil, "ArmourBreakFireDamageTaken") then
+						enemyDB:NewMod("FireDamageTaken", "INC", effect, source, ModFlag.Hit)
+					end
+					if modDB:Flag(nil, "ArmourBreakLightningDamageTaken") then
+						enemyDB:NewMod("LightningDamageTaken", "INC", effect, source, ModFlag.Hit)
+					end
 				end
-				if modDB:Flag(nil, "ArmourBreakFireDamageTaken") then
-					enemyDB:NewMod("FireDamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
-				end
-				if modDB:Flag(nil, "ArmourBreakLightningDamageTaken") then
-					enemyDB:NewMod("LightningDamageTaken", "INC", effect, "Fully Broken Armour", ModFlag.Hit)
-				end
+			end
+			applyBrokenArmour(25, "Fully Broken Armour")
+			-- Sundered Armour is a second Debuff on targets with Fully Broken Armour: an additional increase to Physical damage
+			-- taken from Hits that stacks with Fully Broken Armour. Modifiers to Fully Broken Armour also apply to it.
+			if enemyDB:Flag(nil, "Condition:SunderedArmour") then
+				local sundered = m_max(modDB:Sum("BASE", nil, "SunderedArmourMagnitude"), data.gameConstants["SunderedArmourIncreasedPhysicalDamageTaken"])
+				applyBrokenArmour(sundered, "Sundered Armour")
 			end
 		end
 		if modDB:Flag(nil, "Blind") and not modDB:Flag(nil, "CannotBeBlinded") then
@@ -3921,6 +3934,10 @@ function calcs.perform(env, skipEHP)
 			local extraExposure = modDB:Sum("BASE", nil, "ExtraExposure", "Extra"..element.."Exposure")
 			local globalExposureEffect = modDB:Sum("INC", nil, element.."ExposureEffect")
 			local exposureEffectOnSelf = enemyDB:More(nil, "ExposureEffectOnSelf")
+			if enemyDB:Flag(nil, "Condition:RareOrUnique") and not enemyDB:Flag(nil, "Condition:Unique") then
+				-- Rare monsters have 30% less Exposure effect (the 50% less of Unique monsters comes with the boss presets)
+				exposureEffectOnSelf = exposureEffectOnSelf * 0.7
+			end
 			for _, mod in ipairs(enemyDB:Tabulate("BASE", nil, element .. "Exposure")) do
 				local skillExposureEffect = getSkillExposureEffect(mod.mod.source, element)
 				-- Resolve each exposure source independently so skill-specific effect only scales the exposure from that skill.

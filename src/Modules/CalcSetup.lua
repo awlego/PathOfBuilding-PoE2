@@ -1040,9 +1040,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("SkillSlots", "BASE", 9, "Base")
 		modDB:NewMod("MaxLineageCount", "BASE", 1, "Base")
 		modDB:NewMod("Multiplier:AncestralBoostEffect", "BASE", 1, "Base", { type = "Condition", var = "AncestrallyBoosted" })
-		modDB:NewMod("AncestralBoostMoreDamage", "BASE", 30, "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "AncestrallyBoosted" })
-		modDB:NewMod("AncestralBoostAreaOfEffect", "INC", 25, "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "AncestrallyBoosted" })
-		modDB:NewMod("AdditionalStrikeTarget", "BASE", 2, "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Slam, neg = true }, { type = "Condition", var = "AncestrallyBoosted" })
+		-- Ancestrally Boosted Strikes summon two ancestral spirits that Echo the Strike; other Ancestrally Boosted Skills have
+		-- 30% more damage and 25% increased area of effect. An Echo deals 50% less damage and is part of the same skill use,
+		-- so two Echoes add 100% of the Strike's damage. Skills with a usage condition cannot be Echoed.
+		modDB:NewMod("AncestralBoostMoreDamage", "BASE", data.gameConstants["AncestralBoostDamagePlusPercentFinal"], "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Strike, neg = true }, { type = "Condition", var = "AncestrallyBoosted" })
+		modDB:NewMod("AncestralBoostAreaOfEffect", "INC", data.gameConstants["AncestralBoostAreaPlusPercent"], "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Strike, neg = true }, { type = "Condition", var = "AncestrallyBoosted" })
+		modDB:NewMod("AncestralBoostMoreDamage", "BASE", 2 * (100 - data.misc.EchoLessDamage), "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Strike }, { type = "SkillType", skillType = SkillType.HasUsageCondition, neg = true }, { type = "Condition", var = "AncestrallyBoosted" })
 		modDB:NewMod("Condition:Empowered", "FLAG", 1, "Base", { type = "Condition", var = "AncestrallyBoosted" })
 
 

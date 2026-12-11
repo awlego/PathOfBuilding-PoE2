@@ -991,27 +991,8 @@ describe("TestSkills", function()
 		assert.are.equals(build.calcsTab.calcsOutput.BuffList, "Clarity II")
 	end)
 
-	-- 1.0 reworked Corrupted Blood into an amount applied per use, scaled by Monster Power. Not modelled yet
-	pending("Test corrupted blood config", function()
-		build.skillsTab:PasteSocketGroup("Seismic Cry 20/0  1\nCorrupting Cry I 1/0  1")
-		runCallback("OnFrame")
-		selectActiveSkillById(build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList], "TriggeredCorruptingCryPlayer")
-
-		local baseCorruptingCryDps = build.calcsTab.mainOutput.CorruptingBloodDPS -- placeholder/input is 10
-
-		build.configTab.input.conditionCorruptingCryStages = 5
-		build.configTab:BuildModList()
-		runCallback("OnFrame")
-		assert.True(baseCorruptingCryDps > build.calcsTab.mainOutput.CorruptingBloodDPS)
-
-		build.configTab.input.conditionCorruptingCryStages = 100 -- test limit
-		build.configTab:BuildModList()
-		runCallback("OnFrame")
-		assert.True(baseCorruptingCryDps == build.calcsTab.mainOutput.CorruptingBloodDPS)
-	end)
-
 	it("support-granted active skills inherit the linked active skill level", function()
-		local function getCorruptingCryDps(socketGroupText)
+		local function getCorruptingCryLevel(socketGroupText)
 			newBuild()
 			build.skillsTab:PasteSocketGroup(socketGroupText)
 			runCallback("OnFrame")
@@ -1020,14 +1001,13 @@ describe("TestSkills", function()
 			assert.is_not_nil(activeSkill)
 			assert.are.equals(20, activeSkill.activeEffect.level)
 			assert.are.equals("TriggeredCorruptingCryPlayer", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.id)
-			return build.calcsTab.mainOutput.CorruptingBloodDPS
+			return activeSkill.activeEffect.level
 		end
 
-		local warcryFirstDps = getCorruptingCryDps("Seismic Cry 20/0  1\nCorrupting Cry I 1/0  1")
-		local supportFirstDps = getCorruptingCryDps("Corrupting Cry I 1/0  1\nSeismic Cry 20/0  1")
+		local warcryFirstLevel = getCorruptingCryLevel("Seismic Cry 20/0  1\nCorrupting Cry I 1/0  1")
+		local supportFirstLevel = getCorruptingCryLevel("Corrupting Cry I 1/0  1\nSeismic Cry 20/0  1")
 
-		assert.is_not_nil(warcryFirstDps)
-		assert.are.equals(warcryFirstDps, supportFirstDps)
+		assert.are.equals(warcryFirstLevel, supportFirstLevel)
 	end)
 
 	it("support-granted active skills inherit from the supported skill regardless of meta gem order", function()
@@ -1425,7 +1405,7 @@ describe("TestSkills", function()
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(20, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "LightningExposure"))
+		assert.are.equals(30, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "LightningExposure"))
 	end)
 
 	it("Test Potent Exposure only scales exposure from supported skills", function()
@@ -1448,7 +1428,7 @@ describe("TestSkills", function()
 		build.configTab.input.conditionEnemyFireExposure = true
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
-		assert.are.equals(20, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure"))
+		assert.are.equals(30, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure"))
 		assert.True(build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist") < fireResistWithoutPotentExposure)
 	end)
 
@@ -2323,12 +2303,13 @@ describe("TestSkills", function()
 		]])
 		build.itemsTab:AddDisplayItem()
 
-		build.skillsTab:PasteSocketGroup("Boneshatter 20/0  1\nAncestral Call I 1/0  1")
+		build.skillsTab:PasteSocketGroup("Armour Breaker 20/0  1\nAncestral Call I 1/0  1")
 		runCallback("OnFrame")
 
 		assert.True(build.calcsTab.calcsOutput.AvgAncestralCallDamageEffect ~= nil)
 		assert.True(build.calcsTab.calcsOutput.AncestralCallUptimeRatio ~= nil)
-		assert.are.equal(3, build.calcsTab.calcsOutput.StrikeTargets)
+		-- two ancestral spirits Echo the Strike at 50% less damage
+		assert.are.equal(1, build.calcsTab.calcsOutput.AncestralCallDamageMultiplier)
 	end)
 
 	it("Test chance to empower additional attacks contributes to average count", function()

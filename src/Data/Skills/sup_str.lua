@@ -118,6 +118,12 @@ skills["SupportAncestralCallPlayerThree"] = {
 			label = "Ahuana's Aid",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["strikes_are_ancestrally_boosted"] = {
+					flag("Condition:AncestrallyBoosted"),
+					flag("MaxBoostedUptimeRatio"),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -2503,18 +2509,7 @@ skills["TriggeredCorruptingCryPlayer"] = {
 			incrementalEffectiveness = 0.34000000357628,
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "triggered_corrupting_cry",
-			statMap = {
-				["add_buff_to_target_skill_number_of_corrupted_blood_debuffs_to_inflict"] = {
-					mod("CorruptingCryStagesFromWarcry", nil, 0, KeywordFlag.Warcry)
-				},
-			},
 			baseFlags = {
-			},
-			baseMods = {
-				skill("debuff", true),
-				flag("dotIsCorruptingBlood"),
-				mod("Multiplier:CorruptingCryMaxStages", "BASE", 10),
-				mod("Damage", "MORE", 100, 0, KeywordFlag.PhysicalDot, { type = "Multiplier", var = "CorruptingCryStageAfterFirst", limit = 9}),
 			},
 			constantStats = {
 				{ "support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final", -50 },
@@ -2662,18 +2657,7 @@ skills["TriggeredCorruptingCryTwoPlayer"] = {
 			incrementalEffectiveness = 0.34000000357628,
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "triggered_corrupting_cry",
-			statMap = {
-				["add_buff_to_target_skill_number_of_corrupted_blood_debuffs_to_inflict"] = {
-					mod("CorruptingCryStagesFromWarcry", nil, 0, KeywordFlag.Warcry)
-				},
-			},
 			baseFlags = {
-			},
-			baseMods = {
-				skill("debuff", true),
-				flag("dotIsCorruptingBlood"),
-				mod("Multiplier:CorruptingCryMaxStages", "BASE", 10),
-				mod("Damage", "MORE", 100, 0, KeywordFlag.PhysicalDot, { type = "Multiplier", var = "CorruptingCryStageAfterFirst", limit = 9}),
 			},
 			constantStats = {
 				{ "support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final", -50 },
@@ -7479,18 +7463,7 @@ skills["TriggeredCorruptingCryThreePlayer"] = {
 			incrementalEffectiveness = 0.34000000357628,
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "triggered_corrupting_cry",
-			statMap = {
-				["add_buff_to_target_skill_number_of_corrupted_blood_debuffs_to_inflict"] = {
-					mod("CorruptingCryStagesFromWarcry", nil, 0, KeywordFlag.Warcry)
-				},
-			},
 			baseFlags = {
-			},
-			baseMods = {
-				skill("debuff", true),
-				flag("dotIsCorruptingBlood"),
-				mod("Multiplier:CorruptingCryMaxStages", "BASE", 10),
-				mod("Damage", "MORE", 100, 0, KeywordFlag.PhysicalDot, { type = "Multiplier", var = "CorruptingCryStageAfterFirst", limit = 9}),
 			},
 			constantStats = {
 				{ "support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final", -50 },
