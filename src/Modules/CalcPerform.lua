@@ -915,6 +915,18 @@ local function doActorMisc(env, actor)
 				modDB:NewMod("Evasion", "MORE", m_floor(baseBlind * effect), "Blind")
 			end
 		end
+		-- Stolen Sight (Infiltrator): the reverse of the Blind you inflict, so it scales with the effect of that Blind
+		if modDB:Flag(nil, "StolenSight") then
+			local effect = 1 + enemyDB:Sum("INC", nil, "BlindEffect", "BuffEffectOnSelf") / 100
+			if enemyDB:Override(nil, "BlindEffect") then
+				effect = m_min(enemyDB:Override(nil, "BlindEffect") / 100, effect)
+			end
+			effect = m_max(effect, 0)
+			output.StolenSightEffect = effect * 100
+			modDB:NewMod("Accuracy", "MORE", m_floor(20 * effect), "Stolen Sight")
+			modDB:NewMod("Evasion", "MORE", m_floor(20 * effect), "Stolen Sight")
+			modDB:NewMod("CritChance", "INC", m_floor(30 * effect), "Stolen Sight")
+		end
 		if modDB:Flag(nil, "Chill") then
 			local ailmentData = data.nonDamagingAilment
 			local chillValue = modDB:Override(nil, "ChillVal") or ailmentData.Chill.default
