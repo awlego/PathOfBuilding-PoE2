@@ -1045,7 +1045,8 @@ return {
 		{ label = "Block Chance Reduction", cfg = "skill", modName = { "reduceEnemyBlock" } },
 		{ label = "Player modifiers", modName = { "HitChance", "CannotBeEvaded", "IgnoreBlindHitChance" } },
 	}, },
-	{ label = "Effect of Blind", haveOutput = "BlindEffectMod", { format = "{0:output:BlindEffectMod}%", { breakdown = "BlindEffectMod" }, { modName = { "BlindEffect", "BuffEffectOnSelf" }, }, } },
+	{ label = "Effect of Blind", haveOutput = "BlindEffectMod", { format = "{0:output:BlindEffectMod}%", { breakdown = "BlindEffectMod" }, { label = "Blind you inflict", modName = { "BlindEffect", "BuffEffectOnSelf" }, enemy = true }, } },
+	{ label = "Stolen Sight", haveOutput = "StolenSightEffect", { format = "{0:output:StolenSightEffect}%", { breakdown = "StolenSightEffect" }, { label = "Blind you inflict", modName = { "BlindEffect", "BuffEffectOnSelf" }, enemy = true }, { label = "Player modifiers", modName = "StolenSight" }, } },
 } }
 } },
 { 1, "Bleed", 1, colorCodes.OFFENCE, {{ defaultCollapsed = false, label = "Bleed", data = {
@@ -1901,7 +1902,8 @@ return {
 	    { label = "Player modifiers", modName = { "CannotEvade", "EvadeChance", "ProjectileEvadeChance", "SpellProjectileEvadeChance" } },
 	    { label = "Enemy modifiers", modName = { "Accuracy", "HitChance" }, enemy = true },
 	}, },
-	{ label = "Effect of Blind", haveOutput = "BlindEffectMod", { format = "{0:output:BlindEffectMod}%", { breakdown = "BlindEffectMod" }, { modName = { "BlindEffect", "BuffEffectOnSelf" }, }, } },
+	{ label = "Effect of Blind", haveOutput = "BlindEffectMod", { format = "{0:output:BlindEffectMod}%", { breakdown = "BlindEffectMod" }, { label = "Blind you inflict", modName = { "BlindEffect", "BuffEffectOnSelf" }, enemy = true }, } },
+	{ label = "Stolen Sight", haveOutput = "StolenSightEffect", { format = "{0:output:StolenSightEffect}%", { breakdown = "StolenSightEffect" }, { label = "Blind you inflict", modName = { "BlindEffect", "BuffEffectOnSelf" }, enemy = true }, { label = "Player modifiers", modName = "StolenSight" }, } },
 } }
 } },
 { 1, "DamageAvoidance", 3, colorCodes.DEFENCE, { { defaultCollapsed = false, label = "Damage Avoidance", data = {

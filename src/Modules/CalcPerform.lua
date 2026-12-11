@@ -923,6 +923,14 @@ local function doActorMisc(env, actor)
 			end
 			effect = m_max(effect, 0)
 			output.StolenSightEffect = effect * 100
+			if actor.breakdown then
+				actor.breakdown.StolenSightEffect = {
+					s_format("%d%% ^8(effect of the Blind you inflict)", effect * 100),
+					s_format("%d%% more Accuracy ^8(20%% x %.2f, rounded down)", m_floor(20 * effect), effect),
+					s_format("%d%% more Evasion ^8(20%% x %.2f, rounded down)", m_floor(20 * effect), effect),
+					s_format("%d%% increased Critical Hit Chance ^8(30%% x %.2f, rounded down)", m_floor(30 * effect), effect),
+				}
+			end
 			modDB:NewMod("Accuracy", "MORE", m_floor(20 * effect), "Stolen Sight")
 			modDB:NewMod("Evasion", "MORE", m_floor(20 * effect), "Stolen Sight")
 			modDB:NewMod("CritChance", "INC", m_floor(30 * effect), "Stolen Sight")

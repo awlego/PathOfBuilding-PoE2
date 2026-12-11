@@ -1903,7 +1903,20 @@ function calcs.defence(env, actor)
 	end
 
 	if enemyDB:Flag(nil, "Blind") then
-		output.BlindEffectMod = calcLib.mod(enemyDB, nil, "BlindEffect", "BuffEffectOnSelf") * 100
+		local inc = enemyDB:Sum("INC", nil, "BlindEffect", "BuffEffectOnSelf")
+		local override = enemyDB:Override(nil, "BlindEffect")
+		output.BlindEffectMod = m_max(override and m_min(override, 100 + inc) or 100 + inc, 0)
+		local value = m_floor(20 * output.BlindEffectMod / 100)
+		if breakdown then
+			breakdown.BlindEffectMod = {
+				s_format("100%% + %d%% ^8(increased effect of Blind you inflict)", inc),
+			}
+			if override then
+				t_insert(breakdown.BlindEffectMod, s_format("limited to %d%% ^8(Effect of Blind config)", override))
+			end
+			t_insert(breakdown.BlindEffectMod, s_format("= %d%%", output.BlindEffectMod))
+			t_insert(breakdown.BlindEffectMod, s_format("Blinded enemies have %d%% less Accuracy and Evasion ^8(20%% x %.2f, rounded down)", value, output.BlindEffectMod / 100))
+		end
 	end
 
 	output.WeaponSwapSpeed = modDB:Sum("BASE", nil, "WeaponSwapSpeed")
