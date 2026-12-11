@@ -17,6 +17,31 @@ describe("Official 1.0 notes, round 2: skill and support gaps", function()
 		srcInstance.statSet = index
 	end
 
+	it("gives inherently triggered skills without a cost table no Cost, so added costs skip them", function()
+		for _, id in ipairs({ "TriggeredManaFlarePlayer", "TriggeredCatalysingDischargePlayer", "TriggeredElementalDischargePlayer" }) do
+			assert.is_nil(data.skills[id].levels[1].cost, id)
+		end
+		build.configTab.input.customMods = "+10 to Total Mana Cost of Skills"
+		build.skillsTab:PasteSocketGroup("Spark 20/0  1\nCatalysing Elements 1/0  1")
+		local out = rebuild()
+		assert.is_true(out.ManaHasCost)
+		local discharge
+		for _, skill in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
+			if skill.activeEffect.grantedEffect.id == "TriggeredCatalysingDischargePlayer" then
+				discharge = skill
+			end
+		end
+		assert.is_not_nil(discharge)
+		local env = build.calcsTab.calcs.initEnv(build, "CALCS")
+		for _, skill in ipairs(env.player.activeSkillList) do
+			if skill.activeEffect.grantedEffect.id == "TriggeredCatalysingDischargePlayer" then
+				env.player.mainSkill = skill
+			end
+		end
+		build.calcsTab.calcs.perform(env)
+		assert.is_falsy(env.player.output.ManaHasCost)
+	end)
+
 	it("gives Companions their own 15 second Revive timer", function()
 		build.skillsTab:PasteSocketGroup("Tamed Companion 20/0  1")
 		local output = rebuild()

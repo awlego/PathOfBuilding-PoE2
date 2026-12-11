@@ -76,6 +76,8 @@ describe("1.0 mechanics, second pass", function()
 		output = rebuild()
 		-- the Poison eruption is 20% of the stored damage: a sixth of the Impale damage; two enemies besides the target take it
 		assert.are.near(output.ImpaleDPS * 0.2 / 1.2 * 2, output.ImpaleExplosionSplashDPS, 0.01)
+	end)
+
 	it("charges the skill cost each time a Totem uses the skill", function()
 		build.itemsTab:CreateDisplayItemFromRaw("New Item\nPlated Mace")
 		build.itemsTab:AddDisplayItem()
