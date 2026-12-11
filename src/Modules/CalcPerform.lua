@@ -910,6 +910,12 @@ local function doActorMisc(env, actor)
 				output.WitherEnemyDamageReduction = reduction * m_min(enemyDB:GetMultiplier("WitheredStack") or 0, 10)
 			end
 		end
+		-- 1.0 Easy Target (Punch Through, Sitting Duck): the next Projectile Attack Hit the enemy takes deals increased
+		-- Damage equal to the strongest Easy Target's magnitude, while the enemy is set as an Easy Target in Configuration
+		local easyTarget = modDB:Max(nil, "EasyTargetMagnitude")
+		if easyTarget and easyTarget > 0 and enemyDB:Flag(nil, "Condition:EasyTarget") then
+			enemyDB:NewMod("DamageTaken", "INC", easyTarget, "Easy Target", bit.bor(ModFlag.Attack, ModFlag.Projectile, ModFlag.Hit))
+		end
 		if modDB:Flag(nil, "Condition:CanInflictIncision") then
 			local effect = 10 * (1 + modDB:Sum("INC", nil, "IncisionEffect") / 100)
 			enemyDB:NewMod("SelfBleedChance", "BASE", effect, "Incision", { type = "Multiplier", var = "IncisionStack", limit = 10 } )
