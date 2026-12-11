@@ -2843,6 +2843,9 @@ local specialModList = {
 		flag("AncestralEmpowerment", { type = "SkillType", skillType = SkillType.Slam }),
 		flag("Condition:AncestrallyBoosted", { type = "SkillType", skillType = SkillType.Slam }),
 	},
+	["(%d+)%% reduced projectile range"] = { }, -- range is not modelled; without this it reads as a number of Projectiles modifier
+	["(%d+)%% increased projectile range"] = { },
+	["bow rain skills fire (%d+)%% increased number of projectiles"] = function(num) return { mod("ProjectileCount", "INC", num, nil, ModFlag.Bow, { type = "SkillType", skillType = SkillType.Rain }) } end,
 	["every second slam skill you use while shapeshifted is ancestrally boosted"] = {
 		flag("AncestralEmpowerment", { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "Shapeshifted" }),
 		flag("Condition:AncestrallyBoosted", { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "Shapeshifted" }),

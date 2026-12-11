@@ -5198,7 +5198,7 @@ c["50% reduced Magnitude of Ignite on you"]={{[1]={flags=0,keywordFlags=0,name="
 c["50% reduced Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=-50}},nil}
 c["50% reduced Poison Duration on you"]={{[1]={flags=0,keywordFlags=0,name="SelfPoisonDuration",type="INC",value=-50}},nil}
 c["50% reduced Presence Area of Effect"]={{[1]={flags=0,keywordFlags=0,name="PresenceArea",type="INC",value=-50}},nil}
-c["50% reduced Projectile Range"]={{[1]={flags=0,keywordFlags=0,name="ProjectileCount",type="INC",value=-50}},"  Range "}
+c["50% reduced Projectile Range"]={{},nil}
 c["50% reduced Recovery rate"]={{[1]={flags=0,keywordFlags=0,name="FlaskRecoveryRate",type="INC",value=-50}},nil}
 c["50% reduced Reload speed"]={{[1]={flags=1,keywordFlags=0,name="ReloadSpeed",type="INC",value=-50}},nil}
 c["50% reduced Shock duration on you"]={{[1]={flags=0,keywordFlags=0,name="SelfShockDuration",type="INC",value=-50}},nil}
@@ -7547,8 +7547,7 @@ c["Bow Attacks have Culling Strike"]={{[1]={flags=131073,keywordFlags=0,name="Ca
 c["Bow Attacks that Sacrifice a Minion Gain 35% of Damage as Extra Physical Damage"]={nil,"Bow Attacks that Sacrifice a Minion Gain 35% of Damage as Extra Physical Damage "}
 c["Bow Attacks that Sacrifice a Minion are Pinning"]={nil,"Bow Attacks that Sacrifice a Minion are Pinning "}
 c["Bow Knockback at Close Range"]={{[1]={[1]={type="Condition",var="AtCloseRange"},flags=131072,keywordFlags=0,name="EnemyKnockbackChance",type="BASE",value=100}},nil}
-c["Bow Rain Skills fire 50% increased number of Projectiles"]={nil,"Bow Rain Skills fire 50% increased number of Projectiles "}
-c["Bow Rain Skills fire 50% increased number of Projectiles Adds 98 to 193 Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="FireMin",type="BASE",value=98},[2]={flags=0,keywordFlags=0,name="FireMax",type="BASE",value=193}},"Bow Rain Skills fire 50% increased number of   "}
+c["Bow Rain Skills fire 50% increased number of Projectiles"]={{[1]={[1]={skillType=87,type="SkillType"},flags=131072,keywordFlags=0,name="ProjectileCount",type="INC",value=50}},nil}
 c["Break 10% increased Armour"]={{[1]={flags=0,keywordFlags=0,name="ArmourBreakPerHit",type="INC",value=10}},nil}
 c["Break 13% increased Armour"]={{[1]={flags=0,keywordFlags=0,name="ArmourBreakPerHit",type="INC",value=13}},nil}
 c["Break 15% increased Armour"]={{[1]={flags=0,keywordFlags=0,name="ArmourBreakPerHit",type="INC",value=15}},nil}
@@ -10003,8 +10002,8 @@ c["Offerings have 30% reduced Maximum Life"]={nil,"Offerings have 30% reduced Ma
 c["On Freezing Enemies create Chilled Ground"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="OnChilledGround"},flags=0,keywordFlags=0,name="ChillBase",type="BASE",value=30}},nil}
 c["On Hitting an enemy, gains maximum added Lightning damage equal to"]={nil,"On Hitting an enemy, gains maximum added Lightning damage equal to "}
 c["On Hitting an enemy, gains maximum added Lightning damage equal to the enemy's Power for 20 seconds, up to a total of 500"]={nil,"On Hitting an enemy, gains maximum added Lightning damage equal to the enemy's Power for 20 seconds, up to a total of 500 "}
-end)();(function()
 c["On Killing a Rare monster, a random Linked Minion gains its Modifiers for 60 seconds"]={nil,"On Killing a Rare monster, a random Linked Minion gains its Modifiers for 60 seconds "}
+end)();(function()
 c["On-Kill Effects happen twice"]={nil,"On-Kill Effects happen twice "}
 c["Only Runes can be Socketed in this item"]={{[1]={flags=0,keywordFlags=0,name="SocketedRunesOnly",type="FLAG",value=true}},nil}
 c["Only Soul Cores can be Socketed in this item"]={{[1]={flags=0,keywordFlags=0,name="SocketedSoulCoresOnly",type="FLAG",value=true}},nil}

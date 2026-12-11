@@ -1661,12 +1661,12 @@ function calcs.offence(env, actor, activeSkill)
 			output.ProjectileCount = 1
 		else
 			local projBase = skillModList:Sum("BASE", skillCfg, "ProjectileCount") + 2 * skillModList:Sum("BASE", skillCfg, "TwoAdditionalProjectilesChance") / 100 + skillModList:Sum("BASE", skillCfg, "SurpassingProjectileChance") / 100
-			local projMore = skillModList:More(skillCfg, "ProjectileCount")
+			local projMore = calcLib.mod(skillModList, skillCfg, "ProjectileCount")
 			output.ProjectileCount = projBase * projMore
 		end
 		if skillModList:Flag(skillCfg, "AdditionalProjectilesAddBouncesInstead") then
 			local projBase = skillModList:Sum("BASE", skillCfg, "ProjectileCount") + 2 * skillModList:Sum("BASE", skillCfg, "TwoAdditionalProjectilesChance") / 100 + skillModList:Sum("BASE", skillCfg, "SurpassingProjectileChance") / 100 + skillModList:Sum("BASE", skillCfg, "BounceCount") - 1
-			local projMore = skillModList:More(skillCfg, "ProjectileCount")
+			local projMore = calcLib.mod(skillModList, skillCfg, "ProjectileCount")
 			output.BounceCount = projBase * projMore
 		end
 		if skillModList:Flag(skillCfg, "CannotSplit") or activeSkill.skillTypes[SkillType.ProjectileNumber] then

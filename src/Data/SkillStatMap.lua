@@ -3206,6 +3206,9 @@ return function(mod, flag, skill)
 	mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", varList = { "EnduranceCharge", "FrenzyCharge", "PowerCharge" }, threshold = 1 }),
 },
 -- 1.0 active skills
+["active_skill_projectile_count_+%_final_while_dual_wielding"] = {
+	mod("ProjectileCount", "MORE", nil, 0, 0, { type = "Condition", var = "DualWielding" }),
+},
 ["active_skill_gain_%_of_damage_as_extra_chaos_per_curse_on_target"] = {
 	mod("DamageGainAsChaos", "BASE", nil, 0, 0, { type = "Multiplier", var = "CurseOnEnemy" }),
 },
