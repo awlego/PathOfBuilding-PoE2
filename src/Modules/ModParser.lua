@@ -3477,7 +3477,7 @@ local specialModList = {
 	["grants item: maligaro's perfection"] = function() return grantedExtraSkill("maligaro's extraction", 1) end,
 	-- Infiltrator: Target: Maligaro's Workshop. Spectral Impales release Chaos instead of Physical damage
 	-- and explode for 60% of the stored damage; that explosion (and any Area Extraction's Chaos) inflicts Neurotoxin.
-	-- CalcOffence (impale block) and CalcPerform (calcMaligaroRotation, calcs.neurotoxin) read these flags
+	-- CalcOffence (impale block) and CalcPerform (calcImpaleRotation, calcs.neurotoxin) read these flags
 	["impales inflicted are spectral"] = { flag("ImpalesAreSpectral") },
 	["chaos area damage dealt when extracting impales inflicts neurotoxin"] = { flag("ImpaleExtractionInflictsNeurotoxin") },
 	-- Assassin: Lethal Venom keeps one non-Necrotic Poison on a target (CalcOffence: its uptime and the

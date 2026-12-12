@@ -757,7 +757,7 @@ return {
 	{ label = "Impale Rotation DPS", haveOutput = "ImpaleRotationDPS", { format = "{1:output:ImpaleRotationDPS}",
 		{ breakdown = "ImpaleRotationDPS" },
 	}, },
-	{ label = "Rotation Channelling", haveOutput = "ImpaleRotationDPS", { format = "{1:output:ImpaleRotationChannelPercent}%", { breakdown = "ImpaleRotationDPS" }, }, },
+	{ label = "Rotation Extracting", haveOutput = "ImpaleRotationDPS", { format = "{1:output:ImpaleRotationChannelPercent}%", { breakdown = "ImpaleRotationDPS" }, }, },
 	{ label = "Rotation Electrified", haveOutput = "ImpaleRotationElectrifiedDPS", { format = "{1:output:ImpaleRotationElectrifiedPercent}%", { breakdown = "ImpaleRotationDPS" }, }, },
 	{ label = "Rotation Extracted", haveOutput = "ImpaleRotationDPS", { format = "{1:output:ImpaleRotationExtractedPercent}%", { breakdown = "ImpaleRotationDPS" }, }, },
 	{ label = "Neurotoxin Uptime", haveOutput = "NeurotoxinUptime", { format = "{1:output:NeurotoxinUptime}%", { breakdown = "NeurotoxinUptime" }, }, },

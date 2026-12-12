@@ -38,18 +38,20 @@ local function getCachedOutputValue(env, activeSkill, ...)
 	return unpack(tempValues)
 end
 
--- Two-button Impale rotation for Maligaro's Extraction (Infiltrator). Every other enabled skill that can
--- Impale is used whenever it is ready (its own rate, normally its cooldown), and Maligaro's Extraction is Channelled for
--- the rest of the time, Extracting those Impales. Hits that can Impale cannot remove Impale (1.0), so the Impales a source
--- skill inflicts only release their stored damage when Extracted here. Works per second rather than per cycle, so sources
--- with different cooldowns combine. Writes output.ImpaleRotationDPS and its parts; the Blades fired on release are not
--- included (their damage is unknown).
+-- Impale rotation (1.0). Hits that can Impale never remove Impale, so the Impales a skill inflicts only release their
+-- stored damage when another skill's Hits Extract them. Every other enabled skill that can Impale is used whenever it is
+-- ready (its own rate, normally its cooldown), and the main skill Extracts those Impales:
+--   Maligaro's Extraction (Infiltrator) is Channelled for the rest of the time
+--   a Trap that cannot Impale (Freezing Trap) is thrown as often as its cooldown and the time left allow
+-- Works per second rather than per cycle, so sources with different cooldowns combine. A Trap is counted part by part:
+-- each stat set Hits and Impales with its own damage (Cluster Trap's explosion Impales 3 times, each of its bombs once).
+-- Writes output.ImpaleRotationDPS and its parts; the Blades Maligaro's Extraction fires on release are not included (their
+-- damage is unknown).
 -- Skills that Electrify Impales (Electrocution Trap) are used in the rotation too: each use Electrifies the Impales from one
 -- use of the Impaling skills, so min(1, Electrifying uses / Impaling uses) of the Impales add Lightning instead of Physical
 -- and explode for 40% of their stored damage when Extracted. The Electrocute that explosion can inflict is not modelled.
--- Value of a constant stat on the stat set an active skill is using
-local function activeStatSetConstant(activeSkill, statName)
-	local statSet = activeSkill.activeEffect.statSet
+-- Value of a constant stat on a stat set
+local function statSetConstant(statSet, statName)
 	for _, stat in ipairs(statSet and statSet.constantStats or { }) do
 		if stat[1] == statName then
 			return stat[2]
@@ -84,12 +86,109 @@ local function trapThrowRate(env, activeSkill)
 	end
 end
 
-local function calcMaligaroRotation(env)
+-- Calculates a skill as the main skill of its own copy of the environment, on the given stat set (default: the one it is
+-- using). Returns that environment's output and the skill in it
+local function calcSkillPart(env, activeSkill, statSetIndex)
+	local override = { }
+	for key, value in pairs(env.initOverride or { }) do
+		override[key] = value
+	end
+	local effectId = activeSkill.activeEffect.grantedEffect.id
+	if statSetIndex then
+		override.statSetIndex = { [effectId] = statSetIndex }
+	end
+	local partEnv = calcs.initEnv(env.build, env.mode, override)
+	partEnv.buildBreakdown = false
+	-- the part is not itself the main skill of a rotation
+	partEnv.skipImpaleRotation = true
+	local uuid = cacheSkillUUID(activeSkill, env)
+	for _, other in ipairs(partEnv.player.activeSkillList) do
+		if other.activeEffect.grantedEffect.id == effectId and cacheSkillUUID(other, partEnv) == uuid then
+			partEnv.player.mainSkill = other
+			calcs.perform(partEnv, true)
+			return partEnv.player.output, other
+		end
+	end
+end
+
+-- The parts of one use of a skill that Hit the target: for the skill a Trap triggers, each of its stat sets, otherwise the
+-- stat set in use. The first stat set Hits once; a later one Hits once per Projectile (Cluster Trap's bombs) or secondary
+-- explosion (Freezing Trap), scaled by the configured share of those that reach the target
+local function skillUseParts(env, activeSkill)
+	local parts = { }
+	local statSets = activeSkill.activeEffect.grantedEffect.statSets
+	if not activeSkill.skillTypes[SkillType.TriggeredByTrap] or #statSets < 2 then
+		local out, skill = calcSkillPart(env, activeSkill)
+		if out then
+			t_insert(parts, { out = out, skill = skill, hits = 1, statSet = (skill.activeEffect.statSet or skill.activeEffect.statSetCalcs or { }).statSet or statSets[1] })
+		end
+		return parts
+	end
+	local secondaryShare = m_min(m_max(env.configInput.impaleRotationSecondaryHitPercent or 100, 0), 100) / 100
+	for index, statSet in ipairs(statSets) do
+		local out, skill = calcSkillPart(env, activeSkill, index)
+		if out then
+			local hits = 1
+			if index > 1 then
+				if statSetConstant(statSet, "base_number_of_projectiles") then
+					hits = out.ProjectileCount or statSetConstant(statSet, "base_number_of_projectiles")
+				elseif parts[1] and parts[1].skill.skillData.secondaryExplosions then
+					hits = parts[1].skill.skillData.secondaryExplosions
+				end
+				hits = hits * secondaryShare
+			end
+			t_insert(parts, { out = out, skill = skill, hits = hits, statSet = statSet, label = statSet.label })
+		end
+	end
+	return parts
+end
+
+-- Impales one Hit of a skill Extracts: 1, plus "Extracts an additional Impale on Hit" (Freezing Trap, Excision)
+local function impalesExtractedPerHit(activeSkill)
+	if activeSkill.skillModList:Flag(activeSkill.skillCfg, "CannotExtractImpale") then
+		return 0
+	end
+	return 1 + activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ImpaleExtractAdditional")
+end
+
+-- The Trap that Extracts in the rotation, if the main skill is any part of one: its Triggered part must Hit without
+-- being able to Impale. Returns that part, and the Ice Fragments the gem triggers for each Impale Extracted (Freezing Trap)
+local function trapExtractorParts(env, mainSkill)
+	local trapSkill, throwSkill, fragmentSkill
+	for _, other in ipairs(env.player.activeSkillList) do
+		if other.socketGroup == mainSkill.socketGroup and other.activeEffect.srcInstance and other.activeEffect.srcInstance == mainSkill.activeEffect.srcInstance then
+			if other.skillTypes[SkillType.ThrowsTrap] then
+				throwSkill = other
+			elseif other.skillTypes[SkillType.TriggeredByTrap] then
+				trapSkill = other
+			elseif other.activeEffect.grantedEffect.name == "Ice Fragments" then
+				fragmentSkill = other
+			end
+		end
+	end
+	if not (trapSkill and throwSkill) or trapSkill.skillModList:Sum("BASE", trapSkill.skillCfg, "ImpaleChance") > 0 then
+		return
+	end
+	local description = throwSkill.activeEffect.grantedEffect.description
+	if not (description and description:find("Extracting Impale from a target Triggers Ice Fragments", 1, true)) then
+		fragmentSkill = nil
+	end
+	return trapSkill, fragmentSkill
+end
+
+local function calcImpaleRotation(env)
 	local mainSkill = env.player.mainSkill
 	local output = env.player.output
 	local breakdown = env.player.breakdown
-	local hitsPerUse = m_max(env.configInput.maligaroSourceHitsPerUse or 1, 0)
-	local maxStacks = env.player.mainSkill.skillModList:Sum("BASE", nil, "ImpaleStacksMax")
+	local isMaligaro = mainSkill.activeEffect.grantedEffect.id == "MaligarosPerfectionPlayer"
+	local trapSkill, fragmentSkill
+	if not isMaligaro then
+		trapSkill, fragmentSkill = trapExtractorParts(env, mainSkill)
+		if not trapSkill then
+			return
+		end
+	end
+	local maxStacks = mainSkill.skillModList:Sum("BASE", nil, "ImpaleStacksMax")
 	local sources = { }
 	local busy = 0
 	local impalesPerSec = 0
@@ -104,12 +203,12 @@ local function calcMaligaroRotation(env)
 	for _, activeSkill in ipairs(env.player.activeSkillList) do
 		if activeSkill ~= mainSkill and activeSkill.socketGroup and activeSkill.socketGroup.enabled ~= false
 			and activeSkill.activeEffect.grantedEffect.id ~= mainSkill.activeEffect.grantedEffect.id
+			and not (trapSkill and activeSkill.socketGroup == trapSkill.socketGroup and activeSkill.activeEffect.srcInstance == trapSkill.activeEffect.srcInstance)
+			and not activeSkill.skillTypes[SkillType.ThrowsTrap]
 			and (not activeSkill.skillTypes[SkillType.Triggered] or activeSkill.skillTypes[SkillType.TriggeredByTrap])
 			and (electrifiesImpales(activeSkill) or activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ImpaleChance") > 0) then
-			local uuid = cacheSkillUUID(activeSkill, env)
-			calcs.buildActiveSkill(env, env.mode, activeSkill, uuid, { [uuid] = true })
-			local cached = GlobalCache.cachedData[env.mode][uuid]
-			local out = cached and cached.Env.player.output
+			local parts = skillUseParts(env, activeSkill)
+			local out = parts[1] and parts[1].out
 			-- time spent using the skill once: its use time before the cooldown limits Speed
 			local castRate = out and (out.TrapThrowingSpeed or (out.MainHand and out.MainHand.CastRate) or out.CastRate)
 			local useTime = (castRate or 0) > 0 and 1 / castRate or out and (out.Speed or 0) > 0 and 1 / out.Speed or 0
@@ -117,13 +216,17 @@ local function calcMaligaroRotation(env)
 			local useDPS = out and out.TotalDPS or 0
 			local trapRate, throwTime = trapThrowRate(env, activeSkill)
 			if out and trapRate then
-				-- a Trap Hits once per throw, as often as its cooldown allows
+				-- a Trap is triggered once per throw, as often as its cooldown allows
 				useRate, useTime = trapRate, throwTime
-				useDPS = (out.AverageDamage or 0) * trapRate
+				useDPS = 0
+				for _, part in ipairs(parts) do
+					useDPS = useDPS + (part.out.AverageDamage or 0) * part.hits * trapRate
+				end
 			end
+			local name = calcs.getActiveSkillDisplayName and calcs.getActiveSkillDisplayName(activeSkill) or activeSkill.activeEffect.grantedEffect.name
 			if out and electrifiesImpales(activeSkill) and (useRate or 0) > 0 then
 				local electrifier = {
-					name = calcs.getActiveSkillDisplayName(activeSkill),
+					name = name,
 					rate = useRate,
 					useTime = useTime,
 					dps = useDPS,
@@ -132,49 +235,125 @@ local function calcMaligaroRotation(env)
 				busy = busy + electrifier.rate * useTime
 				electrifyUsesPerSec = electrifyUsesPerSec + electrifier.rate
 				sourceDPS = sourceDPS + electrifier.dps
-			elseif out and (out.ImpalePerStackDamage or 0) > 0 and (useRate or 0) > 0 then
-				local impalesPerHit = cached.ActiveSkill.skillData.impalesPerHit or activeStatSetConstant(cached.ActiveSkill, "inflict_impale_X_times_on_hit") or 1
-				local impalesPerUse = m_min(hitsPerUse * impalesPerHit, maxStacks > 0 and maxStacks or m_huge)
+			elseif out and (useRate or 0) > 0 then
 				local source = {
-					name = calcs.getActiveSkillDisplayName and calcs.getActiveSkillDisplayName(activeSkill) or activeSkill.activeEffect.grantedEffect.name,
+					name = name,
 					rate = useRate,
 					useTime = useTime,
 					dps = useDPS,
-					impalesPerUse = impalesPerUse,
-					perImpale = out.ImpalePerStackDamage,
-					spectralChaos = out.ImpaleSpectralChaosPerStack or 0,
-					spectralExplosion = out.ImpaleSpectralExplosionPerStack or 0,
-					electrified = out.ImpaleElectrifiedPerStack or 0,
+					impalesPerUse = 0,
+					damagePerUse = 0,
+					spectralChaos = 0,
+					spectralExplosion = 0,
+					electrified = 0,
+					parts = { },
 				}
-				t_insert(sources, source)
-				busy = busy + source.rate * useTime
-				impalesPerSec = impalesPerSec + source.rate * impalesPerUse
-				impaleDamagePerSec = impaleDamagePerSec + source.rate * impalesPerUse * source.perImpale
-				spectralChaosPerSec = spectralChaosPerSec + source.rate * impalesPerUse * source.spectralChaos
-				spectralExplosionPerSec = spectralExplosionPerSec + source.rate * impalesPerUse * source.spectralExplosion
-				electrifiedPerSec = electrifiedPerSec + source.rate * impalesPerUse * source.electrified
-				impaleUsesPerSec = impaleUsesPerSec + source.rate
-				sourceDPS = sourceDPS + source.dps
+				for _, part in ipairs(parts) do
+					if (part.out.ImpalePerStackDamage or 0) > 0 and part.hits > 0 then
+						local impales = part.hits * (part.skill.skillData.impalesPerHit or statSetConstant(part.statSet, "inflict_impale_X_times_on_hit") or 1)
+						source.impalesPerUse = source.impalesPerUse + impales
+						source.damagePerUse = source.damagePerUse + impales * part.out.ImpalePerStackDamage
+						source.spectralChaos = source.spectralChaos + impales * (part.out.ImpaleSpectralChaosPerStack or 0)
+						source.spectralExplosion = source.spectralExplosion + impales * (part.out.ImpaleSpectralExplosionPerStack or 0)
+						source.electrified = source.electrified + impales * (part.out.ImpaleElectrifiedPerStack or 0)
+						t_insert(source.parts, { label = part.label, impales = impales, perImpale = part.out.ImpalePerStackDamage })
+					end
+				end
+				if source.impalesPerUse > 0 then
+					-- a target cannot hold more than the maximum number of Impales
+					local kept = maxStacks > 0 and m_min(1, maxStacks / source.impalesPerUse) or 1
+					source.kept = kept
+					t_insert(sources, source)
+					busy = busy + source.rate * useTime
+					impalesPerSec = impalesPerSec + source.rate * source.impalesPerUse * kept
+					impaleDamagePerSec = impaleDamagePerSec + source.rate * source.damagePerUse * kept
+					spectralChaosPerSec = spectralChaosPerSec + source.rate * source.spectralChaos * kept
+					spectralExplosionPerSec = spectralExplosionPerSec + source.rate * source.spectralExplosion * kept
+					electrifiedPerSec = electrifiedPerSec + source.rate * source.electrified * kept
+					impaleUsesPerSec = impaleUsesPerSec + source.rate
+					sourceDPS = sourceDPS + source.dps
+				end
 			end
 		end
 	end
 	if #sources == 0 then
 		return
 	end
-	local channelFraction = m_max(1 - busy, 0)
-	local extractPerHit = mainSkill.skillData.impalesExtractedPerHit or 1
-	-- "Extract all Impales on each Hit?" config: a Hit Extracts every Impale on the target, up to the maximum stacks
-	if env.configInput.maligaroExtractAllImpales then
-		extractPerHit = m_max(maxStacks, extractPerHit)
+	local freeFraction = m_max(1 - busy, 0)
+	local extractorFraction, extractorDPS, extractCapacity, extractedFraction
+	local extractorArea = mainSkill.skillTypes[SkillType.Area]
+	local extractorLines = { }
+	if isMaligaro then
+		extractorFraction = freeFraction
+		local extractPerHit = (mainSkill.skillData.impalesExtractedPerHit or 1) + mainSkill.skillModList:Sum("BASE", mainSkill.skillCfg, "ImpaleExtractAdditional")
+		-- "Extract all Impales on each Hit?" config: a Hit Extracts every Impale on the target, up to the maximum stacks
+		if env.configInput.maligaroExtractAllImpales then
+			extractPerHit = m_max(maxStacks, extractPerHit)
+		end
+		extractCapacity = extractorFraction * (output.Speed or 0) * (output.HitChance or 100) / 100 * extractPerHit
+		extractedFraction = impalesPerSec > 0 and m_min(1, extractCapacity / impalesPerSec) or 0
+		extractorDPS = (output.TotalDPS or 0) * extractorFraction
+		t_insert(extractorLines, s_format("+ %.1f ^8(Maligaro's Extraction DPS)", output.TotalDPS or 0))
+		t_insert(extractorLines, s_format("    x %.1f%% ^8(time spent Channelling)", extractorFraction * 100))
+	else
+		-- the Trap is thrown as often as its cooldown allows, in the time the Impaling skills leave
+		extractorArea = trapSkill.skillTypes[SkillType.Area]
+		local trapRate, throwTime = trapThrowRate(env, trapSkill)
+		local rate = m_min(trapRate or 0, freeFraction / m_max(throwTime or 1, 0.001))
+		extractorFraction = rate * (throwTime or 1)
+		local name = trapSkill.activeEffect.grantedEffect.name
+		-- each Hit Extracts 1 Impale, plus any additional ones the part or its supports give
+		local directCapacity = 0
+		local damagePerUse = 0
+		for _, part in ipairs(skillUseParts(env, trapSkill)) do
+			local perHit = impalesExtractedPerHit(part.skill)
+			local capacity = part.hits * (part.out.HitChance or 100) / 100 * perHit
+			directCapacity = directCapacity + capacity
+			damagePerUse = damagePerUse + part.hits * (part.out.AverageDamage or 0)
+			t_insert(extractorLines, s_format("    %s: %.4g Hit(s) x %.1f damage, Extracting %d Impale(s) each", part.label or name, part.hits, part.out.AverageDamage or 0, perHit))
+		end
+		local available = rate > 0 and impalesPerSec / rate or 0
+		local extracted = m_min(available, directCapacity)
+		-- Freezing Trap: each Impale Extracted triggers Ice Fragments, whose own Hits Extract too. By default only the
+		-- Impales the Trap's explosions Extract trigger them; with the config, the ones Ice Fragments Extract do as well
+		local fragments = 0
+		local fragmentDamage = 0
+		if fragmentSkill then
+			local fragmentOut, fragmentPart = calcSkillPart(env, fragmentSkill)
+			if fragmentOut then
+				local hitShare = m_min(m_max(env.configInput.impaleRotationSecondaryHitPercent or 100, 0), 100) / 100 * (fragmentOut.HitChance or 100) / 100
+				local perHit = impalesExtractedPerHit(fragmentPart)
+				local wave = extracted
+				fragments = extracted
+				for _ = 1, 100 do
+					local more = m_min(available - extracted, wave * hitShare * perHit)
+					if more <= 1e-6 then
+						break
+					end
+					extracted = extracted + more
+					if not env.configInput.impaleRotationFragmentsRetrigger then
+						break
+					end
+					fragments = fragments + more
+					wave = more
+				end
+				fragmentDamage = fragments * hitShare * (fragmentOut.AverageDamage or 0)
+				output.ImpaleRotationFragmentsPerUse = fragments
+				output.ImpaleRotationFragmentsDPS = fragmentDamage * rate
+				t_insert(extractorLines, s_format("    Ice Fragments: %.4g triggered per throw (1 per Impale Extracted) x %.1f%% Hitting x %.1f damage, Extracting %d Impale(s) each", fragments, hitShare * 100, fragmentOut.AverageDamage or 0, perHit))
+			end
+		end
+		extractCapacity = extracted * rate
+		extractedFraction = available > 0 and m_min(1, extracted / available) or 0
+		extractorDPS = (damagePerUse + fragmentDamage) * rate
+		t_insert(extractorLines, 1, s_format("+ %.1f ^8(%s: %.2f throws/s, %.2fs per throw)", extractorDPS, name, rate, throwTime or 1))
 	end
-	local extractCapacity = channelFraction * (output.Speed or 0) * (output.HitChance or 100) / 100 * extractPerHit
-	local extractedFraction = impalesPerSec > 0 and m_min(1, extractCapacity / impalesPerSec) or 0
 	-- Target: Maligaro's Workshop: the Chaos area damage of Extracting Spectral Impales (the explosion, and the Chaos added to
-	-- this Area Extraction's Hits) inflicts Neurotoxin. With the "Average uptime" config its 20% increased Chaos damage
+	-- an Area Extraction's Hits) inflicts Neurotoxin. With the "Average uptime" config its 20% increased Chaos damage
 	-- taken is weighted by uptime on the Spectral Impales' Chaos; "Always" is already in the enemy's mods
 	local neurotoxinBonus = 0
 	if env.modDB:Flag(nil, "ImpaleExtractionInflictsNeurotoxin") and spectralExplosionPerSec > 0 then
-		local areaChaos = mainSkill.skillTypes[SkillType.Area] and spectralChaosPerSec or 0
+		local areaChaos = extractorArea and spectralChaosPerSec or 0
 		calcs.neurotoxin(env, output, breakdown, (spectralExplosionPerSec + areaChaos) * extractedFraction)
 		if (env.configInput.enemyNeurotoxin or "AVERAGE") == "AVERAGE" then
 			local takenInc = env.enemyDB:Sum("INC", nil, "DamageTaken", "ChaosDamageTaken")
@@ -189,30 +368,36 @@ local function calcMaligaroRotation(env)
 	output.ImpaleRotationSourceDPS = sourceDPS
 	output.ImpaleRotationNeurotoxinDPS = neurotoxinBonus
 	output.ImpaleRotationImpaleDPS = impaleDamagePerSec * extractedFraction + neurotoxinBonus + electrifiedBonus
-	output.ImpaleRotationChannelDPS = (output.TotalDPS or 0) * channelFraction
-	output.ImpaleRotationChannelPercent = channelFraction * 100
+	output.ImpaleRotationChannelDPS = extractorDPS
+	output.ImpaleRotationChannelPercent = extractorFraction * 100
 	output.ImpaleRotationExtractedPercent = extractedFraction * 100
 	output.ImpaleRotationDPS = output.ImpaleRotationSourceDPS + output.ImpaleRotationImpaleDPS + output.ImpaleRotationChannelDPS
 	if breakdown then
 		local lines = { }
 		for _, source in ipairs(sources) do
 			t_insert(lines, s_format("%s: %.2f uses/s, %.2fs per use, %.1f DPS", source.name, source.rate, source.useTime, source.dps))
-			t_insert(lines, s_format("    %d Impale(s) per use x %.1f damage each = %.1f per use", source.impalesPerUse, source.perImpale, source.impalesPerUse * source.perImpale))
+			for _, part in ipairs(source.parts) do
+				t_insert(lines, s_format("    %s%.4g Impale(s) per use x %.1f damage each = %.1f per use", part.label and (part.label .. ": ") or "", part.impales, part.perImpale, part.impales * part.perImpale))
+			end
+			if source.kept < 1 then
+				t_insert(lines, s_format("    x %.1f%% ^8(the target holds at most %d Impales)", source.kept * 100, maxStacks))
+			end
 		end
 		for _, electrifier in ipairs(electrifiers) do
 			t_insert(lines, s_format("%s: %.2f uses/s, %.2fs per use, %.1f DPS, Electrifies Impales", electrifier.name, electrifier.rate, electrifier.useTime, electrifier.dps))
 		end
 		t_insert(lines, s_format("%.1f ^8(DPS of the skills that Impale or Electrify)", sourceDPS))
 		t_insert(lines, s_format("+ %.1f ^8(Impale damage per second inflicted)", impaleDamagePerSec))
-		t_insert(lines, s_format("    x %.1f%% ^8(Extracted: %.2f Impales/s inflicted, %.2f/s Extraction capacity)", extractedFraction * 100, impalesPerSec, extractCapacity))
+		t_insert(lines, s_format("    x %.1f%% ^8(Extracted: %.2f Impales/s inflicted, %.2f/s Extracted)", extractedFraction * 100, impalesPerSec, m_min(extractCapacity, impalesPerSec)))
 		if neurotoxinBonus > 0 then
 			t_insert(lines, s_format("    + %.1f ^8(Neurotoxin: 20%% increased Chaos damage taken x %.1f%% uptime, on the Spectral Impales' Chaos)", neurotoxinBonus, output.NeurotoxinUptime))
 		end
 		if electrifiedBonus ~= 0 then
 			t_insert(lines, s_format("    %s %.1f ^8(Electrified: Lightning instead of Physical and a %d%% explosion, on %.1f%% of Impales)", electrifiedBonus < 0 and "-" or "+", math.abs(electrifiedBonus), data.gameConstants["ElectrifiedImpaleAoEDamagePercentage"] * 100, electrifiedFraction * 100))
 		end
-		t_insert(lines, s_format("+ %.1f ^8(Maligaro's Extraction DPS)", output.TotalDPS or 0))
-		t_insert(lines, s_format("    x %.1f%% ^8(time spent Channelling)", channelFraction * 100))
+		for _, line in ipairs(extractorLines) do
+			t_insert(lines, line)
+		end
 		t_insert(lines, s_format("= %.1f ^8(rotation DPS)", output.ImpaleRotationDPS))
 		breakdown.ImpaleRotationDPS = lines
 	end
@@ -4058,8 +4243,8 @@ function calcs.perform(env, skipEHP)
 
 	calcs.triggers(env, env.player)
 	calcs.offence(env, env.player, env.player.mainSkill)
-	if env.player.mainSkill.activeEffect.grantedEffect.id == "MaligarosPerfectionPlayer" then
-		calcMaligaroRotation(env)
+	if not env.skipImpaleRotation then
+		calcImpaleRotation(env)
 	end
 
 	if env.minion then

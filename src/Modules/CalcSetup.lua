@@ -2428,10 +2428,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 								if activeEffect.corruptLevel then
 									activeEffect.level = m_max(activeEffect.level + activeEffect.corruptLevel, 1)
 								end
+								-- override.statSetIndex: calculate this skill on another of its stat sets (the Impale rotation's parts)
+								local statSetOverride = env.initOverride and env.initOverride.statSetIndex and env.initOverride.statSetIndex[grantedEffect.id]
 								if env.mode == "CALCS" then
-									activeEffect.statSetCalcs = { index = gemInstance.statSetCalcs and gemInstance.statSetCalcs[grantedEffect.id] or 1}
+									activeEffect.statSetCalcs = { index = statSetOverride or gemInstance.statSetCalcs and gemInstance.statSetCalcs[grantedEffect.id] or 1}
 								else
-									activeEffect.statSet = { index = gemInstance.statSet and gemInstance.statSet[grantedEffect.id] or 1}
+									activeEffect.statSet = { index = statSetOverride or gemInstance.statSet and gemInstance.statSet[grantedEffect.id] or 1}
 								end
 								if gemInstance.gemData then
 									local playerItems = env.player.itemList

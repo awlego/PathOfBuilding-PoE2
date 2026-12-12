@@ -178,19 +178,23 @@ describe("TestInfiltrator", function()
 		assert.is_true(output.ImpaleRotationSourceDPS > 0)
 		assert.is_true(output.ImpaleRotationChannelPercent > 0 and output.ImpaleRotationChannelPercent < 100)
 		assert.are.near(output.ImpaleRotationSourceDPS + output.ImpaleRotationImpaleDPS + output.ImpaleRotationChannelDPS, output.ImpaleRotationDPS, 0.001)
-		local oneHit = output.ImpaleRotationImpaleDPS
+		local allBombs = output.ImpaleRotationImpaleDPS
 
-		-- more Impaling Hits per use inflict more Impales, until Extraction can no longer keep up
-		build.configTab.input.maligaroSourceHitsPerUse = 2
+		-- Cluster Trap is counted part by part: its explosion Impales 3 times and each of its 15 bombs once, with their own
+		-- damage. With no bombs reaching the target only the explosion's 3 Impales are left
+		build.configTab.input.impaleRotationSecondaryHitPercent = 0
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local noBombs = build.calcsTab.mainOutput
+		assert.is_true(noBombs.ImpaleRotationImpaleDPS > 0)
+		assert.is_true(noBombs.ImpaleRotationImpaleDPS < allBombs)
+		assert.is_true(noBombs.ImpaleRotationSourceDPS < output.ImpaleRotationSourceDPS)
+		build.configTab.input.impaleRotationSecondaryHitPercent = nil
 		build.configTab:BuildModList()
 		build.buildFlag = true
 		runCallback("OnFrame")
 		output = build.calcsTab.mainOutput
-		if output.ImpaleRotationExtractedPercent >= 100 then
-			assert.are.near(oneHit * 2, output.ImpaleRotationImpaleDPS, oneHit * 0.001)
-		else
-			assert.is_true(output.ImpaleRotationImpaleDPS > oneHit)
-		end
 
 		-- Electrocution Trap Electrifies the Impales it reaches: Lightning instead of Physical, and a 40% explosion, when Extracted
 		assert.are.equals(0, output.ImpaleRotationElectrifiedDPS)
@@ -209,6 +213,65 @@ describe("TestInfiltrator", function()
 		runCallback("OnFrame")
 		-- (the Spike Trap's own Shrapnel Trap stays in it)
 		assert.is_true((build.calcsTab.mainOutput.ImpaleRotationSourceDPS or 0) < output.ImpaleRotationSourceDPS)
+	end)
+
+	-- Cluster Trap -> Freezing Trap: Freezing Trap cannot Impale, so its Hits Extract Cluster Trap's Impales (the primary
+	-- explosion 2, each small explosion 1, one more each with Excision), and each Impale Extracted triggers Ice Fragments
+	it("calculates the Cluster Trap + Freezing Trap Impale rotation", function()
+		build.characterLevel = 90
+		build.characterLevelAutoMode = false
+		selectInfiltrator()
+		equipDaggerAndTrap()
+		build.skillsTab:PasteSocketGroup("Cluster Trap 20/0  1")
+		build.skillsTab:PasteSocketGroup("Freezing Trap 20/0  1")
+		runCallback("OnFrame")
+		local freezingIndex, freezingGroup
+		for index, group in ipairs(build.skillsTab.socketGroupList) do
+			if group.displayLabel == "Freezing Trap" then
+				freezingIndex, freezingGroup = index, group
+			end
+		end
+		assert.is_not_nil(freezingIndex)
+		build.mainSocketGroup = freezingIndex
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local output = build.calcsTab.mainOutput
+		assert.is_true(output.ImpaleRotationImpaleDPS > 0)
+		assert.is_true(output.ImpaleRotationSourceDPS > 0)
+		assert.is_true(output.ImpaleRotationFragmentsDPS > 0)
+		assert.are.near(output.ImpaleRotationSourceDPS + output.ImpaleRotationImpaleDPS + output.ImpaleRotationChannelDPS, output.ImpaleRotationDPS, 0.001)
+		-- one Ice Fragments for each Impale Extracted
+		assert.is_true(output.ImpaleRotationFragmentsPerUse > 0)
+		assert.is_true(output.ImpaleRotationFragmentsDPS < output.ImpaleRotationChannelDPS)
+
+		-- with no small explosions or Ice Fragments reaching the target, only the primary explosion Extracts: 2 Impales a throw
+		build.configTab.input.impaleRotationSecondaryHitPercent = 0
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local primaryOnly = build.calcsTab.mainOutput
+		-- (2 x its chance to Hit)
+		local extracted = primaryOnly.ImpaleRotationFragmentsPerUse
+		assert.is_true(extracted > 0 and extracted <= 2.001)
+		assert.are.equals(0, primaryOnly.ImpaleRotationFragmentsDPS)
+
+		-- Excision: every Hit Extracts one more
+		build.skillsTab:PasteSocketGroup("Freezing Trap 20/0  1\nExcision 1/0  1")
+		freezingGroup.enabled = false
+		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.near(extracted * 1.5, build.calcsTab.mainOutput.ImpaleRotationFragmentsPerUse, 0.001)
+
+		-- Cluster Trap on its own has no rotation: its Hits can Impale, so they never Extract
+		for index, group in ipairs(build.skillsTab.socketGroupList) do
+			if group.displayLabel == "Cluster Trap" then
+				build.mainSocketGroup = index
+			end
+		end
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_nil(build.calcsTab.mainOutput.ImpaleRotationDPS)
 	end)
 
 	-- Cluster Trap + Maligaro's Extraction with Target: Maligaro's Workshop (allocated first, so the path to The Grand

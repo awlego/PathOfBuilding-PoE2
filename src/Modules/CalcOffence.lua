@@ -6678,7 +6678,7 @@ function calcs.offence(env, actor, activeSkill)
 			output.ImpaleStoredDamage = impaleStoredDamage * 100
 			output.ImpaleModifier = 1 + impaleDMGModifier
 			-- Damage multiplier for one Impale removed on its own, whether or not this skill's own Hits can remove it: what
-			-- another skill Extracting the Impale releases (used by the Maligaro's Extraction rotation, calcMaligaroRotation)
+			-- another skill Extracting the Impale releases (used by the Maligaro's Extraction rotation, calcImpaleRotation)
 			local singleResist = impaleResist
 			if not spectral then
 				local singleArmourReduction = calcs.armourReductionF(enemyArmour, impaleStoredDamage * output.PhysicalStoredCombinedAvg)
@@ -6695,7 +6695,7 @@ function calcs.offence(env, actor, activeSkill)
 			output.ImpaleSpectralExplosionPerStackModifier = singleBase * impaleTaken * spectralExplosion
 			-- Electrified Impales (Electrocution Trap) add unscalable Lightning damage instead of Physical when Extracted and
 			-- explode for unscalable Lightning damage equal to 40% of the stored damage. This is the difference Electrifying
-			-- one Impale makes to what it releases (used by calcMaligaroRotation); the Poison eruption is unchanged
+			-- one Impale makes to what it releases (used by calcImpaleRotation); the Poison eruption is unchanged
 			local lightningTaken = (1 + enemyDB:Sum("INC", impaleTakenCfg, "DamageTaken", "LightningDamageTaken") / 100)
 				* enemyDB:More(impaleTakenCfg, "DamageTaken", "LightningDamageTaken")
 			local electrifiedRelease = impaleStoredDamage * impaleChance * (1 - calcResistForType("Lightning", cfg) / 100) * lightningTaken

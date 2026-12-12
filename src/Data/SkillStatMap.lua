@@ -3316,7 +3316,17 @@ return function(mod, flag, skill)
 ["apply_X_critical_weakness_when_your_marks_activate"] = {
 	flag("ApplyCriticalWeakness"),
 },
--- Maligaro's Extraction: Impales Extracted per use, for the Impale rotation calc (CalcPerform, calcMaligaroRotation)
+-- Impale rotation (CalcPerform, calcImpaleRotation): Impales a Hit Extracts beyond the first, and Freezing Trap's small explosions
+["extract_up_to_X_additional_impale_stacks_on_hit"] = {
+	mod("ImpaleExtractAdditional", "BASE", nil),
+},
+["cannot_extract_impale"] = {
+	flag("CannotExtractImpale"),
+},
+["freezing_trap_number_of_secondary_explosions"] = {
+	skill("secondaryExplosions", nil),
+},
+-- Maligaro's Extraction: Impales Extracted per use, for the Impale rotation calc (CalcPerform, calcImpaleRotation)
 ["blade_vortex_number_of_extractions_per_use_time"] = {
 	skill("impalesExtractedPerHit", nil),
 },
