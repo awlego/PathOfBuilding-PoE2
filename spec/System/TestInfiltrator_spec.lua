@@ -274,6 +274,26 @@ describe("TestInfiltrator", function()
 		assert.is_nil(build.calcsTab.mainOutput.ImpaleRotationDPS)
 	end)
 
+	-- Any skill that Hits and cannot Impale Extracts: it is used in the time Cluster Trap leaves, 1 Impale per Hit
+	it("calculates an Impale rotation with any skill that cannot Impale", function()
+		build.characterLevel = 90
+		build.characterLevelAutoMode = false
+		selectInfiltrator()
+		equipDaggerAndTrap()
+		build.skillsTab:PasteSocketGroup("Cluster Trap 20/0  1")
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local output = build.calcsTab.mainOutput
+		assert.is_true(output.ImpaleRotationImpaleDPS > 0)
+		assert.is_true(output.ImpaleRotationChannelPercent > 0 and output.ImpaleRotationChannelPercent < 100)
+		assert.are.near(output.TotalDPS * output.ImpaleRotationChannelPercent / 100, output.ImpaleRotationChannelDPS, 0.001)
+		assert.are.near(output.ImpaleRotationSourceDPS + output.ImpaleRotationImpaleDPS + output.ImpaleRotationChannelDPS, output.ImpaleRotationDPS, 0.001)
+		-- one Impale per Hit: no more Impales are Extracted than Fireball Hits
+		assert.is_true(output.ImpaleRotationExtractedPercent > 0 and output.ImpaleRotationExtractedPercent <= 100)
+	end)
+
 	-- Cluster Trap + Maligaro's Extraction with Target: Maligaro's Workshop (allocated first, so the path to The Grand
 	-- Heist runs through it)
 	local function workshopRotation()

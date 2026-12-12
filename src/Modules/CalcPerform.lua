@@ -43,6 +43,7 @@ end
 -- ready (its own rate, normally its cooldown), and the main skill Extracts those Impales:
 --   Maligaro's Extraction (Infiltrator) is Channelled for the rest of the time
 --   a Trap that cannot Impale (Freezing Trap) is thrown as often as its cooldown and the time left allow
+--   any other skill that Hits and cannot Impale is used at its own rate in the time left
 -- Works per second rather than per cycle, so sources with different cooldowns combine. A Trap is counted part by part:
 -- each stat set Hits and Impales with its own damage (Cluster Trap's explosion Impales 3 times, each of its bombs once).
 -- Writes output.ImpaleRotationDPS and its parts; the Blades Maligaro's Extraction fires on release are not included (their
@@ -114,6 +115,11 @@ end
 -- The parts of one use of a skill that Hit the target: for the skill a Trap triggers, each of its stat sets, otherwise the
 -- stat set in use. The first stat set Hits once; a later one Hits once per Projectile (Cluster Trap's bombs) or secondary
 -- explosion (Freezing Trap), scaled by the configured share of those that reach the target
+-- Concussive Trap's later parts only happen on a target with the Ailment they consume or spread
+local partEnemyCondition = {
+	["Icy Blast"] = "Frozen",
+	["Embers"] = "Ignited",
+}
 local function skillUseParts(env, activeSkill)
 	local parts = { }
 	local statSets = activeSkill.activeEffect.grantedEffect.statSets
@@ -126,7 +132,11 @@ local function skillUseParts(env, activeSkill)
 	end
 	local secondaryShare = m_min(m_max(env.configInput.impaleRotationSecondaryHitPercent or 100, 0), 100) / 100
 	for index, statSet in ipairs(statSets) do
-		local out, skill = calcSkillPart(env, activeSkill, index)
+		local condition = activeSkill.activeEffect.grantedEffect.name == "Concussive Trap" and partEnemyCondition[statSet.label]
+		local out, skill
+		if not condition or env.enemyDB:Flag(nil, "Condition:" .. condition) then
+			out, skill = calcSkillPart(env, activeSkill, index)
+		end
 		if out then
 			local hits = 1
 			if index > 1 then
@@ -184,7 +194,10 @@ local function calcImpaleRotation(env)
 	local trapSkill, fragmentSkill
 	if not isMaligaro then
 		trapSkill, fragmentSkill = trapExtractorParts(env, mainSkill)
-		if not trapSkill then
+		-- any other skill you use yourself Extracts if it Hits and cannot Impale
+		if not trapSkill and (mainSkill.skillTypes[SkillType.ThrowsTrap] or mainSkill.skillTypes[SkillType.TriggeredByTrap] or mainSkill.skillTypes[SkillType.Triggered]
+			or mainSkill.minion or (output.TotalDPS or 0) <= 0 or (output.Speed or 0) <= 0 or impalesExtractedPerHit(mainSkill) <= 0
+			or mainSkill.skillModList:Sum("BASE", mainSkill.skillCfg, "ImpaleChance") > 0) then
 			return
 		end
 	end
@@ -295,6 +308,17 @@ local function calcImpaleRotation(env)
 		extractorDPS = (output.TotalDPS or 0) * extractorFraction
 		t_insert(extractorLines, s_format("+ %.1f ^8(Maligaro's Extraction DPS)", output.TotalDPS or 0))
 		t_insert(extractorLines, s_format("    x %.1f%% ^8(time spent Channelling)", extractorFraction * 100))
+	elseif not trapSkill then
+		-- the skill is used at its own rate (its cooldown, if it has one) in the time the Impaling skills leave; each use Hits once
+		local castRate = (output.MainHand and output.MainHand.CastRate) or output.CastRate
+		local useTime = 1 / m_max((castRate or 0) > 0 and castRate or output.Speed, 0.001)
+		local rate = m_min(output.Speed, freeFraction / useTime)
+		local extractPerHit = impalesExtractedPerHit(mainSkill)
+		extractorFraction = rate * useTime
+		extractCapacity = rate * (output.HitChance or 100) / 100 * extractPerHit
+		extractedFraction = impalesPerSec > 0 and m_min(1, extractCapacity / impalesPerSec) or 0
+		extractorDPS = output.TotalDPS * rate / output.Speed
+		t_insert(extractorLines, s_format("+ %.1f ^8(%s: %.2f uses/s of %.2f/s, Extracting %d Impale(s) per Hit)", extractorDPS, mainSkill.activeEffect.grantedEffect.name, rate, output.Speed, extractPerHit))
 	else
 		-- the Trap is thrown as often as its cooldown allows, in the time the Impaling skills leave
 		extractorArea = trapSkill.skillTypes[SkillType.Area]
