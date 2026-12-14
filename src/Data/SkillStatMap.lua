@@ -1165,8 +1165,8 @@ return function(mod, flag, skill)
 	mod("HitsInvertEleResChance", "CHANCE", nil),
 	div = 100,
 },
-["empowered_skills_treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"] = { -- the description (Rakiata's Flow) does not limit it to Empowered Skills
-	mod("HitsInvertEleResChance", "CHANCE", nil),
+["empowered_skills_treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"] = {
+	mod("HitsInvertEleResChance", "CHANCE", nil, 0, 0, { type = "Condition", var = "Empowered" }),
 	div = 100,
 },
 ["global_minimum_added_physical_damage_vs_bleeding_enemies"] = {
