@@ -6854,6 +6854,7 @@ local specialModList = {
 	} end,
 	-- User-typed: a timeless jewel's hidden per-socket seed (Undying Hate, Heroic Tragedy; as poe.ninja shows it), optionally
 	-- pinned to a socket with "@<node id>" or "@<clock position>" ("@3" or "@3 o'clock"). Jewel socket ids are all far above 12.
+	-- A clock position only counts on a tree where it names one socket (up to 0.5; 1.0 has several per hour).
 	["hidden seed: (%-?%d+)"] = function(num)
 		if num >= -32768 and num <= 65535 then
 			return { mod("JewelData", "LIST", { key = "hiddenSeed", value = { seed = num % 65536 } }) }

@@ -451,4 +451,157 @@ describe("UndyingHate", function()
 		runCallback("OnFrame")
 		assert.are.equals(int + 4, build.calcsTab.mainOutput.Int)
 	end)
+
+	-- 1.0: 60 jewel sockets, several per clock hour, and the twelve 0.5 socket ids put elsewhere on the tree
+	describe("on the 1.0 tree", function()
+		local savedKnown
+
+		local function tempLog()
+			local path = os.tmpname()
+			if path:sub(1, 1) == "\\" then
+				path = (os.getenv("TEMP") or ".")..path
+			end
+			os.remove(path)
+			return path
+		end
+
+		local function fetched(x, souls, hidden)
+			return { jewels = { { name = "Undying Hate", x = x, mods = { explicit = { { stats = {
+				local_unique_jewel_alternate_tree_version = 7,
+				local_unique_jewel_alternate_tree_seed = souls,
+				local_unique_jewel_alternate_tree_keystone = 3,
+				local_unique_jewel_break_timeless_jewel_calculators = hidden,
+			} } } } } } }
+		end
+
+		before_each(function()
+			newBuild()
+			assert.are.equals("1_0", build.spec.treeVersion)
+			-- keep the user folder's known values and survey log out of the tests
+			savedKnown = main.undyingHateKnown
+			main.undyingHateKnown = { byTree = { }, counts = { } }
+		end)
+
+		after_each(function()
+			main.undyingHateKnown = savedKnown
+		end)
+
+		it("names every jewel socket apart", function()
+			local survey = new("UndyingHateSurvey"):UndyingHateSurvey(build.latestTree, tempLog())
+			assert.are.equals(60, #survey.sockets)
+			local codes, names = { }, { }
+			for index, socket in ipairs(survey.sockets) do
+				assert.are.equals(index, socket.index)
+				assert.is_truthy(socket.code:match("^%d+%l$"))
+				assert.is_nil(codes[socket.code])
+				codes[socket.code] = true
+				assert.is_not_nil(socket.near)
+				assert.is_nil(names[socket.near])
+				names[socket.near] = true
+			end
+			-- several sockets share an hour: the letters count out from the centre
+			assert.is_false(UndyingHate.clockIsUnique(build.latestTree, 4))
+			assert.are.equals("4a", survey.socketById[60735].code)
+			assert.are.equals("4f", survey.socketById[46882].code)
+			assert.is_truthy(survey.socketById[60735].dist < survey.socketById[46882].dist)
+			assert.is_truthy(survey:Where(60735):match("^4a, by .+ %(4 o'clock%)$"))
+			-- the special sockets aren't part of the walk
+			assert.is_nil(survey.socketById[11184]) -- Zarokh's Gift
+			assert.is_nil(survey.socketById[62152]) -- Sinister Jewel Socket
+		end)
+
+		it("logs the tree with each survey row and walks the allocated sockets", function()
+			local path = tempLog()
+			-- a 0.5 row for a socket id that 1.0 kept: it isn't this tree's
+			local file = io.open(path, "w")
+			file:write("time,character,souls,conqueror,socket,clock,hidden\n2026-10-21T22:24:30Z,Old,15473,Kurgal,60735,4,-20616\n")
+			file:close()
+			local survey = new("UndyingHateSurvey"):UndyingHateSurvey(build.latestTree, path)
+			assert.are.equals(1, #survey.allRows)
+			assert.are.equals(0, #survey.rows)
+			assert.are.same({ }, survey:LoggedFor("Undying Hate", 15473))
+
+			-- slot x = 4 is socket 60735 on both trees
+			local charData = fetched(4, 15473, 1234)
+			charData.passives = { hashes = { 60735, 46882, 344 } }
+			local status = survey:Record(charData, "New")
+			assert.is_truthy(status:find("Logged 15473 souls at 4a, by ", 1, true))
+			assert.is_truthy(status:find("hidden 1234", 1, true))
+			assert.are.equals(1, #survey.rows)
+			assert.are.equals(1234, survey:LoggedFor("Undying Hate", 15473)[60735])
+			assert.are.equals(1234, (UndyingHate.knownHidden("Undying Hate", 15473, 60735, "1_0")))
+			assert.is_nil(UndyingHate.knownHidden("Undying Hate", 15473, 60735, "0_5"))
+
+			-- next allocated socket in the walk's order, and the round line lists only allocated ones
+			assert.are.equals(46882, survey:NextSocket().id)
+			assert.are.equals(60735, survey:FirstSocket().id)
+			assert.are.equals(colorCodes.POSITIVE.."4a  "..colorCodes.WARNING.."4f  ^711b", survey:RoundLine())
+			assert.are.same({ 1, 3 }, { survey:RoundProgress() })
+			assert.is_truthy(survey:Record(charData, "New"):find("Still at 4a.", 1, true))
+
+			-- the file keeps both rows, the new one with its tree
+			local rows = UndyingHate.readSurveyLog(path)
+			assert.are.equals(2, #rows)
+			assert.are.equals("0_5", rows[1].tree)
+			assert.are.equals("1_0", rows[2].tree)
+			assert.are.equals(1234, rows[2].hidden)
+			local exported = require("dkjson").decode(survey:ExportJson())
+			assert.are.equals("0_5", exported.rows[1].tree)
+			assert.are.equals("1_0", exported.rows[2].tree)
+			os.remove(path)
+		end)
+
+		it("keeps known values to their own tree version", function()
+			UndyingHate.addKnown("Undying Hate", 15473, 60735, -20616, "survey", "0_5")
+			assert.are.same({ 1, 1 }, { UndyingHate.knownCounts("0_5") })
+			assert.are.same({ 0, 0 }, { UndyingHate.knownCounts("1_0") })
+
+			-- on 1.0 the same socket id has no value: the notables stay and say so
+			local notableId, treeName
+			socketJewel(60735, undyingHate(15473, "Kurgal"))
+			for nodeId, node in pairs(build.spec.nodes) do
+				if node.type == "Notable" and node.conqueredBySocket == 60735 then
+					notableId, treeName = nodeId, build.spec.tree.nodes[nodeId].dn
+					break
+				end
+			end
+			assert.is_not_nil(notableId)
+			assert.are.equals(treeName, build.spec.nodes[notableId].dn)
+			assert.is_truthy(build.spec.nodes[notableId].conquestNote[2]:find("\"Hidden Seed: <value>\"", 1, true))
+
+			-- a value known for 1.0 conquers it
+			UndyingHate.addKnown("Undying Hate", 15473, 60735, 1234, "survey", "1_0")
+			build.spec:BuildAllDependsAndPaths()
+			local picked = build.spec.tree.legion.nodeById[UndyingHate.notableId(notableId, 1234, "abyss")].dn
+			assert.are.equals(picked, build.spec.nodes[notableId].dn)
+			assert.is_truthy(build.spec.nodes[notableId].conquestNote[1]:find("hidden value here is 1234", 1, true))
+
+			-- and the 0.5 value still serves a 0.5 tree
+			newBuild05()
+			socketJewel(60735, undyingHate(15473, "Kurgal"))
+			for nodeId, name in pairs(recordings[2].notables) do
+				assert.are.equals(name, build.spec.nodes[nodeId].dn)
+			end
+		end)
+
+		it("takes a Hidden Seed by node id, not by a clock position several sockets share", function()
+			socketJewel(60735, undyingHate(15473, "Kurgal", { "Hidden Seed: 1234 @4" }))
+			local notableId
+			for nodeId, node in pairs(build.spec.nodes) do
+				if node.type == "Notable" and node.conqueredBySocket == 60735 then
+					notableId = nodeId
+					break
+				end
+			end
+			assert.are.equals(build.spec.tree.nodes[notableId].dn, build.spec.nodes[notableId].dn)
+			local note = build.spec.nodes[notableId].conquestNote
+			assert.is_truthy(note[1]:find("set for 4 o'clock,", 1, true))
+			assert.is_truthy(note[2]:find("\"Hidden Seed: <value> @60735\"", 1, true))
+
+			newBuild()
+			socketJewel(60735, undyingHate(15473, "Kurgal", { "Hidden Seed: 1234 @60735" }))
+			local picked = build.spec.tree.legion.nodeById[UndyingHate.notableId(notableId, 1234, "abyss")].dn
+			assert.are.equals(picked, build.spec.nodes[notableId].dn)
+		end)
+	end)
 end)

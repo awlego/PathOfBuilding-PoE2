@@ -2187,12 +2187,14 @@ local knownSourceNames = {
 ---@param jewel table @ The jewel's entry in UndyingHate.jewels
 function PassiveSpecClass:ConquerTimelessNotable(node, conqueredBy, socketId, jewel)
 	-- The game rolls the seed per placement: a seed pinned to this socket on the item comes first (by node id,
-	-- then by clock position), then one known for this jewel, number and socket, then a general one on the item
+	-- then by clock position, on trees where that names one socket), then one known for this jewel, number and
+	-- socket on this tree version, then a general one on the item
 	local hiddenSeeds = conqueredBy.hiddenSeeds
 	local clock = UndyingHate.socketClock(self.tree.nodes[socketId])
-	local seed = hiddenSeeds and (hiddenSeeds[socketId] or hiddenSeeds[clock.." o'clock"])
+	local clockIsUnique = UndyingHate.clockIsUnique(self.tree, clock)
+	local seed = hiddenSeeds and (hiddenSeeds[socketId] or clockIsUnique and hiddenSeeds[clock.." o'clock"])
 	if not seed then
-		local hidden, source = UndyingHate.knownHidden(jewel.name, conqueredBy.id, socketId)
+		local hidden, source = UndyingHate.knownHidden(jewel.name, conqueredBy.id, socketId, self.treeVersion)
 		if hidden then
 			seed = UndyingHate.seedFromHidden(hidden)
 			node.conquestNote = {
@@ -2223,7 +2225,9 @@ function PassiveSpecClass:ConquerTimelessNotable(node, conqueredBy, socketId, je
 		end
 		node.conquestNote = {
 			jewel.name.."'s Hidden Seed is set for "..table.concat(placed, " and ")..", but the game rolls it per socket.",
-			"Add \"Hidden Seed: <value> @"..clock.."\" to the jewel (this socket is "..clock.." o'clock, node "..socketId..") to see which "..jewel.notableKind.." notable replaces this one.",
+			clockIsUnique
+				and "Add \"Hidden Seed: <value> @"..clock.."\" to the jewel (this socket is "..clock.." o'clock, node "..socketId..") to see which "..jewel.notableKind.." notable replaces this one."
+				or "Add \"Hidden Seed: <value> @"..socketId.."\" to the jewel (this socket is node "..socketId..") to see which "..jewel.notableKind.." notable replaces this one.",
 		}
 	else
 		node.conquestNote = {

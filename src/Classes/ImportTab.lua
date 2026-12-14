@@ -132,7 +132,7 @@ function ImportTabClass:ImportTab(build)
 
 	-- Undying Hate / Heroic Tragedy survey: fetch the character, log the jewel's hidden value for its socket, say where to move it next
 	self.survey = new("UndyingHateSurvey"):UndyingHateSurvey(build.latestTree, (main.userPath or "").."UndyingHateSurvey.csv")
-	self.surveyStatus = "^7Pick your character on the left, socket the jewel at 12 o'clock, log out, Fetch."
+	self.surveyStatus = "^7Pick your character on the left, socket the jewel in any allocated jewel socket, log out, Fetch."
 	self.controls.sectionSurvey = new("SectionControl"):SectionControl({ "TOPLEFT", self.controls.sectionCharImport, "TOPRIGHT" }, { 10, 0, 600, 272 }, "Undying Hate / Heroic Tragedy Survey")
 	self.controls.surveyIntro = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.sectionSurvey, "TOPLEFT" }, { 6, 14, 0, 14 }, "^7Logs the hidden value the game rolls for an Undying Hate or Heroic Tragedy per socket.")
 	self.controls.surveyIntro2 = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.surveyIntro, "BOTTOMLEFT" }, { 0, 2, 0, 14 }, "^7Socket it, log the character out, Fetch; then the next socket. After a round, Divine it.")
@@ -164,7 +164,7 @@ function ImportTabClass:ImportTab(build)
 	self.controls.surveyRound = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.surveyStatus, "BOTTOMLEFT" }, { 0, 10, 0, 16 }, function()
 		local current = self.survey.current
 		if not current then
-			return "^7Sockets (clock):"
+			return s_format("^7%d jewel sockets on the %s tree, by clock hour:", #self.survey.sockets, (self.survey.tree.treeVersion:gsub("_", ".")))
 		end
 		local logged, total = self.survey:RoundProgress()
 		return s_format("^7This round: %s, %d %s (%s), %d of %d logged", current.jewel, current.souls,
@@ -174,7 +174,10 @@ function ImportTabClass:ImportTab(build)
 		return self.survey:RoundLine()
 	end)
 	self.controls.surveyClockKey = new("LabelControl"):LabelControl({ "LEFT", self.controls.surveyClock, "RIGHT" }, { 16, 0, 0, 14 },
-		colorCodes.POSITIVE.."logged  "..colorCodes.WARNING.."next  ^x606060not allocated")
+		function()
+			-- A socket's code is its clock hour, then a letter counting out from the centre of the tree
+			return self.survey.allocated and colorCodes.POSITIVE.."logged  "..colorCodes.WARNING.."next  ^7to do  ^8(hour, a = innermost)" or ""
+		end)
 	self.controls.surveyNext = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.surveyClock, "BOTTOMLEFT" }, { 0, 6, 0, 16 }, function()
 		local current = self.survey.current
 		if not current then
@@ -182,10 +185,10 @@ function ImportTabClass:ImportTab(build)
 		end
 		local nextSocket = self.survey:NextSocket()
 		if nextSocket then
-			return s_format("^7Next: move it to %d o'clock, log the character out and Fetch.", nextSocket.clock)
+			return s_format("^7Next: move it to %s, log out, Fetch.", self.survey:Where(nextSocket))
 		end
 		local first = self.survey:FirstSocket()
-		return s_format("^7Round done: take it out, Divine it, socket it at %d o'clock, log out, Fetch.", first and first.clock or 12)
+		return s_format("^7Round done: take it out, Divine it, socket it at %s, log out, Fetch.", first and self.survey:Where(first) or "any socket")
 	end)
 	self.controls.surveyNotables = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.surveyNext, "BOTTOMLEFT" }, { 0, 6, 0, 14 }, function()
 		local current = self.survey.current
@@ -193,7 +196,7 @@ function ImportTabClass:ImportTab(build)
 			return ""
 		end
 		-- As many of the most-copied notables as fit the section
-		local label = s_format("^7At %d o'clock:", current.clock)
+		local label = s_format("^7At %s:", self.survey.socketById[current.socket].code)
 		for i, notable in ipairs(self.survey:Notables(current.socket, current.hidden, current.jewel)) do
 			local longer = label..(i > 1 and ", " or " ")..notable.name.." x"..notable.count
 			if i > 4 or DrawStringWidth(14, "VAR", longer) > 580 then
@@ -221,7 +224,8 @@ function ImportTabClass:ImportTab(build)
 		if known.error then
 			return colorCodes.NEGATIVE..known.error
 		end
-		return s_format("^7Known values: %d placements of %d souls or deeds numbers", known.placements, known.numbers)
+		local treeVersion = self.survey.tree.treeVersion
+		return s_format("^7Known values (%s tree): %d placements of %d souls or deeds numbers", (treeVersion:gsub("_", ".")), UndyingHate.knownCounts(treeVersion))
 	end)
 	self.controls.surveyReload = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.surveyKnown, "RIGHT" }, { 10, 0, 80, 20 }, "Reload", function()
 		UndyingHate.reloadKnown()

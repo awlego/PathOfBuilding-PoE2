@@ -5,6 +5,10 @@
 -- read from character fetches, so a player can walk one jewel around the tree (and Divine it between rounds) to
 -- record what each socket gets. "souls" is the number on the jewel throughout: souls, or deeds for Heroic Tragedy.
 --
+-- The 0.5 tree had 12 jewel sockets, one per clock hour, so a clock position named a socket. The 1.0 tree has 60,
+-- up to 7 per hour, so here a socket goes by a code (its hour, then a letter counting out from the centre: "4b") and
+-- by the closest notable with a name of its own, which the in-game tree search finds ("by Heavy Buffer").
+--
 local ipairs = ipairs
 local pairs = pairs
 local t_insert = table.insert
@@ -14,8 +18,11 @@ local dkjson = require "dkjson"
 
 local UndyingHate = LoadModule("Modules/UndyingHate")
 
--- The two jewels' conqueror names differ, so the log tells them apart without a jewel column
-local HEADER = "time,character,souls,conqueror,socket,clock,hidden"
+-- The two jewels' conqueror names differ, so the log tells them apart without a jewel column. "tree" is the tree
+-- version the value was read on: a patch can move the sockets, so the survey only uses rows of its own tree.
+local HEADER = "time,character,souls,conqueror,socket,clock,hidden,tree"
+-- The most socket codes the round line shows
+local ROUND_LINE_MAX = 16
 
 ---@class UndyingHateSurvey
 local UndyingHateSurveyClass = newClass("UndyingHateSurvey")
@@ -30,24 +37,37 @@ function UndyingHateSurveyClass:UndyingHateSurvey(tree, logPath)
 		end
 	end
 
-	-- The jewel sockets the jewels can sit in, clockwise from 12 o'clock
+	-- The jewel sockets the jewels can sit in, clockwise from the start of the 12 o'clock hour, centre outwards
 	self.sockets = { }
 	self.socketById = { }
 	for _, id in ipairs(tree.jewelSlots) do
 		local node = tree.nodes[id]
-		if node and node.name == "Jewel Socket" and node.nodesInRadius then
-			local socket = { id = id, clock = UndyingHate.socketClock(node) }
+		if UndyingHate.isJewelSocket(node) then
+			local socket = { id = id, node = node, clock = UndyingHate.socketClock(node), dist = (node.x * node.x + node.y * node.y) ^ 0.5 }
 			t_insert(self.sockets, socket)
 			self.socketById[id] = socket
 		end
 	end
-	table.sort(self.sockets, function(a, b) return a.clock % 12 < b.clock % 12 end)
+	table.sort(self.sockets, function(a, b)
+		if a.clock ~= b.clock then
+			return a.clock % 12 < b.clock % 12
+		end
+		if a.dist ~= b.dist then
+			return a.dist < b.dist
+		end
+		return a.id < b.id
+	end)
+	local inHour = { }
 	for index, socket in ipairs(self.sockets) do
 		socket.index = index
+		inHour[socket.clock] = (inHour[socket.clock] or 0) + 1
+		socket.code = socket.clock..string.char(96 + inHour[socket.clock])
 	end
+	self:NameSockets()
 
-	self.rows = { }
-	self.logged = { } -- [jewel name][souls][socket id] = hidden value
+	self.allRows = { } -- every row of the log, whatever its tree
+	self.rows = { } -- this tree's
+	self.logged = { } -- [jewel name][souls][socket id] = hidden value, on this tree
 	self:Load()
 	return self
 end
@@ -58,7 +78,59 @@ function UndyingHateSurveyClass:Load()
 	end
 end
 
+---Names each socket after the closest notable or keystone whose name no other passive has, each name used once
+function UndyingHateSurveyClass:NameSockets()
+	local nameCount = { }
+	local landmarks = { }
+	for _, node in pairs(self.tree.nodes) do
+		if (node.type == "Notable" or node.type == "Keystone") and node.dn and node.x and not node.ascendancyName then
+			nameCount[node.dn] = (nameCount[node.dn] or 0) + 1
+			t_insert(landmarks, node)
+		end
+	end
+	local pairings = { }
+	for _, socket in ipairs(self.sockets) do
+		for _, node in ipairs(landmarks) do
+			if nameCount[node.dn] == 1 then
+				local dx, dy = node.x - socket.node.x, node.y - socket.node.y
+				t_insert(pairings, { socket = socket, name = node.dn, dist = dx * dx + dy * dy })
+			end
+		end
+	end
+	table.sort(pairings, function(a, b)
+		if a.dist ~= b.dist then
+			return a.dist < b.dist
+		end
+		if a.socket.id ~= b.socket.id then
+			return a.socket.id < b.socket.id
+		end
+		return a.name < b.name
+	end)
+	local taken = { }
+	for _, pairing in ipairs(pairings) do
+		if not pairing.socket.near and not taken[pairing.name] then
+			pairing.socket.near = pairing.name
+			taken[pairing.name] = true
+		end
+	end
+end
+
+---How to tell the player where a socket is: "4b, by Heavy Buffer (4 o'clock)"
+function UndyingHateSurveyClass:Where(socket)
+	if type(socket) == "number" then
+		socket = self.socketById[socket]
+	end
+	if not socket then
+		return "?"
+	end
+	return s_format("%s, %s (%d o'clock)", socket.code, socket.near and "by "..socket.near or "node "..socket.id, socket.clock)
+end
+
 function UndyingHateSurveyClass:Remember(row)
+	t_insert(self.allRows, row)
+	if row.tree ~= self.tree.treeVersion then
+		return
+	end
 	t_insert(self.rows, row)
 	local bySouls = self.logged[row.jewel] or { }
 	self.logged[row.jewel] = bySouls
@@ -79,11 +151,11 @@ function UndyingHateSurveyClass:Append(row)
 	if file:seek("end") == 0 then
 		file:write(HEADER, "\n")
 	end
-	file:write(s_format("%s,%s,%d,%s,%d,%d,%d\n", row.time, row.character, row.souls, row.conqueror, row.socket, row.clock, row.hidden))
+	file:write(s_format("%s,%s,%d,%s,%d,%d,%d,%s\n", row.time, row.character, row.souls, row.conqueror, row.socket, row.clock, row.hidden, row.tree))
 	file:close()
 	self:Remember(row)
 	-- So any such jewel picks it up in this socket without a restart
-	UndyingHate.addKnown(row.jewel, row.souls, row.socket, row.hidden, "survey")
+	UndyingHate.addKnown(row.jewel, row.souls, row.socket, row.hidden, "survey", row.tree)
 end
 
 ---The Undying Hates and Heroic Tragedies socketed in a character fetched from the API:
@@ -139,7 +211,7 @@ function UndyingHateSurveyClass:NextSocket()
 	end
 end
 
----First allocated socket clockwise from 12 o'clock, where a new round starts
+---First allocated socket in the survey's order, where a new round starts
 function UndyingHateSurveyClass:FirstSocket()
 	for _, socket in ipairs(self.sockets) do
 		if self:IsAllocated(socket.id) then
@@ -148,7 +220,7 @@ function UndyingHateSurveyClass:FirstSocket()
 	end
 end
 
----Hidden values logged for one jewel and number, clockwise from 12 o'clock: { { socket, hidden }, ... }
+---Hidden values logged for one jewel and number on this tree, in the survey's order: { { socket, hidden }, ... }
 function UndyingHateSurveyClass:LoggedSockets(jewel, souls)
 	local done = self:LoggedFor(jewel, souls)
 	local list = { }
@@ -208,13 +280,14 @@ function UndyingHateSurveyClass:Record(charData, character)
 			if result.known ~= jewel.hidden then
 				result.new = true
 				result.err = self:Append({ time = os.date("!%Y-%m-%dT%H:%M:%SZ"), character = character or "", souls = jewel.souls,
-					conqueror = jewel.conqueror, socket = jewel.socket, clock = socket.clock, hidden = jewel.hidden, jewel = jewel.jewel })
+					conqueror = jewel.conqueror, socket = jewel.socket, clock = socket.clock, hidden = jewel.hidden, jewel = jewel.jewel,
+					tree = self.tree.treeVersion })
 			end
 			t_insert(results, result)
 		end
 	end
 	if not results[1] then
-		return colorCodes.WARNING.."The jewel is in socket "..tostring(jewels[1].socket)..", not one of the 12 jewel sockets."
+		return colorCodes.WARNING.."The jewel is in socket "..tostring(jewels[1].socket)..", not one of the tree's "..#self.sockets.." regular jewel sockets."
 	end
 
 	-- Follow the jewel that's new here, else the one this round was following, else the first
@@ -239,14 +312,14 @@ function UndyingHateSurveyClass:Record(charData, character)
 	end
 	local jewel = follow.jewel
 	self.current = jewel
-	local where = s_format("%d %s at %d o'clock", jewel.souls, UndyingHate.jewels[jewel.jewel].number, jewel.clock)
+	local where = s_format("%d %s at %s", jewel.souls, UndyingHate.jewels[jewel.jewel].number, self:Where(jewel.socket))
 	if follow.err then
 		return colorCodes.NEGATIVE.."Couldn't write the log: "..follow.err
 	end
 	if not follow.new then
 		if previous and previous.jewel == jewel.jewel and previous.souls == jewel.souls and previous.socket == jewel.socket then
 			-- The API only sees a move once the character logs out
-			return colorCodes.WARNING..s_format("Still at %d o'clock. Moved it? Log the character out, then Fetch.", jewel.clock)
+			return colorCodes.WARNING..s_format("Still at %s. Moved it? Log the character out, then Fetch.", self.socketById[jewel.socket].code)
 		end
 		return "^7"..where.." is already logged (hidden "..jewel.hidden..")."
 	end
@@ -273,26 +346,48 @@ function UndyingHateSurveyClass:RoundProgress()
 	return logged, total
 end
 
----Clock positions colored by state: logged this round, next, not allocated, still to do
+---The allocated sockets' codes colored by state: logged this round, next, still to do. Before the first fetch
+---nothing says which are allocated, so it gives how many sockets each hour has instead.
 function UndyingHateSurveyClass:RoundLine()
+	if not self.allocated then
+		local perHour = { }
+		for _, socket in ipairs(self.sockets) do
+			perHour[socket.clock] = (perHour[socket.clock] or 0) + 1
+		end
+		local parts = { }
+		for hour = 0, 11 do
+			local clock = hour == 0 and 12 or hour
+			if perHour[clock] then
+				t_insert(parts, "^7"..clock.."^8x"..perHour[clock])
+			end
+		end
+		return t_concat(parts, "  ")
+	end
 	local done = self.current and self:LoggedFor(self.current.jewel, self.current.souls) or { }
 	local nextSocket = self:NextSocket()
-	local parts = { }
+	local parts, hidden = { }, 0
 	for _, socket in ipairs(self.sockets) do
-		local color = "^7"
-		if not self:IsAllocated(socket.id) then
-			color = "^x606060"
-		elseif done[socket.id] then
-			color = colorCodes.POSITIVE
-		elseif socket == nextSocket then
-			color = colorCodes.WARNING
+		if self:IsAllocated(socket.id) then
+			if #parts < ROUND_LINE_MAX then
+				local color = "^7"
+				if done[socket.id] then
+					color = colorCodes.POSITIVE
+				elseif socket == nextSocket then
+					color = colorCodes.WARNING
+				end
+				t_insert(parts, color..socket.code)
+			else
+				hidden = hidden + 1
+			end
 		end
-		t_insert(parts, color..socket.clock)
+	end
+	if hidden > 0 then
+		t_insert(parts, "^8+"..hidden)
 	end
 	return t_concat(parts, "  ")
 end
 
----How many jewel numbers (souls or deeds) the log has
+---How many jewel numbers (souls or deeds) the log has for this tree
 function UndyingHateSurveyClass:SoulsCount()
 	local count = 0
 	for _, bySouls in pairs(self.logged) do
@@ -303,11 +398,11 @@ function UndyingHateSurveyClass:SoulsCount()
 	return count
 end
 
----The log as JSON for the Undying Hate Solver page (no character names)
+---The whole log as JSON for the Undying Hate Solver page (no character names). "tree" files each row under its patch.
 function UndyingHateSurveyClass:ExportJson()
 	local rows = { }
-	for _, row in ipairs(self.rows) do
-		t_insert(rows, { jewel = row.jewel, souls = row.souls, conqueror = row.conqueror, socket = row.socket, hidden = row.hidden, time = row.time })
+	for _, row in ipairs(self.allRows) do
+		t_insert(rows, { jewel = row.jewel, souls = row.souls, conqueror = row.conqueror, socket = row.socket, hidden = row.hidden, time = row.time, tree = row.tree })
 	end
 	return dkjson.encode({ format = "undying-hate-survey/1", rows = rows })
 end

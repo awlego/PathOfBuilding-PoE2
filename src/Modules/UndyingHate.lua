@@ -9,7 +9,8 @@
 -- has to come from the item's "Hidden Seed: <value>" lines (character import writes them) or from the known
 -- values at the end of this file. The RNG is GGG's TinyMT32 variant feeding MSVC's
 -- uniform_int_distribution, as in TimelessEmulator / Vilsol's timeless-jewels (GPL-3.0); constants and pool
--- order were re-verified against the PoE2 0.5 client and in-game recordings.
+-- order were re-verified against the PoE2 0.5 client and in-game recordings. The 1.0 client's tables give the
+-- same pools (only stat row numbers moved); its picks haven't been checked in game yet.
 --
 local dkjson = require "dkjson"
 local bxor = bit.bxor
@@ -139,6 +140,29 @@ function M.socketClock(node)
 	return clock == 0 and 12 or clock
 end
 
+-- Whether a node is one of the tree's regular jewel sockets, the ones a timeless jewel's radius works from
+function M.isJewelSocket(node)
+	return node and node.type == "Socket" and node.name == "Jewel Socket" and node.nodesInRadius ~= nil
+end
+
+-- Whether `clock` names a single jewel socket of this tree. It did up to 0.5 (12 sockets, one per hour); the 1.0
+-- tree has 60, several per hour, so there a socket can only be named by its node id.
+function M.clockIsUnique(tree, clock)
+	local counts = tree.timelessClockCounts
+	if not counts then
+		counts = { }
+		for _, id in ipairs(tree.jewelSlots or { }) do
+			local node = tree.nodes[id]
+			if M.isJewelSocket(node) then
+				local at = M.socketClock(node)
+				counts[at] = (counts[at] or 0) + 1
+			end
+		end
+		tree.timelessClockCounts = counts
+	end
+	return counts[clock] == 1
+end
+
 -- 1-based index into `pool` of the notable that replaces tree notable `graphId` for RNG seed `seed`
 -- (a weighted walk over the pool: Abyss weights are all equal, Kalguuran ones differ, checked against Path of
 -- Building's PoE1 Heroic Tragedy LUT)
@@ -246,17 +270,26 @@ end
 
 -- Hidden values known from outside the item, for jewels that don't carry one for their socket. They come from
 -- UndyingHateKnown.json in the user folder (written by an external dataset's exporter; PoB doesn't ship one)
--- and from the survey's log. Both cover Undying Hate and Heroic Tragedy, keyed by jewel name, the number on
--- the jewel (souls or deeds, called "souls" throughout) and socket. LoadModule runs this file afresh for
--- each caller, so the store hangs off main and is read once.
+-- and from the survey's log. Both cover Undying Hate and Heroic Tragedy, keyed by tree version, jewel name, the
+-- number on the jewel (souls or deeds, called "souls" throughout) and socket. A game patch can move the sockets
+-- and deal the values afresh (1.0 kept the twelve 0.5 socket ids but put them elsewhere), so values never cross
+-- tree versions. LoadModule runs this file afresh for each caller, so the store hangs off main and is read once.
 M.knownFile = "UndyingHateKnown.json"
 M.surveyFile = "UndyingHateSurvey.csv"
-M.knownFormat = "undying-hate-known/2"
--- /1 predates Heroic Tragedy: its placements have no "jewel" and are all Undying Hates
-local knownFormats = { ["undying-hate-known/1"] = true, ["undying-hate-known/2"] = true }
+M.knownFormat = "undying-hate-known/3"
+-- /1 predates Heroic Tragedy: its placements have no "jewel" and are all Undying Hates. /1 and /2 predate 1.0:
+-- placements without a "patch" are from 0.5 unless the file's counts say otherwise.
+local knownFormats = { ["undying-hate-known/1"] = true, ["undying-hate-known/2"] = true, ["undying-hate-known/3"] = true }
+M.firstTreeVersion = "0_5"
 
----Reads a survey log: { { time, character, souls, conqueror, socket, clock, hidden, jewel }, ... }. The log has
----no jewel column: the conqueror names differ between the jewels, so they tell them apart.
+-- PoB's tree version for a game patch as the dataset names it ("1.0" -> "1_0")
+function M.treeVersionOfPatch(patch)
+	return patch and (tostring(patch):gsub("%.", "_")) or M.firstTreeVersion
+end
+
+---Reads a survey log: { { time, character, souls, conqueror, socket, clock, hidden, jewel, tree }, ... }. The log has
+---no jewel column: the conqueror names differ between the jewels, so they tell them apart. Rows from before the
+---tree column was added (1.0) are all from the 0.5 tree.
 function M.readSurveyLog(path)
 	local rows = { }
 	local file = path and io.open(path, "r")
@@ -264,11 +297,12 @@ function M.readSurveyLog(path)
 		return rows
 	end
 	for line in file:lines() do
-		local time, character, souls, conqueror, socket, clock, hidden = line:match("^([^,]*),([^,]*),(%d+),([^,]*),(%d+),(%d+),(%-?%d+)")
+		local time, character, souls, conqueror, socket, clock, hidden, rest = line:match("^([^,]*),([^,]*),(%d+),([^,]*),(%d+),(%d+),(%-?%d+)(.*)")
 		if time then
 			local jewel = M.jewelByConqueror[conqueror] or M.jewels["Undying Hate"]
 			table.insert(rows, { time = time, character = character, souls = tonumber(souls), conqueror = conqueror,
-				socket = tonumber(socket), clock = tonumber(clock), hidden = tonumber(hidden), jewel = jewel.name })
+				socket = tonumber(socket), clock = tonumber(clock), hidden = tonumber(hidden), jewel = jewel.name,
+				tree = rest:match("^,([%w_]+)") or M.firstTreeVersion })
 		end
 	end
 	file:close()
@@ -277,7 +311,7 @@ end
 
 ---Rereads the known hidden values from the user folder
 function M.reloadKnown()
-	local known = { byJewel = { }, placements = 0, numbers = 0 }
+	local known = { byTree = { }, counts = { } }
 	main.undyingHateKnown = known
 	local userPath = main.userPath or ""
 	local file = io.open(userPath..M.knownFile, "r")
@@ -285,11 +319,12 @@ function M.reloadKnown()
 		local doc = dkjson.decode(file:read("*a"))
 		file:close()
 		if type(doc) == "table" and knownFormats[doc.format] and type(doc.placements) == "table" then
+			local filePatch = type(doc.counts) == "table" and doc.counts.patch or nil
 			for _, placement in ipairs(doc.placements) do
 				local jewel = M.jewels[placement.jewel or "Undying Hate"]
 				local souls, socket, hidden = tonumber(placement.souls), tonumber(placement.socket), tonumber(placement.hidden)
 				if jewel and souls and socket and hidden then
-					M.addKnown(jewel.name, souls, socket, hidden, placement.source or M.knownFile)
+					M.addKnown(jewel.name, souls, socket, hidden, placement.source or M.knownFile, M.treeVersionOfPatch(placement.patch or filePatch))
 				end
 			end
 		else
@@ -298,39 +333,54 @@ function M.reloadKnown()
 	end
 	-- The survey's own reads of the game come last, so they win over any other source
 	for _, row in ipairs(M.readSurveyLog(userPath..M.surveyFile)) do
-		M.addKnown(row.jewel, row.souls, row.socket, row.hidden, "survey")
+		M.addKnown(row.jewel, row.souls, row.socket, row.hidden, "survey", row.tree)
 	end
 	return known
 end
 
----The known hidden values: { byJewel = { [jewel name] = { [souls] = { [socket id] = { hidden, source } } } },
----placements, numbers (distinct jewel and souls pairs), error }
+---The known hidden values: { byTree = { [tree version] = { [jewel name] = { [souls] = { [socket id] = { hidden, source } } } } },
+---counts = { [tree version] = { placements, numbers (distinct jewel and souls pairs) } }, error }
 function M.known()
 	return main.undyingHateKnown or M.reloadKnown()
 end
 
-function M.addKnown(jewel, souls, socket, hidden, source)
+---How many placements and jewel numbers are known for a tree version
+function M.knownCounts(treeVersion)
+	local counts = M.known().counts[treeVersion]
+	return counts and counts.placements or 0, counts and counts.numbers or 0
+end
+
+function M.addKnown(jewel, souls, socket, hidden, source, treeVersion)
+	treeVersion = treeVersion or M.firstTreeVersion
 	local known = M.known()
-	local bySouls = known.byJewel[jewel]
+	local byJewel = known.byTree[treeVersion]
+	if not byJewel then
+		byJewel = { }
+		known.byTree[treeVersion] = byJewel
+		known.counts[treeVersion] = { placements = 0, numbers = 0 }
+	end
+	local counts = known.counts[treeVersion]
+	local bySouls = byJewel[jewel]
 	if not bySouls then
 		bySouls = { }
-		known.byJewel[jewel] = bySouls
+		byJewel[jewel] = bySouls
 	end
 	local bySocket = bySouls[souls]
 	if not bySocket then
 		bySocket = { }
 		bySouls[souls] = bySocket
-		known.numbers = known.numbers + 1
+		counts.numbers = counts.numbers + 1
 	end
 	if not bySocket[socket] then
-		known.placements = known.placements + 1
+		counts.placements = counts.placements + 1
 	end
 	bySocket[socket] = { hidden = hidden, source = source }
 end
 
----Known hidden value and its source for this jewel with this many souls (or deeds) in this socket, or nil
-function M.knownHidden(jewel, souls, socket)
-	local bySouls = M.known().byJewel[jewel]
+---Known hidden value and its source for this jewel with this many souls (or deeds) in this socket of this tree version, or nil
+function M.knownHidden(jewel, souls, socket, treeVersion)
+	local byJewel = M.known().byTree[treeVersion or M.firstTreeVersion]
+	local bySouls = byJewel and byJewel[jewel]
 	local bySocket = bySouls and souls and bySouls[souls]
 	local entry = bySocket and bySocket[socket]
 	if entry then
