@@ -120,14 +120,6 @@ return function(mod, flag, skill)
 	flag("HitsCannotRemoveCorruptedBlood"),
 },
 -- Decay: skills that remove Decay from the target deal extra Chaos damage over time while it has any
-["base_chaos_damage_to_deal_per_minute_if_target_has_decay"] = {
-	skill("ChaosDotVsDecay", nil, { type = "ActorCondition", actor = "enemy", var = "Decaying" }),
-	div = 60,
-},
-["base_decay_to_consume_per_minute"] = {
-	skill("decayConsumedPerSecond", nil),
-	div = 60,
-},
 ["base_chaos_damage_to_deal_per_minute"] = {
 	skill("ChaosDot", nil),
 	div = 60,
@@ -135,6 +127,22 @@ return function(mod, flag, skill)
 ["base_physical_damage_to_deal_per_minute"] = {
 	skill("PhysicalDot", nil),
 	div = 60,
+},
+-- Decay (1.0)
+["base_decay_to_inflict_per_minute"] = {
+	skill("decayPerSecond", nil),
+	div = 60,
+},
+["base_decay_to_consume_per_minute"] = {
+	skill("decayRemovedPerSecond", nil),
+	div = 60,
+},
+["base_chaos_damage_to_deal_per_minute_if_target_has_decay"] = {
+	skill("ChaosDotIfDecay", nil),
+	div = 60,
+},
+["support_decay_decay_inflicted_+%_final"] = {
+	mod("DecayInflicted", "MORE", nil),
 },
 ["critical_ailment_dot_multiplier_+"] = {
 	mod("DotMultiplier", "BASE", nil, 0, 0, {type = "Condition", var = "CriticalStrike"})
@@ -342,23 +350,24 @@ return function(mod, flag, skill)
 	skill("triggerOnCrit", true),
 	skill("chanceToTriggerOnCrit", nil),
 },
-["triggered_by_mana_flare_support_%"] = {
-	skill("triggerOnCrit", true),
-	skill("chanceToTriggerOnCrit", nil),
+["support_trigger_mana_flare_on_crit"] = {
+	mod("TriggeredSkillMod", "LIST", { mod = flag("TriggerOnCrit", { type = "SkillName", skillName = "Mana Flare" }) }),
+},
+["support_mana_flare_%_of_current_mana_consumed"] = {
+	mod("FireMin", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
+	mod("FireMax", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Mana", percentVar = "CurrentManaPercentage" }),
+	div = 100,
 },
 ["chance_to_trigger_volcanic_eruption"] = {
 	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
 },
-["triggered_by_support_fan_the_flames_%"] = {
-	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
-},
--- 1.0: the support holds the condition, the explosion itself only has skill_triggered_by_support_which_grants_it
 ["support_fan_the_flames_trigger_explosion_on_hit_vs_ignited_enemies"] = {
-	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
+	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", nil, 0, 0, { type = "SkillName", skillName = "Fan the Flames" }, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
 	value = 100,
 },
+-- 1.0: the support holds the condition, the explosion itself only has skill_triggered_by_support_which_grants_it
 ["chance_to_trigger_fiery_death_on_ignited_enemy_death_%"] = {
-	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
+	mod("TriggeredSkillMod", "LIST", { mod = mod("TriggerChance", "BASE", nil, 0, 0, { type = "SkillName", skillName = "Fiery Death" }, { type = "ActorCondition", actor = "enemy", var = "Ignited" }) }),
 },
 ["triggered_by_frozen_spite_support_%"] = {
 	mod("TriggerChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
@@ -671,6 +680,10 @@ return function(mod, flag, skill)
 },
 ["global_chance_to_blind_on_hit_%"] = {
 	mod("BlindChance", "BASE", nil),
+},
+["blind_on_hit_vs_enemies_on_full_life"] = {
+	mod("BlindChance", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "FullLife" }),
+	mult = 100,
 },
 ["global_chance_to_daze_on_hit_%"] = {
 	mod("DazeChance", "BASE", nil),
@@ -1148,11 +1161,11 @@ return function(mod, flag, skill)
 ["base_penetrate_elemental_resistances_%"] = {
 	mod("ElementalPenetration", "BASE", nil),
 },
-["empowered_skills_treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"] = { -- 1.0 name; the description does not limit it to Empowered Skills
+["treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"] = {
 	mod("HitsInvertEleResChance", "CHANCE", nil),
 	div = 100,
 },
-["treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"] = {
+["empowered_skills_treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"] = { -- the description (Rakiata's Flow) does not limit it to Empowered Skills
 	mod("HitsInvertEleResChance", "CHANCE", nil),
 	div = 100,
 },
@@ -1538,9 +1551,6 @@ return function(mod, flag, skill)
 },
 ["shock_chance_+%"] = {
 	mod("EnemyShockChance", "INC", nil),
-},
-["active_skill_shock_chance_+%_final"] = {
-	mod("EnemyShockChance", "MORE", nil),
 },
 ["always_shock"] = {
 	mod("EnemyShockChance", "BASE", nil),
@@ -1942,6 +1952,10 @@ return function(mod, flag, skill)
 	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked"}),
 	flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Shocked"}),
 },
+["support_apply_exposure_for_X_ms_on_freeze"] = {
+	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen"}),
+	flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Frozen"}),
+},
 ["inflict_exposure_for_x_ms_on_cold_crit"] = {
 	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "Condition", var = "CritInPast8Sec"}, { type = "Condition", var = "ColdHasDamage"}),
 	flag("InflictExposure", { type = "Condition", var = "CritInPast8Sec"}, { type = "Condition", var = "ColdHasDamage"}),
@@ -1990,6 +2004,9 @@ return function(mod, flag, skill)
 },
 ["gain_energy_shield_cost_equal_to_intelligence"] = {
 	mod("ESCostNoMult", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Int", percent = 100 }),
+},
+["base_skill_gain_es_cost_%_of_mana_cost"] = {
+	mod("ManaCostAsEnergyShieldCost", "BASE", nil),
 },
 ["base_skill_ward_cost_as_%_of_life_and_mana_cost"] = {
 	mod("WardCostAsPercentOfManaCost", "BASE", nil),
@@ -2594,9 +2611,6 @@ return function(mod, flag, skill)
 ["mine_laying_speed_+%"] = {
 	mod("MineLayingSpeed", "INC", nil),
 },
-["mine_throwing_speed_+%_per_frenzy_charge"] = {
-	mod("MineLayingSpeed", "INC", nil, 0, 0, { type = "Multiplier", var = "FrenzyCharge" }),
-},
 ["mine_damage_+%"] = {
 	mod("Damage", "INC", nil, 0, KeywordFlag.Mine),
 },
@@ -2768,9 +2782,6 @@ return function(mod, flag, skill)
 },
 ["companions_are_gigantic"] = {
 	mod("MinionModifier", "LIST", { mod = flag("Gigantic") }),
-},
-["companion_takes_%_damage_before_you_from_support"] = {
-	mod("TakenFromCompanionBeforeYou", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
 },
 ["minion_damage_+%_final_per_different_elemental_ailment_on_target"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Electrocuted" }) }),
@@ -3081,21 +3092,32 @@ return function(mod, flag, skill)
 	mod("IceCrystalLife", "INC", nil),
 },
 -- Parry
+["base_skill_applies_parry"] = {
+	{
+		mod("DamageTaken", "MORE", 50, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
+		value = 50,
+	},
+	{
+		skill("parryDebuffBaseMagnitude", 50),
+		value = 50,
+	},
+	{
+		flag("CanParry"),
+		value = true,
+	},
+},
 ["base_parry_buff_damage_taken_+%_final_to_apply"] = {
 	mod("DamageTaken", "MORE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
 	skill("parryDebuffBaseMagnitude", nil),
 	flag("CanParry"),
 },
 -- 1.0: the magnitude and duration moved to the game constants ParryBaseDamageTakenPluspercentFinalMagnitude and ParryBaseDurationMS
-["base_skill_applies_parry"] = {
-	mod("DamageTaken", "MORE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
-	skill("parryDebuffBaseMagnitude", nil),
-	flag("CanParry"),
-	value = 50,
-},
 ["base_parry_duration_ms"] = {
 	skill("parryDebuffDuration", nil),
 	div = 1000,
+	},
+["base_cannot_apply_parried"] = {
+	flag("CannotParry"),
 },
 --
 -- 1.0 names of stats that were renamed
@@ -3184,10 +3206,6 @@ return function(mod, flag, skill)
 },
 ["pinned_enemies_have_enemy_critical_strike_chance_+%_against_self"] = {
 	mod("CritChance", "INC", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Pinned" }),
-},
-["support_apply_exposure_for_X_ms_on_freeze"] = {
-	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
-	flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
 },
 ["marked_enemy_armour_break_taken_+%"] = {
 	mod("ArmourBreakPerHit", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Mark for Death" }),
@@ -3368,7 +3386,7 @@ return function(mod, flag, skill)
 },
 -- Other
 ["triggered_skill_damage_+%"] = {
-	mod("TriggeredSkillMod", "LIST", { mod = mod("Damage", "INC", nil) }),
+	mod("Damage", "INC", nil),
 },
 ["channelled_skill_damage_+%"] = {
 	mod("Damage", "INC", nil, 0, 0, { type = "SkillType", skillType = SkillType.Channel }),
@@ -3610,6 +3628,12 @@ return function(mod, flag, skill)
 	mod("SupportedGemProperty", "LIST", { keyword = "grants_active_skill", key = "level", value = nil }, 0, 0, { type = "GemTag", gemTag = "Minion" }),
 },
 -- Remnant stats
+["remnants_affect_allies_in_presence_instead"] = {
+	flag("RemnantsAffectAllies"),
+},
+["sanguine_revelry_rage_gain_per_pickup"] = {
+	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", remnant = true }),
+},
 ["remnant_effect_+%"] = {
 	mod("RemnantEffect", "INC", nil),
 },
@@ -3658,9 +3682,6 @@ return function(mod, flag, skill)
 ["quality_display_base_duration_is_quality"] = {
 	-- Display only
 },
-["quality_display_base_number_of_projectiles_is_gem"] = {
-	-- Display only
-},
 ["quality_display_animate_weapon_is_gem"] = {
 	-- Display only
 },
@@ -3692,9 +3713,6 @@ return function(mod, flag, skill)
 	-- Display Only
 },
 ["quality_display_siege_cascade_damage_+%_final_vs_immobilised_enemies_is_gem"] = {
-	-- Display Only
-},
-["quality_display_active_skill_base_area_of_effect_radius_is_gem"] = {
 	-- Display Only
 },
 ["quality_display_lightning_arrow_is_gem"] = {

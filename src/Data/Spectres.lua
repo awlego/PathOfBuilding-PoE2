@@ -19919,7 +19919,6 @@ minions["Metadata/Monsters/LeagueAncestral/StandaloneTawhoa/MedicineWoman/Tawhoa
 	},
 }
 
-
 minions["Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionSwordShieldIncursion"] = {
 	name = "Vaal Embalmed Warrior",
 	monsterTags = { "humanoid", "medium_movement", "melee", "monster_blocks_damage", "not_dex", "not_int", "physical_affinity", "red_blood", "Sword1H_onhit_audio", "undead", },
@@ -19955,7 +19954,6 @@ minions["Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionSwordShieldIncurs
 		mod("BlockEffect", "BASE", 15, 0, 0), -- MonsterAttackBlock30Bypass15 [base_block_%_damage_taken = 15]
 	},
 }
-
 
 minions["Metadata/Monsters/LeagueIncursionNew/Transcended/VaalHumanoidCannonFireIncursion"] = {
 	name = "Cannon Transcendent",
@@ -20033,7 +20031,6 @@ minions["Metadata/Monsters/LeagueIncursionNew/Transcended/VaalHumanoidCannonLigh
 	modList = {
 	},
 }
-
 
 minions["Metadata/Monsters/LeagueIncursionNew/Thaumaturge/MonkeyExperiment"] = {
 	name = "Experimental Primate",
@@ -20827,7 +20824,6 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/ParasiteFaction/Paras
 	},
 }
 
-
 minions["Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/PlagueBringerExpedition"] = {
 	name = "Starlit Harvester",
 	monsterTags = { "beast", "expedition_monster", "fast_movement", "insect", "melee", "physical_affinity", "Slice1HMetal_onhit_audio", "very_fast_movement", },
@@ -21278,7 +21274,6 @@ minions["Metadata/Monsters/BloodClan/BloodClanVaulter"] = {
 	modList = {
 	},
 }
-
 
 minions["Metadata/Monsters/BloodClan/BloodClanKina"] = {
 	name = "Sea-tribe Pouchbearer",
@@ -22196,7 +22191,6 @@ minions["Metadata/Monsters/DeliriumTangmazu/Minions/DeliriumMinionSpite"] = {
 	},
 }
 
-
 minions["Metadata/Monsters/LeagueIncursionNew/Smithy/VaalForgemanIncursion"] = {
 	name = "Coztic, the Forgehand",
 	monsterTags = { "allows_inc_aoe", "construct", "fast_movement", "humanoid", "incursion_rare_forgehand", "Mace2HWood_onhit_audio", "melee", "mud_blood", "not_dex", "not_int", "physical_affinity", "very_fast_movement", },
@@ -22400,7 +22394,6 @@ minions["Metadata/Monsters/LeagueIncursionNew/CommanderOld/UndeadVaalGuardSpearI
 		mod("StunDuration", "OVERRIDE", 2.733, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2733]
 	},
 }
-
 
 minions["Metadata/Monsters/LeagueIncursionNew/Garrison/VaalOverseerLivingIncursionRare"] = {
 	name = "Temoc, Drill Overseer",
@@ -23802,12 +23795,10 @@ minions["Metadata/Monsters/Quadrilla/QuadrillaBossMinion2"] = {
 	},
 }
 
-
 minions["Metadata/Monsters/Quadrilla/IcyQuadrillaBossMinion2"] = {
 	name = "The Frostborn Fiend",
 	monsterTags = { "beast", "fast_movement", "mammal_beast", "MonsterBlunt_onhit_audio", "not_dex", "not_int", "red_blood", "very_fast_movement", },
 	extraFlags = {
-		recommendedBeast = true,
 		recommendedBeast = true,
 	},
 	life = 2.5,
@@ -24397,12 +24388,10 @@ minions["Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariMinion2"] = 
 	},
 }
 
-
 minions["Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMinion2"] = {
 	name = "Morvak, the Infernal",
 	monsterTags = { "beast", "fast_movement", "fire", "mammal_beast", "not_dex", "not_int", "Slice1HMetal_onhit_audio", },
 	extraFlags = {
-		recommendedBeast = true,
 		recommendedBeast = true,
 	},
 	life = 3.13,

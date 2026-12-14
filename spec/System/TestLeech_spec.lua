@@ -684,7 +684,7 @@ describe("TestLeech", function()
 			assert.are.near(expectedAmt * totalInst, output.LifeLeechRateOverTime, 1e-4, "non-overlapping rate scales by total uptime")
 		end)
 
-		it("handles single-hand and cross-hand expected max roll for doubleHitsWhenDualWielding", function()
+		it("uses alternating weapon hits for dual-wield expected leech", function()
 			equipItem([[
 				Leech Mace
 				Marauding Mace
@@ -698,15 +698,15 @@ describe("TestLeech", function()
 				Quality: 0
 				Adds 500 to 500 Physical Damage
 			]], "Weapon 2")
-			addSkill("Boneshatter 20/0  1")
+			addSkill("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
 			setEnemyLevel(1)
 			local output = setCustomMods("")
 
 			local expectedAmt = output.MainHand.LifeLeechBaseEffective * enemyLeechResMult(1)
 			assert.are.equals(0, output.OffHand.LifeLeechBaseEffective, "OffHand has 0 leech")
-			assert.are.near(expectedAmt, output.LifeLeechAmountTotal, 1e-4, "double-hit dual wield keeps full MainHand leech")
+			assert.are.near(expectedAmt, output.LifeLeechAmountTotal, 1e-4, "alternating dual wield keeps full MainHand leech")
 
-			-- Two identical wide-range weapons: simultaneous hits boost E[max(MH, OH)] above single-hand effective roll
+			-- Mace Strike alternates between weapons, so equal weapons retain the single-hand expected roll.
 			newBuild()
 			local wideMace = [[
 				Wide Leech Mace
@@ -717,16 +717,11 @@ describe("TestLeech", function()
 			]]
 			equipItem(wideMace, "Weapon 1")
 			equipItem(wideMace, "Weapon 2")
-			addSkill("Boneshatter 20/0  1")
+			addSkill("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
 			setEnemyLevel(1)
 			local dualOutput = setCustomMods("")
 			local singleHandAmt = dualOutput.MainHand.LifeLeechBaseEffective * enemyLeechResMult(1)
-			local effPerHand = math.max(dualOutput.MainHand.LifeLeechActiveInstances, 1)
-			local expectedCombinedRaw = expectedEffectiveRoll(dualOutput.MainHand.LifeLeechAmountHitMin, dualOutput.MainHand.LifeLeechAmountHitMax, 2 * effPerHand)
-			local expectedCombinedAmt = expectedCombinedRaw * enemyLeechResMult(1)
-
-			assertGreater(dualOutput.LifeLeechAmountTotal, singleHandAmt, "cross-hand simultaneous hits boost effective leech above single hand")
-			assert.are.near(expectedCombinedAmt, dualOutput.LifeLeechAmountTotal, 1e-3, "identical simultaneous weapons match E[max(MH, OH)]")
+			assert.are.near(singleHandAmt, dualOutput.LifeLeechAmountTotal, 1e-3, "alternating equal weapons retain single-hand expected leech")
 		end)
 
 		it("sums MH and OH leech below 40k cap and enforces a single 40k cap above it for combinesHitsWhenDualWielding", function()

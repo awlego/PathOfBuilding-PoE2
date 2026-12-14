@@ -20,9 +20,9 @@ describe("1.0 support gem changes (Jagged Ground ... Xibaqua's Rending)", functi
 	end
 
 	it("Rapid Attacks II grants 20% increased attack speed", function()
-		local base = mainOutput("Quarterstaff Strike 20/0  1").Speed
+		local base = mainOutput("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 20/0  1").Speed
 		newBuild()
-		local supported = mainOutput("Quarterstaff Strike 20/0  1\nRapid Attacks II 1/0  1").Speed
+		local supported = mainOutput("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 20/0  1\nRapid Attacks II 1/0  1").Speed
 		assert.is_true(base > 0)
 		assert.is_true(math.abs(supported / base - 1.2) < 0.001)
 	end)

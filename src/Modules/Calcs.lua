@@ -293,13 +293,13 @@ local function captureCouplingSurface(env)
 	-- Frost Wall), so it must participate in Full-DPS cache invalidation.
 	surface.meta[#surface.meta + 1] = "destroyedIceCrystalLife/" .. tostring(env.player.destroyedIceCrystalLife or 0)
 	for _, skill in ipairs(env.player.activeSkillList) do
-		for _, buff in ipairs(skill.buffList or { }) do
-			surface.meta[#surface.meta + 1] = tostring(buff.type) .. "/" .. tostring(buff.name)
+		local modList = skill.baseSkillModList
+		for _, buff in ipairs(calcs.getSkillBuffs(env, skill, modList)) do
+			surface.meta[#surface.meta + 1] = tostring(buff.type) .. "/" .. tostring(buff.name) .. (buff.remnantsAffectAllies and "/allyRemnants" or "")
 			for _, mod in ipairs(buff.modList or { }) do
 				surface.mods[#surface.mods + 1] = mod
 			end
 		end
-		local modList = skill.baseSkillModList
 		if modList then
 			if modList:HasMod("FLAG", nil, "InflictExposure") then
 				surface.meta[#surface.meta + 1] = "expoFlag"

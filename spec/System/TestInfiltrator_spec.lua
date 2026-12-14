@@ -12,18 +12,37 @@ describe("TestInfiltrator", function()
 	end
 
 	local function infiltratorNode(spec, name)
+		-- 1.0 choice notables are one node with variant options; an option is found by its name or by the skill it grants
 		for _, node in pairs(spec.nodes) do
-			-- the options of Target: Cadigan's Forge all carry its name, so they are found by the skill they grant
-			if node.ascendancyName == "Infiltrator" and ((node.dn == name and not node.isMultipleChoiceOption) or (node.isMultipleChoiceOption and (node.dn == name or node.sd[1] == "Grants Skill: " .. name))) then
+			local treeNode = spec.tree.nodes[node.id]
+			if node.ascendancyName == "Infiltrator" and treeNode and treeNode.isMultipleChoiceVariant then
+				for _, option in ipairs(treeNode.options) do
+					local match = option.dn == name and option.dn ~= treeNode.dn
+					for _, line in ipairs(option.sd) do
+						match = match or line == "Grants Skill: " .. name
+					end
+					if match then
+						return node, option.effectId
+					end
+				end
+			end
+		end
+		for _, node in pairs(spec.nodes) do
+			if node.dn == name and node.ascendancyName == "Infiltrator" then
 				return node
 			end
 		end
 	end
 
 	local function alloc(spec, name)
-		local node = infiltratorNode(spec, name)
+		local node, effectId = infiltratorNode(spec, name)
 		assert.is_not_nil(node, name)
-		spec:AllocNode(node)
+		if effectId then
+			assert.is_true(spec:SwitchVariantNode(node.id, effectId), name)
+		end
+		if not node.alloc then
+			spec:AllocNode(node)
+		end
 		build.buildFlag = true
 		runCallback("OnFrame")
 		return node
@@ -67,10 +86,9 @@ describe("TestInfiltrator", function()
 		local count, options = 0, 0
 		for _, node in pairs(tree.nodes) do
 			if node.ascendancyName == "Infiltrator" and node ~= start then
-				if node.isMultipleChoiceOption then
-					options = options + 1
-				else
-					count = count + 1
+				count = count + 1
+				if node.isMultipleChoiceVariant then
+					options = options + #node.options
 				end
 			end
 		end
@@ -111,13 +129,16 @@ describe("TestInfiltrator", function()
 		}
 		for _, node in pairs(main:LoadTree("1_0").nodes) do
 			if node.ascendancyName == "Infiltrator" then
-				for i, line in ipairs(node.sd) do
-					local mods = node.mods[i]
-					local kind = (not mods or mods.extra) and "textOnly" or (#mods.list == 0 and "noEffect") or "modelled"
-					if line:match("^Grants Skill: ") or line:match("^Grants Item: ") then
-						assert.are.equals("ExtraSkill", mods.list[1].name, line)
+				-- a choice notable lists its options by name; their lines are on the options
+				for _, source in ipairs(node.isMultipleChoiceVariant and node.options or { node }) do
+					for i, line in ipairs(source.sd) do
+						local mods = source.mods[i]
+						local kind = (not mods or mods.extra) and "textOnly" or (#mods.list == 0 and "noEffect") or "modelled"
+						if line:match("^Grants Skill: ") or line:match("^Grants Item: ") then
+							assert.are.equals("ExtraSkill", mods.list[1].name, line)
+						end
+						assert.are.equals(textOnly[line] and "textOnly" or noEffect[line] and "noEffect" or "modelled", kind, line)
 					end
-					assert.are.equals(textOnly[line] and "textOnly" or noEffect[line] and "noEffect" or "modelled", kind, line)
 				end
 			end
 		end
@@ -424,7 +445,9 @@ describe("TestInfiltrator", function()
 		assert.is_true(hasActiveSkill("Leylines"))
 		alloc(spec, "Conductive Runes")
 		assert.is_true(hasActiveSkill("Conductive Runes"))
-		assert.is_false(infiltratorNode(spec, "Leylines").alloc)
+		-- the node keeps one variant at a time
+		local choiceNode, replacedEffectId = infiltratorNode(spec, "Leylines")
+		assert.are_not.equals(replacedEffectId, spec.hashOverrides[choiceNode.id].variantEffectId)
 		alloc(spec, "The Grand Heist")
 		alloc(spec, "Izaro's Prototype")
 		assert.is_true(hasActiveSkill("Izaro's Prototype"))

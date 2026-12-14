@@ -58,7 +58,7 @@ describe("1.0 mechanics, second pass", function()
 		local _, env = slamWithMods("10% increased Attack Speed during any Flask Effect\n30% increased Life Regeneration rate during Effect of any Life Flask")
 		assert.are.equals(0, env.player.modDB:Sum("INC", nil, "LifeRegen"))
 		local speedBefore = env.player.modDB:Sum("INC", { flags = ModFlag.Attack }, "Speed")
-		build.configTab.input.conditionUsedLifeFlaskRecently = true
+		build.configTab.input.conditionUsingLifeFlask = true
 		_, env = rebuild()
 		assert.are.equals(speedBefore + 10, env.player.modDB:Sum("INC", { flags = ModFlag.Attack }, "Speed"))
 		assert.are.equals(30, env.player.modDB:Sum("INC", nil, "LifeRegen"))

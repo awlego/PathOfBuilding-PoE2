@@ -40,30 +40,6 @@ addFlags = {
 #mods
 #skillEnd
 
-#skill ArcaneParryPlayer
-#set ArcaneParryPlayer
-#flags area
-#mods
-#skillEnd
-
-#skill ArcaneParryExplosionPlayer
-#set ArcaneParryExplosionPlayer
-#flags attack area melee duration
-#mods
-#skillEnd
-
-#skill ArcticCyclonePlayer
-#set ArcticCyclonePlayer
-#flags attack area melee duration
-#mods
-#set ArcticCycloneSandPlayer
-#flags attack area melee duration
-#mods
-#set ArcticCycloneBloodPlayer
-#flags attack area melee duration
-#mods
-#skillEnd
-
 #skill WolfArcticHowlPlayer
 #set WolfArcticHowlPlayer
 #flags warcry area duration
@@ -141,69 +117,17 @@ statMap = {
 #mods
 #skillEnd
 
-#skill BladeConduitPlayer
-#set BladeConduitPlayer
-#flags attack area duration
-#mods
-#skillEnd
-
-#skill BladePlungePlayer
-#set BladePlungePlayer
-#flags attack area melee duration
-#mods
-#set BladePlungeFinalExplosionPlayer
-#flags attack area melee duration
-#mods
-#set BladePlungeLightningBeamsPlayer
-#flags attack area melee duration
-#mods
-#set BladePlungeBloodGroundPlayer
-#flags attack area melee duration
-#mods
-#set BladePlungeSandDisksPlayer
-#flags attack area melee duration
-#mods
-#skillEnd
-
-#skill TriggeredBladePillarPlayer
-#set TriggeredBladePillarPlayer
-#flags attack melee duration
-#mods
-#set TriggeredBladePillarZapPlayer
-#flags attack melee duration
-#mods
-#skillEnd
-
-#skill BlessingOfLunarisPlayer
-#set BlessingOfLunarisPlayer
-#flags duration
-#mods
-#skillEnd
-
-#skill BlessingOfLunarisBeamSpellPlayer
-#set BlessingOfLunarisBeamSpellPlayer
-#flags spell area
-#mods
-#skillEnd
-
-#skill BloodRagePlayer
-#set BloodRagePlayer
+#from item
+#skill BlackPowderBlitzReservationPlayer
+#set BlackPowderBlitzReservationPlayer
 #flags
 #mods
 #skillEnd
 
-#skill ChannelledBloodiedBladePlayer
-#set ChannelledBloodiedBladePlayer
-#flags attack area melee
-#mods
-#set ChannelledBloodiedBladeExplodePlayer
-#flags attack area melee
-#mods
-#skillEnd
-
-#skill ReadiedStancePlayer
-#set ReadiedStancePlayer
-#flags
+#from item
+#skill BlackPowderBlitzPlayer
+#set BlackPowderBlitzPlayer
+#flags hit area
 #mods
 #skillEnd
 
@@ -224,6 +148,27 @@ statMap = {
 #skill BriarpatchPlayer
 #set BriarpatchPlayer
 #flags spell area duration
+#mods
+#skillEnd
+
+#minionList HyenaMinion
+#skill HyenaCacklePlayer
+#set HyenaCacklePlayer
+#flags minion
+#mods
+#skillEnd
+
+#from item
+#skill MetaCastOnBlockPlayer
+#set MetaCastOnBlockPlayer
+#flags
+#mods
+#skillEnd
+
+#from item
+#skill SupportMetaCastOnBlockPlayer
+#set SupportMetaCastOnBlockPlayer
+#flags
 #mods
 #skillEnd
 
@@ -255,18 +200,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill ChargedSlashPlayer
-#set ChargedSlashPlayer
-#flags attack projectile area melee
-#mods
-#set ChargedSlashReadyStancePlayer
-#flags attack projectile area melee
-#mods
-#set ChargedSlashReadyStanceBeamPlayer
-#flags attack projectile area melee
-#mods
-#skillEnd
-
 #skill ClusterGrenadePlayer
 #set ClusterGrenadePlayer
 #flags attack area projectile duration
@@ -277,9 +210,23 @@ statMap = {
 #skillEnd
 
 #from item
+#skill CrossbowRequiemAmmoPlayer
+#set CrossbowRequiemAmmoPlayer
+#flags
+#mods
+#skillEnd
+
+#from item
+#skill CrossbowRequiemPlayer
+#set CrossbowRequiemPlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
+#from item
 #skill StaffConsecratePlayer
 #set StaffConsecratePlayer
-#flags spell duration
+#flags area spell duration
 #mods
 #skillEnd
 
@@ -289,18 +236,6 @@ statMap = {
 #mods
 #set WolfCrossSlashMarkConsumedPlayer
 #flags attack melee area
-#mods
-#skillEnd
-
-#skill CyclonePlayer
-#set CyclonePlayer
-#flags attack area melee duration
-#mods
-#set CycloneSandPlayer
-#flags attack area melee duration
-#mods
-#set CycloneBloodPlayer
-#flags attack area melee duration
 #mods
 #skillEnd
 
@@ -385,15 +320,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill EarthrendPlayer
-#set EarthrendPlayer
-#flags attack area melee duration
-#mods
-#set EarthrendReadiedPlayer
-#flags attack area melee duration
-#mods
-#skillEnd
-
 #skill EarthshatterPlayer
 #set EarthshatterPlayer
 #flags attack area melee
@@ -403,24 +329,9 @@ statMap = {
 #mods
 #skillEnd
 
-#skill EchoingStrikesPlayer
-#set EchoingStrikesPlayer
-#flags spell
-#mods
-#skillEnd
-
 #skill EmergencyReloadPlayer
 #set EmergencyReloadPlayer
 #flags duration
-#mods
-#skillEnd
-
-#skill EngagePlayer
-#set EngagePlayer
-#flags attack area melee
-#mods
-#set EngageShockwavePlayer
-#flags attack area melee
 #mods
 #skillEnd
 
@@ -446,12 +357,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill EvisceratePlayer
-#set EvisceratePlayer
-#flags attack area melee
-#mods
-#skillEnd
-
 #skill ExplosiveGrenadePlayer
 #set ExplosiveGrenadePlayer
 #flags attack area projectile
@@ -459,18 +364,6 @@ statMap = {
 	["base_skill_show_average_damage_instead_of_dps"] = {
 	},
 },
-#mods
-#skillEnd
-
-#skill FangsOfAgnarDividePlayer
-#set FangsOfAgnarPlayer
-#flags attack area melee duration
-#mods
-#set FangsOfAgnarCrystalPlayer
-#flags attack area melee duration
-#mods
-#set FangsOfAgnarSlashPlayer
-#flags attack area melee duration
 #mods
 #skillEnd
 
@@ -556,61 +449,13 @@ statMap = {
 #mods
 #skillEnd
 
-#skill GladiatorsProwessPlayer
-#set GladiatorsProwessPlayer
-#flags attack area melee duration
+#from item
+#skill GeminiSurgePlayer
+#set GeminiSurgeColdPlayer
+#flags attack area
 #mods
-#set GladiatorsProwessExplodePlayer
-#flags attack area melee duration
-#mods
-#set GladiatorsProwessSandSlashPlayer
-#flags attack area melee duration
-#mods
-#skillEnd
-
-#skill GuillotineDropPlayer
-#set GuillotineDropPlayer
-#flags attack area melee duration
-#mods
-#skillEnd
-
-#skill HaemorrhagePlayer
--- "Bleeding targets Hit have their Bleeding Ruptured, causing the Bleeding damage to be dealt more quickly": that much of
--- the Bleeding's remaining damage is dealt at once. Total Bleeding damage is unchanged, so this is reported, not added to DPS.
-preDotFunc = function(activeSkill, output, breakdown)
-	local rupturePercent = activeSkill.skillData.ruptureBleedingPercentOfPhysicalHit
-	if not rupturePercent then
-		return
-	end
-	local physicalHit = 0
-	local hands = 0
-	for _, hand in ipairs({ output.MainHand, output.OffHand }) do
-		if hand and hand.PhysicalHitAverage then
-			physicalHit = physicalHit + hand.PhysicalHitAverage
-			hands = hands + 1
-		end
-	end
-	physicalHit = hands > 0 and physicalHit / hands or (output.PhysicalHitAverage or 0)
-	if physicalHit <= 0 then
-		return
-	end
-	output.RupturedBleeding = physicalHit * rupturePercent / 100
-	if breakdown then
-		breakdown.RupturedBleeding = {
-			string.format("%.1f ^8(average Physical Hit damage)", physicalHit),
-			string.format("x %d%% ^8(Ruptured per Hit on a Bleeding target)", rupturePercent),
-			string.format("= %.1f ^8(of the Bleeding's remaining damage, dealt at once)", output.RupturedBleeding),
-		}
-	end
-end,
-#set HaemorrhagePlayer
-#flags attack area melee
-#mods
-#set HaemorrhageFinalStrikePlayer
-#flags attack area melee
-#mods
-#set HaemorrhageExplodePlayer
-#flags attack area melee
+#set GeminiSurgeFirePlayer
+#flags attack area
 #mods
 #skillEnd
 
@@ -650,7 +495,7 @@ statMap = {
 },
 #mods
 #set HeraldOfBloodExplosionPlayer
-#flags attack area
+#flags nonWeaponAttack area
 #mods
 #skillEnd
 
@@ -668,18 +513,6 @@ statMap = {
 #skill InfernalCryCorpseExplosionPlayer
 #set InfernalCryCorpseExplosionPlayer
 #flags area hit
-#mods
-#skillEnd
-
-#skill IntimidatePlayer
-#set IntimidatePlayer
-#flags area warcry
-#mods
-#skillEnd
-
-#skill TriggeredIntimidateShockwavePlayer
-#set TriggeredIntimidateShockwavePlayer
-#flags attack area melee
 #mods
 #skillEnd
 
@@ -761,10 +594,10 @@ statMap = {
 
 #skill GalvanicRoundsPlayer
 #set GalvanicRoundsPlayer
-#flags attack projectile area
+#flags attack projectile
 #mods
 #set GalvanicRoundsBeamPlayer
-#flags attack projectile area
+#flags attack projectile
 #mods
 #skillEnd
 
@@ -888,10 +721,10 @@ end,
 
 #skill ShockburstShardsPlayer
 #set ShockburstShardsPlayer
-#flags attack projectile chaining
+#flags attack projectile
 #mods
 #set ShockburstShardsExplosionPlayer
-#flags attack projectile chaining
+#flags attack projectile area
 #mods
 #skillEnd
 
@@ -982,18 +815,13 @@ statMap = {
 #mods
 #skillEnd
 
-#skill MoltenForgeFallPlayer
-#set MoltenForgeFallPlayer
-#flags attack area melee duration
+#from item
+#skill MoltenCrashPlayer
+#set MoltenCrashPlayer
+#flags attack melee area duration
 #mods
-#skillEnd
-
-#skill MoltenForgeAnvilPlayer
-#set MoltenForgeAnvilPlayer
-#flags attack area melee duration
-#mods
-#set MoltenForgeShockwavePlayer
-#flags attack area melee duration
+#set MoltenCrashFissurePlayer
+#flags attack melee area duration
 #mods
 #skillEnd
 
@@ -1062,21 +890,6 @@ end,
 #mods
 #skillEnd
 
-#skill PerforatePlayer
-#set PerforatePlayer
-#flags attack area melee duration
-#mods
-#set PerforateFinalStrikeDrillPlayer
-#flags attack area melee duration
-#mods
-#set PerforateFinalStrikeBloodSlashPlayer
-#flags attack area melee duration
-#mods
-#set PerforateFinalStrikeMiniSandPlayer
-#flags attack area melee duration
-#mods
-#skillEnd
-
 #skill WolfPouncePlayer
 #set WolfPouncePlayer
 #flags attack area melee
@@ -1115,30 +928,9 @@ statMap = {
 #mods
 #skillEnd
 
-#skill RainOfSteelPlayer
-#set RainOfSteelPlayer
-#flags attack area
-#mods
-#skillEnd
-
-#skill TriggeredBladePillarPlayerHighLimit
-#set TriggeredBladePillarPlayerHighLimit
-#flags attack melee duration
-#mods
-#set TriggeredBladePillarZapPlayer
-#flags attack melee duration
-#mods
-#skillEnd
-
 #skill BearRampagePlayer
 #set BearRampagePlayer
 #flags attack melee area
-#mods
-#skillEnd
-
-#skill RendingDashPlayer
-#set RendingDashPlayer
-#flags attack area melee
 #mods
 #skillEnd
 
@@ -1163,24 +955,6 @@ statMap = {
 #mods
 #set RollingSlamSecondSlamPlayer
 #flags attack area melee
-#mods
-#skillEnd
-
-#skill ChannelledSandScourPlayer
-#set ChannelledSandScourPlayer
-#flags attack area melee duration
-#mods
-#set ChannelledSandScourSandSlashPlayer
-#flags attack area melee duration
-#mods
-#skillEnd
-
-#skill SandblastPlayer
-#set SandblastPlayer
-#flags attack area melee duration
-#mods
-#set SandblastSandDiskPlayer
-#flags attack area melee duration
 #mods
 #skillEnd
 
@@ -1227,18 +1001,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SeethingMetalReservationPlayer
-#set SeethingMetalReservationPlayer
-#flags attack projectile area
-#mods
-#skillEnd
-
-#skill SeethingMetalProjectilePlayer
-#set SeethingMetalProjectilePlayer
-#flags attack projectile area duration
-#mods
-#skillEnd
-
 #skill SeismicCryPlayer
 #set SeismicCryPlayer
 #flags warcry hit area
@@ -1279,27 +1041,9 @@ statMap = {
 #mods
 #skillEnd
 
-#skill ShieldThrowPlayer
-#set ShieldThrowPlayer
-#flags attack projectile
-#mods
-#skillEnd
-
 #skill ShieldWallPlayer
 #set ShieldWallPlayer
 #flags attack shieldAttack melee area
-#mods
-#skillEnd
-
-#skill ShockAndAwePlayer
-#set ShockAndAwePlayer
-#flags spell duration
-#mods
-#skillEnd
-
-#skill ChargedArcBoltsPlayer
-#set ChargedArcBoltsPlayer
-#flags attack projectile
 #mods
 #skillEnd
 
@@ -1332,24 +1076,6 @@ statMap = {
 #mods
 #set SiegeBallistaProjectileExplodePlayer
 #flags attack projectile totem
-#mods
-#skillEnd
-
-#skill SkewerPlayer
-#set SkewerPlayer
-#flags attack melee
-#mods
-#skillEnd
-
-#skill SlicingWindsPlayer
-#set SlicingWindsPlayer
-#flags spell duration
-#mods
-#skillEnd
-
-#skill SlicingWindsShockwavePlayer
-#set SlicingWindsShockwavePlayer
-#flags attack area
 #mods
 #skillEnd
 
@@ -1447,6 +1173,20 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
+#skill MetaCastLightningSpellOnHitPlayer
+#set MetaCastLightningSpellOnHitPlayer
+#flags
+#mods
+#skillEnd
+
+#from item
+#skill SupportMetaCastLightningSpellOnHitPlayer
+#set SupportMetaCastLightningSpellOnHitPlayer
+#flags
+#mods
+#skillEnd
+
 #skill ThunderstormPlayer
 #set ThunderstormPlayer
 #flags spell area duration
@@ -1486,6 +1226,16 @@ statMap = {
 #mods
 #skillEnd
 
+#from item
+#skill ValakosChargePlayer
+#set ValakosChargePlayer
+#flags buff
+#mods
+#set ValakosChargeArcPlayer
+#flags spell chaining
+#mods
+#skillEnd
+
 #skill VolcanicFissurePlayer
 #set VolcanicFissurePlayer
 #flags attack area melee duration
@@ -1513,6 +1263,12 @@ statMap = {
 #mods
 #skillEnd
 
+#skill WarBannerReservationPlayer
+#set WarBannerReservationPlayer
+#flags
+#mods
+#skillEnd
+
 #skill WalkingCalamityPlayer
 #set WalkingCalamityPlayer
 #flags duration
@@ -1525,12 +1281,6 @@ statMap = {
 #mods
 #set WalkingCalamityMeteorLargePlayer
 #flags attack area duration
-#mods
-#skillEnd
-
-#skill WarBannerReservationPlayer
-#set WarBannerReservationPlayer
-#flags
 #mods
 #skillEnd
 
@@ -1564,6 +1314,350 @@ statMap = {
 #mods
 #skillEnd
 
+#skill ArcaneParryPlayer
+#set ArcaneParryPlayer
+#flags area
+#mods
+#skillEnd
+
+#skill ArcaneParryExplosionPlayer
+#set ArcaneParryExplosionPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill ArcticCyclonePlayer
+#set ArcticCyclonePlayer
+#flags attack area melee duration
+#mods
+#set ArcticCycloneSandPlayer
+#flags attack area melee duration
+#mods
+#set ArcticCycloneBloodPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill BladeConduitPlayer
+#set BladeConduitPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill BladePlungePlayer
+#set BladePlungePlayer
+#flags attack area melee duration
+#mods
+#set BladePlungeFinalExplosionPlayer
+#flags attack area melee duration
+#mods
+#set BladePlungeLightningBeamsPlayer
+#flags attack area melee duration
+#mods
+#set BladePlungeBloodGroundPlayer
+#flags attack area melee duration
+#mods
+#set BladePlungeSandDisksPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill TriggeredBladePillarPlayer
+#set TriggeredBladePillarPlayer
+#flags attack melee duration
+#mods
+#set TriggeredBladePillarZapPlayer
+#flags attack melee duration
+#mods
+#skillEnd
+
+#skill BlessingOfLunarisPlayer
+#set BlessingOfLunarisPlayer
+#flags duration
+#mods
+#skillEnd
+
+#skill BlessingOfLunarisBeamSpellPlayer
+#set BlessingOfLunarisBeamSpellPlayer
+#flags spell area
+#mods
+#skillEnd
+
+#skill BloodRagePlayer
+#set BloodRagePlayer
+#flags
+#mods
+#skillEnd
+
+#skill ChannelledBloodiedBladePlayer
+#set ChannelledBloodiedBladePlayer
+#flags attack area melee
+#mods
+#set ChannelledBloodiedBladeExplodePlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill ReadiedStancePlayer
+#set ReadiedStancePlayer
+#flags
+#mods
+#skillEnd
+
+#skill ChargedSlashPlayer
+#set ChargedSlashPlayer
+#flags attack projectile area melee
+#mods
+#set ChargedSlashReadyStancePlayer
+#flags attack projectile area melee
+#mods
+#set ChargedSlashReadyStanceBeamPlayer
+#flags attack projectile area melee
+#mods
+#skillEnd
+
+#skill CyclonePlayer
+#set CyclonePlayer
+#flags attack area melee duration
+#mods
+#set CycloneSandPlayer
+#flags attack area melee duration
+#mods
+#set CycloneBloodPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill EarthrendPlayer
+#set EarthrendPlayer
+#flags attack area melee duration
+#mods
+#set EarthrendReadiedPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill EchoingStrikesPlayer
+#set EchoingStrikesPlayer
+#flags spell
+#mods
+#skillEnd
+
+#skill EngagePlayer
+#set EngagePlayer
+#flags attack area melee
+#mods
+#set EngageShockwavePlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill EvisceratePlayer
+#set EvisceratePlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill FangsOfAgnarDividePlayer
+#set FangsOfAgnarPlayer
+#flags attack area melee duration
+#mods
+#set FangsOfAgnarCrystalPlayer
+#flags attack area melee duration
+#mods
+#set FangsOfAgnarSlashPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill GladiatorsProwessPlayer
+#set GladiatorsProwessPlayer
+#flags attack area melee duration
+#mods
+#set GladiatorsProwessExplodePlayer
+#flags attack area melee duration
+#mods
+#set GladiatorsProwessSandSlashPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill GuillotineDropPlayer
+#set GuillotineDropPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill HaemorrhagePlayer
+-- "Bleeding targets Hit have their Bleeding Ruptured, causing the Bleeding damage to be dealt more quickly": that much of
+-- the Bleeding's remaining damage is dealt at once. Total Bleeding damage is unchanged, so this is reported, not added to DPS.
+preDotFunc = function(activeSkill, output, breakdown)
+	local rupturePercent = activeSkill.skillData.ruptureBleedingPercentOfPhysicalHit
+	if not rupturePercent then
+		return
+	end
+	local physicalHit = 0
+	local hands = 0
+	for _, hand in ipairs({ output.MainHand, output.OffHand }) do
+		if hand and hand.PhysicalHitAverage then
+			physicalHit = physicalHit + hand.PhysicalHitAverage
+			hands = hands + 1
+		end
+	end
+	physicalHit = hands > 0 and physicalHit / hands or (output.PhysicalHitAverage or 0)
+	if physicalHit <= 0 then
+		return
+	end
+	output.RupturedBleeding = physicalHit * rupturePercent / 100
+	if breakdown then
+		breakdown.RupturedBleeding = {
+			string.format("%.1f ^8(average Physical Hit damage)", physicalHit),
+			string.format("x %d%% ^8(Ruptured per Hit on a Bleeding target)", rupturePercent),
+			string.format("= %.1f ^8(of the Bleeding's remaining damage, dealt at once)", output.RupturedBleeding),
+		}
+	end
+end,
+#set HaemorrhagePlayer
+#flags attack area melee
+#mods
+#set HaemorrhageFinalStrikePlayer
+#flags attack area melee
+#mods
+#set HaemorrhageExplodePlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill IntimidatePlayer
+#set IntimidatePlayer
+#flags area warcry
+#mods
+#skillEnd
+
+#skill TriggeredIntimidateShockwavePlayer
+#set TriggeredIntimidateShockwavePlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill MoltenForgeFallPlayer
+#set MoltenForgeFallPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill MoltenForgeAnvilPlayer
+#set MoltenForgeAnvilPlayer
+#flags attack area melee duration
+#mods
+#set MoltenForgeShockwavePlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill PerforatePlayer
+#set PerforatePlayer
+#flags attack area melee duration
+#mods
+#set PerforateFinalStrikeDrillPlayer
+#flags attack area melee duration
+#mods
+#set PerforateFinalStrikeBloodSlashPlayer
+#flags attack area melee duration
+#mods
+#set PerforateFinalStrikeMiniSandPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill RainOfSteelPlayer
+#set RainOfSteelPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill TriggeredBladePillarPlayerHighLimit
+#set TriggeredBladePillarPlayerHighLimit
+#flags attack melee duration
+#mods
+#set TriggeredBladePillarZapPlayer
+#flags attack melee duration
+#mods
+#skillEnd
+
+#skill RendingDashPlayer
+#set RendingDashPlayer
+#flags attack area melee
+#mods
+#skillEnd
+
+#skill ChannelledSandScourPlayer
+#set ChannelledSandScourPlayer
+#flags attack area melee duration
+#mods
+#set ChannelledSandScourSandSlashPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill SandblastPlayer
+#set SandblastPlayer
+#flags attack area melee duration
+#mods
+#set SandblastSandDiskPlayer
+#flags attack area melee duration
+#mods
+#skillEnd
+
+#skill SeethingMetalReservationPlayer
+#set SeethingMetalReservationPlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
+#skill SeethingMetalProjectilePlayer
+#set SeethingMetalProjectilePlayer
+#flags attack projectile area duration
+#mods
+#skillEnd
+
+#skill ShieldThrowPlayer
+#set ShieldThrowPlayer
+#flags attack projectile
+#mods
+#skillEnd
+
+#skill ShockAndAwePlayer
+#set ShockAndAwePlayer
+#flags spell duration
+#mods
+#skillEnd
+
+#noGem
+#skill ChargedArcBoltsPlayer
+#set ChargedArcBoltsPlayer
+#flags attack projectile
+#mods
+#skillEnd
+
+#skill SkewerPlayer
+#set SkewerPlayer
+#flags attack melee
+#mods
+#skillEnd
+
+#skill SlicingWindsPlayer
+#set SlicingWindsPlayer
+#flags spell duration
+#mods
+#skillEnd
+
+#skill SlicingWindsShockwavePlayer
+#set SlicingWindsShockwavePlayer
+#flags attack area
+#mods
+#skillEnd
+
 #skill WorldcutterPlayer
 #set WorldcutterPlayer
 #flags attack area melee duration
@@ -1576,96 +1670,15 @@ statMap = {
 #mods
 #skillEnd
 
-#from item
-#skill BlackPowderBlitzReservationPlayer
-#set BlackPowderBlitzReservationPlayer
+#skill AnchorDropPlayer
+#set AnchorDropPlayer
 #flags
 #mods
 #skillEnd
 
-#from item
-#skill BlackPowderBlitzPlayer
-#set BlackPowderBlitzPlayer
-#flags hit area
-#mods
-#skillEnd
-
-#minionList HyenaMinion
-#skill HyenaCacklePlayer
-#set HyenaCacklePlayer
-#flags minion
-#mods
-#skillEnd
-
-#from item
-#skill MetaCastOnBlockPlayer
-#set MetaCastOnBlockPlayer
+#skill SulphiteGrenadePlayer
+#set SulphiteGrenadePlayer
 #flags
-#mods
-#skillEnd
-
-#from item
-#skill SupportMetaCastOnBlockPlayer
-#set SupportMetaCastOnBlockPlayer
-#flags
-#mods
-#skillEnd
-
-#from item
-#skill CrossbowRequiemAmmoPlayer
-#set CrossbowRequiemAmmoPlayer
-#flags
-#mods
-#skillEnd
-
-#from item
-#skill CrossbowRequiemPlayer
-#set CrossbowRequiemPlayer
-#flags attack projectile area
-#mods
-#skillEnd
-
-#from item
-#skill GeminiSurgePlayer
-#set GeminiSurgeColdPlayer
-#flags attack area
-#mods
-#set GeminiSurgeFirePlayer
-#flags attack area
-#mods
-#skillEnd
-
-#from item
-#skill MoltenCrashPlayer
-#set MoltenCrashPlayer
-#flags attack melee area duration
-#mods
-#set MoltenCrashFissurePlayer
-#flags attack melee area duration
-#mods
-#skillEnd
-
-#from item
-#skill MetaCastLightningSpellOnHitPlayer
-#set MetaCastLightningSpellOnHitPlayer
-#flags
-#mods
-#skillEnd
-
-#from item
-#skill SupportMetaCastLightningSpellOnHitPlayer
-#set SupportMetaCastLightningSpellOnHitPlayer
-#flags
-#mods
-#skillEnd
-
-#from item
-#skill ValakosChargePlayer
-#set ValakosChargePlayer
-#flags area
-#mods
-#set ValakosChargeArcPlayer
-#flags spell chaining
 #mods
 #skillEnd
 end

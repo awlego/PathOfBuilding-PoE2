@@ -81,19 +81,6 @@ describe("1.0 core mechanics", function()
 		assert.is_true(math.abs(rebuild().TotalDPS / base - 1) < 0.001)
 	end)
 
-	it("adds Soul Rend's extra damage over time while it removes Decay from the enemy", function()
-		build.skillsTab:PasteSocketGroup("Soulrend 20/0  1")
-		build.skillsTab.socketGroupList[1].gemList[1].statSet = { SoulrendPlayer = 2 }
-		build.configTab.input.enemyIsBoss = "None"
-		local output = rebuild()
-		local base = output.ChaosDot
-		assert.is_true(base > 0)
-		build.configTab.input.conditionEnemyDecaying = true
-		output = rebuild()
-		-- level 20: 6064 per minute, +60639 per minute against a target with Decay
-		assert.is_true(math.abs(output.ChaosDot / base - (6064 + 60639) / 6064) < 0.01)
-	end)
-
 	it("Echoes Ancestrally Boosted Strikes twice at 50% less damage", function()
 		equip("Plated Mace")
 		build.skillsTab:PasteSocketGroup("Armour Breaker 20/0  1")

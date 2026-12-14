@@ -32,7 +32,8 @@ Take Physical Damage equal to 8% of your maximum Life when you use an Attack
 ]],[[
 Elysium
 Sickle Sword
-Implicits: 2
+Implicits: 3
+Grants Skill: Parry
 Grants Skill: Level (1-20) Siege of Sands
 25% increased Melee Strike Range with this weapon
 Adds (26-32) to (40-48) Physical Damage
@@ -57,6 +58,8 @@ Life Leech recovers based on your Cold damage as well as Physical damage
 ]],[[
 Redbeak
 Shortsword
+Implicits: 1
+Grants Skill: Parry
 Adds (4-6) to (7-10) Physical Damage
 10% increased Attack Speed
 Gain 3 Life per enemy killed
@@ -64,6 +67,8 @@ Gain 3 Life per enemy killed
 ]],[[
 Bluetongue
 Shortsword
+Implicits: 1
+Grants Skill: Parry
 Adds (4-6) to (7-10) Physical Damage
 10% increased Attack Speed
 Lose 3 Mana per enemy killed
@@ -71,7 +76,8 @@ Lose 3 Mana per enemy killed
 ]],[[
 Benevolence
 Commander Sword
-Implicits: 1
+Implicits: 2
+Grants Skill: Parry
 Rallies for (10-12)% of Weapon Damage
 +(10-15)% to Critical Hit Chance
 Adds (73-157) to (271-367) Chaos damage

@@ -20,24 +20,8 @@ return function(skills, mod, flag, skill)
 #mods
 #skillEnd
 
-#skill SupportAncestralCallPlayerThree
-#set SupportAncestralCallPlayerThree
-statMap = {
-	["strikes_are_ancestrally_boosted"] = {
-		flag("Condition:AncestrallyBoosted"),
-		flag("MaxBoostedUptimeRatio"),
-	},
-},
-#mods
-#skillEnd
-
 #skill SupportAmanamusTithePlayer
 #set SupportAmanamusTithePlayer
-#mods
-#skillEnd
-
-#skill SupportAncestralAdvantagePlayer
-#set SupportAncestralAdvantagePlayer
 #mods
 #skillEnd
 
@@ -61,8 +45,8 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportAncestralInfernoPlayer
-#set SupportAncestralInfernoPlayer
+#skill SupportArmourBreakPlayer
+#set SupportArmourBreakPlayer
 #mods
 #skillEnd
 
@@ -73,11 +57,6 @@ statMap = {
 
 #skill SupportArmourBreakPlayerThree
 #set SupportArmourBreakPlayerThree
-#mods
-#skillEnd
-
-#skill SupportArmourBreakPlayer
-#set SupportArmourBreakPlayer
 #mods
 #skillEnd
 
@@ -108,17 +87,6 @@ statMap = {
 
 #skill TriggeredArmourExplosionPlayer
 #set TriggeredArmourExplosionPlayer
-#flags attack area
-#mods
-#skillEnd
-
-#skill SupportArmourImplosionPlayer
-#set SupportArmourImplosionPlayer
-#mods
-#skillEnd
-
-#skill TriggeredArmourImplosionPlayer
-#set TriggeredArmourImplosionPlayer
 #flags attack area
 #mods
 #skillEnd
@@ -325,11 +293,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportBloodRagePlayer
-#set SupportBloodRagePlayer
-#mods
-#skillEnd
-
 #skill SupportBrambleslamPlayer
 #set SupportBrambleslamPlayer
 #mods
@@ -337,7 +300,7 @@ statMap = {
 
 #skill TriggeredBrambleslamPlayer
 #set TriggeredBrambleslamPlayer
-#flags attack
+#flags attack area duration
 #mods
 #skillEnd
 
@@ -353,11 +316,6 @@ statMap = {
 
 #skill SupportEnduranceChargeOnArmourBreak
 #set SupportEnduranceChargeOnArmourBreak
-#mods
-#skillEnd
-
-#skill SupportBreakingPinPlayer
-#set SupportBreakingPinPlayer
 #mods
 #skillEnd
 
@@ -378,6 +336,16 @@ statMap = {
 
 #skill SupportBrutalityPlayerTwo
 #set SupportBrutalityPlayerTwo
+#mods
+#skillEnd
+
+#skill SupportBrutalityPlayerThree
+#set SupportBrutalityPlayerThree
+statMap = {
+	["support_brutality_physical_damage_+%_final"] = {
+		mod("PhysicalDamage", "MORE", nil),
+	},
+},
 #mods
 #skillEnd
 
@@ -422,16 +390,6 @@ statMap = {
 		mod("Damage", "MORE", nil, ModFlag.Melee, 0, { type = "Condition", var = "EnemyHigherLifePercent", neg = true }),
 	},
 },
-#mods
-#skillEnd
-
-#skill SupportCombustionPlayer
-#set SupportCombustionPlayer
-#mods
-#skillEnd
-
-#skill SupportRupturePlayer
-#set SupportRupturePlayer
 #mods
 #skillEnd
 
@@ -569,7 +527,7 @@ statMap = {
 
 #skill TriggeredDeadlyResolvePlayer
 #set TriggeredDeadlyResolvePlayer
-#flags nonWeaponAttack
+#flags nonWeaponAttack area
 statMap = {
 	["dangerous_resolve_attack_damage_+1%_final_per_X_armour"] = {
 		mod("Multiplier:DamagePerArmour", "BASE", nil),
@@ -602,11 +560,6 @@ statMap = {
 		mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Bleed),
 	},
 },
-#mods
-#skillEnd
-
-#skill SupportDefensiveStancePlayer
-#set SupportDefensiveStancePlayer
 #mods
 #skillEnd
 
@@ -767,16 +720,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportErodingSandsPlayer
-#set SupportErodingSandsPlayer
-#mods
-#skillEnd
-
-#skill SupportEscalatingTotemsPlayer
-#set SupportEscalatingTotemsPlayer
-#mods
-#skillEnd
-
 #skill SupportIgniteDurationPlayer
 #set SupportIgniteDurationPlayer
 statMap = {
@@ -789,6 +732,11 @@ statMap = {
 
 #skill SupportIgniteDurationPlayerTwo
 #set SupportIgniteDurationPlayerTwo
+#mods
+#skillEnd
+
+#skill SupportIgniteDurationPlayerThree
+#set SupportIgniteDurationPlayerThree
 #mods
 #skillEnd
 
@@ -845,12 +793,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill TriggeredFanTheFlamesSpellPlayer
-#set TriggeredFanTheFlamesSpellPlayer
-#flags spell area
-#mods
-#skillEnd
-
 #skill TriggeredFanTheFlamesPlayer
 #set TriggeredFanTheFlamesPlayer
 #flags nonWeaponAttack area
@@ -859,12 +801,6 @@ statMap = {
 
 #skill SupportFanTheFlamesPlayerTwo
 #set SupportFanTheFlamesPlayerTwo
-#mods
-#skillEnd
-
-#skill TriggeredFanTheFlamesSpellPlayerTwo
-#set TriggeredFanTheFlamesSpellPlayerTwo
-#flags spell area
 #mods
 #skillEnd
 
@@ -890,8 +826,8 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportFireInhibitionPlayer
-#set SupportFireInhibitionPlayer
+#skill SupportFirePenetrationPlayer
+#set SupportFirePenetrationPlayer
 #mods
 #skillEnd
 
@@ -935,8 +871,8 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportFontofAngerPlayer
-#set SupportFontofAngerPlayer
+#skill SupportFlamepiercePlayer
+#set SupportFlamepiercePlayer
 #mods
 #skillEnd
 
@@ -961,35 +897,8 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportGloryOnKillPlayer
-#set SupportGloryOnKillPlayer
-#mods
-#skillEnd
-
-#skill SupportGougePlayer
-#set SupportGougePlayer
-#mods
-#skillEnd
-
-#skill TriggeredSupportGougePlayer
-#set TriggeredSupportGougePlayer
-#flags attack projectile area
-#mods
-#skillEnd
-
-#skill SupportSevirasWrathPlayer
-#set SupportSevirasWrathPlayer
-#mods
-#skillEnd
-
-#skill TriggeredSevirasWrathBeamPlayer
-#set TriggeredSevirasWrathBeamPlayer
-#flags attack area
-#mods
-#skillEnd
-
-#skill SupportGreatwoodPlayerTwo
-#set SupportGreatwoodPlayerTwo
+#skill SupportFreshClipPlayerTwo
+#set SupportFreshClipPlayerTwo
 #mods
 #skillEnd
 
@@ -1138,17 +1047,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportInfernalEmpowermentPlayer
-#set SupportInfernalEmpowermentPlayer
-#mods
-#skillEnd
-
-#skill TriggeredInfernalEmpowermentExplosionPlayer
-#set TriggeredInfernalEmpowermentExplosionPlayer
-#flags attack area
-#mods
-#skillEnd
-
 #skill SupportInfernalLegionPlayer
 #set SupportInfernalLegionPlayer
 statMap = {
@@ -1198,23 +1096,13 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportIgniteDurationPlayerThree
-#set SupportIgniteDurationPlayerThree
-#mods
-#skillEnd
-
-#skill SupportDeathsFuryPlayer
-#set SupportDeathsFuryPlayer
-#mods
-#skillEnd
-
-#skill SupportFlamepiercePlayer
-#set SupportFlamepiercePlayer
-#mods
-#skillEnd
-
 #skill SupportJaggedGroundPlayer
 #set SupportJaggedGroundPlayer
+#mods
+#skillEnd
+
+#skill SupportJaggedGroundPlayerTwo
+#set SupportJaggedGroundPlayerTwo
 #mods
 #skillEnd
 
@@ -1316,11 +1204,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportMeginordsPridePlayer
-#set SupportMeginordsPridePlayer
-#mods
-#skillEnd
-
 #skill SupportMinionMeleeSplashPlayer
 #set SupportMinionMeleeSplashPlayer
 #mods
@@ -1331,28 +1214,8 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportNgamahusFirePlayer
-#set SupportNgamahusFirePlayer
-#mods
-#skillEnd
-
-#skill SupportOpenWoundPlayerTwo
-#set SupportOpenWoundPlayerTwo
-#mods
-#skillEnd
-
-#skill SupportOpenWoundPlayer
-#set SupportOpenWoundPlayer
-#mods
-#skillEnd
-
 #skill SupportOpeningMovePlayer
 #set SupportOpeningMovePlayer
-#mods
-#skillEnd
-
-#skill SupportOverpoweringFuryPlayer
-#set SupportOverpoweringFuryPlayer
 #mods
 #skillEnd
 
@@ -1386,16 +1249,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportPlannedFusePlayer
-#set SupportPlannedFusePlayer
-#mods
-#skillEnd
-
-#skill SupportEmpoweredDamagePlayer
-#set SupportEmpoweredDamagePlayer
-#mods
-#skillEnd
-
 #skill ProlongedDurationSupportPlayer
 #set ProlongedDurationSupportPlayer
 statMap = {
@@ -1421,16 +1274,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportBrutalityPlayerThree
-#set SupportBrutalityPlayerThree
-statMap = {
-	["support_brutality_physical_damage_+%_final"] = {
-		mod("PhysicalDamage", "MORE", nil),
-	},
-},
-#mods
-#skillEnd
-
 #skill SupportQuillburstPlayer
 #set SupportQuillburstPlayer
 statMap = {
@@ -1443,7 +1286,7 @@ statMap = {
 
 #skill TriggeredQuillburstPlayer
 #set TriggeredQuillburstPlayer
-#flags thorns
+#flags thorns area
 statMap = {
 	["display_skill_deals_thorns_damage"] = {
 		-- display only
@@ -1502,11 +1345,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportFreshClipPlayerTwo
-#set SupportFreshClipPlayerTwo
-#mods
-#skillEnd
-
 #skill SupportRefractionPlayer
 #set SupportRefractionPlayer
 statMap = {
@@ -1537,6 +1375,18 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportRefractionPlayerThree
+#set SupportRefractionPlayerThree
+statMap = {
+	["support_tempered_valour_banner_applies_%_elemental_exposure_per_1000_armour"] = {
+		mod("FireExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
+		mod("ColdExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
+		mod("LightningExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
+	},
+},
+#mods
+#skillEnd
+
 #skill SupportReinforcedTotemsPlayer
 #set SupportReinforcedTotemsPlayer
 #mods
@@ -1552,24 +1402,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportStunPlayerThree
-#set SupportStunPlayerThree
-statMap = {
-	["support_overpower_hit_damage_stun_multiplier_+%_final"] = {
-		mod("EnemyHeavyStunBuildup", "MORE", nil),
-	},
-	["support_overpower_damage_+%_final"] = {
-		mod("Damage", "MORE", nil),
-	},
-},
-#mods
-#skillEnd
-
-#skill SupportInterludePlayerThree
-#set SupportInterludePlayerThree
-#mods
-#skillEnd
-
 #skill SupportInterludePlayer
 #set SupportInterludePlayer
 #mods
@@ -1577,6 +1409,11 @@ statMap = {
 
 #skill SupportInterludePlayerTwo
 #set SupportInterludePlayerTwo
+#mods
+#skillEnd
+
+#skill SupportInterludePlayerThree
+#set SupportInterludePlayerThree
 #mods
 #skillEnd
 
@@ -1608,6 +1445,11 @@ statMap = {
 		mod("LifeRegen", "INC", nil, 0, 0, { type = "Multiplier", var = "RipBloodRemnantBuff", limit = 10 }, { type = "GlobalEffect", effectType = "Buff", effectName = "Rip", unscalable = true }),
 	},
 },
+#mods
+#skillEnd
+
+#skill SupportRupturePlayer
+#set SupportRupturePlayer
 #mods
 #skillEnd
 
@@ -1655,45 +1497,8 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportDeadlyIgnitesPlayerThree
-#set SupportDeadlyIgnitesPlayerThree
-#mods
-#skillEnd
-
-#skill SupportSeeRedPlayer
-#set SupportSeeRedPlayer
-#mods
-#skillEnd
-
-#skill SupportUpheavalPlayerTwo
-#set SupportUpheavalPlayerTwo
-statMap = {
-	["support_additional_fissures_damage_+%_final"] = {
-		mod("Damage", "MORE", nil, ModFlag.Hit),
-	},
-	["support_additional_fissures_skill_speed_+%_final"] = {
-		mod("Speed", "MORE", nil),
-	},
-},
-#mods
-#skillEnd
-
 #skill SupportSelflessRemnantsPlayer
 #set SupportSelflessRemnantsPlayer
-#mods
-#skillEnd
-
-#skill SupportBloodNovaPlayer
-#set SupportGemBloodNovaPlayer
-#mods
-#skillEnd
-
-#skill TriggeredBloodNovaPlayer
-#set TriggeredBloodNovaPlayer
-#flags attack area duration
-#mods
-#set TriggeredBloodNovaGroundPlayer
-#flags attack area duration
 #mods
 #skillEnd
 
@@ -1794,7 +1599,7 @@ statMap = {
 
 #skill StompingGroundShockwavePlayer
 #set StompingGroundShockwavePlayer
-#flags attack area melee
+#flags attack area
 statMap = {
 	["attack_minimum_added_physical_damage_as_%_of_strength"] = {
 		skill("PhysicalMin", nil, { type = "PercentStat", stat = "Str", percent = 1 }),
@@ -1827,18 +1632,14 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SupportStunforgedPlayer
-#set SupportStunforgedPlayer
-#mods
-#skillEnd
-
-#skill SupportRefractionPlayerThree
-#set SupportRefractionPlayerThree
+#skill SupportStunPlayerThree
+#set SupportStunPlayerThree
 statMap = {
-	["support_tempered_valour_banner_applies_%_elemental_exposure_per_1000_armour"] = {
-		mod("FireExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
-		mod("ColdExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
-		mod("LightningExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
+	["support_overpower_hit_damage_stun_multiplier_+%_final"] = {
+		mod("EnemyHeavyStunBuildup", "MORE", nil),
+	},
+	["support_overpower_damage_+%_final"] = {
+		mod("Damage", "MORE", nil),
 	},
 },
 #mods
@@ -1867,11 +1668,6 @@ statMap = {
 
 #skill SupportTearPlayer
 #set SupportTearPlayer
-#mods
-#skillEnd
-
-#skill SupportJaggedGroundPlayerTwo
-#set SupportJaggedGroundPlayerTwo
 #mods
 #skillEnd
 
@@ -1956,23 +1752,21 @@ legacy = true
 #mods
 #skillEnd
 
-#skill SupportJaggedGroundThreePlayer
-#set SupportJaggedGroundThreePlayer
-#mods
-#skillEnd
-
-#skill SupportUnsteadyTempoPlayer
-#set SupportUnsteadyTempoPlayer
-#mods
-#skillEnd
-
-#skill SupportUnyieldingPlayer
-#set SupportUnyieldingPlayer
-#mods
-#skillEnd
-
 #skill SupportUpheavalPlayer
 #set SupportUpheavalPlayer
+statMap = {
+	["support_additional_fissures_damage_+%_final"] = {
+		mod("Damage", "MORE", nil, ModFlag.Hit),
+	},
+	["support_additional_fissures_skill_speed_+%_final"] = {
+		mod("Speed", "MORE", nil),
+	},
+},
+#mods
+#skillEnd
+
+#skill SupportUpheavalPlayerTwo
+#set SupportUpheavalPlayerTwo
 statMap = {
 	["support_additional_fissures_damage_+%_final"] = {
 		mod("Damage", "MORE", nil, ModFlag.Hit),
@@ -2072,6 +1866,217 @@ statMap = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "SkillType", skillTypeList = { SkillType.Warcry, SkillType.Area } })
 	},
 },
+#mods
+#skillEnd
+
+#skill SupportAncestralCallPlayerThree
+#set SupportAncestralCallPlayerThree
+statMap = {
+	["strikes_are_ancestrally_boosted"] = {
+		flag("Condition:AncestrallyBoosted"),
+		flag("MaxBoostedUptimeRatio"),
+	},
+},
+#mods
+#skillEnd
+
+#skill SupportAncestralAdvantagePlayer
+#set SupportAncestralAdvantagePlayer
+#mods
+#skillEnd
+
+#skill SupportAncestralInfernoPlayer
+#set SupportAncestralInfernoPlayer
+#mods
+#skillEnd
+
+#skill SupportArmourImplosionPlayer
+#set SupportArmourImplosionPlayer
+#mods
+#skillEnd
+
+#skill TriggeredArmourImplosionPlayer
+#set TriggeredArmourImplosionPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill SupportBloodRagePlayer
+#set SupportBloodRagePlayer
+#mods
+#skillEnd
+
+#skill SupportBreakingPinPlayer
+#set SupportBreakingPinPlayer
+#mods
+#skillEnd
+
+#skill SupportCombustionPlayer
+#set SupportCombustionPlayer
+#mods
+#skillEnd
+
+#skill SupportDefensiveStancePlayer
+#set SupportDefensiveStancePlayer
+#mods
+#skillEnd
+
+#skill SupportErodingSandsPlayer
+#set SupportErodingSandsPlayer
+#mods
+#skillEnd
+
+#skill SupportEscalatingTotemsPlayer
+#set SupportEscalatingTotemsPlayer
+#mods
+#skillEnd
+
+#skill TriggeredFanTheFlamesSpellPlayer
+#set TriggeredFanTheFlamesSpellPlayer
+#flags spell area
+#mods
+#skillEnd
+
+#skill TriggeredFanTheFlamesSpellPlayerTwo
+#set TriggeredFanTheFlamesSpellPlayerTwo
+#flags spell area
+#mods
+#skillEnd
+
+#skill SupportFireInhibitionPlayer
+#set SupportFireInhibitionPlayer
+#mods
+#skillEnd
+
+#skill SupportFontofAngerPlayer
+#set SupportFontofAngerPlayer
+#mods
+#skillEnd
+
+#skill SupportGloryOnKillPlayer
+#set SupportGloryOnKillPlayer
+#mods
+#skillEnd
+
+#skill SupportGougePlayer
+#set SupportGougePlayer
+#mods
+#skillEnd
+
+#skill TriggeredSupportGougePlayer
+#set TriggeredSupportGougePlayer
+#flags attack projectile area
+#mods
+#skillEnd
+
+#skill SupportSevirasWrathPlayer
+#set SupportSevirasWrathPlayer
+#mods
+#skillEnd
+
+#skill TriggeredSevirasWrathBeamPlayer
+#set TriggeredSevirasWrathBeamPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill SupportGreatwoodPlayerTwo
+#set SupportGreatwoodPlayerTwo
+#mods
+#skillEnd
+
+#skill SupportInfernalEmpowermentPlayer
+#set SupportInfernalEmpowermentPlayer
+#mods
+#skillEnd
+
+#skill TriggeredInfernalEmpowermentExplosionPlayer
+#set TriggeredInfernalEmpowermentExplosionPlayer
+#flags attack area
+#mods
+#skillEnd
+
+#skill SupportDeathsFuryPlayer
+#set SupportDeathsFuryPlayer
+#mods
+#skillEnd
+
+#skill SupportMeginordsPridePlayer
+#set SupportMeginordsPridePlayer
+#mods
+#skillEnd
+
+#skill SupportNgamahusFirePlayer
+#set SupportNgamahusFirePlayer
+#mods
+#skillEnd
+
+#skill SupportOpenWoundPlayerTwo
+#set SupportOpenWoundPlayerTwo
+#mods
+#skillEnd
+
+#skill SupportOpenWoundPlayer
+#set SupportOpenWoundPlayer
+#mods
+#skillEnd
+
+#skill SupportOverpoweringFuryPlayer
+#set SupportOverpoweringFuryPlayer
+#mods
+#skillEnd
+
+#skill SupportPlannedFusePlayer
+#set SupportPlannedFusePlayer
+#mods
+#skillEnd
+
+#skill SupportEmpoweredDamagePlayer
+#set SupportEmpoweredDamagePlayer
+#mods
+#skillEnd
+
+#skill SupportDeadlyIgnitesPlayerThree
+#set SupportDeadlyIgnitesPlayerThree
+#mods
+#skillEnd
+
+#skill SupportSeeRedPlayer
+#set SupportSeeRedPlayer
+#mods
+#skillEnd
+
+#skill SupportBloodNovaPlayer
+#set SupportGemBloodNovaPlayer
+#mods
+#skillEnd
+
+#skill TriggeredBloodNovaPlayer
+#set TriggeredBloodNovaPlayer
+#flags attack area duration
+#mods
+#set TriggeredBloodNovaGroundPlayer
+#flags attack area duration
+#mods
+#skillEnd
+
+#skill SupportStunforgedPlayer
+#set SupportStunforgedPlayer
+#mods
+#skillEnd
+
+#skill SupportJaggedGroundThreePlayer
+#set SupportJaggedGroundThreePlayer
+#mods
+#skillEnd
+
+#skill SupportUnsteadyTempoPlayer
+#set SupportUnsteadyTempoPlayer
+#mods
+#skillEnd
+
+#skill SupportUnyieldingPlayer
+#set SupportUnyieldingPlayer
 #mods
 #skillEnd
 end

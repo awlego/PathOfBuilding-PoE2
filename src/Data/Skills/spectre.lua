@@ -98,7 +98,6 @@ skills["AzmeriFabricationDespair"] = {
 			},
 			baseFlags = {
 				spell = true,
-				curse = true,
 				area = true,
 				duration = true,
 			},
@@ -137,12 +136,14 @@ skills["AzmeriFabricationEnfeeble"] = {
 			statDescriptionScope = "enfeeble",
 			statMap = {
 				["base_skill_buff_damage_+%_final_to_apply"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
+					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }, { type = "Condition", var = "Unique", neg = true }),
+				},
+				["base_skill_buff_damage_+%_final_vs_unique_to_apply"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }, { type = "Condition", var = "Unique" }),
 				},
 			},
 			baseFlags = {
 				spell = true,
-				curse = true,
 				area = true,
 				duration = true,
 			},
@@ -182,7 +183,6 @@ skills["AzmeriFabricationTemporalChains"] = {
 			statDescriptionScope = "temporal_chains",
 			baseFlags = {
 				spell = true,
-				curse = true,
 				area = true,
 				duration = true,
 			},
@@ -3539,8 +3539,10 @@ skills["MASKelpDregCrossbow"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
-				melee = true,
 				projectile = true,
+				melee = true,
+				triggerable = true,
+				hit = true,
 			},
 			constantStats = {
 				{ "arrow_projectile_variation", 1001 },
@@ -5990,8 +5992,9 @@ skills["MPWKelpDregPuncture"] = {
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				attack = true,
-				triggerable = true,
 				projectile = true,
+				triggerable = true,
+				hit = true,
 			},
 			constantStats = {
 				{ "chance_to_poison_on_hit_with_attacks_%", 100 },
@@ -6348,7 +6351,6 @@ skills["SerpentClanCurse"] = {
 			baseFlags = {
 				area = true,
 				duration = true,
-				curse = true,
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },

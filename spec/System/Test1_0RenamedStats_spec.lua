@@ -131,7 +131,7 @@ describe("1.0 stats the client renamed", function()
 	end)
 
 	it("counts only Undead Minion types for Muster", function()
-		build.skillsTab:PasteSocketGroup("Skeletal Warrior 20/0  1\nMuster 1/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:SummonSkeletalWarriorsPlayer Skeletal Warrior Minion 20/0  1\nMuster 1/0  1")
 		build.skillsTab:PasteSocketGroup("Skeletal Arsonist 20/0  1")
 		rebuild()
 		assert.are.equal(2, build.calcsTab.mainEnv.modDB.multipliers["PersistentUndeadMinionTypes"])

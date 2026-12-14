@@ -58,11 +58,11 @@ describe("1.0 official player changes", function()
 	it("scales Opening Blow modifiers only with the Opening Blow or Full Life config", function()
 		local _, env = slamWithMods("Opening Blows deal 50% more Damage")
 		local base = env.player.mainSkill.skillModList:More(env.player.mainSkill.skillCfg, "Damage")
-		build.configTab.input.conditionEnemyOpeningBlow = true
+		build.configTab.input.conditionOpeningBlow = true
 		_, env = rebuild()
 		local opening = env.player.mainSkill.skillModList:More(env.player.mainSkill.skillCfg, "Damage")
 		assert.are.near(base * 1.5, opening, 0.0001)
-		build.configTab.input.conditionEnemyOpeningBlow = false
+		build.configTab.input.conditionOpeningBlow = false
 		build.configTab.input.conditionEnemyFullLife = true
 		_, env = rebuild()
 		assert.are.near(opening, env.player.mainSkill.skillModList:More(env.player.mainSkill.skillCfg, "Damage"), 0.0001)

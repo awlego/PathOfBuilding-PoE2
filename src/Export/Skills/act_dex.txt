@@ -7,7 +7,7 @@ return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 #skill AlchemistsBoonPlayer
 #set AlchemistsBoonPlayer
-#flags area aura
+#flags aura
 statMap = {
 	["skill_alchemists_boon_generate_x_charges_for_any_flask_per_minute"] = {
 		mod("FlaskChargesGenerated", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectName = "Alchemists Boon" }),
@@ -85,15 +85,6 @@ statMap = {
 #mods
 #skillEnd
 
-#skill BonespearFieldPlayer
-#set BonespearFieldPlayer
-#flags attack area melee duration
-#mods
-#set BonespearFieldHazardPlayer
-#flags attack area melee duration
-#mods
-#skillEnd
-
 #skill CombatFrenzyPlayer
 #set CombatFrenzyPlayer
 #flags buff
@@ -109,7 +100,7 @@ statMap = {
 #minionList
 #skill SummonBeastPlayer
 #set SummonBeastPlayer
-#flags spell minion summonBeast duration
+#flags minion summonBeast
 #mods
 #skillEnd
 
@@ -305,7 +296,7 @@ statMap = {
 
 #skill IceTippedArrowsPlayer
 #set IceTippedArrowsPlayer
-#flags duration
+#flags duration spell
 #mods
 #skillEnd
 
@@ -320,7 +311,7 @@ statMap = {
 #flags attack projectile
 #mods
 #set LightningArrowArcPlayer
-#flags attack projectile
+#flags attack projectile chaining
 #mods
 #skillEnd
 
@@ -353,6 +344,38 @@ statMap = {
 #mods
 #set MagneticSalvoEmpoweredPlayer
 #flags attack projectile
+#mods
+#skillEnd
+
+#skill MetaMirageArcherPlayer
+#set MetaMirageArcherPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SupportMirageArcherPlayer
+#set SupportMirageArcherPlayer
+statMap = {
+	["support_lingering_mirage_damage_+%_final"] = {
+		mod("Damage", "MORE", nil),
+	},
+},
+#mods
+#skillEnd
+
+#skill MirageArcherSpawnPlayer
+#set MirageArcherSpawnPlayer
+#flags
+#mods
+#skillEnd
+
+#from item
+#skill PhantasmalArrowPlayer
+#set PhantasmalArrowPlayer
+#flags attack projectile duration
+#mods
+#set PhantasmalArrowExplosionPlayer
+#flags attack projectile area duration
 #mods
 #skillEnd
 
@@ -399,28 +422,6 @@ statMap = {
 #mods
 #set PrimalStrikesFinalPlayer
 #flags attack melee area
-#mods
-#skillEnd
-
-#skill MetaMirageArcherPlayer
-#set MetaMirageArcherPlayer
-#flags
-#mods
-#skillEnd
-
-#skill SupportMirageArcherPlayer
-#set SupportMirageArcherPlayer
-statMap = {
-	["support_lingering_mirage_damage_+%_final"] = {
-		mod("Damage", "MORE", nil),
-	},
-},
-#mods
-#skillEnd
-
-#skill MirageArcherSpawnPlayer
-#set MirageArcherSpawnPlayer
-#flags
 #mods
 #skillEnd
 
@@ -476,15 +477,10 @@ statMap = {
 #mods
 #skillEnd
 
-#skill SerpentBearerPlayer
-#set SerpentBearerPlayer
-#flags
-#mods
-#skillEnd
-
-#skill SerpentBearerNovaPlayer
-#set SerpentBearerNovaPlayer
-#flags area
+#from item
+#skill ShatteringSpitePlayer
+#set ShatteringSpitePlayer
+#flags attack area
 #mods
 #skillEnd
 
@@ -688,6 +684,10 @@ statMap = {
 	["twister_damage_+%_final_per_whirling_slash_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WhirlwindStages" }),
 	},
+	["twister_hit_interval_ms"] = {
+		skill("hitTimeOverride", nil),
+		div = 1000,
+	},
 },
 #mods
 #skillEnd
@@ -708,7 +708,7 @@ statMap = {
 
 #skill VoltaicMarkPlayer
 #set VoltaicMarkPlayer
-#flags spell
+#flags duration
 statMap = {
 	["thaumaturgist_mark_hit_damage_electrocute_multiplier_+%"] = {
 		mod("ElectrocuteBuildup", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
@@ -781,7 +781,7 @@ statMap = {
 
 #skill TriggeredWindDancerPlayer
 #set TriggeredWindDancerPlayer
-#flags attack area melee
+#flags attack area
 statMap = {
 	["wind_dancer_damage_+%_final_per_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WindDancerStacks", limitVar = "WindDancerStacksLimit" }),
@@ -805,20 +805,33 @@ statMap = {
 #mods
 #skillEnd
 
-#from item
-#skill PhantasmalArrowPlayer
-#set PhantasmalArrowPlayer
-#flags attack projectile duration
+#skill BonespearFieldPlayer
+#set BonespearFieldPlayer
+#flags attack area melee duration
 #mods
-#set PhantasmalArrowExplosionPlayer
-#flags attack projectile area duration
+#set BonespearFieldHazardPlayer
+#flags attack area melee duration
 #mods
 #skillEnd
 
-#from item
-#skill ShatteringSpitePlayer
-#set ShatteringSpitePlayer
-#flags attack area
+#skill SerpentBearerPlayer
+#set SerpentBearerPlayer
+#flags
+#mods
+#skillEnd
+
+#skill SerpentBearerNovaPlayer
+#set SerpentBearerNovaPlayer
+#flags area
+#mods
+#skillEnd
+
+#skill BlazingVortexPlayer
+#set BlazingVortexPlayer
+#flags
+#mods
+#set BlazingVortexNovaPlayer
+#flags
 #mods
 #skillEnd
 end

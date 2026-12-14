@@ -5,6 +5,8 @@ loadStatFile("stat_descriptions.csd")
 
 local s_format = string.format
 
+local displaySkills = { }
+
 local directiveTable = { }
 local bases = { All = { } }
 local bestPlainBase = { }
@@ -175,14 +177,27 @@ directiveTable.base = function(state, args, out)
 		local _, bOrder = describeMod(b)
 		return (aOrder[1] or 0) < (bOrder[1] or 0)
 	end)
+	local characterSkillMods = dat("characterskilldisplaymods")
 	for _, mod in ipairs(implicitMods) do
 		local modDesc = describeMod(mod)
 		for _, line in ipairs(modDesc) do
+			-- Keep tags on their stat when a skill line precedes it.
+			while #implicitModTypes < #implicitLines do
+				table.insert(implicitModTypes, "")
+			end
 			table.insert(implicitLines, (mod.IsUnscalable and "{unscalable}" or "")..line)
 			table.insert(implicitModTypes, modDesc.modTags)
 		end
-		if mod.Id == "SpearImplicitDisplaySpearThrow1" then
-			table.insert(implicitLines, "Grants Skill: Spear Throw")
+		local skillImplicit = characterSkillMods:GetRow("Mod", mod)
+		if skillImplicit then
+			-- Different weapon types can display the same skill name with different gems.
+			local gem = skillImplicit.SkillGem.BaseItemType
+			local line = "Grants Skill: " .. gem.Name
+			table.insert(implicitLines, line)
+			displaySkills[state.type] = displaySkills[state.type] or { }
+			local previous = displaySkills[state.type][line]
+			assert(not previous or previous.gameId == gem.Id, "Ambiguous display skill for " .. state.type .. ": " .. line)
+			displaySkills[state.type][line] = { gameId = gem.Id, offHandOnly = skillImplicit.OffHandOnly }
 		end
 	end
 	local inherentSkillType = dat("ItemInherentSkills"):GetRow("BaseItemType", baseItemType)
@@ -202,13 +217,6 @@ directiveTable.base = function(state, args, out)
 				implicitLine = "{variant:" .. index .. "}" .. implicitLine
 			end
 			table.insert(implicitLines, implicitLine)
-		end
-	end
-	if not inherentSkillType then
-		-- 1.0 no longer lists the skill a shield grants in ItemInherentSkills
-		local classSkill = baseItemType.ItemClass.Id == "Buckler" and "Parry" or state.type == "Shield" and "Raise Shield"
-		if classSkill then
-			table.insert(implicitLines, "Grants Skill: " .. classSkill)
 		end
 	end
 	if #variantList > 0 then
@@ -536,6 +544,7 @@ local itemTypes = {
 	"axe",
 	"bow",
 	"claw",
+	"coin",
 	"crossbow",
 	"dagger",
 	"fishing",
@@ -572,6 +581,8 @@ for _, name in pairs(itemTypes) do
 	processTemplateFile(name, "Bases/", "../Data/Bases/", directiveTable)
 end
 
+local utils = LoadModule("../Modules/Utils")
+utils.saveTableToFile("../Data/CharacterSkillDisplayMods.lua", displaySkills, "Equipment skills keyed by item type and implicit text.")
 print("Item bases exported.")
 
 processTemplateFile("Rares", "Bases/", "../Data/", directiveTable)

@@ -302,7 +302,7 @@ Hardwood Targe
 Variant: Pre 0.1.1
 Variant: Current
 Implicits: 1
-Grants Skill: Raise Shield
+Grants Skill: Parry
 {variant:1}(40-60)% increased Block chance
 (60-100)% increased Armour and Evasion
 {variant:2}+(40-60) to maximum Life
@@ -315,7 +315,7 @@ Eyes of the Runefather
 Venerable Defender
 League: Runes of Aldur
 Implicits: 1
-Grants Skill: Raise Shield
+Grants Skill: Parry
 (300-400)% increased Armour and Evasion
 +(40-50)% to Cold Resistance
 Off-hand Hits inflict Runefather's Challenge
@@ -327,7 +327,7 @@ Crescent Targe
 Variant: Pre 0.1.1
 Variant: Current
 Implicits: 1
-Grants Skill: Raise Shield
+Grants Skill: Parry
 {variant:1}+(10-20) to Strength
 {variant:2}+(20-30) to Strength
 {variant:1}+(10-20) to Dexterity
@@ -344,7 +344,7 @@ Source: No longer obtainable
 Variant: Pre 0.3.0
 Variant: Current
 Implicits: 1
-Grants Skill: Raise Shield
+Grants Skill: Parry
 {variant:1}(30-50)% increased Block chance
 {variant:2}(20-25)% increased Block chance
 (60-80)% increased Armour and Evasion

@@ -27,6 +27,7 @@ local itemTypes = {
 	"axe",
 	"bow",
 	"claw",
+	"coin",
 	"crossbow",
 	"dagger",
 	"fishing",
@@ -51,7 +52,8 @@ local itemTypes = {
 	"belt",
 	"jewel",
 	"flask",
-	"incursionlimb"
+	"incursionlimb",
+	"traptool",
 }
 
 local function makeSkillMod(modName, modType, modVal, flags, keywordFlags, ...)
@@ -166,11 +168,11 @@ data.powerStatList = {
 	{ stat="ProjectileAvoidChance", label="Projectile avoid chance" },
 	{ stat="TotalEHP", label="Effective Hit Pool", requiresEHP=true },
 	{ stat="SecondMinimalMaximumHitTaken", label="Eff. Maximum Hit Taken", requiresEHP=true },
-	{ stat="PhysicalMaximumHitTaken", label="Physical Max Hit" },
-	{ stat="LightningMaximumHitTaken", label="Lightning Max Hit" },
-	{ stat="ColdMaximumHitTaken", label="Cold Max Hit" },
-	{ stat="FireMaximumHitTaken", label="Fire Max Hit" },
-	{ stat="ChaosMaximumHitTaken", label="Chaos Max Hit" },
+	{ stat="PhysicalMaximumHitTaken", label="Physical Max Hit", requiresEHP=true },
+	{ stat="LightningMaximumHitTaken", label="Lightning Max Hit", requiresEHP=true },
+	{ stat="ColdMaximumHitTaken", label="Cold Max Hit", requiresEHP=true },
+	{ stat="FireMaximumHitTaken", label="Fire Max Hit", requiresEHP=true },
+	{ stat="ChaosMaximumHitTaken", label="Chaos Max Hit", requiresEHP=true },
 	{ stat="PhysicalTakenHit", label="Taken Phys dmg", transform=function(value) return -value end, requiresEHP=true },
 	{ stat="LightningTakenHit", label="Taken Lightning dmg", transform=function(value) return -value end, requiresEHP=true },
 	{ stat="ColdTakenHit", label="Taken Cold dmg", transform=function(value) return -value end, requiresEHP=true },
@@ -459,6 +461,7 @@ data.keystones = {
 	"Resonance",
 	"Ritual Cadence",
 	"Scarred Faith",
+	"Trarthan Ingenuity",
 	"Trusted Kinship",
 	"Unwavering Stance",
 	"Vaal Pact",
@@ -672,6 +675,7 @@ data.weaponTypeInfo = {
 	["Dagger"] = { oneHand = true, melee = true, flag = "Dagger" },
 	["Spear"] = { oneHand = true, melee = true, flag = "Spear" },
 	["Flail"] = { oneHand = true, melee = true, flag = "Flail" },
+	["Trap"] = { oneHand = false, melee = false, flag = "Trap" },
 	["Staff"] = { oneHand = false, melee = true, flag = "Staff", label = "Quarterstaff" },
 	["Warstaff"] = { oneHand = false, melee = true, flag = "Warstaff" },
 	["Wand"] = { oneHand = true, melee = false, flag = "Wand" },
@@ -691,8 +695,8 @@ data.unarmedWeaponData = {
 	[0] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 6 }, -- Scion
 	[1] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Witch
 	[2] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Ranger
-	[3] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 6 }, -- Duelist (assumed, same as Mercenary; not in the tree JSON)
-	[4] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Shadow (assumed, same as Monk; not in the tree JSON)
+	[3] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 6 }, -- Duelist
+	[4] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Shadow
 	[6] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 8 }, -- Warrior
 	[7] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Sorceress
 	[8] = { type = "None", AttackRate = 1.65, CritChance = data.characterConstants["unarmed_base_critical_strike_chance"] / 100, PhysicalMin = 2, PhysicalMax = 5 }, -- Huntress
@@ -795,6 +799,7 @@ data.itemMods = {
 	Item = LoadModule("Data/ModItem"),
 	Flask = LoadModule("Data/ModFlask"),
 	Charm = LoadModule("Data/ModCharm"),
+	["Prospero's Coin"] = LoadModule("Data/ModAssassinCoin"),
 	IncursionLimb = LoadModule("Data/ModIncursionLimb"),
 	Jewel = LoadModule("Data/ModJewel"),
 	Corruption = LoadModule("Data/ModCorrupted"),
@@ -1029,6 +1034,12 @@ for _, type in pairs(skillTypes) do
 	LoadModule("Data/Skills/" .. type)(data.skills, makeSkillMod, makeFlagMod, makeSkillDataMod)
 end
 for skillId, grantedEffect in pairs(data.skills) do
+	-- Supports granting both an Attack and a Spell version of a skill, e.g. "Mana Flare (<<support_context_spell>>)"
+	local name, context = grantedEffect.name:match("^(.-)%s*%(<<support_context_(%a+)>>%)$")
+	if name then
+		grantedEffect.name = name
+		grantedEffect.supportContext = context
+	end
 	grantedEffect.name = sanitiseText(grantedEffect.name)
 	grantedEffect.id = skillId
 	grantedEffect.modSource = "Skill:"..skillId
@@ -1194,9 +1205,9 @@ for _, gemIds in pairs(gemsByName) do
 	end
 end
 for gemId, gem in pairs(data.gems) do
-    setupGem(gem, gemId)
-    local loc, _ = gemId:find('Vaal')
-	if loc and gem.secondaryGrantedEffectId then -- PoE1 Vaal gems; 1.0's "Vaal Standard" banner is not one
+  gem.name = sanitiseText(gem.name)
+  setupGem(gem, gemId)
+	if gem.vaalGem then
 		data.gemGrantedEffectIdForVaalGemId[gem.secondaryGrantedEffectId] = gemId
 		for otherGemId, otherGem in pairs(data.gems) do
 			if otherGem.grantedEffectId == gem.secondaryGrantedEffectId then
@@ -1212,12 +1223,27 @@ end
 
 -- Resolve exported default-attack gem IDs once. Keep missing entries as false so
 -- later entries are still processed when a skill is not implemented yet.
+local function gemByGameId(gameId)
+	local variants = data.gemsByGameId[gameId]
+	return variants and variants[next(variants)] or false
+end
+local weaponPairSkills = { }
 for _, offHandSkills in pairs(data.characterMeleeSkills) do
 	for _, gems in pairs(offHandSkills) do
 		for index, gameId in ipairs(gems) do
-			local variants = data.gemsByGameId[gameId]
-			gems[index] = variants and variants[next(variants)] or false
+			weaponPairSkills[gameId] = true
+			gems[index] = gemByGameId(gameId)
 		end
+	end
+end
+
+data.characterSkillDisplayMods = { }
+for itemType, skills in pairs(LoadModule("Data/CharacterSkillDisplayMods")) do
+	data.characterSkillDisplayMods[itemType] = { }
+	for line, display in pairs(skills) do
+		data.characterSkillDisplayMods[itemType][line:lower()] = display
+		display.gem = gemByGameId(display.gameId)
+		display.fromWeaponPair = weaponPairSkills[display.gameId]
 	end
 end
 
@@ -1287,6 +1313,10 @@ function data.getItemBase(name)
 	end
 	return list and list[1]
 end
+
+-- Map from old base names from before 1.0 to new base names
+---@type table<string, string>
+data.renamedBases = LoadModule("Data/RenamedBases_1_0")
 
 -- Returns a suffix that tells apart bases sharing a name: an implicit or level no other base has, or the base index
 function data.getItemBaseDistinction(base, others)
@@ -1368,6 +1398,10 @@ for type, list in pairs(data.itemBaseLists) do
 	end)
 end
 table.sort(data.itemBaseTypeList)
+-- Old names resolve to the renamed base, but stay out of the base lists
+for oldName, newName in pairs(data.renamedBases) do
+	data.itemBasesByName[oldName] = data.itemBasesByName[newName]
+end
 
 -- Rare templates
 data.rares = LoadModule("Data/Rares")

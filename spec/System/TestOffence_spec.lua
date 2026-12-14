@@ -43,7 +43,7 @@ describe("TestOffence", function()
 	end)
 
 	it("applies a global conversion on top of a skill conversion to the same type independently of table order", function()
-		build.skillsTab:PasteSocketGroup("Exsanguinate 20/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:ExsanguinatePlayer Exsanguinate 20/0  1")
 		build.configTab.input.customMods = [[
 		20% of Exsanguinate and Reap Physical Damage Converted to Fire Damage
 		75% of Damage Converted to Fire Damage
@@ -122,5 +122,27 @@ describe("TestOffence", function()
 		local totalMin = output.PhysicalMinBase + output.FireMinBase
 		near(0.5 * totalMin, output.ColdSummedMinBase)
 		near(0.2 * totalMin, output.ChaosSummedMinBase)
+	end)
+
+	it("keeps below-zero armour break within its hypothetical Full DPS calculation", function()
+		build.skillsTab:PasteSocketGroup("Bonestorm 20/0  1")
+		build.skillsTab.socketGroupList[1].includeInFullDPS = true
+		build.mainSocketGroup = 1
+		build.configTab.input.enemyArmour = 1000
+		build.configTab.input.conditionEnemyArmourBroken = true
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local calcFunc, calcBase = build.calcsTab:GetMiscCalculator()
+		local options = { fullDPSOnly = true }
+		local normalOverride = { }
+		local normalDPS = calcFunc(normalOverride, true, options).FullDPS
+		assert.is_true(normalDPS > 0)
+		assert.are.equal(calcBase.FullDPS, normalDPS)
+
+		local implodingImpacts = build.spec.nodes[36659]
+		local negativeDPS = calcFunc({ addNodes = { [implodingImpacts] = true } }, true, options).FullDPS
+		assert.is_true(negativeDPS > normalDPS)
+		assert.are.equal(normalDPS, calcFunc(normalOverride, true, options).FullDPS)
 	end)
 end)

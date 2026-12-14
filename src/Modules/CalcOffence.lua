@@ -1125,6 +1125,9 @@ function calcs.offence(env, actor, activeSkill)
 	if skillModList:Flag(nil, "CompanionDamageAppliesToPlayer") then
 		-- Companion Damage conversion from Inspiring Ally
 		local tempCfg = copyTable(skillCfg, true)
+		-- The shallow copy shares skillTypes with the skill itself; give the temporary cfg its own table,
+		-- otherwise the skill stays tagged as CreatesCompanion for every later pass that reuses it
+		tempCfg.skillTypes = copyTable(skillCfg.skillTypes, true)
 		tempCfg.skillTypes[SkillType.CreatesCompanion] = true -- Add companion skill tag to cfg so it doesn't fail
 		for _, value in ipairs(skillModList:Tabulate("LIST", tempCfg, "MinionModifier")) do
 			local mod = value.value and value.value.mod
@@ -1868,9 +1871,8 @@ function calcs.offence(env, actor, activeSkill)
 	end
 	if skillModList:Flag(skillCfg, "RevivingMinion") then
 		local MinionRevivalSpeedMod = calcLib.mod(skillModList, skillCfg, "MinionRevivalSpeed")
-		-- Companions have their own, longer Revive timer
-		local baseMinionRevivalTime = skillModList:Override(skillCfg, "BaseReviveTime")
-			or (activeSkill.skillTypes[SkillType.Companion] and data.misc.CompanionRevivalTimeBase) or data.misc.MinionRevivalTimeBase
+		local baseMinionRevivalTime = skillModList:Override(skillCfg, "BaseReviveTime") or (activeSkill.skillTypes[SkillType.CreatesCompanion] and data.misc.CompanionRevivalTimeBase or data.misc.MinionRevivalTimeBase)
+
 		output.MinionRevivalSpeed = baseMinionRevivalTime * (1 / MinionRevivalSpeedMod)
 		if breakdown then
 			breakdown.MinionRevivalSpeed = {
@@ -1916,6 +1918,7 @@ function calcs.offence(env, actor, activeSkill)
 	end
 	if activeSkill.skillTypes[SkillType.GeneratesRemnants] then
 		local remnantEffectMod = calcLib.mod(skillModList, skillCfg, "RemnantEffect")
+		output.RemnantsAffectAllies = skillModList:Flag(skillCfg, "RemnantsAffectAllies") or nil
 		output.RemnantEffectMod = remnantEffectMod
 		if breakdown then
 			breakdown.RemnantEffectMod = breakdown.mod(skillModList, skillCfg, "RemnantEffect")
@@ -1943,15 +1946,18 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		end
 		local baseChaosGainPerFlame = skillModList:Sum("BASE", skillCfg, "BreachFlameChaosGain")
-		local doubled = modDB:Flag(nil, "BreachFlameEffectDoubled") and 2 or 1
 		if baseChaosGainPerFlame > 0 then
-			output.ChaosGainPerFlame = m_floor(baseChaosGainPerFlame * remnantEffectMod * doubled)
+			local chaosGain, flameMultiplier = calcs.purpleFlameChaosGainPerFlame(skillModList, skillCfg, baseChaosGainPerFlame, remnantEffectMod, output.RemnantsAffectAllies)
+			output.ChaosGainPerFlame = chaosGain
 			if breakdown then
 				breakdown.ChaosGainPerFlame = {
 					s_format("%d%% ^8(base chaos gain per flame)", baseChaosGainPerFlame),
 					s_format("x %.2f ^8(remnant effect modifier)", remnantEffectMod),
-					s_format("= %d%% ^8(damage gained as chaos per flame)", output.ChaosGainPerFlame),
 				}
+				if flameMultiplier == 2 then
+					t_insert(breakdown.ChaosGainPerFlame, "x 2 ^8(doubled effect of Flames of Chayula on you)")
+				end
+				t_insert(breakdown.ChaosGainPerFlame, s_format("= %d%% ^8(damage gained as chaos per flame)", chaosGain))
 			end
 		end
 		local baseLifeLeech = skillModList:Sum("BASE", skillCfg, "BreachFlameLifeLeech")
@@ -2486,7 +2492,7 @@ function calcs.offence(env, actor, activeSkill)
 
 	-- Calculate costs (may be slightly off due to rounding differences)
 	local costs = {
-		order = { "Mana","Life","ES","Ward","Soul","Rage","ManaPercent","LifePercent","WardPercent","ManaPerMinute","LifePerMinute","WardPerMinute","ManaPercentPerMinute","LifePercentPerMinute","ESPerMinute","ESPercentPerMinute" },
+		order = { "Mana","Life","ES","Ward","Soul","Rage","ManaPercent","ESPercent","LifePercent","WardPercent","ManaPerMinute","ESPerMinute","LifePerMinute","WardPerMinute","ManaPercentPerMinute","ESPercentPerMinute","LifePercentPerMinute" },
 
 		["Mana"] = { type = "Mana", upfront = true, percent = false, text = "mana", baseCost = 0, baseCostRaw = 0, totalCost = 0, baseCostNoMult = 0, finalBaseCost = 0 },
 		["Life"] = { type = "Life", upfront = true, percent = false, text = "life", baseCost = 0, totalCost = 0, baseCostNoMult = 0, finalBaseCost = 0 },
@@ -2495,6 +2501,7 @@ function calcs.offence(env, actor, activeSkill)
 		["Soul"] = { type = "Soul", upfront = true, percent = false, unaffectedByGenericCostMults = true, text = "soul", baseCost = 0, totalCost = 0, baseCostNoMult = 0, finalBaseCost = 0 },
 		["Rage"] = { type = "Rage", upfront = true, percent = false, text = "rage", baseCost = 0, totalCost = 0, baseCostNoMult = 0, finalBaseCost = 0 },
 		["ManaPercent"] = { type = "Mana", upfront = true, percent = true, text = "mana", baseCost = 0, totalCost = 0, baseCostNoMult = 0, finalBaseCost = 0 },
+		["ESPercent"] = { type = "ES", upfront = true, percent = true, text = "ES", baseCost = 0, totalCost = 0, baseCostNoMult = 0, finalBaseCost = 0 },
 		["LifePercent"] = { type = "Life", upfront = true, percent = true, text = "life", baseCost = 0, totalCost = 0, baseCostNoMult = 0, finalBaseCost = 0 },
 		["WardPercent"] = { type = "Ward", upfront = true, percent = true, text = "runic ward", baseCost = 0, totalCost = 0, baseCostNoMult = 0, finalBaseCost = 0 },
 		["ManaPerMinute"] = { type = "Mana", upfront = false, percent = false, text = "mana/s", baseCost = 0, totalCost = 0, baseCostNoMult = 0, finalBaseCost = 0 },
@@ -2574,8 +2581,7 @@ function calcs.offence(env, actor, activeSkill)
 				end
 			elseif val.type == "ES" then
 				local manaType = resource:gsub("ES", "Mana")
-				if skillModList:Flag(skillCfg, "ManaCostsConvertedToEnergyShield") then
-					-- 1.0 Mysticism: Mana costs are Converted to Energy Shield costs
+				if skillModList:Flag(skillCfg, "SpellCostESInsteadOfMana") and activeSkill.skillTypes[SkillType.Spell] then -- Mysticism
 					val.baseCost = val.baseCost + costs[manaType].baseCost
 					val.baseCostNoMult = val.baseCostNoMult + costs[manaType].baseCostNoMult
 					val.finalBaseCost = val.finalBaseCost + costs[manaType].finalBaseCost
@@ -2585,7 +2591,7 @@ function calcs.offence(env, actor, activeSkill)
 						costs[manaType].totalCost = costs[manaType].totalCost - manaTotalCost
 					end
 					costs[manaType].baseCost = 0
-					costs[manaType].baseCostRaw = costs[manaType].baseCostRaw and 0
+					costs[manaType].baseCostRaw = 0
 					costs[manaType].finalBaseCost = 0
 					costs[manaType].baseCostNoMult = 0
 				elseif additionalESCost > 0 then
@@ -2776,6 +2782,7 @@ function calcs.offence(env, actor, activeSkill)
 	end
 
 	-- Cache global damage disabling flags
+	local canDealDamageOverTime = not skillModList:Flag(skillCfg, "DealNoDamageOverTime")
 	local canDeal = { }
 	for _, damageType in ipairs(dmgTypeList) do
 		canDeal[damageType] = not skillModList:Flag(skillCfg, "DealNo"..damageType, "DealNoDamage")
@@ -3263,13 +3270,15 @@ function calcs.offence(env, actor, activeSkill)
 				if skillData.attackSpeedMultiplier and source.AttackRate then
 					source.AttackRate = source.AttackRate * (1 + skillData.attackSpeedMultiplier / 100)
 				end
+				-- Some skills add a flat amount to the weapon's base attack time; the skill's attack speed multiplier applies to the total
+				local additionalAttackTime = (skillData.additionalAttackTime or 0) / (1 + (skillData.attackSpeedMultiplier or 0) / 100)
 				if skillData.castTimeOverridesAttackTime then
 					-- Skill is overriding weapon attack speed
 					baseTime = activeSkill.activeEffect.grantedEffect.castTime / (1 + (source.AttackSpeedInc or 0) / 100)
 				elseif calcLib.mod(skillModList, skillCfg, "SkillAttackTime") > 0 then
-					baseTime = (1 / ( source.AttackRate or 1 ) + skillModList:Sum("BASE", cfg, "Speed")) * calcLib.mod(skillModList, skillCfg, "SkillAttackTime")
+					baseTime = (1 / ( source.AttackRate or 1 ) + additionalAttackTime + skillModList:Sum("BASE", cfg, "Speed")) * calcLib.mod(skillModList, skillCfg, "SkillAttackTime")
 				else
-					baseTime = 1 / ( source.AttackRate or 1 ) + skillModList:Sum("BASE", cfg, "Speed")
+					baseTime = 1 / ( source.AttackRate or 1 ) + additionalAttackTime + skillModList:Sum("BASE", cfg, "Speed")
 				end
 			else
 				baseTime = (skillData.castTimeOverride or activeSkill.activeEffect.grantedEffect.castTime or 1) + skillModList:Sum("BASE", cfg, "Speed")
@@ -4342,14 +4351,14 @@ function calcs.offence(env, actor, activeSkill)
 					local critChance = output.CritChance / 100
 					local nonCritChance = 1 - critChance
 
-					-- "Hits have 50% less Critical Damage Bonus for each time Critical Hit chance was re-rolled": the chance is
-					-- re-rolled until it succeeds, and from the roll that would leave no bonus on the Hit has none
-					local lessPerFail = data.misc.InevitableCritBonusLessPerReroll / 100
+					-- Each re-roll stacks the less Critical Damage Bonus additively, until no bonus is left
 					local critBonusMultiplier = 0
-					local fails = 0
-					while 1 - fails * lessPerFail > 1e-9 do
-						critBonusMultiplier = critBonusMultiplier + (1 - fails * lessPerFail) * m_pow(nonCritChance, fails) * critChance
-						fails = fails + 1
+					for rerolls = 0, 99 do
+						local bonus = 1 + data.inevitableCritDamageBonusPerReroll / 100 * rerolls
+						if bonus <= 0 then
+							break
+						end
+						critBonusMultiplier = critBonusMultiplier + bonus * m_pow(nonCritChance, rerolls) * critChance
 					end
 					if skillModList:Flag(cfg, "BifurcateCrit") then
 						-- The terminating stage can crit twice, so scale its one-or-more-crit bonus
@@ -4744,8 +4753,11 @@ function calcs.offence(env, actor, activeSkill)
 						if damageType == "Physical" then
 							local enemyArmourMin = 0
 							if modDB:GetCondition("CanArmourBreakBelowZero", cfg, nil) then -- check for possibility to break Armour below zero
-								enemyArmourMin = -enemyDB:Sum("BASE", { source = "Config"}, "Armour") or 0 -- adjust minimum armour value
-								enemyDB:ReplaceMod("Armour", "OVERRIDE", -enemyDB:Sum("BASE", { source = "Config" }, "Armour"), "ArmourBreak", { type = "Condition", var = "ArmourBrokenBelowZeroMax" }, { type = "GlobalEffect", effectType= "Debuff", effectName = "ArmourBreak" }) -- if Config is set to Max, add mod with max value (use replace to avoid doubling)
+								enemyArmourMin = -enemyDB:Sum("BASE", { source = "Config" }, "Armour")
+								-- Keep the temporary override on this evaluation's enemy DB.
+								if enemyDB:GetCondition("ArmourBrokenBelowZeroMax") and not enemyDB:Override(nil, "Armour") then
+									enemyDB:NewMod("Armour", "OVERRIDE", enemyArmourMin, "ArmourBreak", { type = "Condition", var = "ArmourBrokenBelowZeroMax" }, { type = "GlobalEffect", effectType= "Debuff", effectName = "ArmourBreak" })
+								end
 							end
 							local enemyArmour = enemyDB:Override(nil, "Armour") or m_max(calcLib.val(enemyDB, "Armour"), enemyArmourMin)
 							local chanceIgnoreEnemyArmour = m_min(skillModList:Sum("BASE", cfg, "ChanceToIgnoreEnemyArmour") / 100, 1)
@@ -5842,7 +5854,7 @@ function calcs.offence(env, actor, activeSkill)
 		---@param defaultDamageTypes table
 		local function calcDamagingAilmentOutputs(ailment, ailmentDamageType, defaultDamageTypes)
 
-			if not canDeal[ailmentDamageType] then
+			if not canDealDamageOverTime or not canDeal[ailmentDamageType] then
 				return
 			end
 
@@ -6762,7 +6774,13 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("ImpaleElectrifiedPerStackModifier", "AVERAGE")
 	end
 
-	if skillData.decay and canDeal.Chaos then
+	-- Decay debuff (1.0): totals are calculated for the whole build in calcs.perform
+	if output.DecayUptimeRatio then
+		skillFlags.decayInteraction = true
+		output.DecayInflicted = activeSkill.decayInflicted
+	end
+
+	if canDealDamageOverTime and skillData.decay and canDeal.Chaos then
 		-- Calculate DPS for Decay effect
 		skillFlags.decay = true
 		activeSkill.decayCfg = {
@@ -6808,7 +6826,7 @@ function calcs.offence(env, actor, activeSkill)
 	end
 
 	local baseDropsBurningGround = modDB:Sum("BASE", nil, "DropsBurningGround")
-	if baseDropsBurningGround > 0 then
+	if canDealDamageOverTime and baseDropsBurningGround > 0 then
 		if canDeal.Fire then
 			local dotCfg = {
 				flags = bor(ModFlag.Dot),
@@ -6870,7 +6888,9 @@ function calcs.offence(env, actor, activeSkill)
 	activeSkill.dotCfg = dotCfg
 	output.TotalDotInstance = 0
 
-	runSkillFunc("preDotFunc")
+	if canDealDamageOverTime then
+		runSkillFunc("preDotFunc")
+	end
 
 	---Section Handles Generic Damage over time [DOT]
 	for _, damageType in ipairs(dmgTypeList) do
@@ -6878,16 +6898,20 @@ function calcs.offence(env, actor, activeSkill)
 		dotTypeCfg.keywordFlags = bor(dotTypeCfg.keywordFlags, KeywordFlag[damageType.."Dot"])
 		activeSkill["dot"..damageType.."Cfg"] = dotTypeCfg
 		local baseVal
+		local decayBonus
 		if canDeal[damageType] then
 			baseVal = skillData[damageType.."Dot"] or 0
-			if damageType == "Chaos" and skillData.ChaosDotVsDecay then
-				-- extra damage per second while the skill is removing Decay from the target
-				baseVal = baseVal + skillData.ChaosDotVsDecay
+			if skillData[damageType.."DotIfDecay"] then
+				-- Extra damage while the target has Decay; this skill removes Decay, so it lasts only as long as the Decay does
+				skillFlags.removesDecay = true
+				decayBonus = skillData[damageType.."DotIfDecay"]
+				output.DecayBonusUptime = (output.DecayUptimeRatio or 0) / 100
+				baseVal = baseVal + decayBonus * output.DecayBonusUptime
 			end
 		else
 			baseVal = 0
 		end
-		if baseVal > 0 or (output[damageType.."Dot"] or 0) > 0 then
+		if canDealDamageOverTime and (baseVal > 0 or (output[damageType.."Dot"] or 0) > 0) then
 			skillFlags.dot = true
 			local effMult = 1
 			--Section handles Enemy Damage Taken based on Configs
@@ -6924,6 +6948,13 @@ function calcs.offence(env, actor, activeSkill)
 			end
 			if breakdown then
 				breakdown[damageType.."Dot"] = { }
+				if decayBonus then
+					t_insert(breakdown[damageType.."Dot"], "Base damage per second:")
+					t_insert(breakdown[damageType.."Dot"], s_format("%.1f ^8(base damage)", baseVal - decayBonus * output.DecayBonusUptime))
+					t_insert(breakdown[damageType.."Dot"], s_format("+ %.1f ^8(extra damage while target has Decay)", decayBonus))
+					t_insert(breakdown[damageType.."Dot"], s_format("x %.2f ^8(Decay uptime)", output.DecayBonusUptime))
+					t_insert(breakdown[damageType.."Dot"], s_format("= %.1f", baseVal))
+				end
 				breakdown.dot(breakdown[damageType.."Dot"], baseVal, inc, more, mult, nil, aura, effMult, total)
 			end
 		end

@@ -20,6 +20,21 @@ describe("TestAssassin", function()
 	end
 
 	local function assassinNode(spec, name)
+		-- 1.0 choice notables are one node with variant options; an option is found by its name or by the skill it grants
+		for _, node in pairs(spec.nodes) do
+			local treeNode = spec.tree.nodes[node.id]
+			if node.ascendancyName == "Assassin" and treeNode and treeNode.isMultipleChoiceVariant then
+				for _, option in ipairs(treeNode.options) do
+					local match = option.dn == name and option.dn ~= treeNode.dn
+					for _, line in ipairs(option.sd) do
+						match = match or line == "Grants Skill: " .. name
+					end
+					if match then
+						return node, option.effectId
+					end
+				end
+			end
+		end
 		for _, node in pairs(spec.nodes) do
 			if node.dn == name and node.ascendancyName == "Assassin" then
 				return node
@@ -28,9 +43,14 @@ describe("TestAssassin", function()
 	end
 
 	local function alloc(spec, name)
-		local node = assassinNode(spec, name)
+		local node, effectId = assassinNode(spec, name)
 		assert.is_not_nil(node, name)
-		spec:AllocNode(node)
+		if effectId then
+			assert.is_true(spec:SwitchVariantNode(node.id, effectId), name)
+		end
+		if not node.alloc then
+			spec:AllocNode(node)
+		end
 		build.buildFlag = true
 		runCallback("OnFrame")
 		return node
@@ -82,10 +102,9 @@ describe("TestAssassin", function()
 		local count, options = 0, 0
 		for _, node in pairs(tree.nodes) do
 			if node.ascendancyName == "Assassin" and node ~= start then
-				if node.isMultipleChoiceOption then
-					options = options + 1
-				else
-					count = count + 1
+				count = count + 1
+				if node.isMultipleChoiceVariant then
+					options = options + #node.options
 				end
 			end
 		end
@@ -115,7 +134,6 @@ describe("TestAssassin", function()
 			["Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies"] = true,
 			["Unlocks: Soul Contracts"] = true,
 			["Unique Bosses drop Prospero's Coins when slain"] = true,
-			["You can equip up to 2 Prospero's Coins"] = true,
 			["Deflected Hits do not break Stealth"] = true,
 		}
 		local unsupported = {
@@ -125,13 +143,16 @@ describe("TestAssassin", function()
 		}
 		for _, node in pairs(main:LoadTree("1_0").nodes) do
 			if node.ascendancyName == "Assassin" then
-				for i, line in ipairs(node.sd) do
-					local mods = node.mods[i]
-					local kind = (not mods or mods.extra) and "unsupported" or (#mods.list == 0 and "noEffect") or "modelled"
-					if line:match("^Grants Skill: ") then
-						assert.are.equals("ExtraSkill", mods.list[1].name, line)
+				-- a choice notable lists its options by name; their lines are on the options
+				for _, source in ipairs(node.isMultipleChoiceVariant and node.options or { node }) do
+					for i, line in ipairs(source.sd) do
+						local mods = source.mods[i]
+						local kind = (not mods or mods.extra) and "unsupported" or (#mods.list == 0 and "noEffect") or "modelled"
+						if line:match("^Grants Skill: ") then
+							assert.are.equals("ExtraSkill", mods.list[1].name, line)
+						end
+						assert.are.equals(unsupported[line] and "unsupported" or noEffect[line] and "noEffect" or "modelled", kind, line)
 					end
-					assert.are.equals(unsupported[line] and "unsupported" or noEffect[line] and "noEffect" or "modelled", kind, line)
 				end
 			end
 		end
@@ -149,7 +170,9 @@ describe("TestAssassin", function()
 		alloc(spec, "Veil of Night")
 		assert.is_not_nil(activeSkill("Into the Shadows"))
 		alloc(spec, "Elusive Shade")
-		assert.is_false(assassinNode(spec, "Veil of Night").alloc)
+		-- the node keeps one variant at a time
+		local choiceNode, replacedEffectId = assassinNode(spec, "Veil of Night")
+		assert.are_not.equals(replacedEffectId, spec.hashOverrides[choiceNode.id].variantEffectId)
 		assert.is_not_nil(activeSkill("Into the Shadows"))
 	end)
 
@@ -251,7 +274,7 @@ describe("TestAssassin", function()
 		alloc(spec, "Elusive Shade")
 		local output = recalc()
 		assert.is_true(output.DeflectChance < 100)
-		build.configTab.input.conditionStealth = true
+		build.configTab.input.conditionInStealth = true
 		output = recalc()
 		assert.are.equals(100, output.DeflectChance)
 	end)

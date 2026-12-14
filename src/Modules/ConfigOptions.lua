@@ -239,6 +239,10 @@ local configSettings = {
 		modList:NewMod("Condition:InAncestralSpiritTurtleAura", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 		modList:NewMod("Condition:UseEnduranceCharges", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ label = "Adhesive Grenades:", ifSkill = "Adhesive Grenades II" },
+	{ var = "adhesiveGrenadesStationary", type = "count", label = "# of seconds stationary:", ifSkill = "Adhesive Grenades II", tooltip = "The number of seconds grenades have been stationary, which is used to determine the damage bonus from Adhesive Grenades.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:GrenadeStationarySeconds", "BASE", val, "Config")
+	end },
 	{ label = "Arcane Cloak:", ifSkill = "Arcane Cloak"},
 	{ var = "arcaneCloakUsedRecentlyCheck", type = "check", label = "Include in ^x7070FFMana ^7spent Recently?", ifSkill = "Arcane Cloak", tooltip = "When enabled, the mana spent by Arcane Cloak used at full mana \nwill be added to the value provided in # of ^x7070FFMana ^7spent Recently.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ArcaneCloakUsedRecently", "FLAG", true, "Config")
@@ -1071,10 +1075,6 @@ Huge sets the radius to 11.
 	{ var = "buffArcaneSurge", type = "check", label = "Do you have Arcane Surge?", tooltip = "In addition to allowing any 'while you have Arcane Surge' modifiers to apply,\nthis will enable the Arcane Surge buff itself. (Grants 15% increased Cast Speed and 20% more Mana Regeneration rate, and lasts 8 seconds in 1.0)", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ArcaneSurge", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "buffGuard", type = "count", label = "Guard:", tooltip = "Guard is a temporary buff that takes Damage before your Life and Energy Shield.\nEnter how much Guard you have (for example from Vanguard: 10-66 Guard on Stun, 10-200 or 15-300 on Heavy Stun at gem levels 1-20).", apply = function(val, modList, enemyModList)
-		modList:NewMod("GuardAbsorbRate", "BASE", 100, "Guard", { type = "Condition", var = "Combat" })
-		modList:NewMod("GuardAbsorbLimit", "BASE", val, "Guard", { type = "Condition", var = "Combat" })
-	end },
 	-- 1.0: Spirit buffs that possess the player (stat lines in data.possessionSpiritStats)
 	{ var = "buffPossessedBySpirit", type = "list", label = "Possessed by a Spirit?", tooltip = "Spirit buffs from the Rite of Passage and other sources (1.0 values).\nItems that grant 'Possessed by Spirit of the ...' apply theirs automatically.\nThe periodic spirit summons and the Ox's reduced Slowing Potency are not calculated.", list = {{val=0,label="None"},{val="owl",label="Spirit of the Owl"},{val="serpent",label="Spirit of the Serpent"},{val="primate",label="Spirit of the Primate"},{val="bear",label="Spirit of the Bear"},{val="boar",label="Spirit of the Boar"},{val="ox",label="Spirit of the Ox"},{val="wolf",label="Spirit of the Wolf"},{val="stag",label="Spirit of the Stag"},{val="cat",label="Spirit of the Cat"}}, apply = function(val, modList, enemyModList)
 		if data.possessionSpiritStats[val] then
@@ -1101,6 +1101,10 @@ Huge sets the radius to 11.
 	end },
 	{ var = "buffPhasing", type = "check", label = "Do you have Phasing?", ifCond = "Phasing", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Phasing", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "guardAmount", type = "count", label = "Guard:", tooltip = "Guard absorbs damage from Hits before your Energy Shield and Life.\nEnter the amount of your current Guard buff.", apply = function(val, modList, enemyModList)
+		modList:NewMod("GuardAbsorbRate", "BASE", 100, "Config", { type = "Condition", var = "Combat" })
+		modList:NewMod("GuardAbsorbLimit", "MAX", val, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "overrideFortification", type = "count", label = "# of Fortification Stacks (if not maximum):", ifFlag = "Condition:Fortified", tooltip = "You have 1% less damage taken from hits per stack of fortification:\nHas a default cap of 20 stacks.", apply = function(val, modList, enemyModList)
 		modList:NewMod("FortificationStacks", "OVERRIDE", val, "Config", { type = "Condition", var = "Combat" })
@@ -1178,11 +1182,11 @@ Huge sets the radius to 11.
 	{ var = "conditionUsingFlask", type = "check", label = "Do you have a Flask active?", ifCond = "UsingFlask", tooltip = "This is automatically enabled if you have a flask active,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:UsingFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "conditionUsedLifeFlaskRecently", type = "check", label = "Used a Life Flask recently?", ifCond = { "UsingLifeFlask", "UsingFlask" }, tooltip = "1.0: Passive Skills that granted bonuses 'during (Life) Flask Effect' now grant them for a fixed duration\nafter you use a Flask (the notes do not give the duration), so they no longer end when your Life is full.\nPoB reads them from the same condition as an active Life Flask. Enable this to count them as up without\ntoggling a Life Flask on in the Items tab, i.e. if you use a Life Flask often enough to keep them up.\nThis also enables 'if you've used a Life Flask in the past N seconds' and item 'during Flask Effect' lines.", apply = function(val, modList, enemyModList)
+	{ var = "conditionUsingLifeFlask", type = "check", label = "Do you have a ^xE05030Life ^7Flask active?", ifCond = "UsingLifeFlask", implyCond = "UsingFlask", tooltip = "This is automatically enabled if you have a Life flask active,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:UsingLifeFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 		modList:NewMod("Condition:UsingFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "conditionUsedManaFlaskRecently", type = "check", label = "Used a Mana Flask recently?", ifCond = { "UsingManaFlask", "UsingFlask" }, tooltip = "1.0: Passive Skills that granted bonuses 'during (Mana) Flask Effect' now grant them for a fixed duration\nafter you use a Flask (the notes do not give the duration), so they no longer end when your Mana is full.\nPoB reads them from the same condition as an active Mana Flask. Enable this to count them as up without\ntoggling a Mana Flask on in the Items tab, i.e. if you use a Mana Flask often enough to keep them up.\nThis also enables 'if you've used a Mana Flask in the past N seconds' and item 'during Flask Effect' lines.", apply = function(val, modList, enemyModList)
+	{ var = "conditionUsingManaFlask", type = "check", label = "Do you have a ^x7070FFMana ^7Flask active?", ifCond = "UsingManaFlask", implyCond = "UsingFlask", tooltip = "This is automatically enabled if you have a Mana flask active,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:UsingManaFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 		modList:NewMod("Condition:UsingFlask", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
@@ -1213,6 +1217,9 @@ Huge sets the radius to 11.
 	end },
 	{ var = "multiplierNearbyAlly", type = "count", label = "# of Nearby Allies:", ifMult = "NearbyAlly", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:NearbyAlly", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "multiplierBuriedBladesInPresence", type = "count", label = "# of Buried Blades in your Presence:", ifMult = "BuriedBladesInPresence", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:BuriedBladesInPresence", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "multiplierNearbyCorpse", type = "count", label = "# of Nearby Corpses:", ifMult = "NearbyCorpse", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:NearbyCorpse", "BASE", val, "Config", { type = "Condition", var = "Combat" })
@@ -1310,6 +1317,9 @@ Huge sets the radius to 11.
 	end },
 	{ var = "conditionSurrounded", type = "check", label = "Are you surrounded?", ifCond = "Surrounded", tooltip = "You are surrounded if there are at least 5 Enemies within 3 metres of you", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Surrounded", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionOpeningBlow", type = "check", label = "Is the hit an Opening Blow?", ifCond = "OpeningBlow", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:OpeningBlow", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "conditionHitRecently", type = "check", label = "Have you Hit Recently?", ifCond = "HitRecently", tooltip = "You will automatically be considered to have Hit Recently if your main skill Hits and is self-cast,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:HitRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
@@ -1501,6 +1511,12 @@ Huge sets the radius to 11.
 	{ var = "conditionInDodgeRoll", type = "check", label = "Are you in dodge roll?", ifCond = "InDodgeRoll", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:InDodgeRoll", "FLAG", true, "Config", { type = "Condition", var = "Combat" }, { type = "Condition", var ="CannotDodgeRoll", neg = true })
 	end },
+	{ var = "conditionInStealth", type = "check", label = "Are you in Stealth?", ifCond = "InStealth", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:InStealth", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionStealthBrokenRecently", type = "check", label = "Has Stealth broken Recently?", ifCond = "StealthBrokenRecently", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:StealthBrokenRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionAmbushing", type = "check", label = "Are you Ambushing?", ifCond = "Ambushing", tooltip = "An Ambush is an Attack made from Stealth.\nThis applies modifiers to Ambushing Skills to your Skills.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Ambushing", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
@@ -1512,9 +1528,6 @@ Huge sets the radius to 11.
 	end },
 	{ var = "multiplierSacrificialFlame", type = "count", label = "# of Sacrificial Flames:", ifMult = "SacrificialFlame", tooltip = "Sacrificial Flames are gained by using Infernal Step.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:SacrificialFlame", "BASE", val, "Config", { type = "Condition", var = "Combat" })
-	end },
-	{ var = "multiplierBuriedBladeInPresence", type = "count", label = "# of Buried Blades in your Presence:", ifMult = "BuriedBladeInPresence", apply = function(val, modList, enemyModList)
-		modList:NewMod("Multiplier:BuriedBladeInPresence", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
 
 	{ var = "conditionHitOnLowLifePast8Seconds", type = "check", label = "Hit by an Enemy on Low Life in the past 8s?", ifCond = "HitOnLowLifePast8Seconds", tooltip = "Pain Attunement: you deal more Damage for 8 seconds after an Enemy Hits you while you are on Low ^xE05030Life", apply = function(val, modList, enemyModList)
@@ -1651,10 +1664,6 @@ Huge sets the radius to 11.
 		modList:NewMod("Multiplier:SkillUsedRecently", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 		modList:NewMod("Condition:UsedSkillRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "conditionUsedReadiedSkillRecently", type = "check", label = "Used a Skill from Ready Stance Recently?", ifCond = "UsedReadiedSkillRecently", implyCond = "UsedSkillRecently", tooltip = "This also implies that you have used a Skill Recently.", apply = function(val, modList, enemyModList)
-		modList:NewMod("Condition:UsedReadiedSkillRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
-		modList:NewMod("Condition:UsedSkillRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
-	end },
 	{ var = "conditionAttackedRecently", type = "check", label = "Have you Attacked Recently?", ifCond = "AttackedRecently", implyCond = "UsedSkillRecently", tooltip = "This also implies that you have used a Skill Recently.\nYou will automatically be considered to have Attacked Recently if your main skill is an attack,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:AttackedRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 		modList:NewMod("Condition:UsedSkillRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
@@ -1717,6 +1726,10 @@ Huge sets the radius to 11.
 	end },
 	{ var = "conditionUsedVaalSkillRecently", type = "check", label = "Have you used a Vaal Skill Recently?", ifCond = "UsedVaalSkillRecently", implyCond = "UsedSkillRecently", tooltip = "This also implies that you have used a Skill Recently.\nYou will automatically be considered to have used a Vaal skill Recently if your main skill is a Vaal skill,\nbut you can use this option to force it if necessary.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:UsedVaalSkillRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+		modList:NewMod("Condition:UsedSkillRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionUsedSkillFromReadyStanceRecently", type = "check", label = "Used a Skill from Ready Stance Recently?", ifCond = "UsedSkillFromReadyStanceRecently", implyCond = "UsedSkillRecently", tooltip = "This also implies that you have used a Skill Recently.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:UsedSkillFromReadyStanceRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 		modList:NewMod("Condition:UsedSkillRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "conditionSoulGainPrevention", type = "check", label = "Do you have Soul Gain Prevention?", ifCond = "SoulGainPrevention", apply = function(val, modList, enemyModList)
@@ -1814,9 +1827,6 @@ Huge sets the radius to 11.
 		modList:NewMod("Condition:ImpaledRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
 	-- 1.0 Assassin and Infiltrator. Stealth: Elusive Shade's "Deflect all Hits while in Stealth".
-	{ var = "conditionStealth", type = "check", label = "Are you in Stealth?", ifCond = "Stealth", tooltip = "You enter Stealth with Into the Shadows (when Hit), Bloodstalker and other Shadow skills.", apply = function(val, modList, enemyModList)
-		modList:NewMod("Condition:Stealth", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
-	end },
 	{ var = "multiplierKillstreak", type = "count", label = "Killstreak:", ifMult = "Killstreak", tooltip = "Assassin's Soul Collector: Gain 1 Killstreak per Power of slain enemies.\nKillstreak milestones are permanent within each area:\n\t25: 15% more Evasion and Energy Shield\n\t60: Gain 20 Reaper's Touch (once per area) (not modelled)\n\t100: Gain 5 Life on Opening Blow\n\t150: Enemies in your Presence are Haunted (not modelled)\n\t250: 8% increased Skill Speed\n\t400: Intimidate enemies in your Presence on kill\n\t600: Gain 5% increased Critical Hit Chance per second up to 40%, resetting when you Critically Hit\n\t800: 50% increased Opening Blow Threshold (not modelled)\n\t1000: Culling Strike against Unique Enemies, with 100% increased Culling Strike Threshold", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:Killstreak", "BASE", val, "Config")
 	end },
@@ -1893,11 +1903,14 @@ Huge sets the radius to 11.
 	{ var = "multiplierPvpDamage", type = "count", label = "Custom PvP Damage multiplier percent:", ifFlag = "isPvP", tooltip = "This multiplies the damage of a given skill in pvp, for instance any with damage multiplier specific to pvp (from skill or support or item like sire of shards)", apply = function(val, modList, enemyModList)
 		modList:NewMod("PvpDamageMultiplier", "MORE", val - 100, "Config")
 	end },
-	{ var = "reservedDarkness", type = "count", label = "Reserved Darkness:", ifFlag = "PlayerHasDarkness", apply = function(val, modList, enemyModList)
-		modList:NewMod("ReservedDarkness", "BASE", val, "Config")
+	{ var = "reservedNightguard", type = "count", label = "Reserved Nightguard:", ifFlag = "PlayerHasNightguard", apply = function(val, modList, enemyModList)
+		modList:NewMod("ReservedNightguard", "BASE", val, "Config")
 	end },
 	{ var = "multiplierHazardsTriggeredRecently", type = "count", label = "# of Hazards triggered recently:", ifMult = "HazardsTriggeredRecently", ifFlag = "CanCreateHazards", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:HazardsTriggeredRecently", "BASE", m_max(val,0), "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "multiplierHazardsTriggeredPast8s", type = "count", label = "# of Hazards triggered in past 8s:", ifMult = "HazardsTriggeredPast8s", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:HazardsTriggeredPast8s", "BASE", m_max(val, 0), "Config", { type = "Condition", var = "Combat" })
 	end },
 	-- Section: Effective DPS options
 	{ section = "For Effective DPS", col = 1 },
@@ -1946,10 +1959,7 @@ Huge sets the radius to 11.
 	{ var = "conditionEnemyFullLife", type = "check", label = "Is the enemy on Full ^xE05030Life?", ifEnemyCond = "FullLife", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:FullLife", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 		-- 1.0: a Hit against an enemy on Full Life is always an Opening Blow
-		enemyModList:NewMod("Condition:OpeningBlow", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
-	end },
-	{ var = "conditionEnemyOpeningBlow", type = "check", label = "Are your Hits Opening Blows?", ifEnemyCond = "OpeningBlow", tooltip = "1.0: a Hit is an Opening Blow if the enemy's Life is at or above a threshold before the Hit:\n\tNormal: 65%\n\tMagic: 80%\n\tRare: 90%\n\tUnique: 95%\nAn enemy on Full Life (above) always takes Opening Blows.", apply = function(val, modList, enemyModList)
-		enemyModList:NewMod("Condition:OpeningBlow", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+		modList:NewMod("Condition:OpeningBlow", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
 	{ var = "conditionEnemyLowLife", type = "check", label = "Is the enemy on Low ^xE05030Life?", ifEnemyCond = "LowLife", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:LowLife", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
@@ -2004,14 +2014,17 @@ Huge sets the radius to 11.
 	{ var = "multiplierPoisonOnEnemy", type = "count", label = "# of Poisons on enemy (if not average):", ifFlag = "PoisonCanStack", implyCond = "Poisoned", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:PoisonStacks", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
+	{ var = "decayInflictedPerSecond", type = "count", label = "Additional Decay inflicted per second:", ifFlag = "DecayInteraction", tooltip = "Decay inflicted on the enemy per second by sources Path of Building does not calculate,\nsuch as Herald of Chayula or allies.\nThis is added to the Decay inflicted by your skills when working out how long the enemy has Decay.", apply = function(val, modList, enemyModList)
+		modList:NewMod("DecayInflictedPerSecond", "BASE", val, "Config")
+	end },
+	{ var = "conditionEnemyAlwaysDecayed", type = "check", label = "Does the enemy always have Decay?", ifFlag = "DecayInteraction", tooltip = "Skills that remove Decay deal their extra damage all of the time, instead of only as long as\nthe Decay you inflict lasts.\nUse this for burst damage against an enemy that is already fully Decayed.", apply = function(val, modList, enemyModList)
+		modList:NewMod("EnemyAlwaysDecayed", "FLAG", true, "Config")
+	end },
 	{ var = "multiplierCurseExpiredOnEnemy", type = "count", label = "#% of Curse Expired on enemy:", ifEnemyMult = "CurseExpired", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:CurseExpired", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
 	{ var = "multiplierCurseDurationExpiredOnEnemy", type = "count", label = "Curse Duration Expired on enemy:", ifEnemyMult = "CurseDurationExpired", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:CurseDurationExpired", "BASE", val, "Config", { type = "Condition", var = "Effective" })
-	end },
-	{ var = "conditionEnemyDecaying", type = "check", label = "Is the enemy affected by Decay?", ifEnemyCond = "Decaying", tooltip = "Decay is a Debuff applied to enemies by a number of ^xD02090Chaos ^7skills. It does not inherently affect the target,\nbut skills such as Soul Rend and Soul Extraction remove Decay from the target to deal higher damage over time\nuntil all the Decay is depleted.\n\nThis assumes other skills inflict Decay at least as fast as the skill removes it.", apply = function(val, modList, enemyModList)
-		enemyModList:NewMod("Condition:Decaying", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
 	{ var = "enemyCorruptedBloodPercent", type = "count", label = "Enemy Corrupted Blood (% of max ^xE05030Life^7):", tooltip = "Corrupted Blood is a Debuff that causes additional Life Loss when taking damage. A target can have Corrupted Blood\nup to half its maximum Life. Losing Life to damage removes an equal amount of Corrupted Blood and doubles that Life loss.\n\nPoB applies this as 'more damage taken' averaged over killing the enemy from full Life: with X% of its Life\nas Corrupted Blood, only (100 - X)% of its Life has to be dealt as damage, i.e. X / (100 - X) more damage\n(50% = 100% more). Set 50 if another source keeps Corrupted Blood topped up. Capped at 50.\n\nHits that inflict Corrupted Blood cannot also remove it, so this does not apply to the Hits of skills that inflict it.\nNot modelled: Energy Shield loss is not doubled, and Blood Fever stops Damage over Time from removing Corrupted Blood.", apply = function(val, modList, enemyModList)
 		local pct = m_min(m_max(val, 0), 50)

@@ -851,40 +851,88 @@ function TreeTabClass:OpenExportPopup()
 	popup = main:OpenPopup(380, 100, "Export Tree", controls, "done", "edit")
 end
 
+function TreeTabClass:ModifyVariantPopup(node)
+	local controls = { }
+	local spec = self.build.spec
+	local tracePath = self.viewer.tracePath and node == self.viewer.tracePath[#self.viewer.tracePath] and copyTable(self.viewer.tracePath, true)
+	local options = { }
+	local nameCounts = { }
+	for _, option in ipairs(node.options) do
+		nameCounts[option.name] = (nameCounts[option.name] or 0) + 1
+	end
+	for _, option in ipairs(node.options) do
+		local label = option.name
+		if nameCounts[label] > 1 then
+			label = label .. ": " .. table.concat(option.stats, "; ")
+		end
+		t_insert(options, label)
+	end
+	controls.variantSelect = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 130, 30, 290, 18 }, options, nil)
+	controls.variantSelect.tooltipFunc = function(tooltip, mode, index)
+		tooltip:Clear()
+		if mode ~= "OUT" and node.options[index] then
+			for _, line in ipairs(node.options[index].sd) do
+				tooltip:AddLine(16, "^7" .. line)
+			end
+		end
+	end
+	local selected = spec.hashOverrides[node.id]
+	if selected then
+		for i, option in ipairs(node.options) do
+			if option.effectId == selected.variantEffectId then
+				controls.variantSelect:SetSel(i)
+				break
+			end
+		end
+	end
+	controls.save = new("ButtonControl"):ButtonControl(nil, { -50, 65, 80, 20 }, "Allocate", function()
+		if spec:SwitchVariantNode(node.id, node.options[controls.variantSelect.selIndex].effectId) then
+			if node.alloc then
+				spec:BuildAllDependsAndPaths()
+			else
+				spec:AllocNode(node, tracePath)
+			end
+			spec:AddUndoState()
+			self.build.buildFlag = true
+		end
+		main:ClosePopup()
+	end)
+	controls.close = new("ButtonControl"):ButtonControl(nil, { 50, 65, 80, 20 }, "Cancel", function()
+		main:ClosePopup()
+	end)
+	main:OpenPopup(550, 100, "Choose " .. node.name, controls, "save")
+end
+
 function TreeTabClass:ModifyAttributePopup(hoverNode, allocMode)
 	local controls = { }
 	local spec = self.build.spec
-	local attributes = { "Strength", "Dexterity", "Intelligence" }
-
-	local dynamicOptions = spec:GetDynamicAttributeOptions()
-	for _, optionText in ipairs(dynamicOptions) do
-		t_insert(attributes, spec:GetOptionDisplayName(optionText))
-	end
-
-	controls.attrSelect = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 225, 22, 100, 18 }, attributes, nil)
-	controls.save = new("ButtonControl"):ButtonControl(nil, { -50, 46, 80, 20 }, "Allocate", function()
-		spec:SwitchAttributeNode(hoverNode.id, controls.attrSelect.selIndex)
-		spec.attributeIndex = controls.attrSelect.selIndex
+	local attributes = spec:GetUnlockedAttributeListForNodeId(hoverNode.id)
+	local tracePath = self.viewer.tracePath and hoverNode == self.viewer.tracePath[#self.viewer.tracePath] and copyTable(self.viewer.tracePath, true)
+	
+	controls.attrSelect = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 225, 30, 100, 18 }, attributes, nil)
+	controls.save = new("ButtonControl"):ButtonControl(nil, { -50, 65, 80, 20 }, "Allocate", function()
+		local attributeIndex = spec:GetAttributeIndexForNodeId(hoverNode.id, controls.attrSelect:GetSelValue())
+		spec:SwitchAttributeNode(hoverNode.id, attributeIndex)
+		spec.attributeIndex = attributeIndex
 		local prevAllocMode = spec.allocMode
 		spec.allocMode = allocMode or prevAllocMode
-		spec:AllocNode(hoverNode, spec.tracePath and hoverNode == spec.tracePath[#spec.tracePath] and spec.tracePath)
+		spec:AllocNode(hoverNode, tracePath)
 		spec.allocMode = prevAllocMode
 		spec:AddUndoState()
 		self.build.buildFlag = true
 		main:ClosePopup()
 	end)
-	controls.close = new("ButtonControl"):ButtonControl(nil, { 50, 46, 80, 20 }, "Cancel", function()
+	controls.close = new("ButtonControl"):ButtonControl(nil, { 50, 65, 80, 20 }, "Cancel", function()
 		spec:DeallocNode(hoverNode)
 		main:ClosePopup()
 	end)
-	controls.hotkeyTooltip = new("LabelControl"):LabelControl(nil, { 0, 70, 0, 16 },
-		"^8You can switch attribute node options quicker by holding hotkeys while allocating:\n"..colorCodes.INTELLIGENCE.."\"1\" or \"I\" for Intelligence, "
-		..colorCodes.STRENGTH.."\"2\" or \"S\" for Strength, "..colorCodes.DEXTERITY.."\"3\" or \"D\" for Dexterity\n"
-		.."^8\"4\"-\"9\" for additional attribute options (when available)\n"
-		..colorCodes.RARE.."Right-click ^8an allocated node to cycle attribute node options,\n"
-		.."or an unallocated node to apply your last used attribute node option"
+	controls.hotkeyTooltip = new("LabelControl"):LabelControl(nil, { 0, 100, 0, 16 },
+		"^8You can switch attributes quicker by holding hotkeys while allocating:\n"..colorCodes.INTELLIGENCE.."\"1\" or \"I\" for Intelligence, "
+		..colorCodes.STRENGTH.."\"2\" or \"S\" for Strength, "..colorCodes.DEXTERITY.."\"3\" or \"D\" for Dexterity\n\n"
+		..colorCodes.RARE.."Right-click ^8an allocated node to toggle attribute types or to set an\n" .. 
+		"unallocated node to your last used attribute\n\n"
 	)
-	main:OpenPopup(550, 175, "Choose Attribute Passive Node Option", controls, "save")
+	main:OpenPopup(550, 185, "Choose Attribute", controls, "save")
 end
 
 function TreeTabClass:SaveMasteryPopup(node, listControl)
