@@ -2094,7 +2094,15 @@ skills["TriggeredCorruptingCryPlayer"] = {
 			incrementalEffectiveness = 0.34000000357628,
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "triggered_corrupting_cry",
+			statMap = {
+				["skill_corrupted_blood_amount_to_apply"] = {
+					skill("CorruptedBloodAmount", nil),
+				},
+			},
 			baseFlags = {
+			},
+			baseMods = {
+				skill("debuff", true),
 			},
 			constantStats = {
 				{ "support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final", -50 },
@@ -2242,7 +2250,15 @@ skills["TriggeredCorruptingCryTwoPlayer"] = {
 			incrementalEffectiveness = 0.34000000357628,
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "triggered_corrupting_cry",
+			statMap = {
+				["skill_corrupted_blood_amount_to_apply"] = {
+					skill("CorruptedBloodAmount", nil),
+				},
+			},
 			baseFlags = {
+			},
+			baseMods = {
+				skill("debuff", true),
 			},
 			constantStats = {
 				{ "support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final", -50 },
@@ -5933,7 +5949,15 @@ skills["TriggeredCorruptingCryThreePlayer"] = {
 			incrementalEffectiveness = 0.34000000357628,
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "triggered_corrupting_cry",
+			statMap = {
+				["skill_corrupted_blood_amount_to_apply"] = {
+					skill("CorruptedBloodAmount", nil),
+				},
+			},
 			baseFlags = {
+			},
+			baseMods = {
+				skill("debuff", true),
 			},
 			constantStats = {
 				{ "support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final", -50 },

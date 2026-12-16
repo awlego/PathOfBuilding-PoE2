@@ -468,6 +468,12 @@ statMap = {
 
 #skill TriggeredCorruptingCryPlayer
 #set TriggeredCorruptingCryPlayer
+statMap = {
+	["skill_corrupted_blood_amount_to_apply"] = {
+		skill("CorruptedBloodAmount", nil),
+	},
+},
+#baseMod skill("debuff", true)
 #mods
 #skillEnd
 
@@ -483,6 +489,12 @@ statMap = {
 
 #skill TriggeredCorruptingCryTwoPlayer
 #set TriggeredCorruptingCryTwoPlayer
+statMap = {
+	["skill_corrupted_blood_amount_to_apply"] = {
+		skill("CorruptedBloodAmount", nil),
+	},
+},
+#baseMod skill("debuff", true)
 #mods
 #skillEnd
 
@@ -1231,6 +1243,12 @@ statMap = {
 
 #skill TriggeredCorruptingCryThreePlayer
 #set TriggeredCorruptingCryThreePlayer
+statMap = {
+	["skill_corrupted_blood_amount_to_apply"] = {
+		skill("CorruptedBloodAmount", nil),
+	},
+},
+#baseMod skill("debuff", true)
 #mods
 #skillEnd
 
