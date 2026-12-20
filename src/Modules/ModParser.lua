@@ -6116,6 +6116,10 @@ local specialModList = {
 	["life flask effects are not removed when unreserved life is filled"] = {
 		flag("LifeFlaskEffectNotRemoved")
 	},
+	["cannot use life flasks"] = { flag("CannotUseLifeFlasks") },
+	["non%-unique life flasks apply their effects constantly"] = { flag("NonUniqueLifeFlasksApplyConstantly") },
+	["recovery from life flasks cannot be instant"] = { flag("LifeFlaskRecoveryCannotBeInstant") },
+	["recovery from your life flasks cannot be applied to anything other than you"] = { flag("LifeFlaskRecoveryOnlyAppliesToYou") },
 	["flasks gain (%d*%.?%d+) charges? per second"] = function(num) return {
 		mod("FlaskChargesGenerated", "BASE", num)
 	} end,

@@ -2455,6 +2455,19 @@ function calcs.perform(env, skipEHP)
 	local nonUniqueFlasksApplyToMinion = env.minion and env.minion.modDB:Flag(nil, "ParentNonUniqueFlasksAppliedToYou")
 	local flaskTotalRateInc = modDB:Sum("INC", nil, "FlaskRecoveryRate")
 	local flaskDurInc = modDB:Sum("INC", nil, "FlaskDuration")
+	local lifeFlasksApplyConstantly = modDB:Flag(nil, "NonUniqueLifeFlasksApplyConstantly")
+	local lifeFlaskRecoveryOnlyAppliesToYou = modDB:Flag(nil, "LifeFlaskRecoveryOnlyAppliesToYou")
+
+	-- Life Flasks that cannot be used are never active, ones that apply constantly are always active
+	if lifeFlasksApplyConstantly or modDB:Flag(nil, "CannotUseLifeFlasks") then
+		for item in pairs(env.equippedLifeFlasks) do
+			if lifeFlasksApplyConstantly and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC" then
+				env.flasks[item] = true
+			elseif modDB:Flag(nil, "CannotUseLifeFlasks") then
+				env.flasks[item] = nil
+			end
+		end
+	end
 
 	-- flask breakdown
 	if breakdown then
@@ -2475,7 +2488,8 @@ function calcs.perform(env, skipEHP)
 		local out = {}
 		local lType = type:lower()
 
-		if not item.flaskData[lType.."EffectNotRemoved"] and not modDB:Flag(nil, type.."FlaskEffectNotRemoved") then
+		local appliedConstantly = type == "Life" and lifeFlasksApplyConstantly and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC"
+		if not appliedConstantly and not item.flaskData[lType.."EffectNotRemoved"] and not modDB:Flag(nil, type.."FlaskEffectNotRemoved") then
 			return out
 		end
 
@@ -2483,6 +2497,10 @@ function calcs.perform(env, skipEHP)
 		local base = item.flaskData[lType.."Base"]
 		local dur = item.flaskData.duration
 		local instPerc = item.flaskData.instantPerc
+		if type == "Life" and modDB:Flag(nil, "LifeFlaskRecoveryCannotBeInstant") then
+			-- The instant portion is recovered over the Flask's duration instead
+			instPerc = 0
+		end
 		local flaskRecInc = modDB:Sum("INC", nil, "Flask"..type.."Recovery")
 		local flaskRecMore = modDB:More(nil, "Flask"..type.."Recovery")
 		local flaskRateInc = modDB:Sum("INC", nil, "Flask"..type.."RecoveryRate")
@@ -2549,7 +2567,7 @@ function calcs.perform(env, skipEHP)
 					mergeBuff(srcList, flaskBuffs, baseName)
 					mergeBuff(srcList, flaskBuffsPerBase[item.baseName], baseName)
 				end
-				if (not onlyRecovery or checkNonRecoveryFlasksForMinions) and (flasksApplyToMinion or quickSilverAppliesToAllies or (nonUniqueFlasksApplyToMinion and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC")) then
+				if (not onlyRecovery or checkNonRecoveryFlasksForMinions) and not (baseName == "LifeFlask" and lifeFlaskRecoveryOnlyAppliesToYou) and (flasksApplyToMinion or quickSilverAppliesToAllies or (nonUniqueFlasksApplyToMinion and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC")) then
 				local srcList = new("ModList"):ModList()
 					srcList:ScaleAddList(buffModList, effectModNonPlayer)
 					mergeBuff(srcList, flaskBuffsNonPlayer, baseName)

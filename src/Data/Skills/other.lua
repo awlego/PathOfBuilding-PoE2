@@ -15232,7 +15232,24 @@ skills["SacredGroundPlayer"] = {
 			baseEffectiveness = 0.1630000025034,
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "sigil_of_life",
+			statMap = {
+				["circle_of_power_max_stages"] = {
+					mod("Multiplier:RiteOfRestorationMaxStages", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", unscalable = true }),
+				},
+				["sacred_ground_life_regeneration_for_allies_per_minute_per_stage"] = {
+					mod("LifeRegen", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Multiplier", var = "RiteOfRestorationStage", limitVar = "RiteOfRestorationMaxStages" }),
+					div = 60,
+				},
+				["sacred_ground_armour_evasion_energy_shield_+%_final_per_stage"] = {
+					mod("Armour", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Multiplier", var = "RiteOfRestorationStage", limitVar = "RiteOfRestorationMaxStages" }),
+					mod("Evasion", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Multiplier", var = "RiteOfRestorationStage", limitVar = "RiteOfRestorationMaxStages" }),
+					mod("EnergyShield", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Multiplier", var = "RiteOfRestorationStage", limitVar = "RiteOfRestorationMaxStages" }),
+				},
+			},
 			baseFlags = {
+				spell = true,
+				area = true,
+				duration = true,
 			},
 			constantStats = {
 				{ "circle_of_power_max_stages", 4 },

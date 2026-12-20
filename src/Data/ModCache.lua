@@ -7872,9 +7872,7 @@ c["Cannot inflict Elemental Ailments"]={{[1]={flags=0,keywordFlags=0,name="Canno
 c["Cannot inflict non-Necrotic Poison on targets already inflicted with non-Necrotic Poison"]={{[1]={flags=0,keywordFlags=0,name="PoisonSingleInstance",type="FLAG",value=true}},nil}
 c["Cannot load or fire Ammunition"]={{[1]={flags=0,keywordFlags=0,name="WeaponData",type="LIST",value={key="cannotUseGemTag",value="ammunition"}}},nil}
 c["Cannot use Charms"]={{[1]={flags=0,keywordFlags=0,name="CharmLimit",type="OVERRIDE",value=0}},nil}
-c["Cannot use Life Flasks"]={nil,"Cannot use Life Flasks "}
-c["Cannot use Life Flasks Non-Unique Life Flasks apply their Effects constantly"]={nil,"Cannot use Life Flasks Non-Unique Life Flasks apply their Effects constantly "}
-c["Cannot use Life Flasks Non-Unique Life Flasks apply their Effects constantly Recovery from Life Flasks cannot be Instant"]={nil,"Cannot use Life Flasks Non-Unique Life Flasks apply their Effects constantly Recovery from Life Flasks cannot be Instant "}
+c["Cannot use Life Flasks"]={{[1]={flags=0,keywordFlags=0,name="CannotUseLifeFlasks",type="FLAG",value=true}},nil}
 c["Cannot use Life Flasks Non-Unique Life Flasks apply their Effects constantly Recovery from Life Flasks cannot be Instant Recovery from your Life Flasks cannot be applied to anything other than you"]={nil,"Cannot use Life Flasks Non-Unique Life Flasks apply their Effects constantly Recovery from Life Flasks cannot be Instant Recovery from your Life Flasks cannot be applied to anything other than you "}
 c["Cannot use Projectile Attacks"]={{[1]={[1]={skillType=1,type="SkillType"},[2]={skillType=3,type="SkillType"},flags=0,keywordFlags=0,name="DisableSkill",type="FLAG",value=true}},nil}
 c["Cannot use Shield Skills"]={{[1]={[1]={skillType=10,type="SkillType"},flags=0,keywordFlags=0,name="DisableSkill",type="FLAG",value=true}},nil}
@@ -10309,9 +10307,7 @@ c["Non-Keystone Passive Skills in Medium Radius of allocated Keystone Passive Sk
 c["Non-Minion Skills have 50% less Reservation Efficiency"]={{[1]={[1]={neg=true,skillType=6,type="SkillType"},flags=0,keywordFlags=0,name="ReservationEfficiency",type="MORE",value=-50}},nil}
 c["Non-Necrotic Poison you inflict has 50% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of 16 seconds"]={{[1]={flags=0,keywordFlags=0,name="PoisonReinflictNecroticChance",type="BASE",value=50},[2]={flags=0,keywordFlags=0,name="PoisonReinflictNecroticDuration",type="MAX",value=16}},nil}
 c["Non-Persistent Area Fire Skills are Detonators"]={{},nil}
-c["Non-Unique Life Flasks apply their Effects constantly"]={nil,"Non-Unique Life Flasks apply their Effects constantly "}
-c["Non-Unique Life Flasks apply their Effects constantly Recovery from Life Flasks cannot be Instant"]={nil,"Non-Unique Life Flasks apply their Effects constantly Recovery from Life Flasks cannot be Instant "}
-c["Non-Unique Life Flasks apply their Effects constantly Recovery from Life Flasks cannot be Instant Recovery from your Life Flasks cannot be applied to anything other than you"]={nil,"Non-Unique Life Flasks apply their Effects constantly Recovery from Life Flasks cannot be Instant Recovery from your Life Flasks cannot be applied to anything other than you "}
+c["Non-Unique Life Flasks apply their Effects constantly"]={{[1]={flags=0,keywordFlags=0,name="NonUniqueLifeFlasksApplyConstantly",type="FLAG",value=true}},nil}
 c["Non-Unique Time-Lost Jewels have 40% increased radius"]={{[1]={flags=0,keywordFlags=0,name="NonUniqueTimeLostJewelRadius",type="INC",value=40}},nil}
 c["Non-instant Recovery from Mana Flasks also applies to Life"]={{[1]={flags=0,keywordFlags=0,name="ManaFlaskRecoveryAppliesToLife",type="BASE",value=100}},nil}
 c["Nova Spells have 20% less Area of Effect"]={{[1]={[1]={skillType=85,type="SkillType"},flags=0,keywordFlags=0,name="AreaOfEffect",type="MORE",value=-20}},nil}
@@ -10728,11 +10724,8 @@ c["Recover Mana equal to 18% of Life Flask's Recovery Amount when used"]={nil,"R
 c["Recover Mana equal to 20% of Life Flask's Recovery Amount when used"]={nil,"Recover Mana equal to 20% of Life Flask's Recovery Amount when used "}
 c["Recover all Mana when Used"]={nil,"Recover all Mana when Used "}
 c["Recover all Mana when Used Deals 25% of current Mana as Chaos Damage to you when Effect ends"]={nil,"Recover all Mana when Used Deals 25% of current Mana as Chaos Damage to you when Effect ends "}
-c["Recovery from Life Flasks cannot be Instant"]={nil,"Recovery from Life Flasks cannot be Instant "}
-c["Recovery from Life Flasks cannot be Instant Recovery from your Life Flasks cannot be applied to anything other than you"]={nil,"Recovery from Life Flasks cannot be Instant Recovery from your Life Flasks cannot be applied to anything other than you "}
-c["Recovery from Life Flasks cannot be Instant Recovery from your Life Flasks cannot be applied to anything other than you 70% less Life Flask Recovery"]={nil,"Recovery from Life Flasks cannot be Instant Recovery from your Life Flasks cannot be applied to anything other than you 70% less Life Flask Recovery "}
-c["Recovery from your Life Flasks cannot be applied to anything other than you"]={nil,"Recovery from your Life Flasks cannot be applied to anything other than you "}
-c["Recovery from your Life Flasks cannot be applied to anything other than you 70% less Life Flask Recovery"]={nil,"Recovery from your Life Flasks cannot be applied to anything other than you 70% less Life Flask Recovery "}
+c["Recovery from Life Flasks cannot be Instant"]={{[1]={flags=0,keywordFlags=0,name="LifeFlaskRecoveryCannotBeInstant",type="FLAG",value=true}},nil}
+c["Recovery from your Life Flasks cannot be applied to anything other than you"]={{[1]={flags=0,keywordFlags=0,name="LifeFlaskRecoveryOnlyAppliesToYou",type="FLAG",value=true}},nil}
 c["Red: Hits against you have no Critical Damage Bonus"]={{[1]={[1]={type="Condition",var="MostNumerousRedSocketedSupports"},flags=0,keywordFlags=0,name="ReduceCritExtraDamage",type="BASE",value=100}},nil}
 c["Red: Ignite"]={{[1]={[1]={type="Condition",var="MajorityRedSocketedSupports"},flags=0,keywordFlags=0,name="IgniteImmune",type="FLAG",value=true}},nil}
 c["Reduce Attack, Cast and Movement Speed 10% every second during Effect"]={nil,"Reduce Attack, Cast and Movement Speed 10% every second during Effect "}

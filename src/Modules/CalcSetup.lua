@@ -510,6 +510,7 @@ function wipeEnv(env, accelerate)
 		wipeTable(env.player.itemList)
 		wipeTable(env.grantedSkillsItems)
 		wipeTable(env.flasks)
+		wipeTable(env.equippedLifeFlasks)
 		wipeTable(env.charms)
 
 		-- Special / Unique Items that have their own ModDB()
@@ -918,6 +919,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		env.explodeSources = { }
 		env.itemWarnings = { }
 		env.flasks = { }
+		env.equippedLifeFlasks = { }
 		env.charms = { }
 
 		-- tree based
@@ -1485,6 +1487,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 					env.flasks[item] = true
 				end
 				if item.base.subType == "Life" then
+					env.equippedLifeFlasks[item] = true
 					local highestLifeRecovery = env.itemModDB.multipliers["LifeFlaskRecovery"] or 0
 					if item.flaskData.lifeTotal > highestLifeRecovery then
 						env.itemModDB.multipliers["LifeFlaskRecovery"] = item.flaskData.lifeTotal
