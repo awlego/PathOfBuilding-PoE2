@@ -128,7 +128,7 @@ describe("TestAssassin", function()
 		end
 	end)
 
-	it("parses every line, with no effect for loot, Stealth upkeep and Reaper's Touch, and none for Darkness", function()
+	it("parses every line, with no effect for loot, Stealth upkeep and Reaper's Touch", function()
 		local noEffect = {
 			-- spent one per Hit and gained only from Rare and Unique kills: not an always-on infinite cull
 			["Gain 1 Reaper's Touch per Power of slain Rare or Unique Enemies"] = true,
@@ -137,8 +137,6 @@ describe("TestAssassin", function()
 			["Deflected Hits do not break Stealth"] = true,
 		}
 		local unsupported = {
-			["Regenerate 3 Darkness per second"] = true,
-			["Skills that consume Darkness count as consuming 8% increased amount of Darkness"] = true,
 			["Enemies within 10 metres have 15% reduced Stealth detection range"] = true,
 		}
 		for _, node in pairs(main:LoadTree("1_0").nodes) do

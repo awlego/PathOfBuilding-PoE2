@@ -1520,8 +1520,18 @@ Huge sets the radius to 11.
 	{ var = "conditionStealthBrokenRecently", type = "check", label = "Has Stealth broken Recently?", ifCond = "StealthBrokenRecently", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:StealthBrokenRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "conditionAmbushing", type = "check", label = "Are you Ambushing?", ifCond = "Ambushing", tooltip = "An Ambush is an Attack made from Stealth.\nThis applies modifiers to Ambushing Skills to your Skills.", apply = function(val, modList, enemyModList)
+	{ var = "conditionAmbushing", type = "check", label = "Are you Ambushing?", ifCond = "Ambushing", tooltip = "An Ambush is an Attack made from Stealth.\nThis applies modifiers to Ambushing Skills to your Skills.\nAn Ambush also spends all of your Darkness, to deal 2% more Damage per Darkness spent.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Ambushing", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "darknessSpent", type = "countAllowZero", label = "Darkness:", ifFlag = "Condition:UsesDarkness", tooltip = "An Ambush spends all of your Darkness, and deals 2% more Damage per Darkness spent.\nBase Maximum Darkness is 30. Leave this blank to be at your Maximum Darkness.\nYou start to lose 5 Darkness every second if you have not gained any in the last 30 seconds.", apply = function(val, modList, enemyModList)
+		modList:NewMod("DarknessSpent", "OVERRIDE", val, "Config")
+	end },
+	{ var = "conditionEclipseActive", type = "check", label = "Is Eclipse active?", ifSkill = "Eclipse", tooltip = "While Eclipse lasts, your Attacks count as being used from Stealth and as expending your Maximum Darkness.\nThis sets you as Ambushing, so select an Attack as your main skill.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:Ambushing", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+		modList:NewMod("AmbushSpendsMaximumDarkness", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "multiplierDarknessSpentRecently", type = "count", label = "Darkness spent in the last 8 seconds:", ifMult = "DarknessSpentRecently", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:DarknessSpentRecently", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "conditionReadied", type = "check", label = "Are you Readied?", ifCond = "Readied", tooltip = "You are Readied while in Ready Stance.\nThis applies modifiers to Skills used while Readied to your Skills.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Readied", "FLAG", true, "Config", { type = "Condition", var = "Combat" })

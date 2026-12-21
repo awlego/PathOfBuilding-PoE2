@@ -529,6 +529,7 @@ local modNameList = {
 	["warcry effect"] = { "BuffEffect", keywordFlags = KeywordFlag.Warcry },
 	["aspect of the avian buff effect"] = { "BuffEffect", tag = { type = "SkillName", skillName = "Aspect of the Avian" } },
 	["maximum rage"] = "MaximumRage",
+	["maximum darkness"] = "MaximumDarkness",
 	["minimum rage"] = "MinimumRage",
 	["rage effect"] = "RageEffect",
 	["maximum fortification"] = "MaximumFortification",
@@ -1904,6 +1905,7 @@ local modTagList = {
 	["while on full frenzy charges"] = { tag = { type = "StatThreshold", stat = "FrenzyCharges", thresholdStat = "FrenzyChargesMax" } },
 	["while at maximum endurance charges"] = { tag = { type = "StatThreshold", stat = "EnduranceCharges", thresholdStat = "EnduranceChargesMax" } },
 	["while at maximum rage"] = { tag = { type = "Condition", var = "HaveMaximumRage" } },
+	["while not at maximum darkness"] = { tag = { type = "Condition", var = "AtMaximumDarkness", neg = true } },
 	["while at maximum fortification"] = { tag = { type = "Condition", var = "HaveMaximumFortification" } },
 	["while you have at least (%d+) crab barriers"] = function(num) return { tag = { type = "StatThreshold", stat = "CrabBarriers", threshold = num } } end,
 	["while you have at least (%d+) fortification"] = function(num) return { tag = { type = "StatThreshold", stat = "FortificationStacks", threshold = num } } end,
@@ -3521,8 +3523,18 @@ local specialModList = {
 	-- Assassin: Elusive Shade; Stealth is the "Are you in Stealth?" config
 	["deflect all hits while in stealth"] = { flag("AllHitsDeflected", { type = "Condition", var = "InStealth" }) },
 	-- Assassin: Dark Fortune. Each Shadowcloak takes 1 off the Physical Damage of a Hit before mitigation (the
-	-- "# of Shadowcloak" config; a Hit uses up as many as it had Damage mitigated). Darkness itself is not modelled.
+	-- "# of Shadowcloak" config; a Hit uses up as many as it had Damage mitigated).
 	["darkness remnants you create also grant (%d+) shadowcloak"] = { mod("PhysicalDamageTakenWhenHit", "BASE", -1, { type = "Multiplier", var = "Shadowcloak" }) },
+	-- Darkness: an Ambush spends all of it for more Damage per Darkness spent (see calcs.offence)
+	["regenerate (%d+) darkness per second"] = function(num) return { mod("DarknessRegen", "BASE", num), flag("Condition:UsesDarkness") } end,
+	["skills that consume darkness count as consuming (%d+)%% increased amount of darkness"] = function(num) return { mod("DarknessConsumedEffect", "INC", num), flag("Condition:UsesDarkness") } end,
+	["skills that consume darkness count as consuming (%d+)%% reduced amount of darkness"] = function(num) return { mod("DarknessConsumedEffect", "INC", -num), flag("Condition:UsesDarkness") } end,
+	["ambushing skills that consume darkness count as consuming (%d+)%% increased amount of darkness"] = function(num) return { mod("DarknessConsumedEffect", "INC", num), flag("Condition:UsesDarkness") } end,
+	["ambushing skills that consume darkness count as consuming (%d+)%% reduced amount of darkness"] = function(num) return { mod("DarknessConsumedEffect", "INC", -num), flag("Condition:UsesDarkness") } end,
+	["(%d+)%% increased chaos damage per darkness spent in the last 8 seconds up to (%d+)%%"] = function(num, _, limit) return { mod("ChaosDamage", "INC", num, { type = "Multiplier", var = "DarknessSpentRecently", limit = tonumber(limit), limitTotal = true }) } end,
+	["(%d+)%% increased blind effect per darkness spent in the last 8 seconds up to (%d+)%%"] = function(num, _, limit) return { mod("EnemyModifier", "LIST", { mod = mod("BlindEffect", "INC", num, { type = "Multiplier", var = "DarknessSpentRecently", actor = "enemy", limit = tonumber(limit), limitTotal = true }) }) } end,
+	["gain (%d+) darkness when you enter stealth"] = { flag("Condition:UsesDarkness") },
+	["gain (%d+) darkness on hit with chaos skills"] = { flag("Condition:UsesDarkness") },
 	["you have consecrated ground around you while stationary"] = { flag("Condition:OnConsecratedGround", { type = "Condition", var = "Stationary" }) },
 	["consecrated ground you create grants immun[ei]t?y? to elemental ailments to you and allies"] = { mod("ExtraAura", "LIST", { mod = flag("ElementalAilmentImmune", { type = "Condition", var = "OnConsecratedGround" }) }), },
 	["gain fanaticism for 4 seconds on reaching maximum fanatic charges"] = {

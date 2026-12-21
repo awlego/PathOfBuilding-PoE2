@@ -3760,5 +3760,36 @@ return function(mod, flag, skill)
 ["quality_display_freezing_mark_is_gem"] = {
 	-- Display Only
 },
+-- Darkness
+["num_additional_projectiles_per_darkness_consumed"] = {
+	mod("ProjectileCount", "BASE", nil, 0, 0, { type = "Multiplier", var = "DarknessSpent" }),
+},
+["skill_count_as_consuming_darkness_amount_+%_final"] = {
+	mod("DarknessConsumedEffect", "MORE", nil),
+},
+["support_dark_torture_darkness_cost"] = {
+	mod("DarknessCostToAmbush", "BASE", nil),
+},
+["support_enter_shadow_gain_darkness_on_entering_stealth"] = {
+	-- Display only
+},
+["support_deaths_fury_gain_x%_of_darkness_consumed_as_rage"] = {
+	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
+},
+["skill_buff_grants_skills_count_as_consuming_darkness_amount_+%"] = {
+	mod("DarknessConsumedEffect", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
+	flag("Condition:UsesDarkness", { type = "GlobalEffect", effectType = "Buff" }),
+},
+["skill_buff_grants_base_darkness_regeneration_per_minute_if_have_crit_recently"] = {
+	mod("DarknessRegen", "BASE", nil, 0, 0, { type = "Condition", var = "CritRecently" }, { type = "GlobalEffect", effectType = "Buff" }),
+	div = 60,
+},
+["skill_buff_grants_critical_strike_chance_+%_while_not_at_maximum_darkness"] = {
+	mod("CritChance", "INC", nil, 0, 0, { type = "Condition", var = "AtMaximumDarkness", neg = true }, { type = "GlobalEffect", effectType = "Buff" }),
+},
+["skill_buff_grants_gain_X_guard_per_darkness_consumed"] = {
+	mod("GuardPerDarknessConsumed", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
+	flag("Condition:UsesDarkness", { type = "GlobalEffect", effectType = "Buff" }),
+},
 }
 end

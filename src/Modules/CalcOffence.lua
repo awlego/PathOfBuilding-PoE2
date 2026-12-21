@@ -983,6 +983,32 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 
+	-- Darkness: an Ambush spends all of your Darkness to deal more Damage for each Darkness spent
+	if actor == env.player and actor.output.MaximumDarkness then
+		local spent = actor.output.DarknessSpent
+		-- Dark Torture: "Supported Skills spend # Darkness if possible to count as Attacking from Stealth"
+		local costToAmbush = skillModList:Sum("BASE", skillCfg, "DarknessCostToAmbush")
+		if costToAmbush > 0 and spent >= costToAmbush and not skillModList:GetCondition("Ambushing", skillCfg) then
+			skillModList:NewMod("Condition:Ambushing", "FLAG", true, "Dark Torture")
+		end
+		if skillModList:GetCondition("Ambushing", skillCfg) then
+			local effect = calcLib.mod(skillModList, skillCfg, "DarknessConsumedEffect")
+			output.DarknessSpentEffect = spent * effect
+			output.DarknessMoreDamage = output.DarknessSpentEffect * data.gameConstants["BaseMoreDamagePerDarkness"]
+			if output.DarknessMoreDamage ~= 0 then
+				skillModList:NewMod("Damage", "MORE", output.DarknessMoreDamage, "Darkness")
+			end
+			if breakdown then
+				breakdown.DarknessMoreDamage = {
+					s_format("%d ^8(Darkness spent by the Ambush)", spent),
+					s_format("x %.2f ^8(counts as consuming this much more Darkness)", effect),
+					s_format("x %d%% ^8(more Damage per Darkness)", data.gameConstants["BaseMoreDamagePerDarkness"]),
+					s_format("= %.1f%% more Damage", output.DarknessMoreDamage),
+				}
+			end
+		end
+	end
+
 	-- Add addition stat bonuses
 	if skillModList:Flag(nil, "TransfigurationOfBody") then
 		skillModList:NewMod("Damage", "INC", m_floor(skillModList:Sum("INC", nil, "Life") * data.misc.Transfiguration), "Transfiguration of Body", ModFlag.Attack)

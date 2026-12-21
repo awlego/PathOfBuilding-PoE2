@@ -201,6 +201,8 @@ local displayStats = {
 	{ },
 	{ stat = "Rage", label = "Rage", fmt = "d", color = colorCodes.RAGE, compPercent = true },
 	{ stat = "RageRegenRecovery", label = "Rage Regen", fmt = ".1f", color = colorCodes.RAGE, compPercent = true },
+	{ stat = "MaximumDarkness", label = "Maximum Darkness", fmt = "d", color = colorCodes.CHAOS },
+	{ stat = "DarknessMoreDamage", label = "Darkness More Damage", fmt = ".1f%%", color = colorCodes.CHAOS, condFunc = function(v,o) return v ~= 0 end },
 	{ },
 	{ stat = "TotalBuildDegen", label = "Total Degen", fmt = ".1f", lowerIsBetter = true },
 	{ stat = "TotalNetRegen", label = "Total Net Recovery", fmt = "+.1f" },

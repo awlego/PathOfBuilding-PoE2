@@ -1458,6 +1458,46 @@ local function doActorMisc(env, actor)
 			output.InherentRageLossDelay = 2 + modDB:Sum("BASE", nil, "InherentRageLossDelay")
 			output.InherentRageLoss = (not modDB:Flag(nil, "InherentRageLossIsPrevented")) and 10 * (1 + modDB:Sum("INC", nil, "InherentRageLoss") / 100) or 0
 		end
+		-- Darkness (1.0): an Ambush spends all of your Darkness, and deals more Damage for each Darkness spent (applied
+		-- for each skill in calcs.offence). It is only reported for builds that have a use for it
+		do
+			local baseDarkness = data.gameConstants["BaseMaximumDarkness"]
+			local usesDarkness = modDB:Sum("BASE", nil, "MaximumDarkness") ~= baseDarkness or modDB:GetCondition("Ambushing")
+				or modDB:Flag(nil, "Condition:UsesDarkness") or env.configInput.darknessSpent ~= nil
+			if not usesDarkness then
+				for _, activeSkill in ipairs(env.player.activeSkillList) do
+					if activeSkill.skillTypes[SkillType.GrantsStealth] or activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "DarknessCostToAmbush") > 0 then
+						usesDarkness = true
+						break
+					end
+				end
+			end
+			if usesDarkness then
+				local maxDarkness = m_max(m_floor(modDB:Sum("BASE", nil, "MaximumDarkness") * calcLib.mod(modDB, nil, "MaximumDarkness")), 0)
+				-- Eclipse: "Attacks count as being used from Stealth and expending maximum Darkness"
+				local spent = modDB:Flag(nil, "AmbushSpendsMaximumDarkness") and maxDarkness or m_min(modDB:Override(nil, "DarknessSpent") or maxDarkness, maxDarkness)
+				output.MaximumDarkness = maxDarkness
+				output.DarknessSpent = spent
+				output.DarknessRegen = modDB:Sum("BASE", nil, "DarknessRegen")
+				output.DarknessLossDelay = data.gameConstants["BaseDarknessDecayDelayMs"] / 1000
+				output.DarknessLoss = data.gameConstants["BaseDarknessLossPerMinute"] / 60
+				if not modDB:Flag(nil, "Condition:UsesDarkness") then
+					modDB:NewMod("Condition:UsesDarkness", "FLAG", true, "Darkness")
+				end
+				-- Darkness spent, counting "count as consuming increased amount of Darkness"; zero unless you are Ambushing
+				local spentEffect = m_floor(spent * calcLib.mod(modDB, nil, "DarknessConsumedEffect"))
+				modDB:NewMod("Multiplier:DarknessSpent", "BASE", spentEffect, "Darkness", { type = "Condition", var = "Ambushing" })
+				if spent >= maxDarkness and not modDB:GetCondition("Ambushing") then
+					modDB:NewMod("Condition:AtMaximumDarkness", "FLAG", true, "Darkness")
+				end
+				-- Cloak of Darkness: Darkness you consume is converted into Guard
+				local guardPerDarkness = modDB:Sum("BASE", nil, "GuardPerDarknessConsumed")
+				if guardPerDarkness > 0 and modDB:GetCondition("Ambushing") and spentEffect > 0 then
+					modDB:NewMod("GuardAbsorbRate", "BASE", 100, "Cloak of Darkness")
+					modDB:NewMod("GuardAbsorbLimit", "MAX", guardPerDarkness * spentEffect, "Cloak of Darkness")
+				end
+			end
+		end
 		if (env.configInput.multiplierManaBurnStacks or 0) > 0 then
 			local maxManaBurn = modDB:Sum("BASE", nil, "MaxManaBurnStacks")
 			if maxManaBurn == 0 then

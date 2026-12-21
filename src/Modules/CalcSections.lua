@@ -2127,6 +2127,17 @@ return {
 	{ label = "Inherent Rage Loss", { format = "{1:output:InherentRageLoss} /s", { modName = "InherentRageLoss" }, { modName = { "InherentRageLossIsPrevented" } }, }, },
 } }
 } },
+{ 1, "Darkness", 3, colorCodes.CHAOS, {{ defaultCollapsed = true, label = "Darkness", haveOutput = "MaximumDarkness", data = {
+	extra = "{0:output:DarknessSpent} / {0:output:MaximumDarkness}",
+	{ label = "Maximum Darkness", { format = "{0:output:MaximumDarkness}", { modName = "MaximumDarkness" }, }, },
+	{ label = "Spent by Ambush", { format = "{0:output:DarknessSpent}", { modName = { "DarknessSpent", "AmbushSpendsMaximumDarkness" } }, }, },
+	{ label = "Counts as", haveOutput = "DarknessSpentEffect", { format = "{1:output:DarknessSpentEffect}", { modName = "DarknessConsumedEffect", cfg = "skill" }, }, },
+	{ label = "More Damage", haveOutput = "DarknessMoreDamage", { format = "{1:output:DarknessMoreDamage}%", { breakdown = "DarknessMoreDamage" }, }, },
+	{ label = "Regeneration", haveOutput = "DarknessRegen", { format = "{1:output:DarknessRegen} /s", { modName = "DarknessRegen" }, }, },
+	{ label = "Loss Delay", { format = "{0:output:DarknessLossDelay}s", }, },
+	{ label = "Darkness Loss", { format = "{1:output:DarknessLoss} /s", }, },
+} }
+} },
 { 1, "Charges", 3, colorCodes.NORMAL, {{ defaultCollapsed = true, label = "Charges", data = {
 	extra = colorCodes.RAGE.."{0:output:EnduranceCharges}^7, "..colorCodes.EVASION.."{0:output:FrenzyCharges}^7, "..colorCodes.MANA.."{0:output:PowerCharges}",} },
 	{ defaultCollapsed = true, label = "Endurance", haveOutput="UseEnduranceCharges", data = {
