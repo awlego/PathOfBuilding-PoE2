@@ -118,8 +118,8 @@ local configSettings = {
 	{ var = "leapDistanceTravelledPercent", type = "count", label = "Leap distance travelled (% of max):", ifSkillData = "addedAttackTimeByDistance", defaultState = 50, tooltip = "Leap Slam and similar skills add up to a fixed time to their Attack Time based on the distance travelled.\nThe default, 50%, is the average of a leap of random length.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:LeapDistanceTravelledPercent", "BASE", m_max(m_min(val, 100), 0), "Config")
 	end },
-	{ var = "multiplierCurrentManaPercentage", type = "count", label = "Current ^x7070FFMana^7 %:", ifSkillData = "currentManaPercentage", defaultState = 100, apply = function(val, modList, enemyModList)
-		modList:NewMod("Multiplier:CurrentManaPercentage", "BASE", m_max(m_min(val,100), 0), "Config")
+	{ var = "multiplierCurrentManaPercentage", type = "count", label = "Current ^x7070FFMana^7 %:", ifSkillData = "currentManaPercentage", defaultState = 100, tooltip = "Pyromantic Pact's extra Fire damage scales with your current ^x7070FFMana^7.\nYou have High ^x7070FFMana ^7at 65% of your maximum ^x7070FFMana ^7or more, which doubles the effects of Pyromantic Pact.\nValues above 100% are allowed for ^x7070FFMana ^7that Overflows, such as from Mana Remnants or Uhtred's Chalice.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:CurrentManaPercentage", "BASE", m_max(val, 0), "Config")
 	end },
 	{ var = "conditionStationary", type = "count", label = "Time spent stationary", ifCond = "Stationary",
 		tooltip = "Applies mods that use `while stationary` and `per / every second while stationary`",

@@ -126,6 +126,10 @@ function calcs.doActorLifeManaSpirit(actor, skipBreakdown)
 		condList["FullLife"] = true
 	end
 	output.LowestOfMaximumLifeAndMaximumMana = m_min(output.Life, output.Mana)
+	-- Current Mana comes from the "Current Mana %" config; High Mana is having at least 65% of maximum Mana
+	local currentManaPercent = modDB:Sum("BASE", nil, "Multiplier:CurrentManaPercentage")
+	output.CurrentMana = m_floor(output.Mana * currentManaPercent / 100)
+	condList["HighMana"] = output.Mana > 1 and currentManaPercent >= data.misc.HighPoolThreshold * 100
 end
 
 

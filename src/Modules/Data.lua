@@ -250,6 +250,7 @@ data.misc = { -- magic numbers
 	ServerTickRate = 1 / 0.033,
 	AccuracyPerDexBase = 6,
 	LowPoolThreshold = 0.35,
+	HighPoolThreshold = 0.65,
 	TemporalChainsEffectCap = 75,
 	BuffExpirationSlowCap = 0.25,
 	DamageReductionCap = data.characterConstants["maximum_physical_damage_reduction_%"],
