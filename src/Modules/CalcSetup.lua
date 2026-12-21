@@ -1666,6 +1666,10 @@ function calcs.initEnv(build, mode, override, specEnv)
 				end
 				env.itemModDB.multipliers["RunesSocketedIn"..slotName] = socketed
 
+				if item.type == "Jewel" and slot.nodeId then
+					-- For "while you have a Ruby and an Emerald socketed in your tree"
+					env.itemModDB.conditions["Have"..item.baseName:gsub(" ","").."SocketedInTree"] = true
+				end
 				if item.type == "Jewel" and item.base.subType == "Abyss" then
 					-- Update Abyss Jewel conditions/multipliers
 					local cond = "Have"..item.baseName:gsub(" ","")

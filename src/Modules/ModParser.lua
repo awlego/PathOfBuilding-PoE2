@@ -5040,6 +5040,18 @@ local specialModList = {
 		mod("ColdExposureChance", "BASE", 100, { type = "Condition", var = "Effective" }),
 		mod("LightningExposureChance", "BASE", 100, { type = "Condition", var = "Effective" }),
 	},
+	-- Crafted jewel suffixes; the Have<Base>SocketedInTree conditions are set in CalcSetup
+	["inflict elemental exposure on hit while you have a ruby and an emerald socketed in your tree"] = {
+		mod("FireExposureChance", "BASE", 100, { type = "Condition", var = "Effective" }, { type = "Condition", var = "HaveRubySocketedInTree" }, { type = "Condition", var = "HaveEmeraldSocketedInTree" }),
+		mod("ColdExposureChance", "BASE", 100, { type = "Condition", var = "Effective" }, { type = "Condition", var = "HaveRubySocketedInTree" }, { type = "Condition", var = "HaveEmeraldSocketedInTree" }),
+		mod("LightningExposureChance", "BASE", 100, { type = "Condition", var = "Effective" }, { type = "Condition", var = "HaveRubySocketedInTree" }, { type = "Condition", var = "HaveEmeraldSocketedInTree" }),
+	},
+	["blind enemies on hit while you have a ruby and a sapphire socketed in your tree"] = {
+		mod("BlindChance", "BASE", 100, { type = "Condition", var = "HaveRubySocketedInTree" }, { type = "Condition", var = "HaveSapphireSocketedInTree" }),
+	},
+	["debilitate enemies on hit while you have an emerald and a sapphire socketed in your tree"] = {
+		mod("DebilitateChance", "BASE", 100, { type = "Condition", var = "HaveEmeraldSocketedInTree" }, { type = "Condition", var = "HaveSapphireSocketedInTree" }),
+	},
 	["inflict fire, cold, and lightning exposure on hit"] = {
 		mod("FireExposureChance", "BASE", 100, { type = "Condition", var = "Effective" }),
 		mod("ColdExposureChance", "BASE", 100, { type = "Condition", var = "Effective" }),
