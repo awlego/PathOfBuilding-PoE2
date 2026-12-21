@@ -161,6 +161,30 @@ function PassiveTreeClass:PassiveTree(treeVersion)
 		end
 	end
 
+	-- The 1.0 tree export has no Timeless Jewel ring art, so borrow the 0.5 sheets for any ring this tree lacks
+	local ringDir = "art/textures/interface/2d/2dart/uiimages/ingame/"
+	local fallbackRings = {
+		["legion_1032_1032_BC7.dds.zst"] = { size = 1023, ringDir.."abyss/abysspassiveskillscreenjewelcircle1.dds" },
+		["legion_572_572_BC7.dds.zst"] = { size = 562 },
+	}
+	for _, conqueror in ipairs({ "eternalempire", "kalguuran", "karui", "maraketh", "templar", "vaal" }) do
+		t_insert(fallbackRings["legion_572_572_BC7.dds.zst"], ringDir.."passiveskillscreen"..conqueror.."jewelcircle1.dds")
+		t_insert(fallbackRings["legion_572_572_BC7.dds.zst"], ringDir.."passiveskillscreen"..conqueror.."jewelcircle2.dds")
+	end
+	for file, rings in pairs(fallbackRings) do
+		local data
+		for layer, name in ipairs(rings) do
+			if not self.ddsMap[name] then
+				if not data then
+					data = { handle = NewImageHandle() }
+					data.handle:Load("TreeData/0_5/"..file, "CLAMP")
+					data.width, data.height = data.handle:ImageSize()
+				end
+				self.ddsMap[name] = applyDDSCoords({ found = data.width > 0, handle = data.handle }, { 0, 0, rings.size, rings.size, layer }, data.width, data.height)
+			end
+		end
+	end
+
 	self.spriteMap = { }
 	self.spriteCoords = self.spriteCoords or {}
 	for file, fileInfo in pairs(self.spriteCoords) do
