@@ -824,6 +824,13 @@ do
 end
 
 data.essences = LoadModule("Data/Essence")
+-- Affinity modifiers (Pale Sovereign's Demand), keyed by name and by lower-case name
+data.affinities = LoadModule("Data/Affinities")
+data.affinitiesByLowerName = { }
+for name, affinity in pairs(data.affinities) do
+	affinity.name = name
+	data.affinitiesByLowerName[name:lower()] = affinity
+end
 data.emotions = LoadModule("Data/LiquidEmotions")
 data.costs = LoadModule("Data/Costs")
 data.buildFileInventorySlotMap = LoadModule("Data/InventorySlots")

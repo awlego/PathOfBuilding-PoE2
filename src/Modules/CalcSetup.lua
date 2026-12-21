@@ -729,6 +729,82 @@ local function itemHasResistModifier(item, resist)
 	return false
 end
 
+-- Lookup from a modifier's text (numbers replaced by #) to its mod tags, for item lines that carry no tags of their own
+local modTagsByTemplate
+local function modLineTemplate(line)
+	return (line:lower():gsub("%([%d%.%-]+%)", "#"):gsub("[%d%.]*%d", "#"):gsub("[%+%-]#", "#"))
+end
+local function buildModTagsByTemplate()
+	modTagsByTemplate = { }
+	local function add(line, tags, into)
+		if #tags > 0 then
+			local template = modLineTemplate(line)
+			local set = into[template]
+			if not set then
+				set = { }
+				into[template] = set
+			end
+			for _, tag in ipairs(tags) do
+				set[tag] = true
+			end
+		end
+	end
+	-- A line of a hybrid modifier carries the tags of the whole modifier (e.g. Spell Damage and Mana), so the same text
+	-- from a single-line modifier takes precedence; otherwise every "+# to maximum Mana" would count as a caster modifier
+	local hybridTagsByTemplate = { }
+	for _, modType in ipairs({ "Item", "Exclusive", "Corruption", "Desecrated" }) do
+		for _, modData in pairs(data.itemMods[modType] or { }) do
+			if modData.modTags then
+				for _, line in ipairs(modData) do
+					add(line, modData.modTags, #modData == 1 and modTagsByTemplate or hybridTagsByTemplate)
+				end
+			end
+		end
+	end
+	for template, set in pairs(hybridTagsByTemplate) do
+		if not modTagsByTemplate[template] then
+			modTagsByTemplate[template] = set
+		end
+	end
+	for _, base in pairs(data.itemBases) do
+		if base.implicit and base.implicitModTypes then
+			local index = 1
+			for line in base.implicit:gmatch("[^\n]+") do
+				add(line, base.implicitModTypes[index] or { }, modTagsByTemplate)
+				index = index + 1
+			end
+		end
+	end
+end
+
+-- Set of the mod tags on the item's active implicit and explicit modifiers (for Affinity modifiers)
+local function itemModTagSet(item)
+	local tagSet = { }
+	for _, modLines in ipairs({ item.implicitModLines, item.explicitModLines }) do
+		for _, modLine in ipairs(modLines or { }) do
+			if not modLine.disabled and item:CheckModLineVariant(modLine) then
+				if not modLine.modTagSet then
+					modLine.modTagSet = { }
+					if modLine.modTags and #modLine.modTags > 0 then
+						for _, tag in ipairs(modLine.modTags) do
+							modLine.modTagSet[tag] = true
+						end
+					elseif modLine.line then
+						if not modTagsByTemplate then
+							buildModTagsByTemplate()
+						end
+						modLine.modTagSet = modTagsByTemplate[modLineTemplate(modLine.line)] or modLine.modTagSet
+					end
+				end
+				for tag in pairs(modLine.modTagSet) do
+					tagSet[tag] = true
+				end
+			end
+		end
+	end
+	return tagSet
+end
+
 local thornsStats = { "PhysicalMin", "PhysicalMax", "FireMin", "FireMax", "ColdMin", "ColdMax", "LightningMin", "LightningMax", "ChaosMin", "ChaosMax" }
 local function modDBHasThornsDamage(modDB)
 	for _, stat in ipairs(thornsStats) do
@@ -1783,6 +1859,34 @@ function calcs.initEnv(build, mode, override, specEnv)
 					for _, resist in ipairs({ "Fire", "Cold", "Lightning", "Chaos" }) do
 						if itemHasResistModifier(item, resist) then
 							env.itemModDB.multipliers[resist .. "ResistModItem"] = (env.itemModDB.multipliers[resist .. "ResistModItem"] or 0) + 1
+						end
+					end
+					-- Kalandra's Touch counts with the modifiers of the ring it reflects (verified in game)
+					local tagItem = item
+					if item.name:match("Kalandra's Touch") then
+						tagItem = items[(slotName == "Ring 1" and "Ring 2") or (slotName == "Ring 2" and "Ring 1")]
+						if tagItem and tagItem.name:match("Kalandra's Touch") then
+							tagItem = nil
+						end
+					end
+					for tag in pairs(tagItem and itemModTagSet(tagItem) or { }) do
+						env.itemModDB.multipliers["ItemWithModTag:" .. tag] = (env.itemModDB.multipliers["ItemWithModTag:" .. tag] or 0) + 1
+					end
+				end
+			end
+		end
+
+		-- Affinity modifiers grant their bonuses in order, one for each Equipped Item that has a modifier with the Affinity's tag
+		for _, value in ipairs(env.itemModDB:Tabulate("LIST", nil, "Affinity")) do
+			local affinity = data.affinitiesByLowerName[value.value.name]
+			if affinity then
+				local itemCount = env.itemModDB.multipliers["ItemWithModTag:" .. affinity.tag] or 0
+				for index = 1, m_min(itemCount, #affinity.bonuses) do
+					-- a bonus the parser only partly understands is left out, like an unsupported item line
+					local modList, extra = modLib.parseMod(affinity.bonuses[index])
+					if modList and not extra then
+						for _, mod in ipairs(modList) do
+							env.itemModDB:AddMod(modLib.setSource(copyTable(mod), value.mod.source))
 						end
 					end
 				end

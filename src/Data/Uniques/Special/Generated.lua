@@ -104,6 +104,45 @@ do
 	table.insert(data.uniques.generated, table.concat(prism, "\n"))
 end
 
+do
+	-- Rolls one Lesser, one Moderate and zero or one Greater Affinity
+	local tierOrder = { Lesser = 1, Medium = 2, Greater = 3 }
+	local affinities = { }
+	for _, affinity in pairs(data.affinities) do
+		table.insert(affinities, affinity)
+	end
+	table.sort(affinities, function(a, b)
+		if a.tier ~= b.tier then
+			return tierOrder[a.tier] < tierOrder[b.tier]
+		end
+		return a.index < b.index
+	end)
+	local demand = {
+		"Pale Sovereign's Demand",
+		"Diamond",
+		"Source: Drops from unique{Sevira, Sovereign of Silas}",
+		"League: Conquerors of Wraeclast",
+		"Limited to: 1",
+		"Has Alt Variant: true",
+		"Has Alt Variant Two: true",
+	}
+	local firstModerate
+	for index, affinity in ipairs(affinities) do
+		table.insert(demand, "Variant: " .. affinity.name)
+		if affinity.tier == "Medium" and not firstModerate then
+			firstModerate = index
+		end
+	end
+	table.insert(demand, "Variant: No Greater Affinity")
+	table.insert(demand, "Selected Variant: 1")
+	table.insert(demand, "Selected Alt Variant: " .. firstModerate)
+	table.insert(demand, "Selected Alt Variant Two: " .. (#affinities + 1))
+	for index, affinity in ipairs(affinities) do
+		table.insert(demand, "{variant:" .. index .. "}Grants " .. affinity.name)
+	end
+	table.insert(data.uniques.generated, table.concat(demand, "\n"))
+end
+
 local treeData = LoadModule("TreeData/" .. latestTreeVersion .. "/tree.lua")
 local nodes = treeData.nodes
 

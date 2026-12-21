@@ -376,6 +376,9 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/Inventories.dat",
 		"Data/Balance/Expedition2VerisiumCrafts.dat",
 		"Data/Balance/CharacterSkillDisplayMods.dat",
+		"Data/Balance/Affinities.dat",
+		"Data/Balance/AffinityTiers.dat",
+		"Data/Balance/AffinityTypes.dat",
 	}
 	local csdFiles = {
 		"^Data/StatDescriptions/specific_skill_stat_descriptions/\\w+.csd$",

@@ -4358,6 +4358,23 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		tooltip:AddSeparator(10)
 	end
 
+	-- Affinity modifiers: list the bonuses in order, with the ones the current equipment grants highlighted
+	for _, mod in ipairs(item.modList or { }) do
+		local affinity = mod.name == "Affinity" and data.affinitiesByLowerName[mod.value.name]
+		if affinity then
+			local mainEnv = self.build.calcsTab and self.build.calcsTab.mainEnv
+			local itemCount = mainEnv and mainEnv.modDB.multipliers["ItemWithModTag:" .. affinity.tag] or 0
+			tooltip:AddLine(fontSizeBig, colorCodes.MAGIC .. affinity.name, "FONTIN SC")
+			tooltip:AddLine(fontSizeSmall, s_format("^x7F7F7FOne bonus per Equipped Item with a ^7%s^x7F7F7F modifier (currently ^7%d^x7F7F7F)", affinity.tag:gsub("_", " "), itemCount), "FONTIN SC")
+			for index, bonus in ipairs(affinity.bonuses) do
+				local modList, extra = modLib.parseMod(bonus)
+				local colour = index > itemCount and "^x7F7F7F" or (modList and not extra) and colorCodes.MAGIC or colorCodes.UNSUPPORTED
+				tooltip:AddLine(fontSizeBig, s_format("^x7F7F7F%d: %s%s", index, colour, bonus ~= "" and bonus or "(no description)"), "FONTIN SC")
+			end
+			tooltip:AddSeparator(10)
+		end
+	end
+
 	-- Corrupted item label
 	if item.corrupted or item.mirrored or item.doubleCorrupted or item.sanctified then
 		if #item.explicitModLines == 0 then
